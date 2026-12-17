@@ -36,8 +36,10 @@ Bouwstenen voor het Energiebeeld Drenthe. De site laat per gemeente, wijk en buu
 | `data/energiebeeld.json` | Projecten energie-infrastructuur, tracé waterstofnetwerk, energieclusters, mijlpalen | `bouw_energiebeeld.py` |
 | `data/opwek.json` | RES-projecten, voortgang RES, biogaspotentie, deelnetten 2025/2035/2045 | `bouw_opwek.py` |
 | `data/topo.json` | Zonneparken, windparken, centrales en transformatorstations | `bouw_topo.py` |
+| `data/etm.json` | ETM-cijfers per gebied en scenario: vraag per sector en drager, elektriciteitsproductie, import, residuele last per dag | `bouw_etm.py` (via GitHub Actions) |
 | `data/koppel.json` | Koppelkansen per buurt, energiestromen tussen buurten, energiehub-score per bedrijventerrein | `bouw_koppel.py` |
-| `scripts/` | De bouwscripts (Python) | |
+| `scripts/` | De bouwscripts (Python); `etm_scenarios.json` bepaalt welke ETM-scenario's worden opgehaald | |
+| `.github/workflows/etm.yml` | Workflow die de ETM-cijfers ophaalt en `data/etm.json` vastlegt | |
 | `scripts/patch/` | Patchscripts waarmee onderdelen aan `index.html` zijn toegevoegd | |
 
 Alle bestanden gebruiken dezelfde sleutels. Een buurt is `gemeente|wijk|buurt` (zoals in `data.json`), een voedingsgebied is de id van de Capaciteitskaart (bijvoorbeeld `ZYV`). Nieuwe bronnen kunnen in een eigen bestand in `data/` met die sleutels.
@@ -72,7 +74,8 @@ Draai de scripts in deze volgorde:
 12. `python scripts/bouw_opwek.py <RES_projecten.xlsx> <reststromen.gpkg> <map met deelnet-shapefiles>` maakt `opwek.json`. De RES-download heeft geen coördinaten, dus projecten zijn op naam aan dorp, buurt of wijk gekoppeld (tabel `HAND` in het script). Zodra er geodata van de RES-projecten is, vervangt die deze koppeling.
 13. `python scripts/bouw_topo.py <EnergieTopo.json>` maakt `topo.json` (na stap 12).
 14. `python scripts/bouw_koppel.py` maakt `koppel.json`. Dit script leest bijna alle andere bestanden, dus draai het als laatste.
-15. Verhoog `VER` in `index.html` (bijvoorbeeld `20270115a`), zodat browsers de nieuwe bestanden ophalen in plaats van de oude uit hun cache.
+15. **ETM-cijfers**: start op GitHub *Actions*, *ETM-cijfers ophalen*, *Run workflow* (draait ook elke eerste van de maand). Het script `bouw_etm.py` haalt via de ETM-API de cijfers op voor de gebieden en scenario's in `scripts/etm_scenarios.json` en legt `data/etm.json` vast. Vul daar de scenario-id's in zodra de ETM-basisset van het LOE er is; zonder id gebruikt het script de startsituatie van het ETM. Lokaal kan ook: `python scripts/bouw_etm.py`.
+16. Verhoog `VER` in `index.html` (bijvoorbeeld `20270115a`), zodat browsers de nieuwe bestanden ophalen in plaats van de oude uit hun cache.
 
 ### Pagina's aanpassen
 
@@ -111,6 +114,12 @@ Per bron: waar de data vandaan komt, in welk bestand hij terechtkomt en onder we
 | NDW, open data (laadpunten en truckparkings) | Snelladers vanaf 50 kW, truckparkings | `logistiek.json` | 10 dec 2026 | Open data van NDW. Licentie niet op de site vermeld; gebruik met bronvermelding: NDW. |
 | Ministerie van IenW, geluidbron hoofdwegen 2023 (via PDOK) | Hoofdwegen met intensiteit | `logistiek.json` | 2023 | Open data via PDOK. Bronvermelding: IenW. |
 | ElaadNL, Outlook Logistiek 2025 | Kentallen laadvraag logistiek (2030, middenscenario) | `logistiek.json`, in het script | 2025 | Publicatie. Alleen kentallen overgenomen, met bronvermelding. |
+
+### Energie Transitie Model
+
+| Bron | Wat | Bestand | Peildatum | Licentie en voorwaarden |
+|---|---|---|---|---|
+| Energie Transitie Model, Quintel Intelligence ([energytransitionmodel.com](https://energytransitionmodel.com/), [API](https://docs.energytransitionmodel.com/api/intro)) | Uitkomsten van ETM-scenario's per gebied: vraag, aanbod, import, residuele last | `etm.json` | datum van ophalen, in het bestand | Het ETM is open source (MIT); de definities van de cijfers staan in [quintel/etsource](https://github.com/quintel/etsource) en de regionale datasets in [quintel/etlocal](https://github.com/quintel/etlocal), beide onder de MIT-licentie. Bronvermelding: Energie Transitie Model (Quintel). De scenario's zelf zijn van wie ze maakt. |
 
 ### Beleid, plannen en proces
 

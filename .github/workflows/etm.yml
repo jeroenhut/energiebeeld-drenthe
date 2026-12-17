@@ -1,0 +1,37 @@
+name: ETM-cijfers ophalen
+
+# Haalt de cijfers uit het Energie Transitie Model op (scripts/bouw_etm.py) en zet
+# data/etm.json in de repository. Starten: tabblad Actions > ETM-cijfers ophalen > Run workflow.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 1 * *"   # elke eerste van de maand, 06:17 Nederlandse wintertijd
+
+permissions:
+  contents: write
+
+concurrency:
+  group: etm
+  cancel-in-progress: false
+
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ETM-cijfers ophalen
+        run: python scripts/bouw_etm.py
+      - name: Wijziging vastleggen
+        run: |
+          if git diff --quiet -- data/etm.json && git ls-files --error-unmatch data/etm.json >/dev/null 2>&1; then
+            echo "Geen wijziging in data/etm.json"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/etm.json
+          git commit -m "ETM-cijfers bijgewerkt ($(date -u +%Y-%m-%d))"
+          git push
