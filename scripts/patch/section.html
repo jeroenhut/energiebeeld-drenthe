@@ -1,0 +1,37 @@
+<!-- WONINGBOUW -->
+<section class="view" id="v-woningbouw" hidden>
+  <div class="band"><div class="wrap">
+    <div class="eyebrow" style="color:var(--mute)">Woningbouw, energie en het net</div>
+    <h1 style="font-size:clamp(26px,3.2vw,40px)">Woningbouwplannen</h1>
+    <p class="lead">De openbare woningbouwplannen uit de Nationale Woningbouwkaart, gekoppeld aan de energieprofielen van de buurt waarin ze liggen en aan de Capaciteitskaart. Zo zie je waar nieuwe woningen komen in een gebied waar het net voor afname al krap is, en waar je dus vroeg met de netbeheerder om tafel wilt.</p>
+    <div class="kpis" id="wb-kpi" style="margin-top:16px"></div>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <div class="grid2">
+      <div><div class="map" id="m10"></div><div class="mleg" id="m10leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Kleur van de plannen</div><div class="seg" id="wb-lay"><button data-v="sig" aria-pressed="true">Netsignaal</button><button data-v="af">Wachtrij afname</button><button data-v="n">Aantal woningen</button><button data-v="hz">Hard of zacht</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Aanname: extra piek per nieuwe woning</div><div class="seg" id="wb-kw"><button data-v="1">1 kW</button><button data-v="2" aria-pressed="true">2 kW</button><button data-v="3">3 kW</button></div>
+          <p class="sm mute" style="margin-top:4px">Gelijktijdige piek op het net per all-electric woning. 1 kW: goed geïsoleerd met warmtepomp. 2 kW: met warmtepomp en laadpaal. 3 kW: ruime marge.</p></div>
+        <div class="card info" id="m10info"><p class="mute">Wijs een woningbouwplan aan. Klik om het vast te zetten.</p></div>
+      </div>
+    </div>
+    <p class="note" id="wb-note">Plannen: Nationale Woningbouwkaart (LMVW). Plannen zonder plangrens staan als cirkel in het midden van de buurt of wijk uit hun naam; vertrouwelijke plannen ontbreken. Energie en wachtrij horen bij de CBS-buurt waarin het plan ligt.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Per voedingsgebied: wat vragen de plannen van het net?</h2>
+    <p class="lead">De extra piek van alle plannen met een plangrens of een buurt of wijk, opgeteld per voedingsgebied, naast de ruimte die de netbeheerder voor afname verwacht in 2030. Klik op een rij voor het voedingsgebied op de pagina Netcapaciteit.</p>
+    <div class="scroll" style="margin-top:12px"><table class="stack" id="wb-vg"></table></div>
+    <p class="note">Ruimte 2030 = aanwezige min benodigde capaciteit voor afname in 2030 volgens de Capaciteitskaart (negatief = tekort). De prognoses van de netbeheerder houden vaak al rekening met bekende woningbouw: tel de extra piek er dus niet zomaar bij op. Het is een ordegrootte om het gesprek mee te beginnen.</p>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <div class="sec-h"><div><h2>Alle plannen</h2><p class="lead">Klik op een kolomkop om te sorteren, op een rij om het plan op de kaart te tonen. Plannen waarvan alleen de gemeente bekend is, staan alleen in de tabel.</p></div><div class="ctl"><label for="wb-gem">Gemeente<select id="wb-gem"><option value="">Alle gemeenten</option></select></label><button id="cp-wb">Kopieer als CSV</button></div></div>
+    <div class="scroll" style="max-height:620px;overflow:auto"><table class="stack" id="wb-tab"></table></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Hoe komt het netsignaal tot stand?</h2>
+    <p class="lead">Woningen zijn kleinverbruik: ze vallen niet onder de wachtrij van de Capaciteitskaart en krijgen in principe een aansluiting. Maar een nieuwe wijk vraagt om nieuwe transformatorstations en soms om verzwaring verderop in het net, en dat kost jaren. Het netsignaal combineert twee eenvoudige vragen.</p>
+    <div style="margin-top:12px" id="wb-exp"></div>
+    <p class="note">Eigen, eenvoudige weging van de Drentse Energieaanpak; geen advies en niet gecontroleerd door de netbeheerders. De extra piek is een aanname (zie de knop bij de kaart). Sloop is al afgetrokken (netto plancapaciteit); dat gesloopte woningen vaak op gas zaten en weinig stroom vroegen, is niet meegerekend.</p>
+  </div></div>
+</section>
