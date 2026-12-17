@@ -4,7 +4,7 @@ Koppelt daarna RES-projecten zon op veld en wind (in bedrijf of in aanbouw) aan 
 TOP10NL-vlak van dezelfde soort binnen 5 km (en zelfde gemeente) en schrijft die locatie terug in opwek.json.
 
 Gebruik (na bouw_opwek.py):
-  py bouw_topo.py <EnergieTopo.json> [website/data]
+  py bouw_topo.py <EnergieTopo.json> [data]
 Let op: TOP10NL-objecten hebben een bronactualiteit van 2016-2022; nieuwere parken ontbreken.
 """
 import json, re, sys, math
@@ -14,7 +14,7 @@ from shapely.geometry import shape, Polygon, MultiPolygon, Point
 from shapely.ops import unary_union, transform as shp_transform
 
 SRC = Path(sys.argv[1])
-WEB = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "site" / "data"
+WEB = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "data"
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065
 TR = Transformer.from_crs(28992, 4326, always_xy=True)
 KM = 153.4  # site-eenheden per km

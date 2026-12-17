@@ -1,6 +1,7 @@
+import os
 import sys,re
 p=sys.argv[1];s=open(p,encoding='utf-8').read()
-sec=open('/tmp/ebpatch/section.html',encoding='utf-8').read();js=open('/tmp/ebpatch/eb.js',encoding='utf-8').read()
+sec=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'section.html'),encoding='utf-8').read();js=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'eb.js'),encoding='utf-8').read()
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(a[:90],s.count(a)); s=s.replace(a,b)

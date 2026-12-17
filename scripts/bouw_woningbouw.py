@@ -1,11 +1,11 @@
 # Bouwt data/woningbouw.json: woningbouwplannen in Drenthe (Nationale Woningbouwkaart, planniveau)
 # gekoppeld aan de CBS-buurten van de website, zodat ze naast de energieprofielen en de Capaciteitskaart passen.
-# Draaien met:  py bouw_woningbouw.py <planniveau.xlsx> <projecten-shapes.geojson> [website/data]
+# Draaien met:  py bouw_woningbouw.py <planniveau.xlsx> <projecten-shapes.geojson> [data]
 #   planniveau.xlsx           export 'Planniveau' van nationalewoningbouwkaart.nl (alle provincies, blad 1)
 #   projecten-shapes.geojson  plangrenzen van de openbare plannen met locatie (zelfde peilmoment)
 # Benodigd:     py -m pip install openpyxl shapely
 # Koppeling: plan in de xlsx <-> geometrie via (gemeente, plannaam); buurten via overlap met de buurtgrenzen
-# uit website/data/geo.json (dezelfde kaartcoordinaten als de rest van de site).
+# uit data/geo.json (dezelfde kaartcoordinaten als de rest van de site).
 import json, math, re, sys
 from pathlib import Path
 import openpyxl
@@ -14,7 +14,7 @@ from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
 
 XLSX, GJ = sys.argv[1], sys.argv[2]
-WEB = Path(sys.argv[3] if len(sys.argv) > 3 else "website/data")
+WEB = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).resolve().parent.parent / "data"
 
 # kaartprojectie van de website (gelijk aan bouw_ibis.py)
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065

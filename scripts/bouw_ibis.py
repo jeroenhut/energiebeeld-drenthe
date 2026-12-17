@@ -1,4 +1,5 @@
-# IBIS bedrijventerreinen Drenthe -> website/data/ibis.json
+# IBIS bedrijventerreinen Drenthe -> data/ibis.json
+import os
 import sqlite3, json, math, sys
 from shapely import wkb
 from shapely.geometry import shape
@@ -17,7 +18,7 @@ def topath(g):
     for p in getattr(g,'geoms',[g]):
         out.append('M'+' L'.join(f'{a} {b}' for a,b in (xy(x,y) for x,y in p.exterior.coords))+'Z')
     return ''.join(out)
-CBS=json.load(open('cbs_drenthe_2025.json'));D=json.load(open('website/data/data.json'))
+CBS=json.load(open('cbs_drenthe_2025.json'));D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','data.json')))
 import re
 norm=lambda w: re.sub(r"^Wijke ","Wijk ",str(w)).strip().lower()
 wn={f["properties"]["wijkcode"]:f["properties"]["wijknaam"] for f in CBS["w"]}

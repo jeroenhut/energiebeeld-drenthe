@@ -1,7 +1,7 @@
 """Bouwt data/opwek.json: RES-projecten (opwek), biogaspotentie en deelnetten voor de site.
 
 Gebruik:
-  py bouw_opwek.py <RES_projecten.xlsx> <reststromen.gpkg> <map_met_deelnet_shapefiles> [website/data]
+  py bouw_opwek.py <RES_projecten.xlsx> <reststromen.gpkg> <map_met_deelnet_shapefiles> [data]
 
 - RES-projecten: download projectenlijst RES Drenthe (tabbladen M1..M10, één per monitormoment).
   Geen geodata in de download: projecten worden op naam gekoppeld aan een dorp of buurt (indicatief).
@@ -18,7 +18,7 @@ from shapely.geometry import Polygon, MultiPolygon, Point
 from shapely.ops import unary_union
 
 XLS, REST, DN = sys.argv[1], sys.argv[2], Path(sys.argv[3])
-WEB = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(__file__).resolve().parent.parent / "site" / "data"
+WEB = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(__file__).resolve().parent.parent / "data"
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065
 GEO = json.loads((WEB / "geo.json").read_text(encoding="utf-8"))
 NET = json.loads((WEB / "net.json").read_text(encoding="utf-8"))

@@ -7,7 +7,7 @@
 #   tennetcongestie.csv, projecten.csv           -> export Capaciteitskaart elektriciteitsnet (Netbeheer Nederland)
 #   stroomindex-gemeenten.csv                    -> afgeleide tabel per gemeente (aangeleverd)
 #   pc6_centroid_2024.csv                        -> middelpunt per 6-cijferige postcode (CBS/PDOK postcode6, 2024)
-# Overig: cbs_drenthe_2025.json, website/data/data.json, website/data/tijd/idx.json, tijd_kw.npy
+# Overig: cbs_drenthe_2025.json, data/data.json, data/tijd/idx.json, tijd_kw.npy
 #
 # Opzet: alles wordt per CBS-buurt gekoppeld (sleutel 'gemeente|wijk|buurt'), zodat later andere bronnen
 # (kleinverbruik/grootverbruik, opwek per categorie) aan dezelfde buurt- en voedingsgebiedsleutels kunnen hangen.
@@ -18,7 +18,7 @@ import numpy as np, pandas as pd
 from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
 
-IN = Path("netcapaciteit"); WEB = Path("website/data")
+IN = Path("netcapaciteit"); WEB = Path(__file__).resolve().parent.parent / "data"
 CBS = json.load(open("cbs_drenthe_2025.json", encoding="utf-8"))
 D = json.load(open(WEB / "data.json", encoding="utf-8"))
 IX = json.load(open(WEB / "tijd" / "idx.json", encoding="utf-8"))
