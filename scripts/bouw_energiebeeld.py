@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Bouwt website/data/energiebeeld.json: projecten energie-infrastructuur, tracé
+"""Bouwt data/energiebeeld.json: projecten energie-infrastructuur, tracé
 Waterstofnetwerk Drenthe Overijssel, energieclusters en mijlpalen voor de pagina Energiebeeld.
 
-Gebruik:  py bouw_energiebeeld.py <wndo_trace_wgs84.json> [website/data]
+Gebruik:  py bouw_energiebeeld.py <wndo_trace_wgs84.json> [data]
 
 Bronnen (handmatig overgenomen, zie de lijst PROJ en MIJL hieronder):
   - pMIEK 2.0 Drenthe (provincie, jan 2025) en Uitvoeringsagenda pMIEK (6 mei 2025)
@@ -125,4 +125,4 @@ def main(trace, out):
     print(len(pj), 'projecten,', len(lijnen), 'lijnstukken ->', os.path.join(out, 'energiebeeld.json'))
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else os.path.join('website', 'data'))
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data'))

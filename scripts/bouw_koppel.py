@@ -1,6 +1,6 @@
 """Bouwt data/koppel.json: koppelkansen en energiestromen per buurt, bedrijventerrein en gemeente.
 
-Gebruik:  py bouw_koppel.py [website/data]
+Gebruik:  py bouw_koppel.py [data]
 Leest alleen bestanden die de site al heeft: data.json, geo.json, net.json, kwartier/*.json,
 buurt/*.json, ibis.json, logistiek.json, warmte.json, woningbouw.json, opwek.json, energiebeeld.json.
 
@@ -16,7 +16,7 @@ import json, re, sys, math
 from pathlib import Path
 from collections import defaultdict
 
-WEB = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "site" / "data"
+WEB = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
 J = lambda n: json.loads((WEB / n).read_text(encoding="utf-8"))
 D, GEO, N, IB, LG, WA, WB, OP, EB = (J(n) for n in ("data.json", "geo.json", "net.json", "ibis.json", "logistiek.json",
                                                    "warmte.json", "woningbouw.json", "opwek.json", "energiebeeld.json"))

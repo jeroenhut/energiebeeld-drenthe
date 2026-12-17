@@ -5,7 +5,7 @@ import duckdb, numpy as np, json, gzip, re, base64
 import pandas as pd
 from pathlib import Path
 
-OUT = Path("website/data"); (OUT / "tijd").mkdir(parents=True, exist_ok=True); (OUT / "buurt").mkdir(exist_ok=True)
+OUT = Path(__file__).resolve().parent.parent / "data"; (OUT / "tijd").mkdir(parents=True, exist_ok=True); (OUT / "buurt").mkdir(exist_ok=True)
 B = json.load(open(OUT / "data.json", encoding="utf-8"))["buurten"]
 keys = [(x[0], x[1], x[2]) for x in B]
 con = duckdb.connect()

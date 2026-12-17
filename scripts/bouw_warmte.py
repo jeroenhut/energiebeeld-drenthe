@@ -1,7 +1,7 @@
 """Warmtepotentie (RVO WarmteAtlas, via PDOK) voor de website: alleen Drenthe.
 
-Gebruik:  py bouw_warmte.py <bodemenergieopslag.gpkg> <omgevingswarmte.gpkg> <reststromen.gpkg> [website/data]
-Schrijft website/data/warmte.json. Benodigd: py -m pip install geopandas pyogrio shapely pyproj
+Gebruik:  py bouw_warmte.py <bodemenergieopslag.gpkg> <omgevingswarmte.gpkg> <reststromen.gpkg> [data]
+Schrijft data/warmte.json. Benodigd: py -m pip install geopandas pyogrio shapely pyproj
 
 Invoer (RVO, Potentiekaarten):
   bodemenergieopslag.gpkg  raster 250 m (als vlakken), potentie in GJ/ha per jaar:
@@ -18,7 +18,7 @@ from shapely.ops import unary_union, transform
 from shapely import STRtree
 
 BOD, OMG, REST = sys.argv[1:4]
-WEB = Path(sys.argv[4] if len(sys.argv) > 4 else "website/data")
+WEB = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(__file__).resolve().parent.parent / "data"
 
 # kaartprojectie van de website (gelijk aan bouw_ibis.py / bouw_woningbouw.py)
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065

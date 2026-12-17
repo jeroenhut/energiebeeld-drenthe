@@ -6,7 +6,7 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np, pandas as pd
 
-WEB = Path("website/data")
+WEB = Path(__file__).resolve().parent.parent / "data"
 D = json.load(open(WEB / "data.json", encoding="utf-8"))
 IX = json.load(open(WEB / "tijd" / "idx.json", encoding="utf-8"))
 NET = json.load(open(WEB / "net.json", encoding="utf-8"))

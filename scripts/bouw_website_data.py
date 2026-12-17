@@ -1,11 +1,11 @@
-# Bouwt website/data/data.json en website/data/geo.json
+# Bouwt data/data.json en data/geo.json
 # Draaien met:  py bouw_website_data.py   (na wijkanalyse.py en risico.py; benodigd: pip install pandas shapely)
 import json, math, re, pandas as pd
 from pathlib import Path
 from shapely.geometry import shape
 from shapely.ops import unary_union
 
-U = Path("wijkanalyse_drenthe"); OUT = Path("website/data"); OUT.mkdir(parents=True, exist_ok=True)
+U = Path("wijkanalyse_drenthe"); OUT = Path(__file__).resolve().parent.parent / "data"; OUT.mkdir(parents=True, exist_ok=True)
 S=pd.read_csv(U/'gebieden_samenvatting.csv'); M=pd.read_csv(U/'gebieden_maand.csv'); P=pd.read_csv(U/'gebieden_dagprofiel.csv')
 H=pd.read_csv(U/'gebieden_maand_uur_netto.csv'); D=pd.read_csv(U/'gebieden_duurkromme.csv'); B=pd.read_csv(U/'buurten_samenvatting.csv'); R=pd.read_csv(U/'piekverhouding.csv')
 cbs=json.load(open('cbs_drenthe_2025.json', encoding='utf-8'))

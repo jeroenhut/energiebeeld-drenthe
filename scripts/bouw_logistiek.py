@@ -4,8 +4,8 @@ snelladers en hoofdwegen, alleen Drenthe.
 Gebruik:
   py bouw_logistiek.py <rustplaatsen_deel1.xlsx> <rustplaatsen_deel2.xlsx> <distributioncenters2021NL_repo.gpkg>
                        <Truckparking_Parking_Table.xml> <charging_point_locations.geojson.gz>
-                       <DF1_5_major_road_source.gpkg> <omgevingswarmte.gpkg> [website/data]
-Schrijft website/data/logistiek.json. Benodigd: py -m pip install openpyxl geopandas pyogrio shapely pyproj
+                       <DF1_5_major_road_source.gpkg> <omgevingswarmte.gpkg> [data]
+Schrijft data/logistiek.json. Benodigd: py -m pip install openpyxl geopandas pyogrio shapely pyproj
 
 Koppeling CBS-buurtcodes 2024 -> buurten van de site (CBS 2025, sleutel gemeente|wijk|buurt):
   1. buurtnaam uit de WarmteAtlas-buurten (2014, met code) gelijk aan een buurtnaam in dezelfde gemeente;
@@ -19,7 +19,7 @@ from shapely.geometry import Polygon, Point, shape
 from shapely.ops import unary_union, transform
 
 D1, D2, DCG, TPX, CPG, ROAD, OMG = sys.argv[1:8]
-WEB = Path(sys.argv[8] if len(sys.argv) > 8 else "website/data")
+WEB = Path(sys.argv[8]) if len(sys.argv) > 8 else Path(__file__).resolve().parent.parent / "data"
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065
 ll2s = lambda lon, lat: ((lon - minx) * cx * K, (maxy - lat) * K)
 def g2s(g): return transform(lambda x, y, z=None: ll2s(x, y), g)
