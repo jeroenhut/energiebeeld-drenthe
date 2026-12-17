@@ -1,0 +1,36 @@
+/* PROCES-CSS */
+.st{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;line-height:18px;white-space:nowrap;border:1px solid}
+.st-ok{background:light-dark(#e6f4ee,#12301f);color:light-dark(#1d6b4f,#7fd3ad);border-color:light-dark(#c4e5d6,#1f4d36)}
+.st-deels{background:light-dark(#fbf1dc,#33280f);color:light-dark(#835600,#f0c062);border-color:light-dark(#f0ddb0,#57441a)}
+.st-open{background:light-dark(#fbe9e8,#3a1615);color:light-dark(#a8322d,#ff9a93);border-color:light-dark(#f3c9c6,#5e2523)}
+.st-plan{background:var(--panel);color:var(--mute);border-color:var(--rule)}
+.st-bezig{background:light-dark(#efe9fd,#2a1f45);color:light-dark(#5332b8,#c3b1ff);border-color:light-dark(#d9cdfa,#43347a)}
+.st-info{background:light-dark(#e7f0fb,#132538);color:light-dark(#1f5aa0,#8fc1ff);border-color:light-dark(#c8dcf4,#21405f)}
+.eln{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:6px;font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;background:light-dark(#efe9fd,#2a1f45);color:light-dark(#5332b8,#c3b1ff);margin-right:8px;vertical-align:1px}
+.elt{font-size:14px;color:var(--mute);margin-bottom:12px;display:flex;align-items:center}
+.hero .elt{color:#c5a9f7}.hero .eln{background:#ffffff26;color:#fff}
+#nav-main .eln{margin-right:6px;min-width:18px;height:18px;font-size:11px}
+.prnow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:24px}
+.prnow>div{border:1px solid var(--rule);border-radius:16px;padding:16px 20px;background:var(--card);display:grid;gap:4px;align-content:start}
+.prnow>div.on{border-color:light-dark(#cbbcf6,#4b3a82);box-shadow:inset 3px 0 0 var(--lilac)}
+.prnow b{font-size:14px}.prnow span{font-size:15px}
+.prsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;counter-reset:s}
+.prs{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.prs.on{border-color:light-dark(#cbbcf6,#4b3a82);box-shadow:inset 0 3px 0 var(--lilac)}
+.prs-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font:600 14px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+.prs.on .prn{background:var(--brand);color:#fff;border-color:var(--brand)}
+.prs-p{font-variant-numeric:tabular-nums}
+.prsteps.compact .prs{padding:12px 14px;gap:4px}
+@media (max-width:980px){.prsteps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.prtl{margin-top:16px}.prt{width:100%;min-width:760px;height:auto;display:block;font-family:Inter,system-ui,sans-serif}
+.prt .qa{fill:transparent}.prt .qb{fill:var(--panel)}
+.prt .ql{fill:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.prt .ll{fill:var(--ink);font-size:14px;font-weight:600}.prt .ls{fill:var(--mute);font-size:12px}.prt .lr{stroke:var(--rule)}
+.prt .bar{fill:light-dark(#f1ecfb,#231a38);stroke:light-dark(#d6c9f5,#3d2f66)}.prt .bon{fill:light-dark(#e3d8fb,#33255a);stroke:var(--lilac);stroke-width:1.5}
+.prt .bl{fill:var(--ink);font-size:12px}
+.prt .md{fill:var(--ink)}.prt .mo{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.prt .nl{stroke:var(--inv);stroke-width:2}.prt .nt{fill:var(--inv);font-size:12px;font-weight:600}
+.ebs.on{border-color:light-dark(#cbbcf6,#4b3a82);box-shadow:inset 0 3px 0 var(--lilac)}
+.prgeo-sum{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:16px;font-variant-numeric:tabular-nums}
+/* /PROCES-CSS */
