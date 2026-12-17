@@ -151,4 +151,8 @@ De Drentse Energieaanpak heeft de brondata bewerkt: gefilterd op Drenthe, gekopp
 
 ## Licentie van deze repository
 
-Voor de code (`index.html` en `scripts/`) is nog geen licentie gekozen. Zolang er geen licentie is, mag niemand de code hergebruiken zonder toestemming. Voor de data in `data/` gelden altijd de voorwaarden van de bronnen hierboven, ook als er later een licentie voor de code komt.
+De code (`index.html` en `scripts/`) valt onder de **European Union Public Licence 1.2** (EUPL-1.2), zie [`LICENSE`](LICENSE). Je mag de code vrij gebruiken, aanpassen en verspreiden. Een aangepaste versie die je verspreidt, valt onder dezelfde of een verenigbare licentie.
+
+© 2026 Drentse Energieaanpak
+
+De EUPL geldt niet voor de data in `data/` en ook niet voor het logo. Voor de data gelden de voorwaarden van de bronnen hierboven.
