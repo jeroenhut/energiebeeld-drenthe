@@ -1,15 +1,14 @@
-"""Bouwt data/opwek.json: RES-projecten (opwek), biogaspotentie en deelnetten voor de site.
+"""Bouwt data/opwek.json: RES-projecten (opwek), biogaspotentie en pMIEK-pockets voor de site.
 
 Gebruik:
-  py bouw_opwek.py <RES_projecten.xlsx> <reststromen.gpkg> <map_met_deelnet_shapefiles> [data]
+  py bouw_opwek.py <RES_projecten.xlsx> <reststromen.gpkg> [data]
 
 - RES-projecten: download projectenlijst RES Drenthe (tabbladen M1..M10, één per monitormoment).
   Geen geodata in de download: projecten worden op naam gekoppeld aan een dorp of buurt (indicatief).
   Projecten in voortraject en vergunningaanvraag zijn volgens het Begrippenkader RES niet openbaar:
   die gaan alleen opgeteld per gemeente mee, zonder naam en zonder locatie.
 - Biogas: RVO Potentiekaarten (WarmteAtlas) laag reststromen, per gemeente (2014), GJ/ha * landoppervlak.
-- Deelnetten: shapefiles Deelnetten 2025/2035/2045 en 'No Data geaggregeerde PC6 vlakken' (RD New),
-  bijgeknipt tot Drenthe.
+- Pockets: de pocketindeling van het pMIEK 2.0 per gemeente (pmiek_pockets.py).
 """
 import json, re, sys, glob, math
 from pathlib import Path
@@ -17,8 +16,8 @@ import pandas as pd, pyogrio, geopandas as gpd
 from shapely.geometry import Polygon, MultiPolygon, Point
 from shapely.ops import unary_union
 
-XLS, REST, DN = sys.argv[1], sys.argv[2], Path(sys.argv[3])
-WEB = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(__file__).resolve().parent.parent / "data"
+XLS, REST = sys.argv[1], sys.argv[2]
+WEB = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).resolve().parent.parent / "data"
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065
 GEO = json.loads((WEB / "geo.json").read_text(encoding="utf-8"))
 NET = json.loads((WEB / "net.json").read_text(encoding="utf-8"))
@@ -202,67 +201,13 @@ for r in rs.itertuples():
     bio[r.gemeentenaam] = {"ha": round(ha), "tj": [round(x * ha / 1000, 1) for x in v]}
 print("biogas TJ Drenthe:", round(sum(sum(b["tj"]) for b in bio.values())), "| ha voorbeeld", list(bio.items())[0])
 
-# ---------------- deelnetten ----------------
-from pyproj import Transformer
-TR = Transformer.from_crs(28992, 4326, always_xy=True)
-def to_site(geom):
-    def ring(cs): return [((lon - minx) * cx * K, (maxy - lat) * K) for lon, lat in (TR.transform(x, y) for x, y in cs)]
-    out = []
-    for p in (geom.geoms if isinstance(geom, MultiPolygon) else [geom]):
-        out.append(Polygon(ring(p.exterior.coords), [ring(i.coords) for i in p.interiors]))
-    return unary_union(out).buffer(0)
-def svg(geom):
-    s = ""
-    for p in (geom.geoms if hasattr(geom, "geoms") else [geom]):
-        if p.is_empty or p.area < 2000: continue
-        for rg in [p.exterior, *p.interiors]:
-            c = list(rg.coords)[:-1]
-            if len(c) < 3: continue
-            s += "M" + " L".join(f"{round(x)} {round(y)}" for x, y in c) + "Z"
-    return s
-bbox = DRENTHE.buffer(400).bounds
-dn, dnb = {}, {}
-for jaar, pat in (("2025", "*huidig*"), ("2035", "*2035*"), ("2045", "*2045*")):
-    f = glob.glob(str(DN / "**" / f"Deelnetten{pat}.shp"), recursive=True)[0]
-    df = gpd.read_file(f)
-    df = df[df.geometry.notna()]
-    lst = []
-    for r in df.itertuples():
-        g = r.geometry
-        if g is None or g.is_empty: continue
-        w, s_, e, n_ = g.bounds
-        # snelle voorselectie in RD (Drenthe ruwweg 200-280 km x, 500-580 km y)
-        if e < 190000 or w > 280000 or n_ < 495000 or s_ > 590000: continue
-        gs = to_site(g.simplify(150)).intersection(DRENTHE)
-        if gs.is_empty or gs.area < 5000: continue
-        lst.append([r.Pocketinde, svg(gs.simplify(12)), cen(gs), round(gs.area / DRENTHE.area, 3)])
-    lst.sort(key=lambda x: -x[3]); dn[jaar] = lst
-    print(jaar, [(x[0], x[3]) for x in lst])
-# buurt -> deelnet per jaar (op representatief punt)
-polys = {}
-for jaar, lst in dn.items():
-    polys[jaar] = []
-    for nm, p, c, a in lst:
-        rings = [[tuple(map(float, q.split())) for q in r.strip("MZ").split(" L")] for r in re.findall(r"M[^Z]+Z", p)]
-        polys[jaar].append((nm, unary_union([Polygon(r).buffer(0) for r in rings if len(r) > 2])))
-for k, P in BP.items():
-    pt = P.representative_point(); v = []
-    for jaar in ("2025", "2035", "2045"):
-        hit = next((nm for nm, pg in polys[jaar] if pg.contains(pt)), None)
-        if hit is None:
-            hit = min(polys[jaar], key=lambda t: t[1].distance(pt))[0] if polys[jaar] else None
-        v.append(hit)
-    dnb[k] = v
-nd = {}
-f = glob.glob(str(DN / "**" / "No Data*.shp"), recursive=True)
-if f:
-    df = gpd.read_file(f[0])
-    for r in df.itertuples():
-        gs = to_site(r.geometry.simplify(50)).intersection(DRENTHE)
-        nd[str(r.Jaar)] = svg(gs.simplify(8))
+# ---------------- pockets (pMIEK 2.0, per gemeente) ----------------
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pmiek_pockets import pockets
+dn, dnb = pockets(GEO)
 out = {"peil": PEIL, "bron": "RES Drenthe, projectenlijst (download december 2025), Begrippenkader RES januari 2026",
        "ts": ts, "gm": gm, "pj": OUT,
        "bio": bio, "bio_bron": "RVO Potentiekaarten (WarmteAtlas), reststromen per gemeente, 2014",
-       "dn": dn, "dnb": dnb, "nd": nd}
+       "dn": dn, "dnb": dnb, "dn_bron": "pMIEK 2.0 (provincie Drenthe, 2025), pocketstructuur per gemeente"}
 (WEB / "opwek.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 print("opwek.json", round((WEB / "opwek.json").stat().st_size / 1024), "KB")

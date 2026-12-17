@@ -4,6 +4,7 @@ import sys,html
 p=sys.argv[1];s=open(p,encoding='utf-8').read()
 LOG=[
  ('17 december 2026',[
+  ('11:45','Gewijzigd','Kaartlaag Deelnet vervangen door de pocketindeling van het pMIEK 2.0 per gemeente (Pocket A tot en met D). De aangeleverde netgrenzen per jaar zijn niet openbaar en staan niet meer op de site.'),
   ('11:30','Nieuw','Pagina ETM-scenario’s (onder 1 Cijfers): vraag per sector en energiedrager, elektriciteitsproductie per bron, residuele last per dag en besparing uit het Energie Transitie Model, per gebied en scenario, naast de gemeten afname. De cijfers worden opgehaald met een GitHub-workflow; tot de ETM-basisset van het LOE er is, toont de pagina de startsituatie van het ETM.'),
   ('09:50','Gewijzigd','De site staat op GitHub (jeroenhut/energiebeeld-drenthe). Eén README met per bron de herkomst, het databestand, de peildatum en de licentie. Code onder EUPL-1.2.')]),
  ('15 december 2026',[
