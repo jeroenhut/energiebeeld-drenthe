@@ -3,6 +3,9 @@ Nieuwe regels bovenaan LOG toevoegen bij elke publicatie."""
 import sys,html
 p=sys.argv[1];s=open(p,encoding='utf-8').read()
 LOG=[
+ ('17 december 2026',[
+  ('11:30','Nieuw','Pagina ETM-scenario’s (onder 1 Cijfers): vraag per sector en energiedrager, elektriciteitsproductie per bron, residuele last per dag en besparing uit het Energie Transitie Model, per gebied en scenario, naast de gemeten afname. De cijfers worden opgehaald met een GitHub-workflow; tot de ETM-basisset van het LOE er is, toont de pagina de startsituatie van het ETM.'),
+  ('09:50','Gewijzigd','De site staat op GitHub (jeroenhut/energiebeeld-drenthe). Eén README met per bron de herkomst, het databestand, de peildatum en de licentie. Code onder EUPL-1.2.')]),
  ('15 december 2026',[
   ('16:20','Nieuw','Pagina Proces en planning: waar het Energiebeeld Drenthe staat (stap 1 van 5), planning 2026–2027 naast de LOE-momenten, wie wat doet, wat de definitieve handreiking vraagt ten opzichte van het concept-plan van aanpak, en welke kaartlagen uit de handreiking nog ontbreken.'),
   ('16:20','Gewijzigd','Navigatie ingedeeld naar de vijf elementen van het energiebeeld uit de handreiking: Cijfers, Ruimte, Energie-infra, Energie-opgaven en Onderbouwing. Elke pagina toont bij welk element hij hoort. Warmtebronnen staat nu onder Ruimte, de Energiebeeld-kaart onder Energie-opgaven.'),

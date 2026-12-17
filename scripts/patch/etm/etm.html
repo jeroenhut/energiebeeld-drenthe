@@ -1,0 +1,33 @@
+<section class="view" id="v-etm" hidden>
+  <div class="band"><div class="wrap">
+    <div class="eyebrow" style="color:var(--mute)">Vraag en aanbod in 2050 volgens het Energie Transitie Model</div>
+    <h1 style="font-size:clamp(26px,3.2vw,40px)">ETM-scenario's</h1>
+    <p class="lead">Het energiebeeld rekent met het Energie Transitie Model (ETM) van Quintel. De handreiking vraagt vier inzichten: de vraag per sector, het aanbod per energiedrager, het verschil tussen vraag en aanbod in de tijd, en de besparing. Hier staan ze per gebied naast elkaar, in het startjaar en in 2050. De cijfers worden opgehaald uit de ETM-API; de gemeten kwartierdata op de andere pagina's staan er ter vergelijking naast.</p>
+    <div class="ctl" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+      <label for="et-gem">Gebied<select id="et-gem"></select></label>
+      <div><div class="sm mute" style="margin-bottom:4px">Scenario</div><div class="seg" id="et-sc"></div></div>
+      <a id="et-link" href="https://energytransitionmodel.com/" rel="noopener" target="_blank">Open in het ETM</a>
+    </div>
+    <div class="kpis" id="et-kpi" style="margin-top:16px"></div>
+    <p class="note" id="et-meta"></p>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <div class="sec-h"><div><h2>A. Vraag: finaal energiegebruik</h2><p class="lead">Energetisch gebruik in petajoule (PJ), per sector en per energiedrager. De lichte balk is het startjaar, de donkere het eindjaar van het scenario.</p></div><div class="ctl"><button id="cp-et">Kopieer als CSV</button></div></div>
+    <div class="grid2 etg" style="margin-top:12px"><div><h3>Per sector</h3><div class="etbars" id="et-sec"></div></div><div><h3>Per energiedrager</h3><div class="etbars" id="et-dra"></div></div></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>B. Aanbod: elektriciteitsproductie</h2><p class="lead">Elektriciteit die in het gebied wordt opgewekt, per bron, in PJ (tussen haakjes in TWh).</p></div></div>
+    <div class="etbars" id="et-aan" style="margin-top:12px;max-width:760px"></div>
+  </div></div>
+  <div class="band" style="background:var(--panel)"><div class="wrap">
+    <div class="sec-h"><div><h2>C. Vraag en aanbod in de tijd</h2><p class="lead">De residuele elektriciteitslast per uur in het eindjaar: vraag min aanbod in het gebied. Boven de nul is er een tekort dat van buiten het gebied moet komen, onder de nul een overschot. Per dag staat het bereik tussen het laagste en het hoogste uur.</p></div></div>
+    <div class="kpis" id="et-rlk" style="margin-top:12px"></div>
+    <div id="et-rl" style="margin-top:14px"></div>
+    <p class="note">Het ETM houdt geen rekening met de transportcapaciteit van het net binnen het gebied. Import betekent hier: van buiten het gebied (gemeente of provincie).</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>D. Besparing en gemeten vraag</h2><p class="lead">Hoeveel primaire energie de finale vraag kost, en hoe de elektriciteitsvraag in het ETM zich verhoudt tot de gemeten afname van het net.</p></div></div>
+    <div class="kpis" id="et-bes" style="margin-top:12px"></div>
+    <p class="note">Gemeten afname: Energiegebiedsprofielen, 1 oktober 2025 tot en met 30 september 2026, alleen buurten met data. Dat is afname van het net; stroom van eigen zonnepanelen die direct wordt gebruikt en grootverbruik dat direct op het hoogspanningsnet zit, tellen daarin niet mee. Het ETM rekent met het hele elektriciteitsgebruik in het startjaar. Een verschil is dus te verwachten; het getal is een ijkpunt, geen controle.</p>
+  </div></div>
+</section>
