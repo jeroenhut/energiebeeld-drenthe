@@ -1,0 +1,18 @@
+name: Bronnen verkennen
+
+# Zoekt welke open bronnen er zijn (titel, licentie, adres). Schrijft alleen naar de log.
+on:
+  push:
+    branches: [herbouw]
+    paths: ["scripts/bronnen/verken.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  verkennen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/bronnen/verken.py
