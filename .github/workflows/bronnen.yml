@@ -11,7 +11,7 @@ on:
         default: ""
   push:
     branches: [herbouw]
-    paths: ["scripts/bronnen/ophalen.py"]
+    paths: ["scripts/bronnen/*.py"]
 
 permissions:
   contents: write
@@ -31,7 +31,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -q -r scripts/bronnen/requirements.txt
       - name: Bronnen ophalen
-        run: python scripts/bronnen/ophalen.py ${{ inputs.welke }}
+        env:
+          WELKE: ${{ inputs.welke }}
+        run: python scripts/bronnen/ophalen.py $WELKE
       - name: Wijziging vastleggen
         run: |
           if [ -z "$(git status --porcelain -- bronnen data)" ]; then echo "Geen wijzigingen"; exit 0; fi
