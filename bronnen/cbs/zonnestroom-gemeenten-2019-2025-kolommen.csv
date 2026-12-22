@@ -1,0 +1,8 @@
+kolom,titel,eenheid,toelichting
+SectorEnVermogensklasse,Sector en vermogensklasse,,
+RegioS,Regio's,,
+Perioden,Perioden,,
+Installaties_1,Installaties,aantal,Het aantal zonnestroominstallaties aan het einde van de referentieperiode.
+OpgesteldVermogenVanZonnepanelen_2,Opgesteld vermogen van zonnepanelen,kWp,Het opgestelde elektrisch vermogen van de panelen van zonnestroominstallaties in kWp aan het einde van de referentieperiode.
+OpgesteldVermogenOmvormers_3,Opgesteld vermogen omvormers,kW,Het opgestelde elektrisch vermogen van de omvormers van zonnestroominstallaties in kW aan het einde van de referentieperiode. 
+ProductieVanZonnestroom_4,Productie van zonnestroom,mln kWh,De hoeveelheid geproduceerde elektriciteit door zonnestroominstallaties in miljoen kWh in de referentieperiode

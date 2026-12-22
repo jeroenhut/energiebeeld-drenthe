@@ -1,0 +1,30 @@
+kolom,titel,eenheid,toelichting
+RegioS,Regio's,,
+Perioden,Perioden,,
+AantalLandbouwbedrijvenTotaal_1,"Aantal landbouwbedrijven, totaal",aantal,"Bedrijven die landbouwproducten voor de markt voortbrengen, met hoofdvestiging in Nederland, en een economische omvang >= 3000 euro SO (Standaard Opbrengst). _ Bedrijven < 3000 euro SO zijn zeer klein, gedacht moet worden aan bijvoorbeeld slechts 1 melkkoe of 1 are paprika. _ Tot en met 2009 werd de economische omvang van agrarische bedrijven uitgedrukt in NGE (Nederlandse Grootte Eenheid). Voor v"
+Cultuurgrond_3,Cultuurgrond,are,"Cultuurgrond is grond die, blijvend dan wel tijdelijk, deel uitmaakt van het bedrijf, en in hoofdzaak bestemd is voor het voortbrengen van landbouwproducten (akkerbouw, tuinbouw, veehouderij), met inbegrip van braakland en (tijdelijk) grasland. _ Omvat akkerbouw, tuinbouw open grond, tuinbouw onder glas, grasland en voedergewassen."
+NietCultuurgrond_4,Niet-cultuurgrond,are,"Omvat blijvend bos, niet in gebruik zijnde cultuurgrond, snelgroeiend hout en overige gronden (onder andere bedrijfsgebouwen, erf, wegen, sloten, natuurterreinen)."
+Cultuurgrond_6,Cultuurgrond,aantal,"Cultuurgrond is grond die, blijvend dan wel tijdelijk, deel uitmaakt van het bedrijf, en in hoofdzaak bestemd is voor het voortbrengen van landbouwproducten (akkerbouw, tuinbouw, veehouderij), met inbegrip van braakland en (tijdelijk) grasland. _ Omvat akkerbouw, tuinbouw open grond, tuinbouw onder glas, grasland en voedergewassen."
+NietCultuurgrond_7,Niet-cultuurgrond,aantal,"Omvat blijvend bos, niet in gebruik zijnde cultuurgrond, snelgroeiend hout en overige gronden (onder andere bedrijfsgebouwen, erf, wegen, sloten, natuurterreinen)."
+TuinbouwOnderGlasTotaal_46,"Tuinbouw onder glas, totaal",m2,
+FruitOnderGlas_49,Fruit onder glas,m2,
+Glasgroenten_50,Glasgroenten,m2,"Omvat onder andere aubergines, aardbeien, komkommers, paprika's, tomaten, en opkweekmateriaal groenten onder glas."
+TuinbouwOnderGlasTotaal_51,"Tuinbouw onder glas, totaal",aantal,
+FruitOnderGlas_54,Fruit onder glas,aantal,
+Glasgroenten_55,Glasgroenten,aantal,"Omvat onder andere aubergines, aardbeien, komkommers, paprika's, tomaten, en opkweekmateriaal groenten onder glas."
+RundveeTotaal_84,"Rundvee, totaal",aantal,
+JongveeVoorDeMelkveehouderij_85,Jongvee voor de melkveehouderij,aantal,Jongvee dat voor melkproductie wordt aangehouden.
+MelkEnKalfkoeien2Jaar_88,Melk- en kalfkoeien (>= 2 jaar),aantal,"Koeien van 2 jaar of ouder, die ten minste eenmaal gekalfd hebben en voor de melkproductie, dan wel de fokkerij worden aangehouden; inclusief droogstaande koeien (dit zijn koeien, die tijdelijk geen melk geven omdat ze drachtig zijn)."
+Melkgeiten_97,Melkgeiten,aantal,
+RundveeTotaal_103,"Rundvee, totaal",aantal,
+JongveeVoorDeMelkveehouderij_104,Jongvee voor de melkveehouderij,aantal,Jongvee dat voor melkproductie wordt aangehouden.
+MelkEnKalfkoeien2Jaar_107,Melk- en kalfkoeien (>= 2 jaar),aantal,"Koeien van 2 jaar of ouder, die ten minste eenmaal gekalfd hebben en voor de melkproductie, dan wel de fokkerij worden aangehouden; inclusief droogstaande koeien (dit zijn koeien, die tijdelijk geen melk geven omdat ze drachtig zijn)."
+Melkgeiten_116,Melkgeiten,aantal,
+VarkensTotaal_121,"Varkens, totaal",aantal,
+Fokvarkens_123,Fokvarkens,aantal,
+Vleesvarkens_124,Vleesvarkens,aantal,"Met ingang van 2018 worden de dieraantallen voor pluimvee, vleeskalveren en vleesvarkens gecorrigeerd voor tijdelijke leegstand op de peildatum. Als gevolg hiervan kunnen er verschillen optreden tussen de dieraantallen in de Landbouwtellingstabellen en de productietabellen (zie ook de tabeltoelichting). "
+KippenTotaal_125,"Kippen, totaal",aantal,
+VarkensTotaal_136,"Varkens, totaal",aantal,
+Fokvarkens_138,Fokvarkens,aantal,
+Vleesvarkens_139,Vleesvarkens,aantal,
+KippenTotaal_140,"Kippen, totaal",aantal,
