@@ -1,20 +1,20 @@
-"""Eenmalige verkenning van het ETM (tijdelijke branch). Schrijft alles naar verken/."""
-import gzip, json, re, sys, time, urllib.request, urllib.error
+"""Tweede verkenning: vaste modelversie (2025.01) naast de bijgewerkte, voor Drenthe, de buren en Nederland. Schrijft verken2/."""
+import csv, gzip, io, json, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-UIT = Path("verken"); UIT.mkdir(exist_ok=True)
-KOP = {"User-Agent": "etm-cijfers/1.0 (python)", "Accept": "*/*"}
-API = "https://engine.energytransitionmodel.com/api/v3"
+UIT = Path("verken2"); UIT.mkdir(exist_ok=True)
+KOP = {"User-Agent": "etm-cijfers/1.0 (python)"}
+VAST, NU = "https://2025-01.engine.energytransitionmodel.com/api/v3", "https://engine.energytransitionmodel.com/api/v3"
+VRAGEN = json.load(open("vragen.json"))
 
 def haal(url, body=None, method=None, accept="application/json", t=240, tries=3):
     d = json.dumps(body).encode() if body is not None else None
     for i in range(tries):
         try:
             r = urllib.request.Request(url, data=d, method=method or ("POST" if d else "GET"), headers={**KOP, "Accept": accept, "Content-Type": "application/json"})
-            with urllib.request.urlopen(r, timeout=t) as f:
-                return f.status, f.read()
+            with urllib.request.urlopen(r, timeout=t) as f: return f.status, f.read()
         except urllib.error.HTTPError as e:
-            x = e.read()[:400]
+            x = e.read()[:6000]
             if e.code < 500 or i == tries - 1: return e.code, x
         except Exception as e:
             if i == tries - 1: return 0, str(e).encode()
@@ -25,45 +25,48 @@ def js(url, **k):
     try: return s, json.loads(b)
     except ValueError: return s, b[:300]
 
-# 1. gebieden
-s, a = js(API + "/areas")
-print("areas", s, len(a) if isinstance(a, list) else a)
-(UIT / "areas.json").write_text(json.dumps([x for x in a if re.match(r"(PV|nl|GM01(06|09|14|18|19)|GM16(80|81|90|99)|GM17(01|30|31)|DE)", str(x.get("area")))], ensure_ascii=False, indent=0))
+s, a = js(VAST + "/areas"); print("vaste gebieden", s, len(a) if isinstance(a, list) else a)
+(UIT / "areas-vast.json").write_text(json.dumps([x for x in a if str(x.get("area")).startswith(("PV", "nl"))], ensure_ascii=False))
 for x in a:
-    if re.match(r"(PV|nl)", str(x.get("area"))): print("  ", x.get("area"), x.get("analysis_year"), x.get("useable"), len(x))
+    if str(x.get("area")).startswith(("PV", "nl")): print("  ", x.get("area"), x.get("analysis_year"), x.get("useable"), x.get("number_of_inhabitants"), x.get("number_of_residences"))
 
-# 2. opgeslagen scenario's
-def saved(i):
-    s, d = js(f"https://my.energytransitionmodel.com/api/v1/saved_scenarios/{i}", tries=1, t=30)
-    return d if s == 200 and isinstance(d, dict) else {"id": i, "fout": s}
-with ThreadPoolExecutor(6) as ex:
-    d = list(ex.map(saved, [*range(19880, 19990), *range(21130, 21232)]))
-(UIT / "saved.json").write_text(json.dumps(d, ensure_ascii=False, indent=0))
-for x in d:
-    if x.get("title"): print("  ", x["id"], x.get("scenario_id"), x.get("version"), x.get("area_code"), x.get("end_year"), x["title"][:90])
-for p in ("https://my.energytransitionmodel.com/api/v1/featured_scenarios", "https://my.energytransitionmodel.com/api/v1/collections", "https://my.energytransitionmodel.com/featured_scenarios.json"):
-    s, x = js(p, tries=1); print(p, s, str(x)[:600])
-    if s == 200: (UIT / (p.rsplit("/", 1)[1].split(".")[0] + ".json")).write_text(json.dumps(x, ensure_ascii=False))
+TAKEN = []
+for g, gebied, v40, v50, n40, n50 in [("PV22", "PV22_drenthe", 20140, 20169, 1388163, 1388253), ("PV20", "PV20_groningen", 20135, 20177, 1388171, 1388261),
+        ("PV21", "PV21_fryslan", 20138, 20173, 1388167, 1388257), ("PV23", "PV23_overijssel", 20142, 20185, 1388180, 1388270), ("NL", "nl2023", 504, 506, 1313476, 1316384)]:
+    TAKEN += [(g, "nu", NU, {"area_code": gebied, "end_year": 2050}), (g, "vast40", VAST, {"scenario_id": v40}), (g, "vast50", VAST, {"scenario_id": v50}),
+              (g, "nieuw40", NU, {"scenario_id": n40}), (g, "nieuw50", NU, {"scenario_id": n50})]
+TAKEN.append(("PV22", "vaststart", VAST, {"area_code": "PV22_drenthe", "end_year": 2050}))
+TAKEN.append(("NL", "vaststart", VAST, {"area_code": "nl2019", "end_year": 2050}))
 
-# 3. rekenkern van de bevroren versie
-for h in ("https://2025-01.engine.energytransitionmodel.com", "https://engine.2025-01.energytransitionmodel.com", "https://2025-01-engine.energytransitionmodel.com"):
-    s, x = js(h + "/api/v3/scenarios/506", tries=1, t=30); print(h, s, str(x)[:400])
-
-# 4. alles van een scenario: Drenthe KM 2050
-s, k = js(API + "/scenarios", body={"scenario": {"scenario_id": 1388253}}); print("kopie", s, str(k)[:900])
-sid = k["id"]
-s, inp = js(f"{API}/scenarios/{sid}/inputs"); print("inputs", s, len(inp))
-(UIT / "inputs-PV22-km50.json").write_text(json.dumps(inp, ensure_ascii=False))
-for n in ("sankey", "energy_flow", "production_parameters", "application_demands", "storage_parameters", "costs_parameters", "molecule_flow", "direct_emissions"):
-    s, b = haal(f"{API}/scenarios/{sid}/{n}", accept="text/csv"); print(n, s, len(b), b[:300])
-    if s == 200: (UIT / f"{n}-PV22-km50.csv").write_bytes(b)
-for n in ("merit_order", "electricity_price", "residual_load", "heat_network_lt", "heat_network_mt", "heat_network_ht", "heat_network", "hydrogen", "network_gas", "household_heat", "buildings_heat", "agriculture_heat", "hydrogen_integral_cost", "loss_of_load"):
-    s, b = haal(f"{API}/scenarios/{sid}/curves/{n}.csv", accept="text/csv"); print("curve", n, s, len(b), b[:260])
-    if s == 200: (UIT / f"curve-{n}-PV22-km50.csv.gz").write_bytes(gzip.compress(b, 9))
-q = ["network_lv_load_curve", "network_mv_load_curve", "network_hv_load_curve", "lv_net_peak_load_present", "lv_net_peak_load_future", "lv_net_capacity_present", "mv_net_peak_load_present", "mv_net_peak_load_future", "hv_net_peak_load_future",
-     "dashboard_energy_demand_primary_of_final", "dashboard_energy_import_netto", "dashboard_renewability", "dashboard_reduction_of_co2_emissions_versus_1990", "dashboard_total_costs"]
-s, g = js(f"{API}/scenarios/{sid}", body={"gqueries": q}, method="PUT"); print("gq", s, {k: (str(v)[:160]) for k, v in (g.get("gqueries") or {}).items()} if isinstance(g, dict) else g, str(g.get("errors"))[:400] if isinstance(g, dict) else "")
-# 5. gegevens van de dataset
-for u in ("https://data.energytransitionmodel.com/datasets/PV22.json", "https://data.energytransitionmodel.com/api/v1/exports/PV22", "https://data.energytransitionmodel.com/datasets/PV22"):
-    s, b = haal(u, tries=1); print(u, s, len(b), b[:300])
-    if s == 200: (UIT / ("etlocal-" + re.sub(r"\W+", "-", u[-14:]) + ".txt")).write_bytes(b)
+def taak(t):
+    g, naam, api, body = t; log = [f"== {g} {naam}"]; t0 = time.time()
+    s, k = js(api + "/scenarios", body={"scenario": body})
+    if not isinstance(k, dict) or "id" not in k: return log + [f"kopie mislukt {s} {str(k)[:300]}"]
+    sid, uit = k["id"], {"id": k["id"], "gebied": k.get("area_code"), "start": k.get("start_year"), "eind": k.get("end_year"), "q": {}}
+    rest = list(VRAGEN); fout = []
+    while rest:
+        s, r = js(f"{api}/scenarios/{sid}", body={"gqueries": rest}, method="PUT")
+        if isinstance(r, dict) and r.get("errors"):
+            tekst = " ".join(map(str, r["errors"])); weg = [q for q in rest if q in tekst.replace("'", " ").replace('"', " ").replace(",", " ").replace(".", " ").split()]
+            if not weg: log.append("onbekende fout: " + tekst[:400]); break
+            fout += weg; rest = [q for q in rest if q not in weg]; continue
+        uit["q"] = {q: [v.get("present"), v.get("future"), v.get("unit")] for q, v in (r.get("gqueries") or {}).items()}; break
+    uit["onbekend"] = fout
+    s, b = haal(f"{api}/scenarios/{sid}/sankey", accept="text/csv"); log.append(f"sankey {s} {len(b)}")
+    if s == 200: (UIT / f"sankey-{g}-{naam}.csv").write_bytes(b)
+    s, inp = js(f"{api}/scenarios/{sid}/inputs"); log.append(f"inputs {s} {len(inp)}")
+    if s == 200: (UIT / f"inputs-{g}-{naam}.json").write_text(json.dumps({i: [v.get("default"), v.get("user"), v.get("unit"), v.get("min"), v.get("max")] for i, v in inp.items()}))
+    for c in ("merit_order", "residual_load", "electricity_price"):
+        s, b = haal(f"{api}/scenarios/{sid}/curves/{c}.csv", accept="text/csv")
+        if s != 200: log.append(f"{c} {s} {b[:120]}"); continue
+        if c == "merit_order":
+            r = csv.reader(io.StringIO(b.decode())); kop = next(r); rijen = [[float(x or 0) for x in rij[1:]] for rij in r]
+            som = [sum(k) for k in zip(*rijen)]; houd = [i for i, x in enumerate(som) if x > .5]
+            uit["merit"] = {kop[i + 1]: [round(som[i], 1), round(max(x[i] for x in rijen), 1)] for i in houd}
+            buf = io.StringIO(); w = csv.writer(buf); w.writerow([kop[i + 1] for i in houd]); w.writerows([[round(x[i], 1) for i in houd] for x in rijen])
+            (UIT / f"merit-{g}-{naam}.csv.gz").write_bytes(gzip.compress(buf.getvalue().encode(), 9))
+        else: (UIT / f"{c}-{g}-{naam}.csv.gz").write_bytes(gzip.compress(b, 9))
+    (UIT / f"q-{g}-{naam}.json").write_text(json.dumps(uit, ensure_ascii=False))
+    log.append(f"{uit['gebied']} {uit['start']} {uit['eind']} {len(uit['q'])} antwoorden, onbekend {len(fout)}: {fout[:200]} in {time.time() - t0:.0f} s"); return log
+with ThreadPoolExecutor(4) as ex:
+    for l in ex.map(taak, TAKEN): print("\n".join(l), flush=True)
