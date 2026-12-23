@@ -166,7 +166,10 @@ def cbs_regio(tabel, pad, codes=None, extra=None):
     """Rijen voor Drenthe, de twaalf gemeenten en Nederland uit een regionale tabel."""
     kol, info = cbs_kolommen(tabel)
     dims = cbs_dims(tabel, kol)
-    regio = next(k for k, v in dims.items() if any(c in v for c in REGIOS))
+    regio = next((k for k, v in dims.items() if any(c in v for c in REGIOS)), None)
+    if not regio:
+        raise RuntimeError(f"geen regio in {tabel}: " + str([(k.get("Key"), k.get("Type")) for k in kol][:12])
+                           + str({k: list(v.items())[:3] for k, v in dims.items()}))
     codes = [c for c in (codes or REGIOS) if c in dims[regio]]
     filt = [extra] if extra else []
     for k, v in dims.items():

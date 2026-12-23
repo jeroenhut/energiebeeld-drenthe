@@ -5,10 +5,11 @@ kan draaien: .github/workflows/etm.yml. Lokaal:  python scripts/bouw_etm.py [uit
 
 Welke gebieden en scenario's worden opgehaald staat in scripts/etm_scenarios.json:
 - per gebied (CBS-code, bijvoorbeeld PV22 voor de provincie Drenthe of GM0106 voor Assen)
-  optioneel de scenario-id's van het KM25-basisscenario, het lokaal verrijkte scenario en het
-  visiescenario (de ETM-basisset van het LOE, verwacht januari 2027);
-- zonder scenario-id maakt het script een nieuw scenario voor het gebied aan. Dat geeft de
-  startsituatie van het ETM-dataset (het analysejaar) met de standaardwaarden van het model.
+  maakt het script altijd een nieuw scenario aan ("start"). Dat geeft de startsituatie van de
+  ETM-dataset (het analysejaar) met de standaardwaarden van het model;
+- daarnaast optioneel scenario-id's: de Koersvaste Middenweg 2040 en 2050 van Netbeheer Nederland
+  (voor de provincie openbaar sinds november 2025), en later het KM25-basisscenario, het lokaal
+  verrijkte scenario en het visiescenario (de ETM-basisset van het LOE, verwacht januari 2027).
 
 Het script vraagt van elk scenario een kopie op, zodat het gedeelde scenario niet verandert.
 Per scenario worden opgehaald (waarde in het startjaar en in het eindjaar):
@@ -39,7 +40,7 @@ HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "data" / "etm.json"
 CONFIG = json.load(open(HERE / "etm_scenarios.json", encoding="utf-8"))
 
-SECTOREN = ["households", "buildings", "industry", "agriculture", "transport", "energy", "other", "bunkers"]
+SECTOREN = ["households", "buildings", "industry", "agriculture", "transport", "energy_sector", "other_sector", "bunkers"]
 DRAGERS = ["electricity", "natural_gas_and_derivatives", "heat", "hydrogen", "oil_and_derivatives",
            "biomass_products", "ambient", "solar", "geothermal", "coal_and_derivatives", "waste_mix",
            "ammonia", "methanol"]
@@ -49,7 +50,8 @@ BRONNEN = ["solar", "wind", "biogas", "greengas", "natural_gas", "hydrogen", "wa
 OVERIG = ["net_import_of_energy", "primary_demand_caused_by_final_demand", "share_of_renewable_electricity",
           "total_electricity_produced", "total_electricity_consumed", "total_renewable_electricity_produced",
           "total_electricity_demand_peak", "total_electricity_demand_volume", "power_shortage_peak",
-          "power_shortage_hours", "power_shortage_volume"]
+          "power_shortage_hours", "power_shortage_volume", "number_of_residences",
+          "share_of_heat_pump_in_heat_produced_in_households"]
 GQ = ([f"final_demand_from_{s}_energetic" for s in SECTOREN]
       + [f"final_demand_of_{d}_energetic" for d in DRAGERS]
       + [f"electricity_produced_from_{b}" for b in BRONNEN] + OVERIG)
@@ -61,7 +63,7 @@ def call(method, path, body=None, accept="application/json", tries=4):
     for i in range(tries):
         req = urllib.request.Request(url, data=data, method=method, headers={
             "Accept": accept, "Content-Type": "application/json",
-            "User-Agent": "energieprofielen-drenthe/1.0 (bouw_etm.py)"})
+            "User-Agent": "etm-cijfers/1.0 (python)"})
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 raw = r.read()
@@ -170,7 +172,7 @@ def main():
     SOORTEN = CONFIG.get("soorten", {})
     for cbs, g in gb.items():
         ids = {k: v for k, v in (CONFIG.get("scenarios", {}).get(cbs) or {}).items() if v}
-        todo = ids or {"start": None}
+        todo = {"start": None, **ids}
         g["scenarios"] = {}
         for soort, sid in todo.items():
             print(f"  {g['naam']} ({g['area']}): {soort} {sid or '(nieuw)'}")

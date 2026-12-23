@@ -26,7 +26,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-from hulp import (BBOX_RD, BBOX_WGS, GEM, UIT, arcgis, behoud, cbs_buurten, cbs_dims, cbs_kolommen,
+from hulp import (BBOX_RD, BBOX_WGS, GEM, UIT, arcgis, arcgis_wfs, behoud, cbs_buurten, cbs_dims, cbs_kolommen,
                   cbs_opslaan, cbs_regio, cbs_rijen, getal, haal, in_drenthe, js, kop_en_rijen, q,
                   schrijf_csv, schrijf_geojson, toon, vereenvoudig, wfs, xlsx)
 
@@ -317,8 +317,7 @@ def _():
             continue
         for titel, rijen in bladen:
             print("     blad", titel, len(rijen))
-            for r in rijen[:6]:
-                print("       ", [str(x)[:40] for x in r if x not in (None, "")][:16])
+            print("     ", " ; ".join(f"{str(r[1])[:46]}={r[7] if len(r) > 7 else ''}" for r in rijen[1:]))
             i = next((i for i, r in enumerate(rijen) if sum(isinstance(x, str) and len(x) > 2 for x in r) >= 4), None)
             if i is None:
                 continue
