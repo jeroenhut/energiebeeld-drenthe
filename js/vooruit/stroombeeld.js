@@ -108,6 +108,27 @@ export class Stroombeeld {
   }
 }
 
+/** Dezelfde tekening als plaatje voor Word en papier, altijd in de lichte kleuren. Geeft een canvas terug. */
+export function stroomplaatje(stromen, top, breed = 960, maat = 2) {
+  const root = document.documentElement, stand = root.dataset.kleur, vak = document.body.appendChild(document.createElement('div')), doek = document.createElement('canvas'), x = doek.getContext('2d');
+  vak.style.cssText = `position:absolute;left:-9999px;top:0;width:${breed}px`;
+  delete root.dataset.kleur;                                      // terug voordat de browser weer tekent, dus de pagina knippert niet
+  try {
+    const b = new Stroombeeld(vak); b.zet(stromen, top, '', 0); b.weg();
+    const getal = (e, ...n) => n.map(k => +e.getAttribute(k)), hoog = b.svg.viewBox.baseVal.height;
+    doek.width = breed * maat; doek.height = hoog * maat; x.scale(maat, maat); x.fillStyle = '#fff'; x.fillRect(0, 0, breed, hoog);
+    for (const p of b.svg.querySelectorAll('.banen path')) { const s = getComputedStyle(p); x.globalAlpha = +s.opacity; x.fillStyle = s.fill; x.fill(new Path2D(p.getAttribute('d'))); }
+    x.globalAlpha = 1;
+    for (const r of b.svg.querySelectorAll('.knopen rect:not(.raak)')) { x.fillStyle = getComputedStyle(r).fill; x.fillRect(...getal(r, 'x', 'y', 'width', 'height')); }
+    for (const t of b.svg.querySelectorAll('.knopen text')) {
+      const delen = [...t.childNodes].filter(d => d.textContent).map(d => { const s = getComputedStyle(d.nodeType === 1 ? d : t); x.font = s.font; return { s, tekst: d.textContent, w: x.measureText(d.textContent).width }; }), som = delen.reduce((a, d) => a + d.w, 0);
+      let [px, py] = getal(t, 'x', 'y'); px -= { end: som, middle: som / 2 }[t.getAttribute('text-anchor')] || 0;
+      for (const d of delen) { x.font = d.s.font; x.lineWidth = 4; x.lineJoin = 'round'; x.strokeStyle = '#fff'; x.strokeText(d.tekst, px, py); x.fillStyle = d.s.fill; x.fillText(d.tekst, px, py); px += d.w; }
+    }
+  } finally { if (stand) root.dataset.kleur = stand; vak.remove(); }
+  return doek;
+}
+
 /** Dezelfde stromen als tabel, voor wie de tekening niet kan zien of de getallen wil overnemen. */
 export const stroomtabel = (perJaar, jaren) => {
   const s = new Map(); jaren.forEach((j, i) => perJaar[i].forEach(([a, b, v]) => { const k = a + '>' + b; if (!s.has(k)) s.set(k, [0, 0, 0]); s.get(k)[i] = v; }));

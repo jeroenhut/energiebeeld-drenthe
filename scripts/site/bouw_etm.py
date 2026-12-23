@@ -249,12 +249,12 @@ def teken(d, top=None):
 
 
 def tel(d, t):
-    """[uren over, uren tekort, GWh over, GWh tekort, langste tekort in uren]"""
+    """[uren over, uren tekort, GWh over, GWh tekort, langste tekort in uren, hoogste tekort in MW]"""
     langste = nu = 0
     for x in t:
         nu = nu + 1 if x < 0 else 0
         langste = max(langste, nu)
-    return [t.count(1), t.count(-1), round(sum(x for x, y in zip(d, t) if y > 0) / 1000), round(-sum(x for x, y in zip(d, t) if y < 0) / 1000), langste]
+    return [t.count(1), t.count(-1), round(sum(x for x, y in zip(d, t) if y > 0) / 1000), round(-sum(x for x, y in zip(d, t) if y < 0) / 1000), langste, round(-min(d))]
 
 
 def balans(reeks):
@@ -323,7 +323,7 @@ def knoppen(plaatselijk):
     schrijf("etm/knoppen.json", {
         "opgehaald": dag, "q": {k: [rond(getal(rijen[k][n])) for n in namen] for k in KNOPCIJFERS},
         "ruis": {k: round(150 * ruis[k], 1) for k in KNOPCIJFERS if ruis[k] > .003},
-        "balans": [[*tel(saldo[n], teken(saldo[n], top)), -min(saldo[n])] for n in namen],
+        "balans": [tel(saldo[n], teken(saldo[n], top)) for n in namen],
         "delen": bewaar_saldi("etm/knoppen.gz", saldo), "knoppen": uit})
 
 

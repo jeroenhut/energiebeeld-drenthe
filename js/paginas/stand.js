@@ -28,11 +28,12 @@ export async function toon(el, r) {
     <section id="verschil"><h2>Past het plan bij de landelijke handreiking?</h2><p>Op ${nl(VERSCHIL.filter(v => v[3] === 'past').length)} van de ${VERSCHIL.length} onderwerpen wel. Bij de andere is nog een keuze, aanvulling of afspraak nodig.</p>
       ${['keuze', 'aanvullen', 'info', 'past'].flatMap(s => VERSCHIL.filter(v => v[3] === s)).map(([onderwerp, hand, plan, stand]) => html`<details class="uitklap"><summary><span>${onderwerp}</span>${chip(stand)}</summary><div class="tweekolom"><p><b>Handreiking</b>${hand}</p><p><b>Concept-plan</b>${plan}</p></div></details>`)}</section>
 
-    <a class="stap" href="#uitwerken"><span><b>Werk je bij een gemeente of energiecluster?</b><span>Bekijk het dossier van je gebied en schrijf op wat niet klopt of ontbreekt.</span></span>${icoon('pijl')}</a>
+    <a class="stap" href="#uitwerken/drenthe"><span><b>Hoe ver is het rapport zelf?</b><span>Blader door het energiebeeld in opbouw: per vraag uit de handreiking wat er ligt en wat nog nodig is.</span></span>${icoon('pijl')}</a>
+    <a class="stap licht" href="#uitwerken"><span><b>Werk je bij een gemeente of energiecluster?</b><span>Bekijk het dossier van je gebied en schrijf op wat niet klopt of ontbreekt.</span></span>${icoon('pijl')}</a>
     <p class="klein stiller standbron">Gebaseerd op de Handreiking energiebeelden van het Landelijk ondersteuningsprogramma energiebeelden (december 2026) en het concept-plan van aanpak Energiebeeld Drenthe (oktober 2026).</p></div>`);
   const lijst = k => {
     $$('[data-lagen]', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.lagen === k));
-    zet($('.lagenlijst', el), html`${LAGEN.filter(l => k === 'alle' || l[2] === k).map(([groep, laag, stand, uitleg, thema]) => html`<li><i class="${stand}" aria-hidden="true"></i><span><a href="#thema/${thema}"><b>${laag}</b></a>${uitleg ? html`<span class="stil middel">${uitleg}</span>` : ''}</span><span class="stiller klein">${groep}</span>${chip(stand)}</li>`)}`);
+    zet($('.lagenlijst', el), html`${LAGEN.filter(l => k === 'alle' || l[2] === k).map(([groep, laag, stand, uitleg, thema]) => html`<li><i class="${stand}" aria-hidden="true"></i><span><a href="${thema.startsWith('#') ? thema : '#thema/' + thema}"><b>${laag}</b></a>${uitleg ? html`<span class="stil middel">${uitleg}</span>` : ''}</span><span class="stiller klein">${groep}</span>${chip(stand)}</li>`)}`);
   };
   lijst('mist');
   el.addEventListener('click', e => { const b = e.target.closest('[data-lagen]'); if (b) lijst(b.dataset.lagen); });

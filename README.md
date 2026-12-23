@@ -22,7 +22,7 @@ De bezoeker gaat van begrijpen naar verkennen, vooruitkijken en uitwerken. Bij h
 | Begrijpen | `#start` | Het verhaal van een winterdag en een lentedag, waar het energiebeeld voor is en hoe ver we zijn |
 | Verkennen | `#thema/net`, `#gebied/emmen` | Acht thema's en 885 gebieden op één kaart, met cijfers, trends en knelpunten |
 | Vooruitkijken | `#vooruit/nu`, `#vooruit/uren?g=groningen` | Drenthe, de buurprovincies en Nederland in 2023, 2040 en 2050 volgens het Energietransitiemodel, wat afzonderlijke keuzes uitmaken, en de uitgangspunten om na te lopen en zelf door te rekenen |
-| Uitwerken | `#uitwerken/emmen` | Een dossier per gebied: wat speelt er, wat pakken we op, mee te nemen als Word-bestand |
+| Uitwerken | `#uitwerken/drenthe?h=5`, `#uitwerken/emmen` | Het rapport Energiebeeld Drenthe in opbouw, per hoofdstuk en vraag uit de landelijke handreiking, en een dossier per gebied. Allebei mee te nemen als Word-bestand |
 | Stand van zaken | `#stand` | Planning, stappen, rollen en ontbrekende gegevens |
 | Bronnen | `#bronnen` | Herkomst, voorwaarden en beperkingen per bron |
 | Verdieping | `verdieping/#net`, `verdieping/#woningbouw?g=Emmen` | Zestien pagina's met alle kaarten, tabellen en rekenhulpen; `g` kiest alvast een gebied |

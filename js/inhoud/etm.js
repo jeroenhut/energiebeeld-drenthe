@@ -36,6 +36,11 @@ export const OPVALLEND = [
   { titel: 'Drenthe groeit waarschijnlijk minder hard', als: V => V.pct('lokaal', 'drager.electricity') < -4 && V.pct('lokaal', IMPORT) < -8,
     tekst: V => `Met de cijfers die lokaal al bekend zijn, vooral over inwoners en nieuwe woningen, gebruikt Drenthe ${heel(V.pct('lokaal', 'drager.electricity'))} minder stroom dan in het scenario en komt er ${heel(V.pct('lokaal', IMPORT))} minder van buiten.` },
 ];
+/** Waar Drenthe staat tussen de twaalf provincies, van hoog naar laag. */
+export function plek(k) {
+  const l = Object.entries(k.w).filter(([c]) => c !== 'NL').map(x => x[1]), d = k.w.PV22, r = l.filter(x => x > d).length + 1, n = l.length, gelijk = l.filter(x => x === d).length > 1 ? 'gedeeld ' : '';
+  return gelijk + (r === 1 ? 'hoogste van alle provincies' : r === n ? 'laagste van alle provincies' : r === 2 ? 'op één na hoogste' : r === n - 1 ? 'op één na laagste' : `plek ${r} van ${n}`);
+}
 const Q = 'https://github.com/quintel/etsource/tree/production/gqueries';
 export const BRONCODE = { model: 'https://github.com/quintel/etsource', vragen: Q, start: 'https://github.com/quintel/etlocal', uitleg: 'https://docs.energytransitionmodel.com/main/intro' };
 

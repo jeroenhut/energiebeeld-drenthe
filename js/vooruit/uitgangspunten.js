@@ -1,5 +1,5 @@
 /** Uitgangspunten: per schuifje wat het landelijke scenario aanneemt, wat er lokaal bekend is en wat jullie kiezen. Met doorrekenen in het ETM. */
-import { html, zet, $, $$, nl, nlv, icoon, opsom } from '../kern/basis.js';
+import { html, zet, $, $$, nl, nlv, icoon, opsom, bewaarAls } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { balken } from '../kern/grafiek.js';
 import { PJ_TWH } from '../kern/etm.js';
@@ -98,7 +98,7 @@ export async function maak(el, etm, s) {
         <p class="klein stiller">Dit duurt hooguit een halve minuut. De waarden gaan naar de server van Quintel, de maker van het model, en komen daar in een openbare kopie van het scenario, die ongeveer twee weken blijft staan. Je toelichting gaat niet mee.</p></div>` : ''}
       <div aria-live="polite">${st.melding ? html`<p class="amelding">${st.melding}</p>` : ''}</div>${uitkomst()}
       <div class="knoppen"><button type="button" class="knop stil2 klein2" data-doe="csv">${icoon('laad')} Lijst voor Excel</button>${a.aantal() ? html`<button type="button" class="wis" data-doe="wis">Wis dit scenario</button>` : ''}</div>
-      <p class="klein stiller">${a.kan ? 'Alles wat je invult, blijft in deze browser.' : 'Je browser staat opslaan niet toe. Download de lijst voordat je deze pagina sluit.'}</p>`);
+      <p class="klein stiller">${a.kan ? html`Alles wat je invult, blijft in deze browser. Het staat ook in het <a href="#uitwerken/drenthe?h=b">energiebeeld in opbouw</a>, dat je als Word-bestand kunt opslaan.` : 'Je browser staat opslaan niet toe. Download de lijst voordat je deze pagina sluit.'}</p>`);
   }
   const waarde = (u, j, r) => u ? r[1].reduce((t, k) => t + (u.q[etm.q[k].q] ?? 0), 0) * r[2] : r[1].reduce((t, k) => t + (etm.w(k, DR, j) ?? 0), 0) * r[2];
   function uitkomst() {
@@ -134,8 +134,7 @@ export async function maak(el, etm, s) {
     const c = v => `"${String(v ?? '').replace(/"/g, '""')}"`, g = (x, v) => v == null ? '' : String(+(v * maal(x)).toPrecision(8)).replace('.', ',');
     const rij = [['Schuifje', 'Naam in het ETM', 'Sleutel in het ETM', 'Aanpasbaar', 'Eenheid', '2023', 'KM 2040', 'KM 2050', ...Object.values(SCENARIO).flatMap(([n]) => [`${n}: aanname houden`, `${n}: waarde 2040`, `${n}: waarde 2050`, `${n}: onderbouwing`, `${n}: toelichting`]), 'Lokaal bekend']];
     for (const x of schuifjes) rij.push([x.toon, `${x.onderdeel}: ${x.naam}`, x.id, SOORT[x.soort][0], eenheid(x), ...x.w[DR].slice(0, 3).map(v => g(x, v)), ...Object.keys(SCENARIO).flatMap(k => { const p = a.van(x.id, k), e = p?.keuze === 'eigen'; return [p ? e ? 'nee' : 'ja' : '', e ? g(x, p.w2040) : '', e ? g(x, p.w2050) : '', e ? BASIS[p.basis] || '' : '', p?.tekst || '']; }), x.lokaal?.t || '']);
-    const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob(['\ufeff' + rij.map(r => r.map(c).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-    l.download = 'uitgangspunten-energiebeeld-drenthe.csv'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+    bewaarAls(new Blob(['\ufeff' + rij.map(r => r.map(c).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'uitgangspunten-energiebeeld-drenthe.csv');
   }
 
   /* ---------- klopt de basis? ---------- */

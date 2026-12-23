@@ -1,6 +1,7 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-23', regels: [
+    ['nieuw', 'Energiebeeld in opbouw: het rapport dat in september 2027 klaar moet zijn, met de hoofdstukken en vragen uit de landelijke handreiking. Per vraag staat er wat er nu al te zeggen is, wat er nog nodig is en wie dat kan leveren. Je schrijft er je eigen tekst bij en neemt het hele concept mee als Word-bestand.'],
     ['nieuw', 'Vooruitkijken naar 2040 en 2050 met het Energietransitiemodel (ETM), voor Drenthe, Groningen, Friesland, Overijssel en Nederland: hoe de energie stroomt van bron naar gebruik, de negen indicatoren uit de landelijke handreiking en het aanbod en de vraag in elk uur van het jaar. Het scenario is Koersvaste Middenweg, het landelijke vertrekpunt voor alle energiebeelden.'],
     ['nieuw', 'Drenthe en de buren: veertien vergelijkingen met alle provincies en Nederland, op een 3D-kaart. Ook staat er wanneer de buren stroom over hebben als Drenthe tekortkomt, en welke stations een gebied over de provinciegrens voeden.'],
     ['nieuw', 'Uitgangspunten nalopen: de 83 schuifjes van het ETM die voor een energiebeeld tellen, met wat het landelijke scenario aanneemt, wat er lokaal bekend is en het advies uit de handreiking. Je legt je eigen keuze vast en rekent die vanaf de site door in het ETM.'],

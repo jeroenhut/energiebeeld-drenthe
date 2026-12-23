@@ -32,6 +32,11 @@ export const energie = mwh => mwh == null ? '–' : Math.abs(mwh) >= 1e6 ? nl(mw
 export const opsom = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l.at(-1);
 const MAAND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 export const datum = s => { const [j, m, d] = String(s).slice(0, 10).split('-').map(Number); return d ? `${d} ${MAAND[m - 1]} ${j}` : m ? `${MAAND[m - 1]} ${j}` : String(s); };
+/** Laat de browser een bestand opslaan. */
+export function bewaarAls(blob, naam) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = naam; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
 export const hoofdletter = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
 /* ---------- iconen: één set, 20 × 20, lijn 1,6 ---------- */

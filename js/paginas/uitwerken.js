@@ -2,7 +2,7 @@
  * Uitwerken: per gebied een dossier als start van de gebiedsuitwerking. De site zet feiten, signalen en gaten op een rij,
  * de gebruiker bepaalt wat verder uitgewerkt wordt. Er staat nooit een volgorde van belang bij.
  */
-import { html, zet, $, $$, nl, icoon, soort, datum } from '../kern/basis.js';
+import { html, zet, $, $$, nl, icoon, soort, datum, bewaarAls } from '../kern/basis.js';
 import { profiel } from '../kern/data.js';
 import { laadModel } from '../kern/model.js';
 import { dagprofiel } from '../kern/grafiek.js';
@@ -13,6 +13,8 @@ import { signalen, samenloop, aandeelStatus, SAMENLOOP, GROEPEN } from '../inhou
 import { soortnaam, samenvatting, kernfeiten, cijfers } from '../inhoud/gebied.js';
 import { CHECK } from '../inhoud/proces.js';
 import { bronregel, haal } from './bronnen.js';
+import { maak as energiebeeld } from './energiebeeld.js';
+import { HOOFDSTUKKEN, telling, standVan } from '../inhoud/energiebeeld.js';
 
 const KEUZE = { uit: 'Uitwerken', na: 'Navragen', niet: 'Speelt hier niet' };
 const STAND = { ja: 'Ja', deels: 'Deels', nee: 'Nog niet' };
@@ -23,26 +25,39 @@ const sleutel = p => p.groep + ':' + p.titel.toLowerCase().replace(/[\d.,]+/g, '
 export async function toon(el, r) {
   const m = await laadModel();
   if (!el.isConnected) return () => {};
-  let weg = () => {};
-  const werkBij = r => {
-    weg();
+  let weg = () => {}, rapport = null, beurt = 0;
+  const werkBij = async r => {
+    const mijn = ++beurt;
+    if (r.gebied === 'drenthe' && rapport) { rapport.werkBij(r); return; }
+    weg(); rapport = null;
     const vak = document.createElement('div');            // een vers element, zodat luisteraars van het vorige dossier verdwijnen
     el.replaceChildren(vak); scrollTo(0, 0);
-    weg = r.gebied && m.nr.has(r.gebied) ? dossier(vak, m, m.vind(r.gebied), () => werkBij(r)) : kies(vak, m);
+    if (r.gebied === 'drenthe') {                         // heel Drenthe is geen gebiedsuitwerking maar het energiebeeld zelf
+      const blad = await energiebeeld(vak, m, r);
+      if (mijn !== beurt) { blad.weg(); return; }
+      rapport = blad; weg = blad.weg;
+    } else weg = r.gebied && m.nr.has(r.gebied) ? dossier(vak, m, m.vind(r.gebied), () => werkBij(r)) : kies(vak, m);
   };
-  werkBij(r);
+  await werkBij(r);
   return { werkBij, weg: () => weg() };
 }
 
 /* ---------- gebied kiezen ---------- */
+/** Het rapport in het klein: elk blaadje een hoofdstuk, elke regel een vraag. */
+function rapportje() {
+  const t = telling();
+  return html`<span class="rapportje"><span class="blaadjes" aria-hidden="true">${HOOFDSTUKKEN.map(h => html`<span class="blaadje">${h.vragen.map(q => html`<i class="${standVan(q)}"></i>`)}</span>`)}</span><span class="klein stil">${t.er} van de ${t.samen} vragen hebben een eerste antwoord, ${t.deels} een begin</span></span>`;
+}
 function kies(el, m) {
   const rij = i => {
     const g = m.gebieden[i], W = k => m.waarde(k, i), deel = v => `${nl(v)}%`;
     return html`<tr class="${g.soort === 'cluster' ? 'clusterrij' : ''}"><th scope="row"><a href="#uitwerken/${g.id}">${g.naam}</a></th><td class="r">${nl(W('wbn') || 0)}</td><td class="r">${nl(W('uitg') || 0)}</td><td class="r">${nl(W('resp') || 0)}</td><td class="r">${deel(aandeelStatus(m, i, 'naf', 3))}</td><td class="r">${deel(aandeelStatus(m, i, 'nop', 3))}</td><td class="r">${nl(W('kk') || 0)}</td></tr>`;
   };
   zet(el, html`<div class="wikkel sectie"><header><h1>Van energiebeeld naar gebiedsuitwerking</h1><p>Het energiebeeld laat zien wat er speelt. In de gebiedsuitwerking zoeken gemeenten, provincie, waterschappen en netbeheerders samen uit waar dat landt en wat ervoor nodig is. Kies een gebied, dan staat alles wat nu bekend is klaar in één dossier.</p></header>
+    <a class="kaartje rapportkaart" href="#uitwerken/drenthe"><span class="rapporttekst"><b>Energiebeeld Drenthe in opbouw</b><span class="stil">Het rapport van september 2027, met wat er nu al in kan staan. Per vraag uit de landelijke handreiking zie je wat er ligt, wat nog nodig is en wie dat kan leveren.</span></span>${rapportje()}${icoon('pijl')}</a>
+    <h2 class="kiestitel">Voor een gemeente of cluster</h2>
     <ol class="zo">${[['Lees wat er speelt', 'Knelpunten, ontwikkelingen, kansen en wat we nog niet weten.'], ['Kies wat jullie uitwerken', 'Geef per punt aan of je het uitwerkt, navraagt of laat vallen, met een notitie.'], ['Neem het mee', 'Als Word-bestand met cijfers, kaart en bronnen, om samen verder in te schrijven.']].map(([a, b]) => html`<li><h3>${a}</h3><p class="stil middel">${b}</p></li>`)}</ol>
-    <h2 class="kiestitel">Kies een gebied</h2>
+    <h3 class="kiestitel">Kies een gebied</h3>
     <div class="schuif"><table class="kiestabel"><thead><tr><th scope="col">Gebied</th><th scope="col" class="r">Woningen in plannen</th><th scope="col" class="r">Uitgeefbaar terrein, ha</th><th scope="col" class="r">Zon en wind in de pijplijn, GWh</th><th scope="col" class="r">Tekort voor afname</th><th scope="col" class="r">Tekort voor opwek</th><th scope="col" class="r">Koppelkansen</th></tr></thead>
       ${m.gebieden[0].kinderen.map(c => html`<tbody>${[c, ...m.gebieden[c].kinderen].map(rij)}</tbody>`)}</table></div>
     <p class="klein stiller">Tekort: deel van de huishoudens in een gebied met een tekort op het net. De volgorde is die van de energieclusters en zegt niets over belang. Een dossier voor één wijk of buurt open je vanaf de gebiedspagina.</p>
@@ -183,6 +198,5 @@ async function word({ m, g, n, lijst, kaart }) {
   w.tabel(['Bron', 'Periode', 'Voorwaarden'], reg.bronnen.filter(b => bronnen.has(b.id)).map(b => [`${b.houder}, ${b.naam}`, b.peil, b.licentie]), [5, 2, 3]);
   w.alinea([klein('Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).')]);
 
-  const a = document.createElement('a'); a.href = URL.createObjectURL(w.bestand()); a.download = `gebiedsuitwerking-${g.id.replace(/\//g, '-')}.docx`; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  bewaarAls(w.bestand(), `gebiedsuitwerking-${g.id.replace(/\//g, '-')}.docx`);
 }

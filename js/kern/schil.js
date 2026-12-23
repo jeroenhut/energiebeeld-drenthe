@@ -24,10 +24,14 @@ export function schilAan() {
     try { localStorage.setItem('kleur', k); } catch { /* opslag staat uit */ }
     dispatchEvent(new CustomEvent('kleurstand'));
   };
+  // Papier is wit: afdrukken gaat altijd met de lichte kleuren.
+  const d = document.documentElement.dataset; let scherm;
+  addEventListener('beforeprint', () => { scherm = d.kleur; delete d.kleur; });
+  addEventListener('afterprint', () => { if (scherm) d.kleur = scherm; });
   const links = (kop, l) => html`<div><h4>${kop}</h4><ul>${l.map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></div>`;
   zet($('#voet'), html`<div class="wikkel">
     <div><h4>Energiebeeld Drenthe</h4><p>Proef van de Drentse Energieaanpak: gemeenten, provincie, waterschappen, netbeheerders en maatschappelijke partners werken er samen aan energie. Netbeheerders hebben deze site niet gecontroleerd.</p><p>Meetdata: Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).</p></div>
-    ${links('Op deze site', [['#start', 'Het verhaal'], ['#thema/wonen', 'Per thema'], ['#gebied/drenthe', 'Per gebied'], ['#vooruit', 'Vooruitkijken naar 2050'], ['#uitwerken', 'Gebiedsuitwerking voorbereiden'], ['#stand', 'Stand van zaken']].map(([h, t]) => [THUIS + h, t]))}
+    ${links('Op deze site', [['#start', 'Het verhaal'], ['#thema/wonen', 'Per thema'], ['#gebied/drenthe', 'Per gebied'], ['#vooruit', 'Vooruitkijken naar 2050'], ['#uitwerken/drenthe', 'Energiebeeld in opbouw'], ['#uitwerken', 'Gebiedsuitwerking voorbereiden'], ['#stand', 'Stand van zaken']].map(([h, t]) => [THUIS + h, t]))}
     ${links('Achtergrond', [[THUIS + 'verdieping/', 'Verdieping: alle kaarten en tabellen'], [THUIS + '#bronnen', 'Bronnen en licenties'], [THUIS + 'verdieping/#over', 'Rekenwijze en beperkingen'], [THUIS + 'verdieping/#wijzigingen', 'Wijzigingen'], ['https://github.com/jeroenhut/energiebeeld-drenthe', 'Code en data op GitHub']])}</div>`);
   document.addEventListener('click', e => { if (e.target.closest('#z-open,[data-zoek]')) zoekvak(); });
   document.addEventListener('keydown', e => { if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); zoekvak(); } });
@@ -41,7 +45,7 @@ const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 function vindbaar(m) {
   const soort = g => ['gemeente', 'provincie'].includes(g.soort) ? g.soort : g.soort === 'cluster' ? 'energiecluster' : `${g.soort} in ${m.gebieden[m.gemeenteVan(g.i)].naam}`;
   return [...THEMAS.map(t => [t.naam, 'thema', '#thema/' + t.id]), ...m.gebieden.map(g => [g.naam, soort(g), '#gebied/' + g.id]), ['Van nu naar 2050', 'vooruitkijken', '#vooruit/nu'], ['Uur voor uur: tekort en overschot', 'vooruitkijken', '#vooruit/uren'], ['Drenthe en de buurprovincies', 'vooruitkijken', '#vooruit/buren'],
-    ['Verschilmakers: welke keuzes tellen in 2050', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
+    ['Verschilmakers: welke keuzes tellen in 2050', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Energiebeeld Drenthe in opbouw', 'rapport', '#uitwerken/drenthe'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
     ...VERDIEPING.flatMap(g => g.paginas.map(p => [p.naam, 'verdieping', 'verdieping/#' + p.id]))].map(([t, s, l]) => ({ t, s, l: THUIS + l, p: plat(t) }));
 }
 

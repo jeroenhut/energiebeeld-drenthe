@@ -1,12 +1,11 @@
 /** Van nu naar 2050: de energiestromen en de negen vaste indicatoren uit de landelijke handreiking. */
 import { html, zet, $, nl, icoon, begrip, datum } from '../kern/basis.js';
 import { json } from '../kern/data.js';
-import { JAREN, PJ_TWH } from '../kern/etm.js';
+import { JAREN, PJ_TWH, SOORT } from '../kern/etm.js';
 import { SECTOREN, DRAGERS, OPWEK, NETTEN, KLEUR, BRONCODE } from '../inhoud/etm.js';
 import { Stroombeeld, stroomtabel } from './stroombeeld.js';
 import { naarEtm } from '../paginas/vooruit.js';
 
-const SOORT = { 2023: 'nu', 2040: 'km40', 2050: 'km50' };
 const pj = v => nl(v, v < 10 ? 1 : 0), twh = v => nl(v * PJ_TWH, v * PJ_TWH < 10 ? 1 : 0), pct = v => nl(v * 100) + '%';
 const anders = (nu, straks) => !nu ? '' : Math.abs(straks / nu - 1) < .005 ? 'gelijk' : `${straks > nu ? '+' : '−'}${nl(Math.abs(straks / nu - 1) * 100)}%`;
 

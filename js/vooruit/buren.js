@@ -3,7 +3,7 @@ import { html, zet, $, $$, nl, icoon, opsom } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { schaal, uitCss, NUL, css } from '../kern/kleur.js';
 import { saldi, dagnaam, JAREN, PJ_TWH } from '../kern/etm.js';
-import { NETTEN } from '../inhoud/etm.js';
+import { NETTEN, plek } from '../inhoud/etm.js';
 import { Provinciekaart } from './provinciekaart.js';
 import { adres, etmBron } from '../paginas/vooruit.js';
 
@@ -11,11 +11,6 @@ const DR = 'PV22', BUUR = [['PV20', 'Groningen', 'gr'], ['PV21', 'Friesland', 'f
 const THEMA = [['wonen', 'Wonen'], ['werken', 'Werken'], ['vervoer', 'Vervoer'], ['opwek', 'Opwek'], ['ruimte', 'Ruimte']];
 const TOON = k => k.id.includes('gas') ? 'warmte' : ({ opwek: 'opwek', ruimte: 'ruimte' })[k.thema] || 'vraag';
 const mw = v => `${nl(Math.abs(v))} MW`, inJ = j => j === 2023 ? 'nu' : 'km' + (j - 2000);
-/** Waar Drenthe staat tussen de twaalf provincies, van hoog naar laag. */
-function plek(k) {
-  const l = Object.entries(k.w).filter(([c]) => c !== 'NL').map(x => x[1]), d = k.w[DR], r = l.filter(x => x > d).length + 1, n = l.length, gelijk = l.filter(x => x === d).length > 1 ? 'gedeeld ' : '';
-  return gelijk + (r === 1 ? 'hoogste van alle provincies' : r === n ? 'laagste van alle provincies' : r === 2 ? 'op één na hoogste' : r === n - 1 ? 'op één na laagste' : `plek ${r} van ${n}`);
-}
 const getal = (v, d) => nl(v, d).replace('-', '−');
 
 export async function maak(el, etm, s) {

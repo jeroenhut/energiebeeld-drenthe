@@ -142,7 +142,7 @@ function gebiedsblad(c) {
     ${kind.length ? html`<section><h2 class="tussenkop">${MEERVOUD[m.gebieden[kind[0]].soort]} naast elkaar</h2>${matrix(c, kind)}</section>` : ''}
     <section data-laat="signalen"><h2 class="tussenkop">Wat valt op</h2><p class="stil">Even geduld</p></section>
     ${dieper(c)}
-    <a class="stap" href="#uitwerken/${s.gebied}"><span><b>Bereid de gebiedsuitwerking voor</b><span>Alle cijfers, knelpunten, kansen en open vragen van ${g.naam} in één dossier, met ruimte voor eigen notities.</span></span>${icoon('pijl')}</a>`;
+    <a class="stap" href="#uitwerken/${s.gebied}">${s.i ? html`<span><b>Bereid de gebiedsuitwerking voor</b><span>Alle cijfers, knelpunten, kansen en open vragen van ${g.naam} in één dossier, met ruimte voor eigen notities.</span></span>` : html`<span><b>Lees het energiebeeld in opbouw</b><span>Per hoofdstuk uit de landelijke handreiking wat er al ligt, wat nog nodig is en wie dat kan leveren.</span></span>`}${icoon('pijl')}</a>`;
 }
 
 /** Eén thema als rij met kerncijfer; open toont hij hetzelfde als de themapagina, maar dan voor dit gebied. */

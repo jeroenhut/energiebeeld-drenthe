@@ -4,23 +4,26 @@
  * const w = new Word('Titel'); w.kop(1, 'Kop'); w.alinea(['gewoon ', { t: 'vet', vet: true }]); await w.bestand() geeft een Blob.
  */
 const INKT = '21142A', GRIJS = '574A61', MERK = '40104C', LIJN = 'D8D1DE';
-const x = s => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const x = s => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u00ad]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
 const KOP = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const BREED = 9638;                       // tekstbreedte op A4 met marges van 2 cm, in twintigste punten
 
-/** Tekst met opmaak: een string, of { t, vet, cursief, grijs, klein }. */
+/** Tekst met opmaak: een string, of { t, vet, cursief, grijs, klein, link }. link is een nummer uit de lijst met koppelingen. */
 const loop = r => {
   const o = typeof r === 'object' && r ? r : { t: r };
-  const e = `${o.vet ? '<w:b/>' : ''}${o.cursief ? '<w:i/>' : ''}${o.grijs ? `<w:color w:val="${GRIJS}"/>` : ''}${o.klein ? '<w:sz w:val="18"/>' : ''}`;
-  return `<w:r>${e ? `<w:rPr>${e}</w:rPr>` : ''}<w:t xml:space="preserve">${x(o.t)}</w:t></w:r>`;
+  const e = `${o.vet ? '<w:b/>' : ''}${o.cursief ? '<w:i/>' : ''}${o.link ? `<w:color w:val="${MERK}"/>` : o.grijs ? `<w:color w:val="${GRIJS}"/>` : ''}${o.klein ? '<w:sz w:val="18"/>' : ''}${o.link ? '<w:u w:val="single"/>' : ''}`;
+  const tekst = `<w:r>${e ? `<w:rPr>${e}</w:rPr>` : ''}<w:t xml:space="preserve">${x(o.t)}</w:t></w:r>`;
+  return o.link ? `<w:hyperlink r:id="link${o.link}">${tekst}</w:hyperlink>` : tekst;
 };
 const lopen = r => (Array.isArray(r) ? r : [r]).map(loop).join('');
 const alinea = (r, stijl, extra = '') => `<w:p><w:pPr>${stijl ? `<w:pStyle w:val="${stijl}"/>` : ''}${extra}</w:pPr>${lopen(r)}</w:p>`;
 
 export class Word {
-  constructor(titel, voet = '') { this.titel = titel; this.voet = voet; this.delen = []; this.beelden = []; }
+  constructor(titel, voet = '') { this.titel = titel; this.voet = voet; this.delen = []; this.beelden = []; this.links = []; }
+  /** Een stuk tekst dat naar een webadres verwijst, om in een alinea of tabel te gebruiken. */
+  link(t, adres) { const i = this.links.indexOf(adres); return { t, link: i < 0 ? this.links.push(adres) : i + 1 }; }
   titelblad(titel, onder) { this.delen.push(alinea(titel, 'Title'), alinea(onder, 'Subtitle')); }
   kop(niveau, tekst) { this.delen.push(alinea(tekst, `Heading${niveau}`)); }
   alinea(r) { this.delen.push(alinea(r)); }
@@ -28,11 +31,11 @@ export class Word {
   /** Lege regels om op te schrijven, met een lijn eronder. */
   ruimte(n = 2) { for (let i = 0; i < n; i++) this.delen.push(alinea('', null, `<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="${LIJN}"/><w:between w:val="single" w:sz="4" w:space="1" w:color="${LIJN}"/></w:pBdr><w:spacing w:before="120" w:after="120"/>`)); }
 
-  /** @param {string[]} kop  @param {any[][]} rijen cellen als tekst of als lijst lopen  @param {number[]} deel breedte per kolom, in verhouding */
-  tabel(kop, rijen, deel = kop.map(() => 1)) {
+  /** @param {string[]} kop  @param {any[][]} rijen cellen als tekst of als lijst lopen  @param {number[]} deel breedte per kolom, in verhouding  @param {boolean} getal zet alles na de eerste kolom rechts */
+  tabel(kop, rijen, deel = kop.map(() => 1), getal = false) {
     const som = deel.reduce((a, b) => a + b, 0), b = deel.map(d => Math.round(d / som * BREED));
     const rand = `<w:tcBorders><w:bottom w:val="single" w:sz="4" w:space="0" w:color="${LIJN}"/></w:tcBorders>`;
-    const cel = (r, k, vet) => `<w:tc><w:tcPr><w:tcW w:w="${b[k]}" w:type="dxa"/>${rand}</w:tcPr>${alinea(vet ? { t: r, vet: true, grijs: true, klein: true } : r, 'Tabel')}</w:tc>`;
+    const cel = (r, k, vet) => `<w:tc><w:tcPr><w:tcW w:w="${b[k]}" w:type="dxa"/>${rand}</w:tcPr>${alinea(vet ? { t: r, vet: true, grijs: true, klein: true } : r, 'Tabel', getal && k ? '<w:jc w:val="right"/>' : '')}</w:tc>`;
     const rij = (r, vet) => `<w:tr><w:trPr><w:cantSplit/>${vet ? '<w:tblHeader/>' : ''}</w:trPr>${r.map((c, k) => cel(c, k, vet)).join('')}</w:tr>`;
     this.delen.push(`<w:tbl><w:tblPr><w:tblW w:w="${BREED}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${b.map(v => `<w:gridCol w:w="${v}"/>`).join('')}</w:tblGrid>${kop.some(Boolean) ? rij(kop, true) : ''}${rijen.map(r => rij(r)).join('')}</w:tbl>`, alinea(''));
   }
@@ -50,7 +53,7 @@ export class Word {
       '[Content_Types].xml': `${KOP}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>${[['document', 'document.main'], ['styles', 'styles'], ['numbering', 'numbering'], ['footer1', 'footer']].map(([n, t]) => `<Override PartName="/word/${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${t}+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`,
       '_rels/.rels': rels(`${rel('r1', 'officeDocument', 'word/document.xml')}<Relationship Id="r2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>`),
       'docProps/core.xml': `${KOP}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(this.titel)}</dc:title><dc:language>nl-NL</dc:language><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`,
-      'word/_rels/document.xml.rels': rels(rel('s', 'styles', 'styles.xml') + rel('n', 'numbering', 'numbering.xml') + rel('f', 'footer', 'footer1.xml') + this.beelden.map((_, i) => rel(`beeld${i + 1}`, 'image', `media/beeld${i + 1}.png`)).join('')),
+      'word/_rels/document.xml.rels': rels(rel('s', 'styles', 'styles.xml') + rel('n', 'numbering', 'numbering.xml') + rel('f', 'footer', 'footer1.xml') + this.beelden.map((_, i) => rel(`beeld${i + 1}`, 'image', `media/beeld${i + 1}.png`)).join('') + this.links.map((a, i) => rel(`link${i + 1}`, 'hyperlink', x(a)).replace('/>', ' TargetMode="External"/>')).join('')),
       'word/document.xml': `${KOP}<w:document ${NS}><w:body>${this.delen.join('')}<w:sectPr><w:footerReference w:type="default" r:id="f"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`,
       'word/footer1.xml': `${KOP}<w:ftr ${NS}><w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="${BREED}"/></w:tabs></w:pPr>${loop({ t: this.voet, grijs: true, klein: true })}<w:r><w:tab/></w:r><w:r><w:rPr><w:color w:val="${GRIJS}"/><w:sz w:val="18"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:color w:val="${GRIJS}"/><w:sz w:val="18"/></w:rPr><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`,
       'word/numbering.xml': `${KOP}<w:numbering ${NS}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="340" w:hanging="340"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`,

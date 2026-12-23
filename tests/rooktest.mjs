@@ -45,11 +45,13 @@ const diep = VERDIEPING.flatMap(g => g.paginas.map(p => p.id)), tabs = TABS.map(
 const zonderMeting = gebieden[gebied.w.af.lastIndexOf(null)];
 const sleutels = new Set(gebied.gebieden.map(g => g[7])), laatste = encodeURIComponent(gebied.gebieden.at(-1)[7]);
 
+const HOOFDSTUK = [...'123456789abce'];                              // de hoofdstukken en bijlagen van het rapport
+
 const ADRESSEN = [
   '#start', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte',
   `#gebied/${gebieden.at(-1).split('/').slice(0, 2).join('/')}`, `#gebied/${gebieden.at(-1)}`, `#gebied/${zonderMeting}`,
-  '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
-  '#uitwerken', '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#bronnen', '#bronnen?b=osm',
+  '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/verschil', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
+  '#uitwerken', '#uitwerken/drenthe', ...HOOFDSTUK.map(h => `#uitwerken/drenthe?h=${h}`), '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#bronnen', '#bronnen?b=osm',
   'verdieping/', ...diep.map(d => `verdieping/#${d}`), `verdieping/#gebied?g=${laatste}`, 'verdieping/#energiebeeld?g=Emmen', '404.html',
 ];
 const adressen = ADRESSEN.filter(a => !woorden.length || woorden.some(w => a.includes(w)));
@@ -89,6 +91,7 @@ function linkfout(link) {
   if (q.has('t') && deel === 'gebied' && !themas.includes(q.get('t'))) return 'onbekend thema';
   if (deel === 'thema') return themas.includes(doel) ? null : 'onbekend thema';
   if (deel === 'gebied') return gebieden.includes(doel) ? null : 'onbekend gebied';
+  if (deel === 'uitwerken' && q.has('h') && !HOOFDSTUK.includes(q.get('h'))) return 'onbekend hoofdstuk';
   if (deel === 'uitwerken') return !doel || gebieden.includes(doel) ? null : 'onbekend gebied';
   if (deel === 'vooruit') return !doel || tabs.includes(doel) ? null : 'onbekend tabblad';
   return ['', 'start', 'stand', 'bronnen', 'inhoud', 'verkennen'].includes(deel) ? null : 'onbekende pagina';

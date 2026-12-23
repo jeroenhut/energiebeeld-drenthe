@@ -122,12 +122,14 @@ body[data-pagina=start] .proef u{color:#c4b1fb}
 .uitklap>div{padding:0 0 20px}
 table{border-collapse:collapse;width:100%;font-size:.875rem}
 th,td{padding:9px 12px 9px 0;text-align:left;vertical-align:top;border-top:1px solid var(--rand)}
+thead td{border-top:0}
 thead th{border-top:0;color:var(--inkt3);font-weight:560;font-size:.8125rem}
 td.r,th.r{text-align:right}
 /* Een brede tabel schuift opzij; een schaduw aan de rand laat zien dat er meer is. */
 .schuif{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;--meer:color-mix(in srgb,var(--inkt) 20%,transparent);
   background:linear-gradient(90deg,var(--vlak) 40%,transparent) 0 0/32px 100% no-repeat local,linear-gradient(270deg,var(--vlak) 40%,transparent) 100% 0/32px 100% no-repeat local,
     linear-gradient(90deg,var(--meer),transparent) 0 0/9px 100% no-repeat,linear-gradient(270deg,var(--meer),transparent) 100% 0/9px 100% no-repeat}
+.kaartje .schuif,.rblad .schuif{--vlak:var(--op)}
 .begrip{border-bottom:1.5px dotted var(--lila);cursor:help;background:none;font:inherit;color:inherit;padding:0}
 .zweefvak{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 32px));background:var(--op);border:1px solid var(--rand2);border-radius:var(--r1);box-shadow:var(--schaduw);padding:12px 14px;font-size:.875rem;line-height:1.45;pointer-events:none}
 .zweefvak b{font-weight:620}
@@ -215,8 +217,10 @@ i.vorm.molen{width:15px;height:15px;border-radius:0;clip-path:polygon(44% 0,56% 
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* ---------- 7. Afdrukken ---------- */
+@page{margin:15mm 14mm}
 @media print{
   :root{--vlak:#fff;--op:#fff;--schaduw:none;font-size:10.5pt}
+  .wikkel{width:100%}.schuif{overflow:visible;background:none}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .spring,.kop,.proef,.voet,.knoppen,.geenprint,.kaartknoppen{display:none!important}
   .kaartje{break-inside:avoid}h2,h3{break-after:avoid}

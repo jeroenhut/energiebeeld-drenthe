@@ -65,11 +65,11 @@ export async function signalen(m, i) {
   const [net, ruimte, warmte, trends, kk] = await Promise.all([json('lagen/net'), json('lagen/ruimte'), json('lagen/warmte'), json('trends'), kansen(m, i)]);
 
   /* ---------- knelpunten ---------- */
-  const vg = voedingsgebieden(m, i).filter(v => v.deel > .02 && net.vg[v.id]).map(v => net.vg[v.id]);
+  const vg = voedingsgebieden(m, i).filter(v => v.deel > (i ? .02 : 0) && net.vg[v.id]).map(v => net.vg[v.id]);
   for (const [kolom, s, wat, wacht, jaar, thema] of [['naf', 'af', 'extra afname', 'waf', 'oaf', 'net'], ['nop', 'op', 'extra opwek', 'win', 'oin', 'opwek']]) {
-    const deel = aandeelStatus(m, i, kolom, 3), onderzoek = aandeelStatus(m, i, kolom, 2), vol = vg.filter(v => v[s] === 3);
+    const deel = aandeelStatus(m, i, kolom, 3), onderzoek = aandeelStatus(m, i, kolom, 2), vol = vg.filter(v => v[s] === 3), noem = vol.length > 7 ? 5 : 7;
     if (deel >= 1) voeg('knelpunten', 'feit', thema, `Tekort aan ruimte voor ${wat}`,
-      `${deel > 99 ? `Dit geldt voor heel ${g.naam}.` : `${nl(deel)}% van de huishoudens woont in een gebied met een tekort en een wachtrij.`} ${vol.length ? `Het gaat om ${opsom(vol.slice(0, 5).map(v => `${v.naam} (${nl(v[wacht])} MW in de wachtrij${v[jaar] ? `, naar verwachting opgelost in ${v[jaar]}` : ''})`))}${vol.length > 5 ? ` en nog ${vol.length - 5}` : ''}.` : ''}`, 'capaciteitskaart');
+      `${deel > 99 ? `Dit geldt voor heel ${g.naam}.` : `${nl(deel)}% van de huishoudens woont in een gebied met een tekort en een wachtrij.`} ${vol.length ? `Het gaat om ${opsom(vol.slice(0, noem).map(v => `${v.naam} (${nl(v[wacht])} MW in de wachtrij${v[jaar] ? `, naar verwachting opgelost in ${v[jaar]}` : ''})`))}${vol.length > noem ? `, en nog ${vol.length - noem} andere` : ''}.` : ''}`, 'capaciteitskaart');
     else if (onderzoek >= 1) voeg('knelpunten', 'feit', thema, `Ruimte voor ${wat} wordt onderzocht`, `${onderzoek > 99 ? `Dit geldt voor heel ${g.naam}` : `Dit geldt voor ${nl(onderzoek)}% van de huishoudens`}; er is al een wachtrij.`, 'capaciteitskaart');
   }
   if (W('ptl') != null && W('ptl') > W('paf') * 1.05) voeg('knelpunten', 'feit', 'opwek', 'De piek van opwek is hoger dan die van de vraag', `De hoogste teruglevering was ${nlv(W('ptl'))} MW, de hoogste afname ${nlv(W('paf'))} MW. Op zonnige dagen wordt het net hier dus zwaarder belast dan op koude avonden.`, 'netbeheerders-kwartierdata');

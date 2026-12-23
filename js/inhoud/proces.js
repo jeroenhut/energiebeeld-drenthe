@@ -99,7 +99,7 @@ export const LAGEN = [
   ['Net en flexibiliteit', 'Grote batterijen', 'mist', 'Het CBS geeft alleen een landelijk totaal', 'flex'],
   ['Achtergrond', 'Natuur', 'site', 'Natura 2000 en Natuurnetwerk Nederland', 'ruimte'],
   ['Achtergrond', 'Drinkwater en grondwaterbescherming', 'site', 'Grondwaterbeschermingsgebieden; geplande wingebieden ontbreken', 'ruimte'],
-  ['Cijfers', 'Negen indicatoren uit het ETM, twee scenario’s', 'loe', 'Nu staat hier het landelijke scenario voor Drenthe uit het voorjaar', 'net'],
+  ['Cijfers', 'Negen indicatoren uit het ETM, twee scenario’s', 'loe', 'Voor het landelijke scenario staan ze al op deze site; de twee Drentse scenario’s volgen na de basisset', '#vooruit'],
 ];
 
 /** Vragen uit de checklist gebiedsgerichte aanpak (bijlage 3 van het concept-plan), geschikt gemaakt voor één gebied. */
