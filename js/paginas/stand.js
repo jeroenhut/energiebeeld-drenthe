@@ -11,7 +11,7 @@ const wanneer = d => (+d.slice(8) >= 28 ? 'eind ' : '') + datum(d.slice(0, 7));
 export async function toon(el, r) {
   const stap = STAPPEN.find(s => s[3] === 'bezig'), laagTel = s => LAGEN.filter(l => l[2] === s).length;
   zet(el, html`<div class="wikkel sectie stand"><header><h1>Waar staan we?</h1><p>In stap ${stap[0]} van ${STAPPEN.length}: ${stap[1].toLowerCase()}. In 2027 maken gemeenten, provincie, netbeheerders en waterschappen samen het energiebeeld. Bijgewerkt op ${datum(PEIL)}.</p></header>
-    <ul class="nu">${NU.map(([a, b], i) => html`<li class="${i ? '' : 'eerst'}"><h2>${a}</h2><p>${b}</p></li>`)}</ul>
+    <ul class="drietal">${NU.map(([a, b], i) => html`<li class="${i ? '' : 'eerst'}"><h2>${a}</h2><p>${b}</p></li>`)}</ul>
 
     <section id="planning"><h2>Planning tot eind 2027</h2>${tijdbalk()}<ol class="momenten">${PLANNING.momenten.map(([d, t, baan, klaar]) => html`<li class="${klaar ? 'klaar' : ''}"><span>${hoofdletter(wanneer(d))}</span><b>${t}</b><span class="stil klein">${baan}${klaar ? ', klaar' : ''}</span></li>`)}</ol></section>
 

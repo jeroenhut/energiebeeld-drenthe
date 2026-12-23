@@ -336,18 +336,18 @@ select{appearance:none;min-height:42px;max-width:220px;padding:0 38px 0 14px;bor
 /* ---------- 5. Stand en bronnen ---------- */
 .stand>section{margin-top:80px;scroll-margin-top:calc(var(--kop) + 24px)}
 .stand>section>h2{margin-bottom:12px}.stand>section>p{color:var(--inkt2);margin-bottom:22px}
-.nu{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
-.nu li{padding:22px 24px 24px;border-radius:var(--r2);background:var(--op);border:1px solid var(--rand)}
-.nu h2{font-size:1.1875rem;margin-bottom:8px}.nu p{font-size:.9375rem;color:var(--inkt2)}
-.nu .eerst{background:var(--merk);border-color:transparent;color:#fff}.nu .eerst p{color:#e6dbeb}
+.drietal{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.drietal li{padding:22px 24px 24px;border-radius:var(--r2);background:var(--op);border:1px solid var(--rand)}
+.drietal h2{font-size:1.1875rem;margin-bottom:8px}.drietal p{font-size:.9375rem;color:var(--inkt2)}
+.drietal .eerst{background:var(--merk);border-color:transparent;color:#fff}.drietal .eerst p{color:#e6dbeb}
 
 .tijdbalk{position:relative;margin-top:26px;--naam:138px;font-size:.8125rem;line-height:1.3}
 .tijdbalk>div:not(.vandaag){display:grid;grid-template-columns:var(--naam) 1fr}
-.tijdbalk>div>div{position:relative}
+.tijdbalk>div>div{position:relative}.tijdbalk p{margin:0}
 .kwartalen{height:30px;color:var(--inkt3)}.kwartalen div span{position:absolute;top:0;bottom:0;padding-left:8px;border-left:1px solid var(--rand2);white-space:nowrap}
 .tijdbalk .baan{min-height:46px;border-top:1px solid var(--rand)}.tijdbalk .baan>span{font-weight:580;padding-top:14px;font-size:.875rem}
 .tijdbalk .momentbaan{min-height:92px}
-.momentbaan p{position:absolute;top:15px;padding-left:0}
+.momentbaan p{position:absolute;top:15px;z-index:1}.momentbaan p>*{background:var(--vlak)}
 .momentbaan i{display:block;width:12px;height:12px;margin:0 0 7px -6px;border-radius:2px;transform:rotate(45deg);background:var(--vlak);box-shadow:inset 0 0 0 2px var(--accent)}
 .momentbaan .klaar i{background:var(--accent)}
 .momentbaan b{display:block;font-weight:560;margin-left:-6px}.momentbaan p span{color:var(--inkt2);margin-left:-6px}
@@ -355,7 +355,7 @@ select{appearance:none;min-height:42px;max-width:220px;padding:0 38px 0 14px;bor
 .balk.b1{background:color-mix(in srgb,var(--opwek-vlak) 26%,var(--vlak))}.balk.b2{background:var(--op3)}
 .vandaag{position:absolute;inset:0 0 0 var(--naam);pointer-events:none}
 .vandaag i{position:absolute;top:22px;bottom:0;width:2px;margin-left:-1px;background:var(--inkt)}
-.vandaag span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:6px;background:var(--inkt);color:var(--vlak);font-style:normal;font-weight:560;font-size:.75rem}
+.vandaag span{position:absolute;top:-22px;right:0;padding:2px 8px;border-radius:6px;background:var(--inkt);color:var(--vlak);font-style:normal;font-weight:560;font-size:.75rem}
 .momenten{display:none}
 
 .staprij{border-bottom:1px solid var(--rand)}
@@ -385,7 +385,7 @@ select{appearance:none;min-height:42px;max-width:220px;padding:0 38px 0 14px;bor
 .standbron{margin-top:24px!important}
 
 @media (max-width:900px){
-  .nu{grid-template-columns:1fr}
+  .drietal{grid-template-columns:1fr}
   .tijdbalk{display:none}
   .momenten{display:block;border-left:2px solid var(--rand2);margin-left:6px}
   .momenten li{position:relative;display:grid;gap:1px;padding:0 0 20px 22px}
