@@ -1,0 +1,483 @@
+Group,Carrier,Category,Type,present_year,future_year,Value Unit
+Primary demand,Electricity,Solar,Output,5.4966240000000015,18.364898401897918,PJ
+Primary demand,Electricity,Wind offshore,Output,0.0,0.0,PJ
+Primary demand,Electricity,Wind onshore,Output,6.102,8.947825788039156,PJ
+Primary demand,Electricity,Wind coastal,Output,0.0,0.0,PJ
+Primary demand,Electricity,Import,Output,0.0,7.856575215470406,PJ
+Primary demand,Electricity,Hydro,Output,0.0,0.0,PJ
+Primary demand,Electricity,Geothermal,Output,0.0,0.0,PJ
+Conversion,Electricity,Coal power plants,Output,0.0,0.0,PJ
+Conversion,Electricity,Oil power plants,Output,0.0,0.0,PJ
+Conversion,Electricity,Nuclear power plants,Output,0.0,0.0,PJ
+Conversion,Electricity,Biomass power plants,Output,0.04679482062553344,0.0,PJ
+Conversion,Electricity,Waste mix power plants,Output,0.4392,0.016950383709987603,PJ
+Conversion,Electricity,Natural gas power plants,Output,0.23066299513966654,0.0,PJ
+Conversion,Electricity,Hydrogen power plants,Output,0.0,1.0126838331635122,PJ
+Conversion,Electricity,SMR,Input,0.0,0.0,PJ
+Conversion,Electricity,SMR + CCS,Input,0.0,0.0,PJ
+Conversion,Electricity,ATR,Input,0.0,0.0,PJ
+Conversion,Electricity,ATR + CCS,Input,0.0,0.0,PJ
+Conversion,Electricity,Electrolysis from grid on land,Input,0.0,0.0,PJ
+Conversion,Electricity,Electrolysis from offshore wind (dedicated),Input,0.0,0.0,PJ
+Conversion,Electricity,Electrolysis from solar on land (dedicated),Input,0.0,0.0,PJ
+Conversion,Electricity,Wind offshore (with hybrid connection),Input,0.0,0.0,PJ
+Conversion,Electricity,Power-to-heat central heating,Input,0.0,0.0433147214212305,PJ
+Conversion,Electricity,Electricity central heating,Input,0.035111111111111114,0.2516736093460938,PJ
+Conversion,Electricity,Synthetic fuels production,Input,0.0,0.0,PJ
+Conversion,Electricity,Electricity to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Electricity,Electricity to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Electricity,Electricity to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Electricity,Electricity to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Electricity,Electricity to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Electricity,Electricity to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Loss,Electricity to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Electricity to steam hot water conversion losses,Output,0.0,0.00016800815048578755,PJ
+Conversion,Loss,Electricity to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Electricity to natural gas conversion losses,Output,0.0002046037089339839,1.1177070647043528e-05,PJ
+Conversion,Loss,Electricity to biomass conversion losses,Output,3.7380765388411745e-06,5.262215493629407e-06,PJ
+Conversion,Loss,Electricity to electricity conversion losses,Output,0.7386562517300004,4.831761935781683,PJ
+Conversion,Loss,Electricity to methanol conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Electricity to ammonia conversion losses,Output,0.0,0.0,PJ
+Final demand,Electricity,Households space heating and hot water,Input,0.6309955952148025,7.1670578275057935,PJ
+Final demand,Electricity,Households excl. space heating and hot water,Input,2.3905002482351976,2.1884679611817828,PJ
+Final demand,Electricity,Buildings space heating,Input,0.6557904480823624,1.2825748905767351,PJ
+Final demand,Electricity,Buildings excl. space heating,Input,2.3255698597976373,1.6884207508619895,PJ
+Final demand,Electricity,Agriculture,Input,0.8174975706100001,0.8392713456274011,PJ
+Final demand,Electricity,Industry excl. ICT and power-to-heat,Input,2.4635058659599998,4.336175128323957,PJ
+Final demand,Electricity,Industry ICT,Input,0.1585656,1.859974488,PJ
+Final demand,Electricity,Industry power-to-heat,Input,0.0,0.775794559852551,PJ
+Final demand,Electricity,National transport,Input,0.38954144867,7.340962194595983,PJ
+Final demand,Electricity,International transport,Input,0.0,0.0,PJ
+Final demand,Electricity,Export,Input,1.6349783701878158,3.521695958681663,PJ
+Final demand,Electricity,Other,Input,0.0,0.0,PJ
+Final demand,Electricity,Energy,Input,0.07155,0.07155,PJ
+Final demand,Electricity,Feedstock,Input,0.0,0.0,PJ
+Primary demand,Hydrogen,Import,Output,0.0,3.6087902607717086,PJ
+Conversion,Hydrogen,Hydrogen power plants,Input,0.0,2.978481862245624,PJ
+Conversion,Hydrogen,Hydrogen central heating,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Synthetic fuels production,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Methanol from non-biogenic waste,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Biofuels production,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to oil products production,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Hydrogen,Ammonia to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Biomass to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Not defined to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Oil to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Electricity to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Methanol to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Natural gas to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Waste mix to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Hydrogen to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Steam hot water to hydrogen industry transformation,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Electrolysis from grid on land,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Electrolysis from offshore wind (dedicated),Output,0.0,0.0,PJ
+Conversion,Hydrogen,Electrolysis from solar on land (dedicated),Output,0.0,0.0,PJ
+Conversion,Hydrogen,Wind offshore (with hybrid connection),Output,0.0,0.0,PJ
+Conversion,Hydrogen,SMR,Output,0.0,0.0,PJ
+Conversion,Hydrogen,SMR + CCS,Output,0.0,0.0,PJ
+Conversion,Hydrogen,ATR,Output,0.0,0.0,PJ
+Conversion,Hydrogen,ATR + CCS,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Ammonia reformer,Output,0.0,0.0,PJ
+Conversion,Hydrogen,LOHC reformer,Output,0.0,0.0,PJ
+Conversion,Hydrogen,LH2 regasifier,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Biomass gasification for hydrogen production,Output,0.0,0.0,PJ
+Conversion,Hydrogen,Biomass gasification + CCS for hydrogen production,Output,0.0,0.0,PJ
+Conversion,Loss,Hydrogen to electricity conversion losses,Output,0.0,1.9657980290821115,PJ
+Conversion,Loss,Hydrogen to steam hot water conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Hydrogen to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Hydrogen to hydrogen conversion losses,Output,0.0,0.03597853559491539,PJ
+Conversion,Loss,Hydrogen to methanol conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Hydrogen to natural gas conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Hydrogen to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Hydrogen to biomass conversion losses,Output,0.0,0.0,PJ
+Final demand,Hydrogen,Households space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Agriculture,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Industry excl. ICT,Input,0.0,0.2170869481901879,PJ
+Final demand,Hydrogen,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Hydrogen,National transport,Input,0.0,0.3663062134608108,PJ
+Final demand,Hydrogen,International transport,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Export,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Other,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Energy,Input,0.0,0.0,PJ
+Final demand,Hydrogen,Feedstock,Input,0.0,0.0,PJ
+Primary demand,Uranium,Import,Output,0.0,0.0,PJ
+Primary demand,Uranium,Extraction,Output,0.0,0.0,PJ
+Conversion,Uranium,Nuclear power plants,Input,0.0,0.0,PJ
+Conversion,Loss,Uranium to electricity conversion losses,Output,0.0,0.0,PJ
+Primary demand,Steam hot water,Import,Output,0.0,0.0,PJ
+Conversion,Steam hot water,Steam hot water to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Steam hot water,Steam hot water to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Steam hot water,Steam hot water to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Steam hot water,Steam hot water to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Steam hot water,Steam hot water to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Steam hot water,Steam hot water to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Steam hot water,Power-to-heat central heating,Output,0.0,0.07714253290500132,PJ
+Conversion,Steam hot water,Power plants,Output,0.33470551862252723,0.0,PJ
+Conversion,Steam hot water,Electricity central heating,Output,0.035111111111111114,0.2516736093460938,PJ
+Conversion,Steam hot water,Hydrogen central heating,Output,0.0,0.0,PJ
+Conversion,Steam hot water,Coal central heating,Output,0.0,0.0,PJ
+Conversion,Steam hot water,Oil central heating,Output,0.0,0.0,PJ
+Conversion,Steam hot water,Natural gas central heating,Output,1.1330875773962676,0.1037768401446273,PJ
+Conversion,Steam hot water,Biomass central heating,Output,0.19770132604919682,0.10480951309179765,PJ
+Conversion,Steam hot water,Waste mix central heating,Output,1.8600000000000002e-09,0.0,PJ
+Conversion,Steam hot water,Solar thermal central heating,Output,0.0,0.06417577759380784,PJ
+Conversion,Steam hot water,Geothermal central heating,Output,0.0,1.9757592893558702,PJ
+Conversion,Steam hot water,Ambient central heating,Output,0.1228888888888889,0.11798066522661804,PJ
+Conversion,Steam hot water,Residual heat from industry,Output,0.0,0.337281343,PJ
+Conversion,Steam hot water,Unused steam hot water from pyrolysis,Output,0.0,0.0,PJ
+Conversion,Steam hot water,Unused steam hot water from biogenic pyrolysis,Output,0.0,0.0,PJ
+Conversion,Loss,Steam hot water to steam hot water conversion losses,Input,0.7846844979879912,1.3488882697893243,PJ
+Conversion,Loss,Steam hot water to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Steam hot water to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Steam hot water to natural gas conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Steam hot water to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Steam hot water to biomass conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Steam hot water to methanol conversion losses,Output,0.0,0.0,PJ
+Final demand,Steam hot water,Households space heating and hot water,Input,0.051,0.07230456269268784,PJ
+Final demand,Steam hot water,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Steam hot water,Buildings space heating,Input,2.1655521356800005,1.3171279781248864,PJ
+Final demand,Steam hot water,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Steam hot water,Agriculture,Input,0.30915338295,0.2570964065873355,PJ
+Final demand,Steam hot water,Industry excl. ICT,Input,0.37310440545,0.03718235346964617,PJ
+Final demand,Steam hot water,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Steam hot water,National transport,Input,0.0,0.0,PJ
+Final demand,Steam hot water,International transport,Input,0.0,0.0,PJ
+Final demand,Steam hot water,Other,Input,0.0,0.0,PJ
+Final demand,Steam hot water,Energy,Input,0.0,0.0,PJ
+Final demand,Steam hot water,Feedstock,Input,0.0,0.0,PJ
+Primary demand,Solar thermal,Production,Output,0.0,0.5262654929862478,PJ
+Conversion,Solar thermal,Solar thermal central heating,Input,0.0,0.06417577759380784,PJ
+Conversion,Loss,Solar thermal to steam hot water conversion losses,Output,0.0,0.042783851729205236,PJ
+Final demand,Solar thermal,Households space heating and hot water,Input,0.0,0.46208971539244,PJ
+Final demand,Solar thermal,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Agriculture,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Industry excl. ICT,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Solar thermal,National transport,Input,0.0,0.0,PJ
+Final demand,Solar thermal,International transport,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Other,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Energy,Input,0.0,0.0,PJ
+Final demand,Solar thermal,Feedstock,Input,0.0,0.0,PJ
+Primary demand,Geothermal,Production,Output,0.0,2.0962137168866035,PJ
+Conversion,Geothermal,Geothermal central heating,Input,0.0,1.9757592893558702,PJ
+Final demand,Geothermal,Households space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Geothermal,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Geothermal,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Geothermal,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Geothermal,Agriculture,Input,0.0,0.1204544275307331,PJ
+Final demand,Geothermal,Industry excl. ICT,Input,0.0,0.0,PJ
+Final demand,Geothermal,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Geothermal,National transport,Input,0.0,0.0,PJ
+Final demand,Geothermal,International transport,Input,0.0,0.0,PJ
+Final demand,Geothermal,Other,Input,0.0,0.0,PJ
+Final demand,Geothermal,Energy,Input,0.0,0.0,PJ
+Final demand,Geothermal,Feedstock,Input,0.0,0.0,PJ
+Primary demand,Coal,Import,Output,0.06861451553,0.0,PJ
+Primary demand,Coal,Extraction,Output,0.0,0.0,PJ
+Conversion,Coal,Coal power plants,Input,0.0,0.0,PJ
+Conversion,Coal,Coal central heating,Input,0.0,0.0,PJ
+Conversion,Loss,Coal to electricity conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Coal to steam hot water conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Coal to coal conversion losses,Output,0.0,0.0,PJ
+Final demand,Coal,Households space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Coal,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Coal,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Coal,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Coal,Agriculture,Input,0.0,0.0,PJ
+Final demand,Coal,Industry excl. ICT,Input,0.03531301786,0.0,PJ
+Final demand,Coal,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Coal,National transport,Input,0.0,0.0,PJ
+Final demand,Coal,International transport,Input,0.0,0.0,PJ
+Final demand,Coal,Export,Input,0.0,0.0,PJ
+Final demand,Coal,Other,Input,0.0,0.0,PJ
+Final demand,Coal,Energy,Input,0.0,0.0,PJ
+Final demand,Coal,Feedstock,Input,0.03330149767,0.0,PJ
+Primary demand,Oil,Import,Output,18.61182940672543,2.9397023020093997,PJ
+Primary demand,Oil,Extraction,Output,0.0,0.0,PJ
+Conversion,Oil,Oil power plants,Input,0.0,0.0,PJ
+Conversion,Oil,Oil central heating,Input,0.0,0.0,PJ
+Conversion,Oil,Oil to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Oil,Oil to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Oil,Oil to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Oil,Oil to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Oil,Oil to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Oil,Oil to unused steam hot water from pyrolysis,Input,0.0,0.0,PJ
+Conversion,Oil,Oil to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Oil,Ammonia to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Biomass to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Not defined to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Oil to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Electricity to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Methanol to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Natural gas to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Waste mix to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Hydrogen to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Steam hot water to oil industry transformation,Output,0.0,0.0,PJ
+Conversion,Oil,Synthetic fuels production,Output,0.0,0.0,PJ
+Conversion,Oil,Methanol to oil products production,Output,0.0,0.0,PJ
+Conversion,Oil,Non-biogenic waste to oil products production,Output,0.0,0.0,PJ
+Conversion,Oil,Hydrogen to oil products production,Output,0.0,0.0,PJ
+Conversion,Oil,Oil for blending in oil mix,Output,0.00013352799620083947,3.505825995977435e-06,PJ
+Conversion,Loss,Oil to electricity conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Oil to steam hot water conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Oil to oil conversion losses,Output,0.011730039939999982,0.005427872663712827,PJ
+Conversion,Loss,Oil to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Oil to natural gas conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Oil to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Oil to biomass conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Oil to methanol conversion losses,Output,0.0,0.0,PJ
+Final demand,Oil,Households space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Oil,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Oil,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Oil,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Oil,Agriculture,Input,0.0,0.0,PJ
+Final demand,Oil,Industry excl. ICT,Input,0.10607334386000002,0.0027849699952050538,PJ
+Final demand,Oil,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Oil,National transport,Input,18.015253407990002,2.757390886372553,PJ
+Final demand,Oil,International transport,Input,0.0,0.0,PJ
+Final demand,Oil,Export,Input,0.016414463590000004,0.0077147978873,PJ
+Final demand,Oil,Other,Input,0.0,0.0,PJ
+Final demand,Oil,Energy,Input,0.0,0.0,PJ
+Final demand,Oil,Feedstock,Input,0.46249155979000006,0.16638727774739162,PJ
+Primary demand,Natural gas,Import,Output,18.222532636558704,3.53102273438019,PJ
+Primary demand,Natural gas,Extraction,Output,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas power plants,Input,0.6234135003774771,0.0,PJ
+Conversion,Natural gas,Natural gas central heating,Input,1.1514694059859982,0.10441372608559715,PJ
+Conversion,Natural gas,SMR,Input,0.0,0.0,PJ
+Conversion,Natural gas,SMR + CCS,Input,0.0,0.0,PJ
+Conversion,Natural gas,ATR,Input,0.0,0.0,PJ
+Conversion,Natural gas,ATR + CCS,Input,0.0,0.0,PJ
+Conversion,Natural gas,Biomass gasification for hydrogen production,Input,0.0,0.0,PJ
+Conversion,Natural gas,Biomass gasification + CCS for hydrogen production,Input,0.0,0.0,PJ
+Conversion,Natural gas,Biofuels production,Input,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Natural gas,Ammonia to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Biomass to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Not defined to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Oil to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Electricity to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Methanol to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Natural gas to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Waste mix to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Hydrogen to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Natural gas,Steam hot water to natural gas industry transformation,Output,0.0,0.0,PJ
+Conversion,Loss,Natural gas to electricity conversion losses,Output,0.040705234436411775,0.0,PJ
+Conversion,Loss,Natural gas to steam hot water conversion losses,Output,0.07051870689603307,0.0005690025053041942,PJ
+Conversion,Loss,Natural gas to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Natural gas to biomass conversion losses,Output,4.953200409142083e-05,4.827410829629634e-05,PJ
+Conversion,Loss,Natural gas to natural gas conversion losses,Output,0.002711135430945376,0.00010253535217323298,PJ
+Conversion,Loss,Natural gas to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Natural gas to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Natural gas to methanol conversion losses,Output,0.0,0.0,PJ
+Final demand,Natural gas,Households space heating and hot water,Input,8.28798635845035,0.42916218080005675,PJ
+Final demand,Natural gas,Households excl. space heating and hot water,Input,0.20365277347478628,0.0,PJ
+Final demand,Natural gas,Buildings space heating,Input,3.338770072421554,2.02715267391795,PJ
+Final demand,Natural gas,Buildings excl. space heating,Input,0.0019248081693500612,0.00112881902442947,PJ
+Final demand,Natural gas,Agriculture,Input,0.0,0.0,PJ
+Final demand,Natural gas,Industry excl. ICT,Input,4.165317660778449,0.6416307674399575,PJ
+Final demand,Natural gas,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Natural gas,National transport,Input,0.04000967297154776,0.3233072599156966,PJ
+Final demand,Natural gas,International transport,Input,0.0,0.0,PJ
+Final demand,Natural gas,Export,Input,0.0,0.0,PJ
+Final demand,Natural gas,Other,Input,0.0,0.0,PJ
+Final demand,Natural gas,Energy,Input,0.0,0.0,PJ
+Final demand,Natural gas,Feedstock,Input,0.015026831164666092,0.0,PJ
+Primary demand,Biomass,Import,Output,1.0827368955526426,2.228630042164162,PJ
+Primary demand,Biomass,Oily Biomass,Output,0.00012786089371757655,3.3570050646610494e-06,PJ
+Primary demand,Biomass,Wet Biomass,Output,0.7988331190878806,2.434641271499144,PJ
+Primary demand,Biomass,Dry Biomass,Output,2.226037096274862,0.8058189453352719,PJ
+Primary demand,Biomass,Biogenic waste,Output,2.4718227151929755,0.035052647017355776,PJ
+Conversion,Biomass,Biomass gasification for hydrogen production,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass gasification + CCS for hydrogen production,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass power plants,Input,1.864963856966159,0.06780153483995041,PJ
+Conversion,Biomass,Biomass central heating,Input,3.2405762453125204,0.11084633466406986,PJ
+Conversion,Biomass,Biogenic waste for blending in waste mix,Input,2.4718227151929755,0.035052647017355776,PJ
+Conversion,Biomass,Liquid biofuels for blending in oil mix,Input,0.00013352799620083947,3.505825995977435e-06,PJ
+Conversion,Biomass,Biomass to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Biomass,Biomass to unused steam hot water from pyrolysis,Input,0.0,0.0,PJ
+Conversion,Biomass,Hydrogen to biofuels production,Output,0.0,0.0,PJ
+Conversion,Biomass,Natural gas to biofuels production,Output,0.0,0.0,PJ
+Conversion,Biomass,Ammonia to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Biomass to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Not defined to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Oil to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Electricity to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Methanol to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Natural gas to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Waste mix to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Hydrogen to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Biomass,Steam hot water to biomass industry transformation,Output,0.0,0.0,PJ
+Conversion,Loss,Biomass to electricity conversion losses,Output,0.014937226409870611,0.0,PJ
+Conversion,Loss,Biomass to steam hot water conversion losses,Output,0.029437207661105705,0.006004861743243572,PJ
+Conversion,Loss,Biomass to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Biomass to natural gas conversion losses,Output,4.953200409142084e-05,4.8274108296296334e-05,PJ
+Conversion,Loss,Biomass to biomass conversion losses,Output,0.5917410835251897,1.3646274984158184,PJ
+Conversion,Loss,Biomass to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Biomass to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Biomass to methanol conversion losses,Output,0.0,0.0,PJ
+Final demand,Biomass,Households space heating and hot water,Input,1.3164201649724498,0.20205149885880008,PJ
+Final demand,Biomass,Households excl. space heating and hot water,Input,0.0037207031024137555,0.0,PJ
+Final demand,Biomass,Buildings space heating,Input,0.6239987870763914,0.9543926620402056,PJ
+Final demand,Biomass,Buildings excl. space heating,Input,3.516593270525126e-05,0.0005314531103395696,PJ
+Final demand,Biomass,Agriculture,Input,0.00721588343547437,0.04704597420194164,PJ
+Final demand,Biomass,Industry excl. ICT,Input,0.15638422161155138,0.30826726033758134,PJ
+Final demand,Biomass,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Biomass,National transport,Input,1.0834620625084521,2.433872041572186,PJ
+Final demand,Biomass,International transport,Input,0.0,0.0,PJ
+Final demand,Biomass,Export,Input,0.0,0.0,PJ
+Final demand,Biomass,Other,Input,0.0,0.0,PJ
+Final demand,Biomass,Energy,Input,0.0,0.0,PJ
+Final demand,Biomass,Feedstock,Input,0.0002745377653339101,0.04747811781480841,PJ
+Primary demand,Ammonia,Import,Output,0.0,0.0912196348389425,PJ
+Conversion,Ammonia,Ammonia reformer,Input,0.0,0.0,PJ
+Conversion,Ammonia,Ammonia to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Ammonia,Ammonia to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Ammonia,Ammonia to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Ammonia,Ammonia to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Ammonia,Ammonia to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Ammonia,Ammonia to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Ammonia,Ammonia to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Biomass to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Not defined to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Oil to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Electricity to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Methanol to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Natural gas to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Waste mix to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Hydrogen to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Ammonia,Steam hot water to ammonia industry transformation,Output,0.0,0.0,PJ
+Conversion,Loss,Ammonia to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Ammonia to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Ammonia to natural gas conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Ammonia to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Ammonia to biomass conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Ammonia to methanol conversion losses,Output,0.0,0.0,PJ
+Final demand,Ammonia,Households space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Ammonia,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Ammonia,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Ammonia,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Ammonia,Agriculture,Input,0.0,0.0,PJ
+Final demand,Ammonia,Industry excl. ICT,Input,0.0,0.0,PJ
+Final demand,Ammonia,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Ammonia,National transport,Input,0.0,0.0912196348389425,PJ
+Final demand,Ammonia,International transport,Input,0.0,0.0,PJ
+Final demand,Ammonia,Export,Input,0.0,0.0,PJ
+Final demand,Ammonia,Other,Input,0.0,0.0,PJ
+Final demand,Ammonia,Energy,Input,0.0,0.0,PJ
+Final demand,Ammonia,Feedstock,Input,0.0,0.0,PJ
+Primary demand,Methanol,Import,Output,0.0,0.0,PJ
+Conversion,Methanol,Methanol to oil products production,Input,0.0,0.0,PJ
+Conversion,Methanol,Methanol to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Methanol,Methanol to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Methanol,Methanol to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Methanol,Methanol to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Methanol,Methanol to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Methanol,Methanol to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Methanol,Ammonia to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Biomass to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Not defined to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Oil to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Electricity to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Methanol to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Natural gas to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Waste mix to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Hydrogen to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Steam hot water to methanol industry transformation,Output,0.0,0.0,PJ
+Conversion,Methanol,Synthetic fuels production,Output,0.0,0.0,PJ
+Conversion,Methanol,Methanol from non-biogenic waste,Output,0.0,0.0,PJ
+Conversion,Loss,Methanol to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Methanol to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Methanol to natural gas conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Methanol to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Methanol to biomass conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Methanol to methanol conversion losses,Output,0.0,0.0,PJ
+Final demand,Methanol,Households space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Methanol,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Methanol,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Methanol,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Methanol,Agriculture,Input,0.0,0.0,PJ
+Final demand,Methanol,Industry excl. ICT,Input,0.0,0.0,PJ
+Final demand,Methanol,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Methanol,National transport,Input,0.0,0.0,PJ
+Final demand,Methanol,International transport,Input,0.0,0.0,PJ
+Final demand,Methanol,Export,Input,0.0,0.0,PJ
+Final demand,Methanol,Other,Input,0.0,0.0,PJ
+Final demand,Methanol,Energy,Input,0.0,0.0,PJ
+Final demand,Methanol,Feedstock,Input,0.0,0.0,PJ
+Primary demand,LOHC,Import,Output,0.0,0.0,PJ
+Conversion,LOHC,LOHC reformer,Input,0.0,0.0,PJ
+Conversion,Loss,LOHC to hydrogen conversion losses,Output,0.0,0.0,PJ
+Final demand,LOHC,Export,Input,0.0,0.0,PJ
+Primary demand,Liquid hydrogen,Import,Output,0.0,0.0,PJ
+Conversion,Liquid hydrogen,LH2 regasifier,Input,0.0,0.0,PJ
+Conversion,Loss,Liquid hydrogen to hydrogen conversion losses,Output,0.0,0.0,PJ
+Final demand,Liquid hydrogen,Export,Input,0.0,0.0,PJ
+Primary demand,Non-biogenic waste,Non-biogenic waste,Output,2.3093675287094637,0.032748887822594636,PJ
+Conversion,Non-biogenic waste,Non-biogenic waste for blending in waste mix,Input,2.3093675287094637,0.032748887822594636,PJ
+Conversion,Non-biogenic waste,Methanol from non-biogenic waste,Input,0.0,0.0,PJ
+Conversion,Non-biogenic waste,Non-biogenic waste for oil production,Input,0.0,0.0,PJ
+Conversion,Loss,Non-biogenic waste to oil products conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Non-biogenic waste to methanol conversion losses,Output,0.0,0.0,PJ
+Conversion,Waste mix,Waste mix power plants,Input,0.0,0.0,PJ
+Conversion,Waste mix,Waste mix central heating,Input,3.024390243902439,0.0,PJ
+Conversion,Waste mix,Waste mix to oil industry transformation,Input,0.0,0.0,PJ
+Conversion,Waste mix,Waste mix to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Waste mix,Waste mix to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Waste mix,Waste mix to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Waste mix,Waste mix to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Waste mix,Waste mix to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Waste mix,Blended waste mix,Output,4.781190243902439,0.06780153483995041,PJ
+Conversion,Loss,Waste mix to electricity conversion losses,Output,1.3176,0.05085115112996281,PJ
+Conversion,Loss,Waste mix to steam hot water conversion losses,Output,1.1643902439024392,0.0,PJ
+Conversion,Loss,Waste mix to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Waste mix to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Waste mix to natural gas conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Waste mix to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Waste mix to biomass conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Waste mix to methanol conversion losses,Output,0.0,0.0,PJ
+Final demand,Waste mix,Households space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Waste mix,Households excl. space heating and hot water,Input,0.0,0.0,PJ
+Final demand,Waste mix,Buildings space heating,Input,0.0,0.0,PJ
+Final demand,Waste mix,Buildings excl. space heating,Input,0.0,0.0,PJ
+Final demand,Waste mix,Agriculture,Input,0.0,0.0,PJ
+Final demand,Waste mix,Industry excl. ICT,Input,0.0,0.0,PJ
+Final demand,Waste mix,Industry ICT,Input,0.0,0.0,PJ
+Final demand,Waste mix,National transport,Input,0.0,0.0,PJ
+Final demand,Waste mix,International transport,Input,0.0,0.0,PJ
+Final demand,Waste mix,Export,Input,0.0,0.0,PJ
+Final demand,Waste mix,Other,Input,0.0,0.0,PJ
+Final demand,Waste mix,Energy,Input,0.0,0.0,PJ
+Final demand,Waste mix,Feedstock,Input,0.0,0.0,PJ
+Conversion,Not defined,Not defined to oil and derivatives industry transformation,Input,0.0,0.0,PJ
+Conversion,Not defined,Not defined to ammonia industry transformation,Input,0.0,0.0,PJ
+Conversion,Not defined,Not defined to biomass industry transformation,Input,0.0,0.0,PJ
+Conversion,Not defined,Not defined to natural gas industry transformation,Input,0.0,0.0,PJ
+Conversion,Not defined,Not defined to methanol industry transformation,Input,0.0,0.0,PJ
+Conversion,Not defined,Not defined to hydrogen industry transformation,Input,0.0,0.0,PJ
+Conversion,Loss,Not defined to hydrogen conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Not defined to oil conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Not defined to natural gas conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Not defined to ammonia conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Not defined to biomass conversion losses,Output,0.0,0.0,PJ
+Conversion,Loss,Not defined to methanol conversion losses,Output,0.0,0.0,PJ
