@@ -152,7 +152,9 @@
     "bronnen/kadaster/hoogspanningslijnen.geojson"
    ],
    "data": [],
-   "letop": "Alleen gebruikt als controle: 99% van deze lijnen ligt binnen 100 meter van een lijn uit OpenStreetMap. De spanning staat er niet bij."
+   "letop": "Alleen gebruikt als controle: 99% van deze lijnen ligt binnen 100 meter van een lijn uit OpenStreetMap. De spanning staat er niet bij.",
+   "opgehaald": "2026-12-23",
+   "regels": 22
   },
   {
    "id": "kadaster-energietopo",
@@ -683,7 +685,9 @@
    "data": [
     "data/kaart.json",
     "data/geo.json"
-   ]
+   ],
+   "opgehaald": "2026-12-23",
+   "regels": 679
   },
   {
    "id": "cbs-pc6",
@@ -749,7 +753,9 @@
    "data": [
     "data/lagen/natuur.json",
     "data/gebied.json"
-   ]
+   ],
+   "opgehaald": "2026-12-23",
+   "regels": 15
   },
   {
    "id": "provincies-natuur",
