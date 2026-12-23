@@ -121,6 +121,17 @@ function vervolg({ m, s, t }) {
 }
 
 /* ---------- per gebied ---------- */
+/** De uitgebreide pagina's, met dit gebied alvast gekozen. */
+function dieper({ m, s }) {
+  let g = m.gebieden[s.i];
+  if (g.sleutel.endsWith('|x')) g = m.gebieden[g.ouder]; // buurt zonder metingen: dan de wijk
+  const naam = m.gebieden[m.gemeenteVan(s.i)]?.naam, met = (pagina, sleutel) => `${pagina}?g=${encodeURIComponent(sleutel)}`;
+  const l = naam
+    ? [[met('gebied', g.sleutel), `Dagprofiel, pieken en netbelasting van ${g.naam}`], [met('energiebeeld', naam), `Kaart met koppelkansen en projecten in ${naam}`], [met('woningbouw', naam), `Woningbouwplannen in ${naam}`],
+      [met('bedrijven', naam), `Bedrijventerreinen in ${naam}`], [met('laden', naam), `Laden van vracht- en bestelauto’s in ${naam}`], [met('etm', naam), `ETM-cijfers van ${naam}`]]
+    : [['vergelijken', 'Alle gemeenten, wijken en buurten vergelijken'], ['energiebeeld', 'Kaart met koppelkansen, projecten en planning'], ['tijdlijn', 'Een jaar elektriciteit per kwartier'], ['net', 'Netcapaciteit en wachtrij per voedingsgebied'], ['etm', 'ETM-cijfers van Drenthe']];
+  return html`<section><h2 class="tussenkop">Meer detail</h2><ul class="linklijst">${l.map(([r, n]) => html`<li><a href="verdieping/#${r}">${n}</a></li>`)}</ul></section>`;
+}
 function gebiedsblad(c) {
   const { m, s } = c, g = m.gebieden[s.i], kind = m.onder(s.i);
   return html`<header class="bladkop"><p class="stil middel">${soortnaam(m, s.i)}</p><h1>${g.naam}</h1></header>
@@ -130,6 +141,7 @@ function gebiedsblad(c) {
     <section><h2 class="tussenkop">Acht thema's</h2><ul class="themarijen">${THEMAS.map(t => themarij(c, t))}</ul></section>
     ${kind.length ? html`<section><h2 class="tussenkop">${MEERVOUD[m.gebieden[kind[0]].soort]} naast elkaar</h2>${matrix(c, kind)}</section>` : ''}
     <section data-laat="signalen"><h2 class="tussenkop">Wat valt op</h2><p class="stil">Even geduld</p></section>
+    ${dieper(c)}
     <a class="stap" href="#uitwerken/${s.gebied}"><span><b>Bereid de gebiedsuitwerking voor</b><span>Alle cijfers, knelpunten, kansen en open vragen van ${g.naam} in één dossier, met ruimte voor eigen notities.</span></span>${icoon('pijl')}</a>`;
 }
 

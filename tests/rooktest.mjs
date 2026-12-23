@@ -38,12 +38,13 @@ const [gebied, register] = await Promise.all([lees('data/gebied.json'), lees('br
 const gebieden = gebied.gebieden.map(g => g[0]), themas = [...(await readFile(join(ROOT, 'js/inhoud/themas.js'), 'utf8')).matchAll(/^ {2,4}id: '(\w+)'|^ {2}\{ id: '(\w+)'/gm)].map(m => m[1] || m[2]);
 const diep = VERDIEPING.flatMap(g => g.paginas.map(p => p.id)), bronnen = new Set(register.bronnen.map(b => b.id));
 const zonderMeting = gebieden[gebied.w.af.lastIndexOf(null)];
+const sleutels = new Set(gebied.gebieden.map(g => g[7])), laatste = encodeURIComponent(gebied.gebieden.at(-1)[7]);
 
 const ADRESSEN = [
   '#start', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte',
   `#gebied/${gebieden.at(-1).split('/').slice(0, 2).join('/')}`, `#gebied/${gebieden.at(-1)}`, `#gebied/${zonderMeting}`,
   '#uitwerken', '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#bronnen', '#bronnen?b=osm',
-  'verdieping/', ...diep.map(d => `verdieping/#${d}`), '404.html',
+  'verdieping/', ...diep.map(d => `verdieping/#${d}`), `verdieping/#gebied?g=${laatste}`, 'verdieping/#energiebeeld?g=Emmen', '404.html',
 ];
 const woorden = process.argv.slice(2), adressen = ADRESSEN.filter(a => !woorden.length || woorden.some(w => a.includes(w)));
 
@@ -74,6 +75,7 @@ function meet() {
 function linkfout(link) {
   if (!link.startsWith(BASIS)) return null;
   const [pad, hash = ''] = link.slice(BASIS.length).split('#'), [route, vraag = ''] = decodeURI(hash).split('?'), [deel, ...rest] = route.split('/'), doel = rest.join('/'), q = new URLSearchParams(vraag);
+  if (pad.startsWith('verdieping/') && q.has('g') && !sleutels.has(q.get('g'))) return 'onbekend gebied';
   if (pad.startsWith('verdieping/')) return !hash || hash === 'inhoud' || diep.includes(deel) || idsVerdieping.has(deel) ? null : 'onbekende verdiepingspagina';
   if (pad && pad !== 'index.html') return null;
   if (q.has('b') && !bronnen.has(q.get('b'))) return 'onbekende bron';

@@ -22,14 +22,24 @@ const TEKEN = {
   kansen: () => renderKansen()
 };
 
-/** '#gebied?g=Assen|Wijk 01 Centrum' opent een pagina met dat gebied gekozen. */
+/** Pagina's met een eigen keuzelijst voor de gemeente. */
+const GEMEENTELIJST = { woningbouw: 'wb-gem', bedrijven: 'ib-gem', laden: 'la-gem', energiebeeld: 'eb-gem', etm: 'et-gem' };
+
+/** '#gebied?g=Assen|Centrum' opent een pagina met dat gebied gekozen. Geeft de naam van de gemeente terug. */
 function kiesUitAdres(vraag) {
   const g = new URLSearchParams(vraag).get('g');
-  if (!g) return;
+  if (!g) return null;
   const [gem, w = 'Hele gemeente', b = null] = g.split('|');
-  if (!D.areas.some(a => a.g === gem && a.w === w)) return;
-  sel = { g: gem, w, b };
+  if (!D.areas.some(a => a.g === gem && a.w === w)) return null;
+  sel = { g: gem, w, b: D.buurten.some(r => r[0] === gem && r[1] === w && r[2] === b) ? b : null };
   save();
+  return gem;
+}
+function kiesInLijst(lijst, naam) {
+  const keuze = [...lijst.options].find(o => o.text === naam);
+  if (!keuze || keuze.selected) return;
+  keuze.selected = true;
+  lijst.dispatchEvent(new Event('change'));
 }
 
 let open = null;
@@ -40,9 +50,10 @@ function route() {
   if (v !== open) scrollTo(0, 0);
   open = v;
   if (!D) return;
-  kiesUitAdres(vraag);
+  const gem = kiesUitAdres(vraag);
   if (v !== 'tijdlijn') TL.stop();
-  TEKEN[v]?.();
+  const getekend = TEKEN[v]?.();
+  if (gem && GEMEENTELIJST[v]) getekend.then(() => kiesInLijst($(GEMEENTELIJST[v]), gem));
 }
 
 async function laad() {

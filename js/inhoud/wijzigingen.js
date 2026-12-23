@@ -5,7 +5,7 @@ export const WIJZIGINGEN = [
     ['nieuw', 'Eén kaart in 3D voor acht thema’s en 885 gebieden: van de provincie en de energieclusters tot elke wijk en buurt, met cijfers, trends, knelpunten en kansen.'],
     ['nieuw', 'Gebiedsuitwerking: een dossier per cluster, gemeente, wijk of buurt. Je eigen keuzes en notities blijven in je browser en gaan mee in een Word-bestand of een afdruk.'],
     ['nieuw', 'Open bronnen toegevoegd, onder andere energiearmoede en kerncijfers (CBS), kosten van warmte per buurt (PBL), warmtenetten en rioolwaterzuiveringen (RVO), windmolens (RIVM), laadpunten (NDW), uitstoot van de industrie (NEa), natuur en grondwater (provincies) en cijfers vanaf 2010 (Klimaatmonitor). De pagina Bronnen noemt bij alle 56 bronnen de herkomst, de voorwaarden en wat er niet in zit.'],
-    ['gewijzigd', 'De eerdere pagina’s staan nu als verdieping achter de thema’s. Oude links komen op de goede plek uit.'],
+    ['gewijzigd', 'De eerdere pagina’s staan nu als verdieping achter de thema’s en de gebieden. Klik je door vanaf een gebied, dan is dat gebied al gekozen. Oude links komen op de goede plek uit.'],
     ['gewijzigd', 'Het hoogspanningsnet op de kaart komt uit OpenStreetMap, met de echte lijnen en stations. Het schematische 110 kV-net is vervallen.'],
     ['nieuw', 'ETM-scenario’s: het landelijke scenario Koersvaste Middenweg voor Drenthe in 2040 en 2050. Twee kleine posten in de energievraag (samen 0,1 PJ) telden eerder niet mee en zijn hersteld.'],
     ['verbeterd', 'Koppelkansen opnieuw berekend met de juiste plek van de zonneparken. Vijf bedrijventerreinen krijgen een lagere energiehubscore: Peelerpark gaat van 88 naar 63 en Messchenveld van 86 naar 61, omdat het zonnepark bij Ubbena verder weg ligt dan gedacht.'],

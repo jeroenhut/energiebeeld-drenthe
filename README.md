@@ -24,7 +24,7 @@ De bezoeker gaat van begrijpen naar verkennen naar uitwerken. Op elk punt kan di
 | Uitwerken | `#uitwerken/emmen` | Een dossier per gebied: wat speelt er, wat pakken we op, mee te nemen als Word-bestand |
 | Stand van zaken | `#stand` | Planning, stappen, rollen en ontbrekende gegevens |
 | Bronnen | `#bronnen` | Herkomst, voorwaarden en beperkingen per bron |
-| Verdieping | `verdieping/#net` | Zeventien pagina's met alle kaarten, tabellen en rekenhulpen |
+| Verdieping | `verdieping/#net`, `verdieping/#woningbouw?g=Emmen` | Zeventien pagina's met alle kaarten, tabellen en rekenhulpen; `g` kiest alvast een gebied |
 
 De site is statisch: HTML, CSS en JavaScript zonder framework en zonder bouwstap voor de code. De browser haalt per pagina alleen de bestanden op die daar nodig zijn.
 

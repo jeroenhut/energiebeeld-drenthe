@@ -60,11 +60,11 @@ function renderKTab() {
     .map(id => ({ id, v: N.vg[id], k: KS.vg[id], r: VR?.vg?.[id] || {} }))
     .filter(x => x.k);
   $('k-tab').innerHTML =
-    '<thead><tr><th class="l">Voedingsgebied</th><th class="l">Wachtrij</th><th>Netto piek terug / af</th><th>Piekduur terug / af</th><th>Batterij −25% terug</th><th>Batterij −25% af</th><th>Zelfde dag nodig</th><th>Zon in aanleg</th><th class="l">Eerste richting</th></tr></thead><tbody>' +
+    '<thead><tr><th class="l">Voedingsgebied</th><th class="l">Eerste richting</th><th class="l">Wachtrij</th><th>Netto piek terug / af</th><th>Piekduur terug / af</th><th>Batterij −25% terug</th><th>Batterij −25% af</th><th>Zelfde dag nodig</th><th>Zon in aanleg</th></tr></thead><tbody>' +
     kRows
       .map(
         ({ id, v, k, r }) =>
-          `<tr class="click" data-kvg="${esc(id)}"><td>${esc(v.n)}</td><td class="l">${capChip(v.af)} ${capChip(v.op)}</td><td>${nf(k.ptl, 1)} / ${nf(k.paf, 1)} MW</td><td>${nf(k.tl25.uren)} / ${nf(k.af25.uren)} u</td><td>${nf(k.tl25.mw, 1)} MW · ${nf(k.tl25.mwh)} MWh</td><td>${nf(k.af25.mw, 1)} MW · ${nf(k.af25.mwh)} MWh</td><td>${nf(k.dmatch * 100)}%</td><td>${r.za ? nf(r.za, 1) + ' MW' : '–'}</td><td class="l" style="white-space:normal">${kDirs(id).map(kchip).join('')}</td></tr>`
+          `<tr class="click" data-kvg="${esc(id)}"><td>${esc(v.n)}</td><td class="l" style="white-space:normal">${kDirs(id).map(kchip).join('')}</td><td class="l">${capChip(v.af)} ${capChip(v.op)}</td><td>${nf(k.ptl, 1)} / ${nf(k.paf, 1)} MW</td><td>${nf(k.tl25.uren)} / ${nf(k.af25.uren)} u</td><td>${nf(k.tl25.mw, 1)} MW · ${nf(k.tl25.mwh)} MWh</td><td>${nf(k.af25.mw, 1)} MW · ${nf(k.af25.mwh)} MWh</td><td>${nf(k.dmatch * 100)}%</td><td>${r.za ? nf(r.za, 1) + ' MW' : '–'}</td></tr>`
       )
       .join('') +
     '</tbody>';
