@@ -88,7 +88,7 @@ LIJN = [  # tracé-onderdelen; volgorde en lengtes uit het voorkeursalternatief
 
 MIJL = [  # [jaar of periode, tekst, soort: d=Drenthe, n=nationaal, h=waterstof, e=elektriciteit, 1=uit conceptstuk]
  ['30 okt – 10 dec 2026', 'Ontwerp-projectbesluit Waterstofnetwerk Drenthe Overijssel ter inzage', 'h'],
- ['1 feb 2027', 'pMIEK 3.0 (tweejaarlijks, uiterlijk 1 februari van de oneven jaren)', 'd'],
+ ['1 feb 2027', 'pMIEK 3.0 vastgesteld (planning provincie: uiterlijk eind januari; daarna elke twee jaar)', 'd'],
  ['2027', 'Provinciale energiebeelden; duidelijkheid over opgave hernieuwbaar op land (NPE)', 'n'],
  ['Q2–Q3 2027', 'Brede werksessie: toetsing conceptbeeld Energiebeeld Drenthe', 'd', 1],
  ['Q4 2027', 'Eerste Energiebeeld Drenthe: basisjaar 2023, twee scenario’s voor 2050', 'd', 1],

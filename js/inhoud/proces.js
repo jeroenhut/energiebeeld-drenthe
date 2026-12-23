@@ -1,13 +1,14 @@
 /**
  * Waar het Energiebeeld Drenthe staat: stappen, planning, rollen en ontbrekende data.
- * Bronnen: Handreiking energiebeelden (LOE i.o., december 2026) en het concept-plan van aanpak (oktober 2026, niet vastgesteld).
+ * Bronnen: Handreiking energiebeelden (LOE i.o., december 2026), het concept-plan van aanpak (oktober 2026, niet vastgesteld)
+ * en het plan van aanpak voor de derde ronde pMIEK (provincie Drenthe, juni 2025).
  * Pas bij nieuws eerst PEIL en NU aan; de pagina's Start en Stand van zaken lezen allebei dit bestand.
  */
 export const PEIL = '2026-12-23';
 
 export const NU = [
   ['Nu', 'Stap 1: organiseren en plannen. Het concept-plan van aanpak is aangepast na de workshop van oktober. De landelijke handreiking is sinds december definitief.'],
-  ['Hierna', 'De opdracht via AOE en DOE en het bevestigen van de kernrollen. In januari 2027 komen de basisset voor het ETM en de landelijke kaartlagen beschikbaar.'],
+  ['Hierna', 'De opdracht via AOE en DOE en het bevestigen van de kernrollen. In januari 2027 komen de basisset voor het ETM en de landelijke kaartlagen beschikbaar. Dan is ook de vaststelling van het pMIEK 3.0 gepland, dat dezelfde plannen van gemeenten gebruikt.'],
   ['Let op', 'Landelijk wordt eind september 2027 een ambtelijk energiebeeld verwacht, de Drentse planning rondt in het vierde kwartaal af. Er moet dus een afspraak komen over welke versie in september klaar is.'],
 ];
 

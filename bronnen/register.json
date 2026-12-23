@@ -301,7 +301,7 @@
    "groep": "energie",
    "wat": "Temperatuur, zon en wind per uur",
    "licentie": "CC BY 4.0",
-   "link": "https://data.overheid.nl/dataset/69151-hourly--validated-and-automated-in-situ-ground-based-meteorological-observations-in-the-nether",
+   "link": "https://www.knmi.nl/nederland-nu/klimatologie/uurgegevens",
    "peil": "okt 2025 tot en met sep 2026",
    "ruw": [
     "bronnen/knmi/uurgegevens-hoogeveen-eelde-okt2025-sep2026.csv"
@@ -369,7 +369,7 @@
    "groep": "vraag",
    "wat": "Stroom en gas per bedrijventerrein",
    "licentie": "CC BY 4.0",
-   "link": "https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/publicaties/industrie-en-energie/overzicht-aanvullende-statistische-diensten-energietransitie",
+   "link": "https://www.cbs.nl/nl-nl/maatwerk/2023/29/levering-aardgas-en-elektriciteit-aan-bedrijventerreinen-2020-en-2021",
    "peil": "2020 en 2021",
    "ruw": [
     "bronnen/cbs/levering-bedrijventerreinen-2020-2021.csv"
@@ -384,7 +384,7 @@
    "groep": "vraag",
    "wat": "Huishoudens met een laag inkomen en hoge energiekosten of een slecht geïsoleerd huis",
    "licentie": "CC BY 4.0",
-   "link": "https://www.cbs.nl/nl-nl/achtergrond/2024/27/methoderapport-monitor-energiearmoede",
+   "link": "https://www.cbs.nl/nl-nl/maatwerk/2026/30/monitor-energiearmoede-2019-2024",
    "peil": "2019 tot en met 2024",
    "ruw": [
     "bronnen/cbs/energiearmoede-buurten-2019-2024.csv"
@@ -484,7 +484,7 @@
    "groep": "warmte",
    "wat": "Bodemenergie, geothermie, biogas en biomassa",
    "licentie": "Public Domain Mark 1.0",
-   "link": "https://www.pdok.nl/datasets",
+   "link": "https://www.pdok.nl/introductie/-/article/potentiekaart-omgevingswarmte",
    "peil": "rond 2014",
    "ruw": [],
    "data": [
@@ -501,7 +501,7 @@
    "groep": "warmte",
    "wat": "Rioolwaterzuiveringen, gemalen en leidingen met gezuiverd water",
    "licentie": "Public Domain Mark 1.0",
-   "link": "https://www.warmteatlas.nl/",
+   "link": "https://data.overheid.nl/dataset/57011-thermische-energie-afvalwater--tea---potentie--rwzi-s-en-rioolgemalen",
    "peil": "2024",
    "ruw": [
     "bronnen/rvo/aquathermie-rwzi.geojson",
@@ -617,7 +617,7 @@
    "groep": "vervoer",
    "wat": "Waar vracht- en bestelauto's overnachten",
    "licentie": "CC BY 4.0",
-   "link": "https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/publicaties/industrie-en-energie/overzicht-aanvullende-statistische-diensten-energietransitie",
+   "link": "https://www.cbs.nl/nl-nl/maatwerk/2026/16/rustplaatsen-bedrijfsvoertuigen-2024",
    "peil": "2024",
    "ruw": [],
    "data": [
@@ -632,7 +632,7 @@
    "groep": "vervoer",
    "wat": "Distributiecentra",
    "licentie": "CC BY-SA 4.0",
-   "link": "https://data.4tu.nl/",
+   "link": "https://data.4tu.nl/datasets/61e28011-f96d-4b01-900e-15145b77ee59",
    "peil": "2021",
    "ruw": [],
    "data": [
@@ -646,9 +646,9 @@
    "houder": "Ministerie van IenW",
    "groep": "vervoer",
    "wat": "Hoofdwegen met verkeersintensiteit",
-   "licentie": "Open data via PDOK",
-   "link": "https://www.pdok.nl/datasets",
-   "peil": "2023",
+   "licentie": "Public Domain Mark 1.0",
+   "link": "https://data.overheid.nl/dataset/76174-hoofdwegen-volgens-richtlijn-omgevingslawaai-2022--inspire-",
+   "peil": "2022, uitgegeven in 2023",
    "ruw": [],
    "data": [
     "data/logistiek.json"
@@ -661,7 +661,7 @@
    "groep": "vervoer",
    "wat": "Kentallen voor de laadvraag van logistiek in 2030",
    "licentie": "Publicatie; alleen kentallen overgenomen",
-   "link": "https://elaad.nl/",
+   "link": "https://elaad.nl/wp-content/uploads/downloads/Outlook_Logistiek_2025Q1_def.pdf",
    "peil": "2025",
    "ruw": [],
    "data": [
@@ -692,13 +692,14 @@
    "groep": "ruimte",
    "wat": "Koppelt postcodes aan buurten",
    "licentie": "CC BY 4.0",
-   "link": null,
+   "link": "https://www.cbs.nl/nl-nl/longread/diversen/2025/statistische-gegevens-per-vierkant-en-postcode-2022-2023-2024",
    "peil": "2024",
    "ruw": [],
    "data": [
     "data/net.json",
     "data/verrijking.json"
-   ]
+   ],
+   "letop": "De postcodevlakken zijn gemaakt door ESRI Nederland."
   },
   {
    "id": "woningbouwkaart",
@@ -834,18 +835,19 @@
   },
   {
    "id": "pmiek",
-   "naam": "pMIEK 2.0 en uitvoeringsagenda",
+   "naam": "pMIEK 2.0, uitvoeringsagenda en plan van aanpak pMIEK 3.0",
    "houder": "Provincie Drenthe",
    "groep": "beleid",
-   "wat": "Projecten voor energie-infrastructuur, energieclusters en de indeling in pockets",
+   "wat": "Projecten voor energie-infrastructuur, energieclusters, de indeling in pockets en de planning van de volgende ronde",
    "licentie": "Openbaar document",
-   "link": "https://www.provincie.drenthe.nl/",
+   "link": "https://provincie.drenthe.nl/publish/pages/143092/pmiek_2-0_januari_2025.pdf",
    "peil": "2025",
    "ruw": [],
    "data": [
     "data/energiebeeld.json",
     "data/lagen/ruimte.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "js/inhoud/proces.js"
    ]
   },
   {
@@ -855,7 +857,7 @@
    "groep": "beleid",
    "wat": "Landelijke kaders voor energie en ruimte",
    "licentie": "Openbare stukken",
-   "link": null,
+   "link": "https://www.rvo.nl/onderwerpen/nationaal-plan-energiesysteem-npe",
    "peil": "2026",
    "ruw": [],
    "data": [
@@ -869,7 +871,7 @@
    "groep": "beleid",
    "wat": "Voorkeurstracé, door ons overgetrokken",
    "licentie": "Openbaar document",
-   "link": null,
+   "link": "https://www.rvo.nl/onderwerpen/bureau-energieprojecten/lopende-projecten/waterstofnetwerk-do",
    "peil": "2025 en 2026",
    "ruw": [
     "bronnen/eigen/waterstofnetwerk-trace.json"

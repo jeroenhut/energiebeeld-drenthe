@@ -47,20 +47,18 @@ def json_leesbaar():
 def buurten_gelijk():
     """Alle bestanden gebruiken dezelfde buurten."""
     kaart = set(laad("data/geo.json")["b"])
-    gebied = [g for g in laad("data/gebied.json")["gebieden"] if len(g) > 7 and "|" in str(g[7])]
-    andere = {
-        "data/net.json": set(laad("data/net.json")["b"]),
-        "data/gebied.json": {g[7] for g in gebied if g[7].count("|") >= 2},
-    }
-    for naam, sleutels in andere.items():
-        if sleutels != kaart:
-            yield f"{naam}: {len(sleutels - kaart)} buurten te veel, {len(kaart - sleutels)} te weinig"
-    for naam, sleutels in {"data/data.json": {"|".join(b[:3]) for b in laad("data/data.json")["buurten"]},
-                           "data/koppel.json": set(laad("data/koppel.json").get("kk", {})),
-                           "data/opwek.json": set(laad("data/opwek.json")["dnb"])}.items():
-        vreemd = {k for k in sleutels if k not in kaart and k + "|x" not in kaart}
-        if vreemd:
-            yield f"{naam}: onbekende buurten, zoals {sorted(vreemd)[:3]}"
+    met_meting = {k for k in kaart if not k.endswith("|x")}          # vier buurten staan niet in de energieprofielen
+    for naam, verwacht, sleutels in [
+        ("data/net.json", kaart, set(laad("data/net.json")["b"])),
+        ("data/gebied.json", kaart, {g[7] for g in laad("data/gebied.json")["gebieden"] if len(g) > 7 and str(g[7]).count("|") >= 2}),
+        ("data/data.json", met_meting, {"|".join(b[:3]) for b in laad("data/data.json")["buurten"]}),
+        ("data/opwek.json", met_meting, set(laad("data/opwek.json")["dnb"])),
+    ]:
+        if sleutels != verwacht:
+            yield f"{naam}: {len(sleutels - verwacht)} buurten te veel, {len(verwacht - sleutels)} te weinig"
+    vreemd = set(laad("data/koppel.json")["kk"]) - kaart
+    if vreemd:
+        yield f"data/koppel.json: onbekende buurten, zoals {sorted(vreemd)[:3]}"
 
 
 def register_compleet():
@@ -93,7 +91,11 @@ def bronnen_bestaan():
     ids = {b["id"] for b in REGISTER["bronnen"]}
     voorvoegsels = "|".join(sorted({i.split("-")[0] for i in ids if "-" in i}))
     for p in CODE:
-        for i in set(re.findall(rf"['\"=]((?:{voorvoegsels})-[a-z0-9-]+)['\"]", lees(p))) - ids:
+        t = lees(p)
+        genoemd = set(re.findall(rf"['\"=]((?:{voorvoegsels})-[a-z0-9-]+)['\"]", t)) | set(re.findall(r"\bbron: '([a-z0-9-]+)'", t))
+        for rij in re.findall(r"\bbronnen: \[([^\]]*)\]", t):
+            genoemd |= set(re.findall(r"'([a-z0-9-]+)'", rij))
+        for i in sorted(genoemd - ids):
             yield f"{p}: onbekende bron {i}"
     for naam, k in laad("data/gebied.json")["kolommen"].items():
         if k["bron"] not in ids:

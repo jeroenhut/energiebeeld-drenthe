@@ -2,11 +2,12 @@
 
     python scripts/links.py
 
-Kapot is: de server zegt dat de pagina er niet is, of de server bestaat niet. Sommige sites laten geen scripts toe
-(code 401, 403 of 429). Die staan in de lijst om zelf te bekijken, maar gelden niet als fout.
+Kapot is: de server zegt dat de pagina er niet is, stuurt door naar de voorpagina, of bestaat niet. Sommige sites laten
+geen scripts toe, of hebben een storing. Die staan in de lijst om zelf te bekijken, maar gelden niet als fout.
 """
 import json
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -18,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 KOP = {"User-Agent": "Mozilla/5.0 (linkcontrole)", "Accept": "text/html,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "nl,en;q=0.5"}
 GEEN_LINK = re.compile(r"^http://(localhost|schemas\.|purl\.org|www\.w3\.org)")     # namen van bestandsformaten, geen pagina's
 STATLINE = re.compile(r"^https://opendata\.cbs\.nl/statline/#/CBS/nl/dataset/(\w+)")
-DICHT = {401, 403, 429}
 
 
 def links():
@@ -44,30 +44,32 @@ def adres(link):
 def probeer(link):
     """Geeft (soort, uitleg); soort is goed, kapot of onbekend."""
     uitleg = ""
-    for poging in range(3):
+    for poging in range(2):
         try:
-            with urllib.request.urlopen(urllib.request.Request(adres(link), headers=KOP), timeout=40) as antwoord:
+            with urllib.request.urlopen(urllib.request.Request(adres(link), headers=KOP), timeout=25) as antwoord:
                 antwoord.read(2000)
                 eind = antwoord.geturl()
                 naar_voorpagina = adres(link).rstrip("/").count("/") > 2 and eind.split("?")[0].rstrip("/").count("/") == 2
                 return ("kapot", f"stuurt door naar de voorpagina {eind}") if naar_voorpagina else ("goed", "")
         except urllib.error.HTTPError as fout:
             uitleg = f"code {fout.code}"
-            if fout.code in DICHT:
-                return "onbekend", uitleg
             if fout.code in (404, 410):
                 return "kapot", uitleg
-        except (urllib.error.URLError, TimeoutError, OSError) as fout:
-            uitleg = str(getattr(fout, "reason", fout))[:120]
-        time.sleep(5 * (poging + 1))
-    return "kapot", uitleg
+        except OSError as fout:                                      # ook een time-out en URLError
+            reden = getattr(fout, "reason", fout)
+            uitleg = str(reden)[:120]
+            if isinstance(reden, socket.gaierror):
+                return "kapot", f"onbekende server: {uitleg}"
+        if not poging:
+            time.sleep(8)
+    return "onbekend", uitleg
 
 
 def main():
     alle = links()
     with ThreadPoolExecutor(8) as ploeg:
         uitkomst = dict(zip(alle, ploeg.map(probeer, alle)))
-    for soort, kop in (("kapot", "Kapot"), ("onbekend", "Zelf bekijken: de site laat geen scripts toe")):
+    for soort, kop in (("kapot", "Kapot"), ("onbekend", "Zelf bekijken: de site laat geen scripts toe of heeft een storing")):
         rijen = [(link, uitleg) for link, (s, uitleg) in uitkomst.items() if s == soort]
         if rijen:
             print(f"{kop}:")
