@@ -1,0 +1,1 @@
+{"id":15054,"user_id":4,"name":"Drenthe","geo_id":"PV22","data_source":"db","parent":"nl2023","has_industry":false,"has_agriculture":false,"public":true,"group":"Province"}

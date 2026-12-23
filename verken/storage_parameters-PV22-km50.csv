@@ -1,0 +1,107 @@
+Group,Carrier,Key,Parameter,Future value,Unit
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Energy input,1.6938471003797655,PJ
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Energy output,1.185692970265836,PJ
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Energy losses,0.5081541301139294,PJ
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Storage volume,0.009072,PJ
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Installed input capacity,140.0,MW
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Installed output capacity,140.0,MW
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Peak input capacity,140.0000000000009,MW
+Storage,Electricity,energy_flexibility_flow_batteries_electricity,Peak output capacity,140.00000000000045,MW
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Energy input,0.0,PJ
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Energy output,0.0,PJ
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Energy losses,0.0,PJ
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Storage volume,0.0,PJ
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Installed input capacity,0.0,MW
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Installed output capacity,0.0,MW
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Peak input capacity,0.0,MW
+Storage,Electricity,energy_flexibility_hv_opac_electricity,Peak output capacity,0.0,MW
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Energy input,3.8066879328372125,PJ
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Energy output,3.2356847429116304,PJ
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Energy losses,0.5710031899255821,PJ
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Storage volume,0.029927036563199998,PJ
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Installed input capacity,1039.133214,MW
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Installed output capacity,1039.133214,MW
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Peak input capacity,946.5409780442676,MW
+Storage,Electricity,energy_flexibility_mv_batteries_electricity,Peak output capacity,496.5080528455637,MW
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Energy input,0.0,PJ
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Energy output,0.0,PJ
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Energy losses,0.0,PJ
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Storage volume,0.0,PJ
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Installed input capacity,0.0,MW
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Installed output capacity,0.0,MW
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Peak input capacity,0.0,MW
+Storage,Electricity,energy_flexibility_pumped_storage_electricity,Peak output capacity,0.0,MW
+Storage,Electricity,households_flexibility_p2p_electricity,Energy input,0.8326188843672901,PJ
+Storage,Electricity,households_flexibility_p2p_electricity,Energy output,0.7493569959305613,PJ
+Storage,Electricity,households_flexibility_p2p_electricity,Energy losses,0.08326188843672888,PJ
+Storage,Electricity,households_flexibility_p2p_electricity,Storage volume,0.003798569376000001,PJ
+Storage,Electricity,households_flexibility_p2p_electricity,Installed input capacity,263.78954000000004,MW
+Storage,Electricity,households_flexibility_p2p_electricity,Installed output capacity,263.78954000000004,MW
+Storage,Electricity,households_flexibility_p2p_electricity,Peak input capacity,263.7895400000002,MW
+Storage,Electricity,households_flexibility_p2p_electricity,Peak output capacity,219.89910946215068,MW
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Energy input,0.0,PJ
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Energy output,0.0,PJ
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Energy losses,0.0,PJ
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Storage volume,0.0,PJ
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Installed input capacity,0.0,MW
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Installed output capacity,0.0,MW
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Peak input capacity,0.0,MW
+Storage,Electricity,transport_bus_flexibility_p2p_electricity,Peak output capacity,0.0,MW
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Energy input,0.1350413750117913,PJ
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Energy output,0.11748599626025844,PJ
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Energy losses,0.017555378751532874,PJ
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Storage volume,0.004284262382400001,PJ
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Installed input capacity,148.75911050000002,MW
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Installed output capacity,148.75911050000002,MW
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Peak input capacity,148.75911050000025,MW
+Storage,Electricity,transport_car_flexibility_p2p_electricity,Peak output capacity,148.7591105000004,MW
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Energy input,0.0,PJ
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Energy output,0.0,PJ
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Energy losses,0.0,PJ
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Storage volume,0.0,PJ
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Installed input capacity,0.0,MW
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Installed output capacity,0.0,MW
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Peak input capacity,0.0,MW
+Storage,Electricity,transport_truck_flexibility_p2p_electricity,Peak output capacity,0.0,MW
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Energy input,0.0,PJ
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Energy output,0.0,PJ
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Energy losses,0.0,PJ
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Storage volume,0.0,PJ
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Installed input capacity,0.0,MW
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Installed output capacity,0.0,MW
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Peak input capacity,0.0,MW
+Storage,Electricity,transport_van_flexibility_p2p_electricity,Peak output capacity,0.0,MW
+Storage,Gas,energy_network_gas_storage,Energy input,0.45925411276573186,PJ
+Storage,Gas,energy_network_gas_storage,Energy output,0.45925411276569783,PJ
+Storage,Gas,energy_network_gas_storage,Energy losses,3.402833570476105e-14,PJ
+Storage,Gas,energy_network_gas_storage,Storage volume,0.2669336523510679,PJ
+Storage,Gas,energy_network_gas_storage,Installed input capacity,49.426312454395685,MW
+Storage,Gas,energy_network_gas_storage,Installed output capacity,513.5212044843295,MW
+Storage,Gas,energy_network_gas_storage,Peak input capacity,49.426312454395685,MW
+Storage,Gas,energy_network_gas_storage,Peak output capacity,513.5212044843295,MW
+Storage,Heat,energy_heat_network_storage,Energy input,0.0,PJ
+Storage,Heat,energy_heat_network_storage,Energy output,0.0,PJ
+Storage,Heat,energy_heat_network_storage,Energy losses,0.0,PJ
+Storage,Heat,energy_heat_network_storage,Storage volume,0.0,PJ
+Storage,Heat,energy_heat_network_storage,Installed input capacity,0.0,MW
+Storage,Heat,energy_heat_network_storage,Installed output capacity,0.0,MW
+Storage,Heat,energy_heat_network_storage,Peak input capacity,0.0,MW
+Storage,Heat,energy_heat_network_storage,Peak output capacity,0.0,MW
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Energy input,0.0,PJ
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Energy output,0.0,PJ
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Energy losses,0.0,PJ
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Used storage volume,0.0,PJ
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Installed storage volume,28.8,PJ
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Installed input capacity,0.0,MW
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Installed output capacity,0.0,MW
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Peak input capacity,0.0,MW
+Storage,Hydrogen (depleted gas fields),energy_hydrogen_storage_depleted_gas_field,Peak output capacity,0.0,MW
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Energy input,0.0,PJ
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Energy output,0.0,PJ
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Energy losses,0.0,PJ
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Used storage volume,0.0,PJ
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Installed storage volume,0.9,PJ
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Installed input capacity,0.0,MW
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Installed output capacity,0.0,MW
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Peak input capacity,0.0,MW
+Storage,Hydrogen (salt cavern),energy_hydrogen_storage_salt_cavern,Peak output capacity,0.0,MW

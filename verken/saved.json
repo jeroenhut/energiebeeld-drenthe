@@ -1,0 +1,4024 @@
+[
+{
+"id": 19880,
+"fout": 404
+},
+{
+"id": 19881,
+"scenario_id": 1311062,
+"scenario_id_history": [],
+"title": "ii3050 KM 2030",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-06T14:02:51.240Z",
+"updated_at": "2025-05-06T14:02:51.240Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19882,
+"scenario_id": 1311070,
+"scenario_id_history": [],
+"title": "ii3050 KM 2035",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-06T14:12:50.708Z",
+"updated_at": "2025-05-06T14:12:50.708Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19883,
+"fout": 404
+},
+{
+"id": 19884,
+"fout": 404
+},
+{
+"id": 19885,
+"scenario_id": 1311086,
+"scenario_id_history": [
+1310955
+],
+"title": "test",
+"area_code": "DE_germany",
+"end_year": 2050,
+"private": false,
+"discarded_at": "2026-11-09T09:25:33.378Z",
+"created_at": "2025-05-06T14:24:54.192Z",
+"updated_at": "2025-05-06T14:30:14.067Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12036,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19886,
+"fout": 404
+},
+{
+"id": 19887,
+"fout": 404
+},
+{
+"id": 19888,
+"fout": 404
+},
+{
+"id": 19889,
+"fout": 404
+},
+{
+"id": 19890,
+"fout": 404
+},
+{
+"id": 19891,
+"fout": 404
+},
+{
+"id": 19892,
+"fout": 404
+},
+{
+"id": 19893,
+"scenario_id": 454,
+"scenario_id_history": [
+452
+],
+"title": "Test stable",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-08T10:16:16.413Z",
+"updated_at": "2025-05-08T10:18:00.954Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4413,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19894,
+"scenario_id": 1313078,
+"scenario_id_history": [],
+"title": "pKEV 2030 Gelderland WEmrt2025 - ML kopie",
+"area_code": "PV25_gelderland",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-09T08:11:48.308Z",
+"updated_at": "2025-05-09T08:11:48.308Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4487,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19895,
+"scenario_id": 1313093,
+"scenario_id_history": [
+1312216
+],
+"title": "Het Hogeland \"nu\" ~2024",
+"area_code": "GM1966_het_hogeland",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-09T08:58:25.183Z",
+"updated_at": "2025-05-09T09:21:29.041Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15749,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19896,
+"scenario_id": 1313143,
+"scenario_id_history": [],
+"title": "P2H",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-09T11:48:57.551Z",
+"updated_at": "2025-05-09T11:48:57.551Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 10462,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19897,
+"scenario_id": 1313168,
+"scenario_id_history": [],
+"title": "test_collection",
+"area_code": "DE_germany",
+"end_year": 2050,
+"private": false,
+"discarded_at": "2026-11-09T09:25:28.404Z",
+"created_at": "2025-05-09T12:01:28.703Z",
+"updated_at": "2025-05-09T12:01:28.703Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12036,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19898,
+"scenario_id": 1313179,
+"scenario_id_history": [],
+"title": "DE2030",
+"area_code": "DE_germany",
+"end_year": 2030,
+"private": false,
+"discarded_at": "2026-11-09T09:25:23.600Z",
+"created_at": "2025-05-09T12:38:02.292Z",
+"updated_at": "2025-05-09T12:38:02.292Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12036,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19899,
+"scenario_id": 1313181,
+"scenario_id_history": [],
+"title": "DE2040",
+"area_code": "DE_germany",
+"end_year": 2040,
+"private": false,
+"discarded_at": "2026-11-09T09:25:19.491Z",
+"created_at": "2025-05-09T12:38:22.604Z",
+"updated_at": "2025-05-09T12:38:22.604Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12036,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19900,
+"fout": 404
+},
+{
+"id": 19901,
+"scenario_id": 1313269,
+"scenario_id_history": [
+1313268
+],
+"title": "IP2024 - National Drivers",
+"area_code": "nl2019",
+"end_year": 2025,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-09T14:53:28.483Z",
+"updated_at": "2025-05-09T14:54:15.931Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15761,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19902,
+"fout": 404
+},
+{
+"id": 19903,
+"fout": 404
+},
+{
+"id": 19904,
+"fout": 404
+},
+{
+"id": 19905,
+"scenario_id": 1313476,
+"scenario_id_history": [],
+"title": "Koersvaste Middenweg 2040",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-11T08:06:30.346Z",
+"updated_at": "2025-05-11T08:06:30.346Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15760,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19906,
+"fout": 404
+},
+{
+"id": 19907,
+"scenario_id": 1313160,
+"scenario_id_history": [],
+"title": "Transition model Spain 2030",
+"area_code": "ES_spain",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-11T17:19:43.823Z",
+"updated_at": "2025-05-11T17:19:43.823Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15762,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19908,
+"fout": 404
+},
+{
+"id": 19909,
+"scenario_id": 1313832,
+"scenario_id_history": [],
+"title": "Slovenia 2050 goals",
+"area_code": "SI_slovenia",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-12T12:38:43.117Z",
+"updated_at": "2025-05-12T13:02:14.123Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15764,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19910,
+"scenario_id": 1313895,
+"scenario_id_history": [
+1313894
+],
+"title": "Slovenia 2050 goals",
+"area_code": "SI_slovenia",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-12T13:02:31.363Z",
+"updated_at": "2025-05-12T13:02:34.353Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15764,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19911,
+"scenario_id": 1313976,
+"scenario_id_history": [
+1313963,
+1313971,
+1313974
+],
+"title": "Transition model Spain 2030",
+"area_code": "ES_spain",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-12T17:42:40.274Z",
+"updated_at": "2025-05-12T18:20:27.155Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15762,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19912,
+"scenario_id": 495,
+"scenario_id_history": [],
+"title": "NBNL_KM_2025",
+"area_code": "nl2019",
+"end_year": 2025,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T11:42:37.938Z",
+"updated_at": "2025-05-15T08:50:05.983Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nKoersvaste Middenweg (KM) \nThis scenario outlines an energy system transition based on current market, technology & policy trends, supplemented by relevant resources like policy ambitions from the National Energy System Plan (NPE) and already known regional plans. The scenario is characterized by a strong electrification of energy consumption complemented by a mix of different other energy carriers, while renewable energy generation keeps on increasing on a relatively high level. ",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+},
+{
+"user_id": 11661,
+"role": "scenario_viewer"
+}
+]
+},
+{
+"id": 19913,
+"scenario_id": 1314108,
+"scenario_id_history": [],
+"title": "Koersvaste Middenweg 2025",
+"area_code": "nl2019",
+"end_year": 2025,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T12:36:56.614Z",
+"updated_at": "2025-05-13T12:36:56.614Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15760,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19914,
+"scenario_id": 1314110,
+"scenario_id_history": [],
+"title": "Koersvaste Middenweg 2050",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T12:37:26.499Z",
+"updated_at": "2025-05-13T12:37:26.499Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15760,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19915,
+"scenario_id": 1314112,
+"scenario_id_history": [],
+"title": "Koersvaste Middenweg 2030",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T12:37:53.186Z",
+"updated_at": "2025-05-13T12:37:53.186Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15760,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19916,
+"scenario_id": 12102,
+"scenario_id_history": [
+499
+],
+"title": "NBNL scenarios 2025 Koersvaste Middenweg",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:21:57.837Z",
+"updated_at": "2025-09-23T15:14:03.847Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nKoersvaste Middenweg (KM) \nThis scenario outlines an energy system transition based on current market, technology & policy trends, supplemented by relevant resources like policy ambitions from the National Energy System Plan (NPE) and already known regional plans. The scenario is characterized by a strong electrification of energy consumption complemented by a mix of different other energy carriers, while renewable energy generation keeps on increasing on a relatively high level.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+},
+{
+"user_id": 11661,
+"role": "scenario_viewer"
+}
+]
+},
+{
+"id": 19917,
+"scenario_id": 501,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Koersvaste Middenweg",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:22:34.451Z",
+"updated_at": "2025-05-15T08:49:32.672Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nKoersvaste Middenweg (KM) \nThis scenario outlines an energy system transition based on current market, technology & policy trends, supplemented by relevant resources like policy ambitions from the National Energy System Plan (NPE) and already known regional plans. The scenario is characterized by a strong electrification of energy consumption complemented by a mix of different other energy carriers, while renewable energy generation keeps on increasing on a relatively high level.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19918,
+"scenario_id": 504,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Koersvaste Middenweg",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:24:59.398Z",
+"updated_at": "2025-05-15T08:53:03.921Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nKoersvaste Middenweg (KM) \nThis scenario outlines an energy system transition based on current market, technology & policy trends, supplemented by relevant resources like policy ambitions from the National Energy System Plan (NPE) and already known regional plans. The scenario is characterized by a strong electrification of energy consumption complemented by a mix of different other energy carriers, while renewable energy generation keeps on increasing on a relatively high level. ",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19919,
+"scenario_id": 506,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Koersvaste Middenweg",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:25:44.479Z",
+"updated_at": "2025-05-15T08:53:31.365Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nKoersvaste Middenweg (KM) \nThis scenario outlines an energy system transition based on current market, technology & policy trends, supplemented by relevant resources like policy ambitions from the National Energy System Plan (NPE) and already known regional plans. The scenario is characterized by a strong electrification of energy consumption complemented by a mix of different other energy carriers, while renewable energy generation keeps on increasing on a relatively high level.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19920,
+"fout": 404
+},
+{
+"id": 19921,
+"scenario_id": 509,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Eigen Vermogen",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:26:22.679Z",
+"updated_at": "2025-05-15T08:54:08.751Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nEigen Vermogen (EV)\nThis is the high impact scenario for electricity. It describes a future in which the Netherlands is strongly committed to a high degree of energy autonomy within Northwest Europe. Renewable electricity generation from wind and solar and electricity demand across consumer sectors are growing strongly. Maximum efforts are being made on the development flexible capacity assets (flexibility), large-scale heat networks and the deployment of domestic green hydrogen production.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19922,
+"scenario_id": 511,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Eigen Vermogen",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:27:23.792Z",
+"updated_at": "2025-05-15T08:54:37.748Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nEigen Vermogen (EV)\nThis is the high impact scenario for electricity. It describes a future in which the Netherlands is strongly committed to a high degree of energy autonomy within Northwest Europe. Renewable electricity generation from wind and solar and electricity demand across consumer sectors are growing strongly. Maximum efforts are being made on the development flexible capacity assets (flexibility), large-scale heat networks and the deployment of domestic green hydrogen production.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19923,
+"scenario_id": 513,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Eigen Vermogen",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:28:03.605Z",
+"updated_at": "2025-05-15T08:55:07.562Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nEigen Vermogen (EV)\nThis is the high impact scenario for electricity. It describes a future in which the Netherlands is strongly committed to a high degree of energy autonomy within Northwest Europe. Renewable electricity generation from wind and solar and electricity demand across consumer sectors are growing strongly. Maximum efforts are being made on the development flexible capacity assets (flexibility), large-scale heat networks and the deployment of domestic green hydrogen production.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19924,
+"scenario_id": 515,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Eigen Vermogen",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:28:57.536Z",
+"updated_at": "2025-05-15T08:55:41.908Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nEigen Vermogen (EV)\nThis is the high impact scenario for electricity. It describes a future in which the Netherlands is strongly committed to a high degree of energy autonomy within Northwest Europe. Renewable electricity generation from wind and solar and electricity demand across consumer sectors are growing strongly. Maximum efforts are being made on the development flexible capacity assets (flexibility), large-scale heat networks and the deployment of domestic green hydrogen production.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19925,
+"scenario_id": 517,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Gezamenlijke Balans",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:29:41.370Z",
+"updated_at": "2025-05-15T08:56:16.984Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nGezamenlijke Balans (GB)\nThis is the high impact scenario for (green) methane. It outlines a future in which cooperation and coordination within Europe are central. Energy consumption across sectors becomes more sustainable through a hybrid approach, with an important role for both electrification and gas. The gas infrastructure remains very important in this regard, partly through the deployment of natural gas, green gas, biofuels and blue hydrogen.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19926,
+"scenario_id": 519,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Gezamenlijke Balans",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:30:25.186Z",
+"updated_at": "2025-05-15T08:56:44.101Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nGezamenlijke Balans (GB)\nThis is the high impact scenario for (green) methane. It outlines a future in which cooperation and coordination within Europe are central. Energy consumption across sectors becomes more sustainable through a hybrid approach, with an important role for both electrification and gas. The gas infrastructure remains very important in this regard, partly through the deployment of natural gas, green gas, biofuels and blue hydrogen.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19927,
+"scenario_id": 521,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Gezamenlijke Balans",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:31:06.644Z",
+"updated_at": "2025-05-15T08:57:16.025Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nGezamenlijke Balans (GB)\nThis is the high impact scenario for (green) methane. It outlines a future in which cooperation and coordination within Europe are central. Energy consumption across sectors becomes more sustainable through a hybrid approach, with an important role for both electrification and gas. The gas infrastructure remains very important in this regard, partly through the deployment of natural gas, green gas, biofuels and blue hydrogen.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19928,
+"scenario_id": 523,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Gezamenlijke Balans",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:31:48.438Z",
+"updated_at": "2025-05-15T08:57:50.866Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nGezamenlijke Balans (GB)\nThis is the high impact scenario for (green) methane. It outlines a future in which cooperation and coordination within Europe are central. Energy consumption across sectors becomes more sustainable through a hybrid approach, with an important role for both electrification and gas. The gas infrastructure remains very important in this regard, partly through the deployment of natural gas, green gas, biofuels and blue hydrogen. ",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19929,
+"scenario_id": 525,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Horizon Aanvoer",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:32:39.026Z",
+"updated_at": "2025-05-15T08:58:26.278Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nHorizon Aanvoer (HA)\nThis is the high impact scenario for hydrogen. This scenario assumes a world in which renewable energy is widely available internationally. The Netherlands focuses heavily on the import of energy and industrial semi-finished products, causing the energy-intensive industry to partially relocate to abroad and keeping the Netherlands' final energy consumption low. Because of this import orientation, the Netherlands' own production of renewable electricity is relatively limited.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19930,
+"scenario_id": 527,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Horizon Aanvoer",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:33:06.007Z",
+"updated_at": "2025-05-15T08:58:42.247Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nHorizon Aanvoer (HA)\nThis is the high impact scenario for hydrogen. This scenario assumes a world in which renewable energy is widely available internationally. The Netherlands focuses heavily on the import of energy and industrial semi-finished products, causing the energy-intensive industry to partially relocate to abroad and keeping the Netherlands' final energy consumption low. Because of this import orientation, the Netherlands' own production of renewable electricity is relatively limited.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19931,
+"scenario_id": 529,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Horizon Aanvoer",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:33:46.640Z",
+"updated_at": "2025-05-15T08:58:57.513Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n\n\nHorizon Aanvoer (HA)\nThis is the high impact scenario for hydrogen. This scenario assumes a world in which renewable energy is widely available internationally. The Netherlands focuses heavily on the import of energy and industrial semi-finished products, causing the energy-intensive industry to partially relocate to abroad and keeping the Netherlands' final energy consumption low. Because of this import orientation, the Netherlands' own production of renewable electricity is relatively limited.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19932,
+"scenario_id": 531,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Horizon Aanvoer",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:34:23.048Z",
+"updated_at": "2025-05-15T15:46:17.981Z",
+"version": "2025.01",
+"description": "General disclaimer:\n• This scenario has been developed by Netbeheer Nederland (NBNL) in the course of the scenario update cycle 2025. More background on the scope, methodology and underlying assumptions can be found in the published scenario report.\n• The scenarios presented here are neither an exact prediction of the future nor do they reflect the opinion of the grid operators. Instead they are intended to investigate the impact of different possible developments towards a climate neutral energy system on the energy transport infrastructures. While the developments reflected in the scenarios have been broadly aligned with different stakeholders, alternative choices or variations on certain developments are possible which can be explored in scenario variants.\n• The scenario assumptions for the industry sector are to a large extent sourced from the Carbon Transition Model (CTM) which models industrial processes in high detail and has been set-up in alignment with the largest industry parties in the Netherlands. For these industry sectors, final energy demands are shown in ETM but the underlying inputs and assumptions cannot be changed by the user. For more background please consult the scenario report.\n• All weather dependent profiles follow the climate pattern of the historic climate year 2012 covering different combinations of supply & demand. Accordingly, for this study climate data (e.g. temperature, irradiation, wind profiles) from the Pan European Climate Database (PECD) has been processed and uploaded to the ETM. In addition, specific sectoral demand profiles have been derived from suitable (public) sources to reflect a representative demand behaviour.\n• Some scenarios might not be 100% in balance and show a limited number of “blackout hours”. Knowing that the ETM has limitations concerning the modelling of market dispatch of flexible resources, this has been a conscious choice to avoid an unrealistic high level of additional flexibility resources added to the scenarios.\n• The ETM is an energy system model covering all relevant energy carriers and end-user sectors for the aim of modelling how energy is being used under different scenarios and to estimate the impact on relevant energy & climate indicators like energy related emissions. However, specific aspects like the electricity market, energy exchanges with surrounding countries, the characteristics and the operation of technologies are modelled in a simplified way for the sake of reducing complexity, keeping calculation times low and ensure as much transparency & accessibility to users as possible. Depending on the study and scope, the grid operators therefore apply other more advanced tools e.g. to simulate the European electricity market.\n• The ETM dashboard might show an CO2 emission reduction which appears lower than what is reported in the scenario report. This is because the ETM also considers emissions of the international transport (which are excluded from national emission targets) and other greenhouse gas emissions are also included in the conducted scenario calculations.\n\n\nHorizon Aanvoer (HA)\nThis is the high impact scenario for hydrogen. This scenario assumes a world in which renewable energy is widely available internationally. The Netherlands focuses heavily on the import of energy and industrial semi-finished products, causing the energy-intensive industry to partially relocate to abroad and keeping the Netherlands' final energy consumption low. Because of this import orientation, the Netherlands' own production of renewable electricity is relatively limited.",
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19933,
+"scenario_id": 533,
+"scenario_id_history": [],
+"title": "KEV2024_2030",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:34:59.586Z",
+"updated_at": "2025-05-14T11:47:50.108Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19934,
+"scenario_id": 535,
+"scenario_id_history": [],
+"title": "KEV2024_2035",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:35:56.628Z",
+"updated_at": "2025-05-14T11:47:54.421Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19935,
+"scenario_id": 537,
+"scenario_id_history": [],
+"title": "NPE_2030",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:36:40.771Z",
+"updated_at": "2025-05-14T11:47:59.042Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19936,
+"scenario_id": 540,
+"scenario_id_history": [],
+"title": "NPE_2035",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:37:12.738Z",
+"updated_at": "2025-05-14T11:48:05.045Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19937,
+"scenario_id": 542,
+"scenario_id_history": [],
+"title": "NPE_2040",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:37:44.310Z",
+"updated_at": "2025-05-14T11:48:09.690Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19938,
+"scenario_id": 544,
+"scenario_id_history": [],
+"title": "NPE_2050",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-13T13:38:10.031Z",
+"updated_at": "2025-05-14T11:48:14.493Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19939,
+"fout": 404
+},
+{
+"id": 19940,
+"scenario_id": 1314915,
+"scenario_id_history": [],
+"title": "KEV 2035 - Climate and Energy Outlook 2024",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-14T12:39:39.915Z",
+"updated_at": "2025-05-14T12:41:45.897Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15766,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19941,
+"scenario_id": 1314920,
+"scenario_id_history": [
+1314918
+],
+"title": "KEV 2030 - Climate and Energy Outlook 2024",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-14T12:41:16.913Z",
+"updated_at": "2025-05-14T12:41:21.900Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15766,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19942,
+"fout": 404
+},
+{
+"id": 19943,
+"scenario_id": 576,
+"scenario_id_history": [],
+"title": "EV2030 stable (818 inputs)",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T07:31:14.052Z",
+"updated_at": "2025-05-15T07:37:02.237Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19944,
+"scenario_id": 579,
+"scenario_id_history": [],
+"title": "EV2030 stable (1130 inputs)",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T07:32:50.759Z",
+"updated_at": "2025-05-15T07:37:38.179Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19945,
+"scenario_id": 1315058,
+"scenario_id_history": [],
+"title": "EV2030 live (818 inputs)",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T07:34:21.462Z",
+"updated_at": "2025-05-15T07:34:21.462Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19946,
+"scenario_id": 1315060,
+"scenario_id_history": [],
+"title": "EV2030 live (1130 inputs)",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T07:35:53.182Z",
+"updated_at": "2025-05-15T07:35:53.182Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19947,
+"scenario_id": 1333550,
+"scenario_id_history": [
+1315084,
+1315086,
+1315087,
+1315088,
+1326041,
+1326649,
+1326650,
+1326653,
+1326665,
+1326667,
+1326668,
+1326670,
+1326671,
+1326672,
+1326673,
+1326674,
+1326675,
+1326676,
+1326677,
+1326679,
+1326680,
+1326681,
+1326682,
+1326683,
+1326684,
+1326688,
+1326726,
+1326727,
+1326728,
+1333510,
+1333511,
+1333512,
+1333513,
+1333514,
+1333515,
+1333548,
+1333549
+],
+"title": "ZOZ extra 2035",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T07:56:47.925Z",
+"updated_at": "2025-06-08T12:44:28.946Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19948,
+"scenario_id": 1333554,
+"scenario_id_history": [
+1315094,
+1315095,
+1326730,
+1326731,
+1326732,
+1326733,
+1326734,
+1326735,
+1326736,
+1326738,
+1327798,
+1327901,
+1327902,
+1327903,
+1327905,
+1328706,
+1328712,
+1328727,
+1333523,
+1333524,
+1333525,
+1333553
+],
+"title": "ZOZ extra 2040",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T08:11:32.755Z",
+"updated_at": "2025-06-08T12:48:37.061Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19949,
+"scenario_id": 1315110,
+"scenario_id_history": [],
+"title": "pKEV 2030 Gelderland WEmrt2025 - ML",
+"area_code": "PV25_gelderland",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T08:36:36.669Z",
+"updated_at": "2025-05-15T08:36:36.669Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4487,
+"role": "scenario_owner"
+},
+{
+"user_id": 6215,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19950,
+"scenario_id": 1315112,
+"scenario_id_history": [],
+"title": "pKEV 2030 Gelderland onderkant bandbreedte apr2525 - ML",
+"area_code": "PV25_gelderland",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T08:37:18.601Z",
+"updated_at": "2025-05-15T08:37:18.601Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4487,
+"role": "scenario_owner"
+},
+{
+"user_id": 6215,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19951,
+"scenario_id": 1315218,
+"scenario_id_history": [
+1315203
+],
+"title": "Coevorden empty",
+"area_code": "GM0109_coevorden",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T12:20:59.697Z",
+"updated_at": "2025-05-15T12:31:50.281Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11879,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19952,
+"scenario_id": 1316017,
+"scenario_id_history": [
+1315252,
+1315275,
+1315294
+],
+"title": "pKEV 2030 Gelderland onderkant bandbreedte DEF 15/5/25",
+"area_code": "PV25_gelderland",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T13:30:29.689Z",
+"updated_at": "2025-07-23T07:36:08.789Z",
+"version": "latest",
+"description": "dit scenario is de PKEV Gelderland maar dan aangepast naar een 'Wat als het tegenvalt' situatie  ",
+"saved_scenario_users": [
+{
+"user_id": 6215,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19953,
+"scenario_id": 1315256,
+"scenario_id_history": [],
+"title": "pKEV 2030 Gelderland DEF 15/5/25",
+"area_code": "PV25_gelderland",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T13:31:48.970Z",
+"updated_at": "2025-07-23T07:33:18.599Z",
+"version": "latest",
+"description": "Definitieve pKEV gelderland. Op basis van:\n- halffabrikaat pKEV door Quintel\n- aanpassing halffabrikaat naar Gld  \n- check in afstemming met Quintel",
+"saved_scenario_users": [
+{
+"user_id": 6215,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19954,
+"scenario_id": 658,
+"scenario_id_history": [],
+"title": "NBNL25 KM met industrie van HA (2030)",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T15:30:35.290Z",
+"updated_at": "2025-05-15T15:30:35.290Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4413,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19955,
+"scenario_id": 660,
+"scenario_id_history": [],
+"title": "NBNL25 KM met industrie van HA (2035)",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T15:30:59.205Z",
+"updated_at": "2025-05-15T15:30:59.205Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4413,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19956,
+"scenario_id": 662,
+"scenario_id_history": [],
+"title": "NBNL25 KM met industrie van HA (2040)",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T15:31:24.614Z",
+"updated_at": "2025-05-15T15:31:24.614Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4413,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19957,
+"scenario_id": 664,
+"scenario_id_history": [],
+"title": "NBNL25 KM met industrie van HA (2050)",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-15T15:31:47.689Z",
+"updated_at": "2025-05-15T15:31:47.689Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 4413,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19958,
+"scenario_id": 1316156,
+"scenario_id_history": [],
+"title": "Renewable Energy CW1",
+"area_code": "BE_belgium",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-19T12:37:38.894Z",
+"updated_at": "2025-05-19T12:37:38.894Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15776,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19959,
+"scenario_id": 1316177,
+"scenario_id_history": [
+1316156
+],
+"title": "Renewable Energy CW1",
+"area_code": "BE_belgium",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-19T12:37:40.464Z",
+"updated_at": "2025-05-19T12:37:49.203Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15776,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19960,
+"scenario_id": 1316384,
+"scenario_id_history": [],
+"title": "NBNL scenarios 2025 Koersvaste Middenweg",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-19T14:22:25.548Z",
+"updated_at": "2025-05-19T14:22:25.548Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19961,
+"scenario_id": 1316365,
+"scenario_id_history": [],
+"title": "France to 2040",
+"area_code": "FR_france",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-19T14:35:07.442Z",
+"updated_at": "2025-05-19T14:35:07.442Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15777,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19962,
+"fout": 404
+},
+{
+"id": 19963,
+"scenario_id": 1317597,
+"scenario_id_history": [
+1316528,
+1316539
+],
+"title": "Zwartewaterland 2050: excl. cluster 6",
+"area_code": "GM1896_zwartewaterland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T07:18:33.503Z",
+"updated_at": "2025-05-20T12:52:06.510Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12412,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19964,
+"scenario_id": 1317442,
+"scenario_id_history": [],
+"title": "ii3050 KM 2050",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T10:03:15.359Z",
+"updated_at": "2025-05-20T10:12:46.781Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19965,
+"scenario_id": 1333557,
+"scenario_id_history": [
+1317444,
+1317445,
+1317446,
+1317447,
+1326034,
+1326740,
+1326741,
+1326742,
+1326743,
+1333528,
+1333529,
+1333530,
+1333556
+],
+"title": "ZOZ extra 2050",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T10:13:14.636Z",
+"updated_at": "2025-06-08T12:52:44.786Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19966,
+"scenario_id": 1333622,
+"scenario_id_history": [
+1317628,
+1317630,
+1317644,
+1326747,
+1326748,
+1326750,
+1326751,
+1326753,
+1326754,
+1326755,
+1326756,
+1328781,
+1328783,
+1328784,
+1328786,
+1328787,
+1328788,
+1328790,
+1328791,
+1333616,
+1333617,
+1333618,
+1333619,
+1333621
+],
+"title": "ZOZ ipv ZOL 2050",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T14:14:55.415Z",
+"updated_at": "2025-06-08T15:22:25.608Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19967,
+"scenario_id": 1333611,
+"scenario_id_history": [
+1317634,
+1317647,
+1328177,
+1328183,
+1328739,
+1328740,
+1328741,
+1328760,
+1328793,
+1328796,
+1333606,
+1333607,
+1333608,
+1333609
+],
+"title": "ZOZ ipv ZOL 2040",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T14:22:19.309Z",
+"updated_at": "2025-06-08T15:04:37.743Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19968,
+"scenario_id": 1333604,
+"scenario_id_history": [
+1317652,
+1317653,
+1317655,
+1327907,
+1327908,
+1328007,
+1328008,
+1328009,
+1328010,
+1328011,
+1328012,
+1328013,
+1328744,
+1328746,
+1328810,
+1328812,
+1328814,
+1328815,
+1328816,
+1328817,
+1328818,
+1328819,
+1328820,
+1328822,
+1328823,
+1328825,
+1328827,
+1328828,
+1328829,
+1328830,
+1333535,
+1333536,
+1333538,
+1333539,
+1333603
+],
+"title": "ZOZ ipv ZOL 2035",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T14:37:44.517Z",
+"updated_at": "2025-06-08T14:55:16.793Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19969,
+"scenario_id": 1333633,
+"scenario_id_history": [
+1317666,
+1317667,
+1317684,
+1317687,
+1328251,
+1328253,
+1328254,
+1328257,
+1328258,
+1328260,
+1328262,
+1328263,
+1328264,
+1328762,
+1328765,
+1328766,
+1333624,
+1333631,
+1333632
+],
+"title": "ZOZ ipv WOZ 2035",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T14:47:32.606Z",
+"updated_at": "2025-06-08T15:58:54.370Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19970,
+"fout": 404
+},
+{
+"id": 19971,
+"fout": 404
+},
+{
+"id": 19972,
+"scenario_id": 1333645,
+"scenario_id_history": [
+1317669,
+1317672,
+1317673,
+1317675,
+1317676,
+1317691,
+1317692,
+1328239,
+1328241,
+1328243,
+1328244,
+1328245,
+1328247,
+1328248,
+1328249,
+1333635,
+1333637,
+1333638,
+1333642,
+1333643,
+1333644
+],
+"title": "ZOZ ipv WOZ 2040",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T14:51:33.922Z",
+"updated_at": "2025-06-08T16:14:13.049Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19973,
+"fout": 404
+},
+{
+"id": 19974,
+"scenario_id": 1333652,
+"scenario_id_history": [
+1317679,
+1317681,
+1317695,
+1317696,
+1328017,
+1328067,
+1328069,
+1328070,
+1328071,
+1328073,
+1328074,
+1328075,
+1328076,
+1328077,
+1328770,
+1328772,
+1328773,
+1328774,
+1328775,
+1328776,
+1328777,
+1328778,
+1328779,
+1333614,
+1333647,
+1333648,
+1333649,
+1333650,
+1333651
+],
+"title": "ZOZ ipv WOZ 2050",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T14:58:03.240Z",
+"updated_at": "2025-06-08T16:28:10.377Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12551,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19975,
+"scenario_id": 965,
+"scenario_id_history": [],
+"title": "my thing",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-20T16:06:22.785Z",
+"updated_at": "2025-05-20T16:06:22.785Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11524,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19976,
+"fout": 404
+},
+{
+"id": 19977,
+"fout": 404
+},
+{
+"id": 19978,
+"scenario_id": 1318018,
+"scenario_id_history": [],
+"title": "KEV 2030 - Climate and Energy Outlook 2024 + 8%",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-21T11:28:59.409Z",
+"updated_at": "2025-05-21T11:28:59.409Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15766,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19979,
+"fout": 404
+},
+{
+"id": 19980,
+"scenario_id": 1324421,
+"scenario_id_history": [],
+"title": "Scenario to be migrated",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-23T09:07:48.242Z",
+"updated_at": "2025-05-23T09:07:48.242Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19981,
+"scenario_id": 1324553,
+"scenario_id_history": [],
+"title": "Deficit vs blackout hours mismatch",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-23T13:21:47.264Z",
+"updated_at": "2025-05-23T13:21:47.264Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19982,
+"scenario_id": 1328807,
+"scenario_id_history": [
+1324624,
+1324625,
+1324626,
+1324628,
+1324633,
+1324636,
+1324639,
+1324640,
+1324745,
+1324746,
+1324751,
+1328607,
+1328613,
+1328616,
+1328618,
+1328619,
+1328751,
+1328764,
+1328767,
+1328785,
+1328794,
+1328801,
+1328805
+],
+"title": "CW",
+"area_code": "DK_denmark",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-24T08:55:32.809Z",
+"updated_at": "2025-06-01T11:05:52.831Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15778,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19983,
+"fout": 404
+},
+{
+"id": 19984,
+"scenario_id": 1325658,
+"scenario_id_history": [],
+"title": "KEV - Climate and Energy Outlook 2024",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-26T15:25:26.130Z",
+"updated_at": "2025-05-26T15:25:26.130Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15781,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19985,
+"fout": 404
+},
+{
+"id": 19986,
+"fout": 404
+},
+{
+"id": 19987,
+"scenario_id": 1325835,
+"scenario_id_history": [],
+"title": "Blackout vs deficits issue Household batteries",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-27T11:29:45.867Z",
+"updated_at": "2025-05-27T11:29:45.867Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19988,
+"scenario_id": 1325835,
+"scenario_id_history": [],
+"title": "Blackout vs deficits issue Household batteries",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-27T11:29:47.324Z",
+"updated_at": "2025-05-27T11:29:47.324Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 9398,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 19989,
+"scenario_id": 1325970,
+"scenario_id_history": [],
+"title": "NL leeg",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-05-27T12:33:40.393Z",
+"updated_at": "2025-05-27T12:33:40.393Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11879,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21130,
+"scenario_id": 1387681,
+"scenario_id_history": [],
+"title": "Utrecht - Waterstof",
+"area_code": "GM0344_utrecht",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-10-31T09:35:53.437Z",
+"updated_at": "2025-10-31T09:39:06.014Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 12470,
+"role": "scenario_owner"
+},
+{
+"user_id": 16177,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21131,
+"fout": 404
+},
+{
+"id": 21132,
+"fout": 404
+},
+{
+"id": 21133,
+"scenario_id": 1387796,
+"scenario_id_history": [],
+"title": "Cyprus 2.0",
+"area_code": "CY_cyprus",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-10-31T22:58:48.585Z",
+"updated_at": "2025-10-31T22:58:48.585Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16082,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21134,
+"scenario_id": 1387796,
+"scenario_id_history": [],
+"title": "Cyprus 2.0",
+"area_code": "CY_cyprus",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-10-31T22:58:49.534Z",
+"updated_at": "2025-10-31T22:58:49.534Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16082,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21135,
+"scenario_id": 1387950,
+"scenario_id_history": [
+1387849
+],
+"title": "Norway",
+"area_code": "NO_norway",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-01T12:22:38.010Z",
+"updated_at": "2025-11-02T18:05:30.174Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16082,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21136,
+"scenario_id": 1389569,
+"scenario_id_history": [
+1387872,
+1387917,
+1387918,
+1387920,
+1389093,
+1389096,
+1389533,
+1389534,
+1389536
+],
+"title": "LED",
+"area_code": "IE_ireland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-01T18:06:59.236Z",
+"updated_at": "2025-11-10T10:09:08.065Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16100,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21137,
+"scenario_id": 1387993,
+"scenario_id_history": [
+1387953,
+1387964,
+1387966,
+1387980,
+1387992
+],
+"title": "EU-EU",
+"area_code": "EU27_european_union_27_countries",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-02T18:56:31.639Z",
+"updated_at": "2025-11-03T00:27:01.889Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16082,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21138,
+"scenario_id": 1388314,
+"scenario_id_history": [
+1388000,
+1388003
+],
+"title": "Malta",
+"area_code": "MT_malta",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T00:52:33.834Z",
+"updated_at": "2025-11-03T19:09:43.054Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16082,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21139,
+"fout": 404
+},
+{
+"id": 21140,
+"scenario_id": 20135,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040 - Groningen",
+"area_code": "PV20_groningen",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:26:19.657Z",
+"updated_at": "2025-11-03T09:32:26.073Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21141,
+"scenario_id": 20138,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Friesland",
+"area_code": "PV21_friesland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:27:23.885Z",
+"updated_at": "2025-11-03T09:32:42.402Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21142,
+"scenario_id": 20140,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Drenthe",
+"area_code": "PV22_drenthe",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:27:46.787Z",
+"updated_at": "2025-11-03T09:33:06.609Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21143,
+"scenario_id": 20142,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Overijssel",
+"area_code": "PV23_overijssel",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:28:21.100Z",
+"updated_at": "2025-11-03T09:44:34.966Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21144,
+"scenario_id": 20144,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Flevoland",
+"area_code": "PV24_flevoland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:28:33.074Z",
+"updated_at": "2025-11-03T09:45:10.686Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21145,
+"scenario_id": 20146,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Gelderland",
+"area_code": "PV25_gelderland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:28:55.822Z",
+"updated_at": "2025-11-03T09:45:31.393Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21146,
+"scenario_id": 20148,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Utrecht",
+"area_code": "PV26_utrecht",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:29:10.043Z",
+"updated_at": "2025-11-03T09:45:58.811Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21147,
+"scenario_id": 20150,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Noord-Holland",
+"area_code": "PV27_noord_holland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:29:18.428Z",
+"updated_at": "2025-11-03T09:46:20.995Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21148,
+"scenario_id": 20152,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Zuid-Holland",
+"area_code": "PV28_zuid_holland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:29:36.905Z",
+"updated_at": "2025-11-03T09:46:42.089Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21149,
+"scenario_id": 20154,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Zeeland",
+"area_code": "PV29_zeeland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:29:57.609Z",
+"updated_at": "2025-11-03T09:46:54.278Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21150,
+"scenario_id": 20156,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Noord-Brabant",
+"area_code": "PV30_noord_brabant",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:30:13.267Z",
+"updated_at": "2025-11-03T09:47:08.355Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21151,
+"scenario_id": 20158,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Limburg",
+"area_code": "PV31_limburg",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:30:22.644Z",
+"updated_at": "2025-11-03T09:47:21.151Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21152,
+"fout": 404
+},
+{
+"id": 21153,
+"fout": 404
+},
+{
+"id": 21154,
+"scenario_id": 20169,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Drenthe",
+"area_code": "PV22_drenthe",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:55:19.904Z",
+"updated_at": "2025-11-03T09:59:46.907Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21155,
+"scenario_id": 20171,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Flevoland",
+"area_code": "PV24_flevoland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:55:36.895Z",
+"updated_at": "2025-11-03T09:59:34.134Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21156,
+"scenario_id": 20173,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Friesland",
+"area_code": "PV21_friesland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:55:49.780Z",
+"updated_at": "2025-11-03T10:00:06.763Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21157,
+"scenario_id": 20175,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Gelderland",
+"area_code": "PV25_gelderland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:56:06.979Z",
+"updated_at": "2025-11-03T10:00:19.758Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21158,
+"scenario_id": 20177,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050 - Groningen",
+"area_code": "PV20_groningen",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:56:24.925Z",
+"updated_at": "2025-11-03T10:00:44.420Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21159,
+"scenario_id": 20179,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Limburg",
+"area_code": "PV31_limburg",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:56:41.950Z",
+"updated_at": "2025-11-03T10:01:06.562Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21160,
+"scenario_id": 20181,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Noord-Brabant",
+"area_code": "PV30_noord_brabant",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:56:49.865Z",
+"updated_at": "2025-11-03T10:01:20.429Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21161,
+"scenario_id": 20183,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Noord-Holland",
+"area_code": "PV27_noord_holland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:57:09.933Z",
+"updated_at": "2025-11-03T10:01:31.846Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21162,
+"scenario_id": 20185,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Overijssel",
+"area_code": "PV23_overijssel",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:57:29.857Z",
+"updated_at": "2025-11-03T10:02:06.760Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21163,
+"scenario_id": 20187,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Utrecht",
+"area_code": "PV26_utrecht",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T09:57:46.541Z",
+"updated_at": "2025-11-03T10:02:17.629Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21164,
+"fout": 404
+},
+{
+"id": 21165,
+"fout": 404
+},
+{
+"id": 21166,
+"fout": 404
+},
+{
+"id": 21167,
+"fout": 404
+},
+{
+"id": 21168,
+"fout": 404
+},
+{
+"id": 21169,
+"scenario_id": 1388163,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Drenthe",
+"area_code": "PV22_drenthe",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:10:27.220Z",
+"updated_at": "2025-11-05T12:45:02.528Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21170,
+"scenario_id": 1388165,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Flevoland",
+"area_code": "PV24_flevoland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:10:53.973Z",
+"updated_at": "2025-11-05T12:45:41.112Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21171,
+"scenario_id": 1388167,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Friesland",
+"area_code": "PV21_fryslan",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:11:12.021Z",
+"updated_at": "2025-11-05T12:45:51.878Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21172,
+"scenario_id": 1388169,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Gelderland",
+"area_code": "PV25_gelderland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:11:42.644Z",
+"updated_at": "2025-11-05T12:46:04.161Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21173,
+"scenario_id": 1388171,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040 - Groningen",
+"area_code": "PV20_groningen",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:12:09.172Z",
+"updated_at": "2025-11-05T12:46:13.676Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21174,
+"scenario_id": 1388173,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Limburg",
+"area_code": "PV31_limburg",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:12:25.746Z",
+"updated_at": "2025-11-05T12:46:19.552Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21175,
+"scenario_id": 1388176,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Noord-Brabant",
+"area_code": "PV30_noord_brabant",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:12:44.777Z",
+"updated_at": "2025-11-05T12:46:26.600Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21176,
+"scenario_id": 1388178,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Noord-Holland",
+"area_code": "PV27_noord_holland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:13:08.070Z",
+"updated_at": "2025-11-05T12:46:36.570Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21177,
+"scenario_id": 1388180,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Overijssel",
+"area_code": "PV23_overijssel",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:13:29.865Z",
+"updated_at": "2025-11-05T12:46:42.851Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21178,
+"scenario_id": 1388182,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Utrecht",
+"area_code": "PV26_utrecht",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:13:54.908Z",
+"updated_at": "2025-11-05T12:46:54.607Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21179,
+"scenario_id": 1388184,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Zeeland",
+"area_code": "PV29_zeeland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:14:11.867Z",
+"updated_at": "2025-11-05T12:47:05.730Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21180,
+"scenario_id": 1388186,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040  - Zuid-Holland",
+"area_code": "PV28_zuid_holland",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T10:14:25.758Z",
+"updated_at": "2025-11-05T12:47:14.803Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21181,
+"scenario_id": 20206,
+"scenario_id_history": [
+20201
+],
+"title": "Zichtjaar 2030 -- KEV 2025 Pakket A+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T11:07:34.030Z",
+"updated_at": "2025-11-03T11:22:49.746Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 3,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21182,
+"scenario_id": 20204,
+"scenario_id_history": [],
+"title": "Zichtjaar 2035 -- KEV 2025 Pakket A+ John Sander Rob Naomi v2",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T11:21:44.299Z",
+"updated_at": "2025-11-03T11:21:44.299Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 3,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21183,
+"scenario_id": 20208,
+"scenario_id_history": [],
+"title": "Zichtjaar 2040 - KEV 2025 Pakket A+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T11:30:25.179Z",
+"updated_at": "2025-11-03T11:30:25.179Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 3,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21184,
+"scenario_id": 20260,
+"scenario_id_history": [
+20218
+],
+"title": "Zichtjaar 2040 - KEV 2025 Pakket B+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T12:56:45.461Z",
+"updated_at": "2025-11-03T14:47:06.894Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 3,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21185,
+"scenario_id": 20232,
+"scenario_id_history": [
+20224
+],
+"title": "Arnhem KM scenario_Max_E",
+"area_code": "GM0202_arnhem",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T13:29:26.056Z",
+"updated_at": "2025-11-03T14:21:39.860Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16127,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21186,
+"scenario_id": 20252,
+"scenario_id_history": [
+20227
+],
+"title": "Arnhem KM scenario_Max_W&G",
+"area_code": "GM0202_arnhem",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T13:30:28.048Z",
+"updated_at": "2025-11-03T15:06:25.247Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16127,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21187,
+"scenario_id": 24742,
+"scenario_id_history": [
+20229,
+23490,
+24680,
+24702
+],
+"title": "Arnhem KM scenario_nulpunt",
+"area_code": "GM0202_arnhem",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T13:31:00.026Z",
+"updated_at": "2025-11-13T12:33:48.592Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16127,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21188,
+"scenario_id": 20256,
+"scenario_id_history": [
+20255
+],
+"title": "Zichtjaar 2030 -- KEV 2025 Pakket B+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:43:20.182Z",
+"updated_at": "2025-11-03T14:43:23.715Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 3,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21189,
+"scenario_id": 20258,
+"scenario_id_history": [],
+"title": "Zichtjaar 2035 -- KEV 2025 Pakket B+ John Sander Rob Naomi  V2",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:46:03.136Z",
+"updated_at": "2025-11-03T14:46:03.136Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 3,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21190,
+"scenario_id": 1388253,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Drenthe",
+"area_code": "PV22_drenthe",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:55:45.114Z",
+"updated_at": "2025-11-05T12:47:43.972Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21191,
+"scenario_id": 1388255,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Flevoland",
+"area_code": "PV24_flevoland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:56:12.046Z",
+"updated_at": "2025-11-05T12:47:53.252Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21192,
+"scenario_id": 1388257,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Friesland",
+"area_code": "PV21_fryslan",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:56:29.692Z",
+"updated_at": "2025-11-05T12:48:05.797Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21193,
+"scenario_id": 1388259,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Gelderland",
+"area_code": "PV25_gelderland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:56:43.188Z",
+"updated_at": "2025-11-05T12:48:12.402Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21194,
+"scenario_id": 1388261,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050 - Groningen",
+"area_code": "PV20_groningen",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:56:56.135Z",
+"updated_at": "2025-11-05T12:48:18.441Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21195,
+"scenario_id": 1388263,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Limburg",
+"area_code": "PV31_limburg",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:57:20.271Z",
+"updated_at": "2025-11-05T12:48:24.769Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21196,
+"scenario_id": 1388265,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Noord-Brabant",
+"area_code": "PV30_noord_brabant",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:57:42.359Z",
+"updated_at": "2025-11-05T12:48:34.042Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21197,
+"scenario_id": 1388267,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Noord-Holland",
+"area_code": "PV27_noord_holland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:58:09.123Z",
+"updated_at": "2025-11-05T12:48:40.333Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21198,
+"scenario_id": 1388270,
+"scenario_id_history": [
+1388269
+],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Overijssel",
+"area_code": "PV23_overijssel",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:58:31.513Z",
+"updated_at": "2025-11-05T12:48:49.191Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21199,
+"scenario_id": 1388272,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Utrecht",
+"area_code": "PV26_utrecht",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:59:20.694Z",
+"updated_at": "2025-11-05T12:48:54.860Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21200,
+"scenario_id": 1388274,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Zeeland",
+"area_code": "PV29_zeeland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T14:59:40.243Z",
+"updated_at": "2025-11-05T12:49:03.637Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21201,
+"scenario_id": 1388276,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Zuid-Holland",
+"area_code": "PV28_zuid_holland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T15:00:02.553Z",
+"updated_at": "2025-11-05T12:49:13.191Z",
+"version": "latest",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nLet op: het KM-scenario voor Nederland, waarop deze regionalisatie is gebaseerd, staat op de stabiele versie van het ETM. Dit is de \"latest\"-versie van het ETM. Deze \"latest\"-versie wordt maandelijks geüpdatet. De latest-versie daardoor het meest actueel. Maar, door de doorontwikkeling van het ETM veranderen functionaliteiten, basisjaar en rekenmethoden. Dit kan de uitkomst van scenario’s beïnvloeden. Meer informatie over de modelversie van het ETM staat hier: https://docs.energytransitionmodel.com/main/user_manual/model-versions/ \n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21202,
+"scenario_id": 1387137,
+"scenario_id_history": [],
+"title": "Assignment New Energy Business School",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T15:46:28.410Z",
+"updated_at": "2025-11-03T15:46:28.410Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16133,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21203,
+"scenario_id": 1387137,
+"scenario_id_history": [],
+"title": "Assignment New Energy Business School",
+"area_code": "nl2019",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T15:46:30.316Z",
+"updated_at": "2025-11-03T15:46:30.316Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16133,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21204,
+"scenario_id": 20332,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Zeeland",
+"area_code": "PV29_zeeland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T16:27:06.280Z",
+"updated_at": "2025-11-03T16:29:09.449Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)\n\n\n\nInfo\n\n\n\n\nHistory\n\n\n\n\n\n\nManage access\n\n Anyone can view or copy this scenario, but only people with access can make changes \n\n\n\nMake this featured\n Feature this scenario on the home page \n\n\n\nEdit\n Edit the title and description of this scenario \n\n Move to trash. After 60 days it will be permanently destroyed. ",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21205,
+"scenario_id": 20335,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2050  - Zuid-Holland",
+"area_code": "PV28_zuid_holland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T16:27:53.081Z",
+"updated_at": "2025-11-03T16:29:23.242Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2050 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)\n\n\n\nInfo\n\n\n\n\nHistory\n\n\n\n\n\n\nManage access\n\n Anyone can view or copy this scenario, but only people with access can make changes \n\n\n\nMake this featured\n Feature this scenario on the home page \n\n\n\nEdit\n Edit the title and description of this scenario \n\n Move to trash. After 60 days it will be permanently destroyed. ",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21206,
+"scenario_id": 1388916,
+"scenario_id_history": [
+1388321,
+1388325
+],
+"title": "UK",
+"area_code": "UK_united_kingdom",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T21:21:52.512Z",
+"updated_at": "2025-11-05T18:26:06.214Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16082,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21207,
+"scenario_id": 21329,
+"scenario_id_history": [],
+"title": "Zutphen KM scenario_Joris",
+"area_code": "GM0301_zutphen",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-03T22:19:02.119Z",
+"updated_at": "2025-11-03T22:19:02.119Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16130,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21208,
+"scenario_id": 1388492,
+"scenario_id_history": [
+1388491
+],
+"title": "TES23_NI_2050",
+"area_code": "UKNI01_northern_ireland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-04T09:55:04.557Z",
+"updated_at": "2025-11-04T10:01:12.736Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15875,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21209,
+"scenario_id": 1466472,
+"scenario_id_history": [
+1388538,
+1388539,
+1388543,
+1390270,
+1390629,
+1390631,
+1390632,
+1463074,
+1463075,
+1463320,
+1463778,
+1463779,
+1463806,
+1463808,
+1464030,
+1464104,
+1464105,
+1464213,
+1464215,
+1464231,
+1464232,
+1464233,
+1464234,
+1464267,
+1464287,
+1464323,
+1466179,
+1466183,
+1466184,
+1466188,
+1466189,
+1466192,
+1466193,
+1466194,
+1466195,
+1466196,
+1466201,
+1466207,
+1466219,
+1466221,
+1466356,
+1466374
+],
+"title": "TES23_SelfSustaining_NI_2050",
+"area_code": "UKNI01_northern_ireland",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-04T10:01:57.510Z",
+"updated_at": "2026-07-10T13:14:15.049Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 15875,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21210,
+"scenario_id": 1388714,
+"scenario_id_history": [
+1388612,
+1388679,
+1388709
+],
+"title": "LEVE- Energie LCA - Solar only",
+"area_code": "nl2023",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-04T20:22:40.901Z",
+"updated_at": "2025-11-05T11:41:43.217Z",
+"version": "latest",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16134,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21211,
+"scenario_id": 36970,
+"scenario_id_history": [
+23132
+],
+"title": "Hart van Brabant max alt variant met flex",
+"area_code": "RES09_hart_van_brabant",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T07:56:38.579Z",
+"updated_at": "2026-05-09T15:13:06.924Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 8897,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21212,
+"scenario_id": 23155,
+"scenario_id_history": [
+23149
+],
+"title": "Hart van Brabant all-electric variant met flex en alle opwek",
+"area_code": "RES09_hart_van_brabant",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T09:05:54.294Z",
+"updated_at": "2025-11-05T09:13:23.857Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 8897,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21213,
+"fout": 404
+},
+{
+"id": 21214,
+"scenario_id": 23474,
+"scenario_id_history": [],
+"title": "Provinciaal scenario Koersvaste Middenweg - 2040 - Groningen",
+"area_code": "PV20_groningen",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T12:33:50.693Z",
+"updated_at": "2025-11-05T12:34:06.749Z",
+"version": "2025.01",
+"description": "Dit scenario is een regionalisatie van het scenario Koersvaste Middenweg van Netbeheer Nederland voor het jaar 2040 (Scenario's Editie 2025).\n\nToelichting op de totstandkoming van deze scenario's is te vinden op: adres beschikbaar na publicatie toelichting.\n\nVoor vragen over het gebruik en de totstandkoming van de scenario's kunt u contact opnemen met:\n\nProces:\nJoyce Hondong, Gasunie (J.J.P.Hondong@gasunie.nl)\n\nInhoud:\nJoris Berkhout (joris.berkhout@quintel.com)\nDorine van der Vlies (dorine.vandervlies@quintel.com)",
+"saved_scenario_users": [
+{
+"user_id": 3709,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21215,
+"scenario_id": 23491,
+"scenario_id_history": [],
+"title": " KOPIE Arnhem KM scenario_nulpunt",
+"area_code": "GM0202_arnhem",
+"end_year": 2050,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T13:54:53.551Z",
+"updated_at": "2025-11-05T13:55:20.962Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 16127,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21216,
+"scenario_id": 23520,
+"scenario_id_history": [],
+"title": "Zichtjaar 2035 -- KEV 2025 - Pakket A John Sander Rob Naomi",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T16:22:28.296Z",
+"updated_at": "2025-11-05T16:22:28.296Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21217,
+"scenario_id": 23525,
+"scenario_id_history": [
+23520,
+23523
+],
+"title": "Zichtjaar 2035 -- KEV 2025 - Pakket A John Sander Rob Naomi",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T16:22:29.163Z",
+"updated_at": "2025-11-05T16:27:58.576Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21218,
+"scenario_id": 23585,
+"scenario_id_history": [
+23527,
+23528
+],
+"title": "Zichtjaar 2035 -- KEV 2025 - Pakket A John Sander Rob Naomi",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T16:31:54.726Z",
+"updated_at": "2025-11-05T19:54:05.252Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21219,
+"scenario_id": 23587,
+"scenario_id_history": [
+23533,
+23534,
+23550
+],
+"title": "Zichtjaar 2030 -- KEV 2025 - pakket A John Sander Rob Naomi",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T16:36:29.283Z",
+"updated_at": "2025-11-05T19:54:41.839Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21220,
+"scenario_id": 23589,
+"scenario_id_history": [
+23556,
+23557,
+23560,
+23561,
+23564,
+23565
+],
+"title": "Zichtjaar 2040 - KEV 2025 Pakket A+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T18:57:44.692Z",
+"updated_at": "2025-11-05T19:55:12.496Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21221,
+"scenario_id": 23572,
+"scenario_id_history": [
+23567,
+23568
+],
+"title": "Zichtjaar 2035 -- KEV 2025 Pakket A+ John Sander Rob Naomi v2",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T19:28:28.797Z",
+"updated_at": "2025-11-05T19:40:37.421Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21222,
+"scenario_id": 23575,
+"scenario_id_history": [],
+"title": "Zichtjaar 2030 -- KEV 2025 Pakket A+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T19:44:56.415Z",
+"updated_at": "2025-11-05T19:44:56.415Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21223,
+"scenario_id": 23577,
+"scenario_id_history": [],
+"title": "Zichtjaar 2030 -- KEV 2025 Pakket A+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T19:45:39.995Z",
+"updated_at": "2025-11-05T19:45:39.995Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21224,
+"scenario_id": 23580,
+"scenario_id_history": [
+23577,
+23579
+],
+"title": "Zichtjaar 2030 -- KEV 2025 Pakket A+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-05T19:45:40.869Z",
+"updated_at": "2025-11-05T19:52:44.817Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21225,
+"scenario_id": 23631,
+"scenario_id_history": [
+23625,
+23626,
+23630
+],
+"title": "Zichtjaar 2030 -- KEV 2025  - pakket B Sander Rob Naomi",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-06T08:52:51.768Z",
+"updated_at": "2025-11-06T08:59:27.327Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21226,
+"scenario_id": 23637,
+"scenario_id_history": [
+23633,
+23634,
+23635,
+23636
+],
+"title": "Zichtjaar 2040 - KEV 2025 Pakket B+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-06T09:00:23.654Z",
+"updated_at": "2025-11-06T09:06:36.167Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 7989,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21227,
+"scenario_id": 23640,
+"scenario_id_history": [],
+"title": "KEV2025_2030_Kalavasta",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-06T09:15:47.279Z",
+"updated_at": "2025-11-06T09:15:47.279Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21228,
+"scenario_id": 23642,
+"scenario_id_history": [],
+"title": "KEV2025_2035_Kalavasta",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-06T09:16:03.222Z",
+"updated_at": "2025-11-06T09:16:03.222Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21229,
+"scenario_id": 23644,
+"scenario_id_history": [],
+"title": "KEV2025_2040_Kalavasta",
+"area_code": "nl2019",
+"end_year": 2040,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-06T09:16:24.071Z",
+"updated_at": "2025-11-06T09:16:24.071Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11653,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21230,
+"scenario_id": 23662,
+"scenario_id_history": [],
+"title": "Zichtjaar 2030 -- KEV 2025 Pakket A+ John Sander Rob Naomi V2",
+"area_code": "nl2019",
+"end_year": 2030,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-06T11:11:51.760Z",
+"updated_at": "2025-11-06T11:11:51.760Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11712,
+"role": "scenario_owner"
+}
+]
+},
+{
+"id": 21231,
+"scenario_id": 23667,
+"scenario_id_history": [],
+"title": "Zichtjaar 2035 -- KEV 2025 Pakket A+ John Sander Rob Naomi v2",
+"area_code": "nl2019",
+"end_year": 2035,
+"private": false,
+"discarded_at": null,
+"created_at": "2025-11-06T11:28:39.106Z",
+"updated_at": "2025-11-06T11:28:39.106Z",
+"version": "2025.01",
+"description": null,
+"saved_scenario_users": [
+{
+"user_id": 11712,
+"role": "scenario_owner"
+}
+]
+}
+]
