@@ -1,0 +1,8 @@
+kolom,titel,eenheid,toelichting
+WijkenEnBuurten,Wijken en buurten,,
+TypeVerwarmingsinstallatie,Type verwarmingsinstallatie,,
+Gemeentenaam_1,Gemeentenaam,naam,De naam van de bestuurlijke gemeente. Deze naam volgt de officiële schrijfwijze.
+SoortRegio_2,Soort regio,omschrijving,"De gekozen regioaanduiding betreft: Gemeente, Wijk of Buurt."
+Codering_3,Codering,code,"Gemeentecode heeft 4 posities, voorafgegaan door ‘GM’. Wijkcode heeft 6 posities: gemeentecode (4) + wijkcode (2), voorafgegaan door ‘WK’. Buurtcode heeft 8 posities: gemeentecode (4) + wijkcode (2) + buurtcode (2), voorafgegaan door ‘BU’."
+IndelingswijzigingWijkenEnBuurten_4,Indelingswijziging wijken en buurten,code,"Deze indicator geeft per wijk en buurt aan of de cijfers uit deze tabel zonder problemen kunnen worden gekoppeld aan en vergeleken met de cijfers van een jaar eerder, of dat er wijzigingen in de Wijk- en Buurtindeling zijn waardoor dit niet kan. Detailinformatie over wijzigingen in de Wijk- en Buurtindeling kan worden verkregen door de wijk- en buurtkaart van twee opeenvolgende jaren met elkaar te"
+Woningen_5,Woningen,%,Woningen zijn verblijfsobjecten in de Basisadministratie Adressen en Gebouwen met de gebruiksfunctie wonen. Naast de gebruiksfunctie wonen kan er nog sprake zijn van één of meer andere gebruiksfuncties. De populatie in een verslagjaar bestaat uit woningen die op 1 januari tot de voorraad woningen in de Basisadministratie Adressen en Gebouwen wordt gerekend. Dit betekend dat nieuwbouw in het versla

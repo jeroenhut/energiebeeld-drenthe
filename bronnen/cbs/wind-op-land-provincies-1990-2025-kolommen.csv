@@ -1,0 +1,17 @@
+kolom,titel,eenheid,toelichting
+RegioS,Regio's,,
+Perioden,Perioden,,
+InGebruikGenomenWindmolens_1,In gebruik genomen windmolens,aantal,Het aantal windmolens dat in het verslagjaar in gebruik is genomen.
+UitGebruikGenomenWindmolens_2,Uit gebruik genomen windmolens,aantal,Het aantal windmolens dat in het verslagjaar uit gebruik is genomen en als verwijderd wordt beschouwd.
+OpgesteldeWindmolensEindeVanJaar_3,Opgestelde windmolens einde van jaar,aantal,Het aantal windmolens dat op 31 december van het verslagjaar in gebruik is.
+InGebruikGenomenRotoroppervlak_4,In gebruik genomen rotoroppervlak,1 000 m2,Het rotororoppervlak dat in het verslagjaar in gebruik is genomen.
+UitGebruikGenomenRotoroppervlak_5,Uit gebruik genomen rotoroppervlak,1 000 m2,Het rotoroppervlak dat in het verslagjaar uit gebruik is genomen en als verwijderd wordt beschouwd.
+OpgesteldRotoroppervlakEindeJaar_6,Opgesteld rotoroppervlak einde jaar,1 000 m2,Het rotoroppervlak dat op 31 december van het verslagjaar in gebruik is.
+InGebruikGenomenVermogen_7,In gebruik genomen vermogen,megawatt,Het elektrisch vermogen dat in het verslagjaar in gebruik is genomen.
+UitGebruikGenomenVermogen_8,Uit gebruik genomen vermogen,megawatt,Het elektrisch vermogen dat in het verslagjaar uit gebruik is genomen en als verwijderd wordt beschouwd.
+OpgesteldVermogenEindeJaar_9,Opgesteld vermogen einde jaar,megawatt,Het elektrisch vermogen dat op 31 december van het verslagjaar in gebruik is.
+GenormaliseerdeProductie_10,Genormaliseerde productie,mln kWh,"De genormaliseerde bruto elektriciteitsproductie is uitgerekend volgens definities uit de EU-Richtlijn Hernieuwbare Energie. Het doel is de productie te corrigeren voor veranderingen in weersomstandigheden, en daarmee de fluctuaties in het windaanbod te neutraliseren. De genormaliseerde productie voor alle windenergie in Nederland in een bepaald verslagjaar wordt als volgt berekend: het gemiddelde"
+NietGenormaliseerdeProductie_11,Niet-genormaliseerde productie,mln kWh,"Daadwerkelijke (gemeten) hernieuwbare bruto elektriciteitsproductie in een verslagperiode, niet gecorrigeerd voor weersomstandigheden. "
+Productiefactor_12,Productiefactor,%,De gerealiseerde productie gedeeld door de maximale productie berekend op basis van de capaciteit van de windmolens. In perioden met meer wind is de productiefactor hoger. Bij de berekening van de maximale productie telt het vermogen van de windmolens naar rato van het aantal maanden in een jaar dat de windmolens in gebruik zijn. De productiefactor is recht evenredig met het aantal vollasturen.
+ProductiePerRotoroppervlak_13,Productie per rotoroppervlak,kWh per m2,"De elektriciteitsproductie per rotoroppervlak is berekend door de productie te delen door het gemiddelde rotoroppervlak gedurende een jaar. Het gemiddelde rotoroppervlak gedurende een jaar is berekend als het gemiddelde van de rotoroppervlakten aan het einde van elke maand, waarbij gewogen is met het aantal dagen per maand."
+AantalVollasturen_14,Aantal vollasturen,uur,Het aantal uren per jaar dat de windmolens op vol vermogen zouden moeten draaien om de gerealiseerde productie te halen. Bij de berekening van het aantal vollasturen telt het vermogen van de windmolens naar rato van de periode in een jaar dat de windmolens in gebruik zijn. Het aantal vollasturen is recht evenredig met de productiefactor.

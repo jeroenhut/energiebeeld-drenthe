@@ -1,4 +1,4 @@
-# Bouwt data/net.json voor de website Energieprofielen Drenthe: netcapaciteit naast de energieprofielen.
+# Bouwt data/net.json: netcapaciteit naast de energieprofielen.
 # Draaien met:  py bouw_net_data.py   (na bouw_website_data.py en bouw_tijd_data.py)
 # Benodigd:     py -m pip install pandas numpy shapely
 #
@@ -167,13 +167,13 @@ RAPPORT = dict(
              benodigd=[727, 778, 782, 687, 693, 712], gevraagd=[947, 998, 1002, 939, 945, 964],
              ag=[41, 79, 112, 140, 168, 192], bess=[32, 32, 32, 64, 64, 64], wl=[188, 188, 188, 188, 188, 188]),
     deelnet=[
-        dict(n="Wijster", kleur="#3b7dd8", vanaf="2029–2030", eind="2029–2030", aanwezig=740, j=[2030, 2031, 2032, 2033, 2034, 2035],
+        dict(n="Wijster", vanaf="2029–2030", eind="2029–2030", aanwezig=740, j=[2030, 2031, 2032, 2033, 2034, 2035],
              benodigd=[145, 147, 150, 153, 155, 158], gevraagd=[253, 451, 454, 457, 459, 462], ag=[24, 26, 29, 32, 34, 37], bess=[100, 296, 296, 296, 296, 296], wl=[8] * 6,
              st=["Wijster Oosterscheveld", "Wijster", "Hoogeveen", "Hoogeveen Riegmeer"], project="220/110 kV-station Wijster (A-1003278)"),
-        dict(n="Zeyerveen", kleur="#e0b100", vanaf="2031–2034", eind="2031–2034", aanwezig=940, j=[2031, 2032, 2033, 2034, 2035],
+        dict(n="Zeyerveen", vanaf="2031–2034", eind="2031–2034", aanwezig=940, j=[2031, 2032, 2033, 2034, 2035],
              benodigd=[178, 184, 190, 196, 201], gevraagd=[370, 376, 382, 388, 393], ag=[68, 74, 80, 86, 91], bess=[151] * 5, wl=[41] * 5,
              st=["Zeyerveen", "Marsdijk", "Beilen"], project="380/110 kV-station Veenoord Boerdijk (A-1002993)"),
-        dict(n="Veenoord Boerdijk", kleur="#8a4fc7", vanaf="2031–2034", eind="2031–2034", aanwezig=1110, j=[2031, 2032, 2033, 2034, 2035],
+        dict(n="Veenoord Boerdijk", vanaf="2031–2034", eind="2031–2034", aanwezig=1110, j=[2031, 2032, 2033, 2034, 2035],
              benodigd=[341, 350, 358, 367, 375], gevraagd=[491, 900, 908, 917, 925], ag=[101, 110, 118, 127, 135], bess=[33, 433, 433, 433, 433], wl=[117] * 5,
              st=["Emmen Noord", "Emmen Weerdinge", "Bargermeer", "Emmen Bargerweg", "Klazienaveen Zwet", "Veenoord", "Veenoord Boerdijk", "Coevorden"],
              project="380/110 kV-station Veenoord Boerdijk (A-1002993)")],
@@ -191,38 +191,21 @@ RAPPORT = dict(
             "Congestieonderzoek Drenthe (afname), TenneT, 17-08-2023: gevraagde afname kon op het hoogspanningsnet worden gefaciliteerd, ook zonder congestiemanagement; aanvullende aanvragen niet zonder congestiemanagement. Vanaf medio/eind 2024 circa 100 MW extra ruimte."])
 
 
-# ---------- schematische kaart TenneT (geen netkaart: alleen ligging bij benadering) ----------
-# Stations met een voedingsgebied dat grotendeels in Drenthe ligt: midden van dat voedingsgebied (Drentse postcodes).
-# Overige stations: bij de plaatsnaam (benadering). Nieuwe stations: plaats van het project bij benadering.
-LOC = {"Hardenberg": (6.625, 52.575, None), "Ommen Dante": (6.43, 52.52, "OMD"), "Dedemsvaart": (6.46, 52.60, "DDV"), "Vierverlaten": (6.48, 53.21, "VVL10"),
-       "Kropswolde": (6.705, 53.15, "KWD"), "Veendam": (6.87, 53.10, "VDM"), "Stadskanaal": (6.95, 53.0, "SKN"), "Steenwijk": (6.12, 52.79, "SW"),
-       "Musselkanaal Zandberg": (7.00, 52.93, "MSKZ"), "Groningen Hunze": (6.60, 53.21, "GNHU"), "Meeden": (6.93, 53.13, None)}
-NIEUW = {"Wijster (220/110 kV, 2029–2030)": (6.545, 52.805, "Wijster"), "Veenoord Boerdijk (380/110 kV, 2031–2034)": (6.875, 52.695, "Veenoord Boerdijk"),
-         "Musselkanaal (380/110 kV, 2026)": (7.035, 52.955, "Musselkanaal (Groningen)")}
-ST = []
-for i, v in VG.items():
-    if v["dr"] >= 50: ST.append(dict(n=v["n"], id=i, c=v["c"], dn=v["dn"], bron="midden voedingsgebied"))
-for n, (lo, la, i) in LOC.items(): ST.append(dict(n=n, id=i, c=xy(lo, la), dn=DEELNET.get(i) if i else None, bron="plaatsnaam"))
-for n, (lo, la, dn) in NIEUW.items(): ST.append(dict(n=n, id=None, c=xy(lo, la), dn=dn, nieuw=True, bron="projectlocatie"))
-from shapely.geometry import MultiPoint
-HULL = {}
-for dn in ("Wijster", "Zeyerveen", "Veenoord Boerdijk"):
-    pts = [s["c"] for s in ST if s["dn"] == dn]
-    h = MultiPoint(pts).convex_hull.buffer(420, quad_segs=6).simplify(20)
-    HULL[dn] = "M" + " L".join(f"{round(x)} {round(y)}" for x, y in h.exterior.coords) + "Z"
-cpos = {s["n"]: s["c"] for s in ST}
-KNEL = [["Bargermeer", "Musselkanaal Zandberg"], ["Hardenberg", "Ommen Dante"]]
+# ---------- nieuwe koppelstations van TenneT: plaats bij benadering ----------
+# Bestaande stations en lijnen staan in data/lagen/osm.json (OpenStreetMap), zie scripts/site/bouw_lagen.py.
+NIEUW = [["Wijster", "220/110 kV, 2029–2030", *xy(6.545, 52.805), "Wijster"], ["Veenoord Boerdijk", "380/110 kV, 2031–2034", *xy(6.875, 52.695), "Veenoord Boerdijk"],
+         ["Musselkanaal", "380/110 kV, 2026", *xy(7.035, 52.955), "Musselkanaal (Groningen)"]]
 
 # ---------- gemeenten (stroomindex) ----------
 si = rd("stroomindex-gemeenten.csv"); si = si[si.provincie == "Drenthe"]
 SI = {x.gemeente: dict(af=num(x.aandeel_congestie_afname_totaal, 3), afr=num(x.aandeel_congestie_afname_regionaal, 3), tl=num(x.aandeel_congestie_teruglevering_totaal, 3),
                        rnb=x.netbeheerder, tn=x.tennet_congestiegebied, pc=int(x.postcodes)) for x in si.itertuples()}
 
-out = dict(meta=dict(npc=int(len(pc)), gekoppeld=int(pc.bk.notna().sum())), vg=VG, b=B, w=W, g=GM, tg=TG, tp=TP, rap=RAPPORT, si=SI, st=ST, hull=HULL, knel=[[cpos[a], cpos[b]] for a, b in KNEL])
+out = dict(meta=dict(npc=int(len(pc)), gekoppeld=int(pc.bk.notna().sum())), vg=VG, b=B, w=W, g=GM, tg=TG, tp=TP, rap=RAPPORT, si=SI, nieuw=NIEUW)
 json.dump(out, open(WEB / "net.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False, allow_nan=False)
 print("klaar:", WEB / "net.json", f"{(WEB / 'net.json').stat().st_size/1024:.0f} kB")
 
-# ---------- pagina 'Het net': voedingsgebieden als vlakken, stations bij benadering, hoofdverbindingen ----------
+# ---------- voedingsgebieden als vlakken ----------
 from shapely.ops import unary_union as _uu
 def topath(geom):
     out = []
@@ -235,62 +218,9 @@ VGA = {}
 for v in sorted({b["vg"] for b in B.values()}):
     gs = [geoms[i] for i, k in enumerate(bkey) if B.get(k, {}).get("vg") == v]
     if gs: VGA[v] = topath(_uu([g.buffer(0.0004) for g in gs]).buffer(-0.0004).simplify(0.0012))
-# Stations: ligging bij benadering (plaatsniveau). niv: 380 = koppelstation 380/220 kV, 220 = 220/110 kV, 110 = 110 kV-station, n = nieuw
-S2 = [("Vierverlaten", 6.505, 53.215, "380", "VVL10"), ("Meeden", 6.925, 53.135, "380", None), ("Zeyerveen", 6.525, 53.025, "220", "ZYV"),
-      ("Marsdijk", 6.565, 53.015, "110", "MAK"), ("Beilen", 6.51, 52.86, "110", "BL"), ("Wijster Oosterscheveld", 6.53, 52.815, "110", None),
-      ("Hoogeveen", 6.46, 52.72, "110", "HGV"), ("Dedemsvaart", 6.46, 52.60, "110", "DDV"), ("Ommen Dante", 6.42, 52.52, "110", "OMD"),
-      ("Hardenberg", 6.62, 52.575, "110", None), ("Coevorden", 6.74, 52.66, "110", "CVD"), ("Veenoord", 6.86, 52.725, "110", "VO"),
-      ("Bargermeer", 6.92, 52.78, "110", "BGMR"), ("Emmen Weerdinge", 6.96, 52.82, "110", "EMW"), ("Klazienaveen Zwet", 6.99, 52.73, "110", "KZVZ"),
-      ("Musselkanaal Zandberg", 7.02, 52.925, "110", "MSKZ"), ("Stadskanaal", 6.95, 53.0, "110", "SKN"), ("Gasselte Kraanlanden", 6.79, 52.97, "110", "GLTK"),
-      ("Veendam", 6.87, 53.10, "110", "VDM"), ("Kropswolde", 6.70, 53.15, "110", "KWD"), ("Groningen (Hunze, Bornholmstraat)", 6.60, 53.215, "110", "GNHU"),
-      ("Winschoten", 7.03, 53.14, "110", None), ("Meppel", 6.20, 52.70, "110", "MP"), ("Steenwijk", 6.12, 52.79, "110", "SW"), ("Zwartsluis", 6.08, 52.64, "110", "ZS"),
-      ("Zwolle Hessenweg", 6.11, 52.51, "220", None), ("Oosterwolde", 6.29, 52.99, "110", "OS OOSTERWOLDE 10-1i"), ("Wolvega", 5.99, 52.88, "110", "OS WOLVEGA 10-2i"),
-      ("Wijster (nieuw 220/110 kV, 2029–2030)", 6.555, 52.80, "n", None), ("Veenoord Boerdijk (nieuw 380/110 kV, 2031–2034)", 6.885, 52.70, "n", None),
-      ("Musselkanaal (nieuw 380/110 kV, 2026)", 7.045, 52.955, "n", None)]
-ST2 = [dict(n=n, c=xy(lo, la), niv=nv, vg=v) for n, lo, la, nv, v in S2]
-pos = {s["n"]: s["c"] for s in ST2}
-# bron 't' = genoemd in TenneT-congestieonderzoek 2025; k = knelpunt; f = toekomstig
-E2 = [("Bargermeer", "Musselkanaal Zandberg", "t", "k"), ("Musselkanaal Zandberg", "Musselkanaal (nieuw 380/110 kV, 2026)", "t", ""),
-      ("Hardenberg", "Ommen Dante", "t", "k"), ("Coevorden", "Veenoord Boerdijk (nieuw 380/110 kV, 2031–2034)", "t", "f"), ("Bargermeer", "Meeden", "t", ""),
-      ("Wijster (nieuw 220/110 kV, 2029–2030)", "Wijster Oosterscheveld", "t", "f")]
-out["net2"] = dict(vga=VGA, st=ST2, e=[[pos[a], pos[b], s, k, a, b] for a, b, s, k in E2])
+out["net2"] = dict(vga=VGA)
 json.dump(out, open(WEB / "net.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False, allow_nan=False)
-print("net2 toegevoegd", len(VGA), f"{(WEB / 'net.json').stat().st_size/1024:.0f} kB")
-
-# ---------- TenneT-kaart (NL_JUN2026_Onshore_Netherlands.pdf): lijnen en stations, gegeorefereerd ----------
-# tennet_kaart_vectors.json = paden en stationscirkels uit de PDF (PyMuPDF); affiene transformatie uit 6 bekende stations
-# (Eemshaven, Vierverlaten, Meeden, Ens, Zwolle, Zeyerveen; restfout tot ~4 km). Schematische kaart, ligging bij benadering.
-TK = json.load(open(IN / "tennet_kaart_vectors.json")); AFF = np.load(IN / "aff.npy")
-ll = lambda x, y: (float(AFF[0] @ [x, y, 1]), float(AFF[1] @ [x, y, 1]))
-BB = (5.85, 52.33, 7.32, 53.35)
-inb = lambda lo, la: BB[0] <= lo <= BB[2] and BB[1] <= la <= BB[3]
-TL = []
-for v, pts, dash in TK["l"]:
-    q = [ll(*p) for p in pts]
-    if not any(inb(*p) for p in q): continue
-    TL.append([v, "M" + " L".join(f"{a} {b}" for a, b in (xy(*p) for p in q))])
-NAMEN = {286: ("Zeyerveen", "ZYV"), 18: ("Marsdijk", "MAK"), 100: ("Beilen", "BL"), 22: ("Wijster Oosterscheveld", None), 69: ("Hoogeveen", "HGV"),
-         96: ("Dedemsvaart", "DDV"), 75: ("Ommen Dante", "OMD"), 97: ("Hardenberg", None), 30: ("Coevorden", "CVD"), 101: ("Veenoord", "VO"),
-         87: ("Bargermeer", "BGMR"), 54: ("Musselkanaal Zandberg", "MSKZ"), 37: ("Stadskanaal", "SKN"), 84: ("Gasselte Kraanlanden", "GLTK"),
-         31: ("Veendam", "VDM"), 65: ("Kropswolde", "KWD"), 78: ("Groningen (stad)", "GNHU"), 55: ("Meppel", "MP"), 36: ("Steenwijk", "SW"),
-         17: ("Zwartsluis", "ZS"), 48: ("Oosterwolde", "OS OOSTERWOLDE 10-1i"), 19: ("Wolvega", "OS WOLVEGA 10-2i"), 21: ("Winschoten", None),
-         304: ("Vierverlaten", "VVL10"), 291: ("Meeden", None), 293: ("Zwolle", None)}
-TS = []
-for i, (x, y, w, f) in enumerate(TK["c"]):
-    lo, la = ll(x, y)
-    if not inb(lo, la): continue
-    n, v = NAMEN.get(i, (None, None))
-    TS.append(dict(c=xy(lo, la), g=1 if w >= 5 else 0, s=1 if f and f[0] < .9 else 0, n=n, vg=v))
-# niet als cirkel op de TenneT-kaart te herkennen: bij benadering (plaatsniveau)
-for n, lo, la, v in [("Emmen Weerdinge", 6.96, 52.82, "EMW"), ("Klazienaveen Zwet", 6.99, 52.73, "KZVZ")]:
-    TS.append(dict(c=xy(lo, la), g=0, s=0, n=n, vg=v, ben=1))
-cpos2 = {s["n"]: s["c"] for s in TS if s["n"]}
-out["tk"] = dict(l=TL, st=TS, knel=[[cpos2["Bargermeer"], cpos2["Musselkanaal Zandberg"]], [cpos2["Hardenberg"], cpos2["Ommen Dante"]]],
-                 nieuw=[dict(n=n, c=[cpos2[b][0] + dx, cpos2[b][1] + dy]) for n, b, dx, dy in
-                        [("Wijster (nieuw 220/110 kV, 2029–2030)", "Wijster Oosterscheveld", 260, -260), ("Veenoord Boerdijk (nieuw 380/110 kV, 2031–2034)", "Veenoord", -420, 420),
-                         ("Musselkanaal (nieuw 380/110 kV, 2026)", "Musselkanaal Zandberg", 330, -330)]])
-json.dump(out, open(WEB / "net.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False, allow_nan=False)
-print("TenneT-kaart:", len(TL), "lijnen,", len(TS), "stations", f"{(WEB / 'net.json').stat().st_size/1024:.0f} kB")
+print("voedingsgebieden:", len(VGA), f"{(WEB / 'net.json').stat().st_size/1024:.0f} kB")
 
 # =====================================================================================================
 # VERRIJKING: opwek en verbruik van klein- en grootverbruikaansluitingen (Enexis open data) + GV-profielen per gemeente

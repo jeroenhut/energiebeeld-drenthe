@@ -1,0 +1,6 @@
+shapely>=2.1
+pyproj
+openpyxl
+pyshp
+osmium
+pyogrio

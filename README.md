@@ -1,163 +1,236 @@
-# Energieprofielen Drenthe
+# Energiebeeld Drenthe
 
-Bouwstenen voor het Energiebeeld Drenthe. De site laat per gemeente, wijk en buurt zien hoeveel elektriciteit er wordt afgenomen en teruggeleverd en wanneer de pieken vallen. Daarnaast staan er netcapaciteit, ruimtelijke ontwikkelingen (woningbouw, bedrijventerreinen, laden logistiek, warmtebronnen), energie-opgaven en koppelkansen op, en de stand van het proces rond het energiebeeld. De indeling volgt de vijf elementen van de *Handreiking energiebeelden*: 1 Cijfers, 2 Ruimte, 3 Energie-infra, 4 Energie-opgaven en 5 Onderbouwing.
+Een website die laat zien waar energie in Drenthe wordt gebruikt en opgewekt, waar het elektriciteitsnet vol zit en wat eraan komt: van de hele provincie tot een buurt. De site is een hulpmiddel bij het maken van het energiebeeld en de gebiedsuitwerkingen daarna.
 
-> **Prototype van de Drentse Energieaanpak.** De site is niet samen met de netbeheerders gemaakt en niet door hen gecontroleerd. Alle cijfers zijn indicatief en geven de stand op de peildatum. Er kunnen geen rechten aan worden ontleend. Gegevens uit het plan van aanpak Energiebeeld Drenthe zijn een concept: het plan is nog niet vastgesteld.
+> **Proef van de Drentse Energieaanpak.** De site is niet samen met de netbeheerders gemaakt en niet door hen gecontroleerd. De cijfers zijn indicatief en gelden voor de peildatum. Er kunnen geen rechten aan worden ontleend. Wat uit het plan van aanpak voor het energiebeeld komt, is een concept: dat plan is nog niet vastgesteld.
 
-## Inhoud
-
-- [Mappen en bestanden](#mappen-en-bestanden)
+- [Hoe de site is opgebouwd](#hoe-de-site-is-opgebouwd)
 - [Bekijken en hosten](#bekijken-en-hosten)
-- [Bijwerken met nieuwe data](#bijwerken-met-nieuwe-data)
-- [Bronnen en rechten](#bronnen-en-rechten)
+- [Iets aanpassen](#iets-aanpassen)
+- [Nieuwe data](#nieuwe-data)
+- [Controles](#controles)
+- [Bronnen en voorwaarden](#bronnen-en-voorwaarden)
 - [Verplichte bronvermelding en beperkingen](#verplichte-bronvermelding-en-beperkingen)
-- [Eigen bewerkingen](#eigen-bewerkingen)
-- [Licentie van deze repository](#licentie-van-deze-repository)
+- [Licentie](#licentie)
 
-## Mappen en bestanden
+## Hoe de site is opgebouwd
 
-| Pad | Inhoud | Gemaakt door |
+De bezoeker gaat van begrijpen naar verkennen naar uitwerken. Op elk punt kan die wisselen tussen een thema (voor heel Drenthe) en een gebied (met alle thema's).
+
+| Deel | Adres | Wat je er doet |
 |---|---|---|
-| `index.html` | De hele website in één bestand: opmaak, JavaScript en eigen SVG-kaarten en -grafieken. Geen framework en geen bouwstap. | handwerk en patchscripts |
-| `logo.png` | Logo van de Drentse Energieaanpak | |
-| `.nojekyll` | Zorgt dat GitHub Pages de bestanden ongewijzigd serveert | |
-| `data/data.json` | Jaarcijfers afname, teruglevering en pieken per gemeente, wijk en buurt | `bouw_website_data.py` |
-| `data/geo.json` | Gemeente-, wijk- en buurtgrenzen, vereenvoudigd en geprojecteerd | `bouw_website_data.py` |
-| `data/tijd/` | Kwartierdata per buurt per maand, gecomprimeerd, voor de Tijdlijn | `bouw_tijd_data.py` |
-| `data/buurt/`, `data/kwartier/` | Buurtprofielen en kwartierreeksen per gemeente | `bouw_tijd_data.py` |
-| `data/net.json` | Capaciteitskaart per buurt, wijk, gemeente en voedingsgebied, TenneT-netkaart en het schematische 110 kV-net | `bouw_net_data.py`, `net110.py` |
-| `data/verrijking.json` | Aansluitingen, opwek en verbruik klein- en grootverbruik per gebied | `bouw_net_data.py` |
-| `data/stroom.json` | Netto belasting per voedingsgebied per uur | `bouw_net_data.py` |
-| `data/kansen.json` | Piekduur, batterij, aftoppen en energiehub-scan | `bouw_kansen.py` |
-| `data/ibis.json` | Bedrijventerreinen | `bouw_ibis.py` |
-| `data/woningbouw.json` | Woningbouwplannen, gekoppeld aan buurten | `bouw_woningbouw.py` |
-| `data/warmte.json` | Warmtepotentie: WKO-raster 250 m, diepe geothermie, biogas en biomassa | `bouw_warmte.py` |
-| `data/logistiek.json` | Bedrijfsvoertuigen per buurt, distributiecentra, snelladers, hoofdwegen | `bouw_logistiek.py` |
-| `data/energiebeeld.json` | Projecten energie-infrastructuur, tracé waterstofnetwerk, energieclusters, mijlpalen | `bouw_energiebeeld.py` |
-| `data/opwek.json` | RES-projecten, voortgang RES, biogaspotentie, pMIEK-pockets per gemeente | `bouw_opwek.py`, `pmiek_pockets.py` |
-| `data/topo.json` | Zonneparken, windparken, centrales en transformatorstations | `bouw_topo.py` |
-| `data/etm.json` | ETM-cijfers per gebied en scenario: vraag per sector en drager, elektriciteitsproductie, import, residuele last per dag | `bouw_etm.py` (via GitHub Actions) |
-| `data/koppel.json` | Koppelkansen per buurt, energiestromen tussen buurten, energiehub-score per bedrijventerrein | `bouw_koppel.py` |
-| `scripts/` | De bouwscripts (Python); `etm_scenarios.json` bepaalt welke ETM-scenario's worden opgehaald | |
-| `.github/workflows/etm.yml` | Workflow die de ETM-cijfers ophaalt en `data/etm.json` vastlegt | |
-| `scripts/patch/` | Patchscripts waarmee onderdelen aan `index.html` zijn toegevoegd | |
+| Begrijpen | `#start` | Het verhaal van een winterdag en een lentedag, waar het energiebeeld voor is en hoe ver we zijn |
+| Verkennen | `#thema/net`, `#gebied/emmen` | Acht thema's en 885 gebieden op één kaart, met cijfers, trends en knelpunten |
+| Uitwerken | `#uitwerken/emmen` | Een dossier per gebied: wat speelt er, wat pakken we op, mee te nemen als Word-bestand |
+| Stand van zaken | `#stand` | Planning, stappen, rollen en ontbrekende gegevens |
+| Bronnen | `#bronnen` | Herkomst, voorwaarden en beperkingen per bron |
+| Verdieping | `verdieping/#net`, `verdieping/#woningbouw?g=Emmen` | Zeventien pagina's met alle kaarten, tabellen en rekenhulpen; `g` kiest alvast een gebied |
 
-Alle bestanden gebruiken dezelfde sleutels. Een buurt is `gemeente|wijk|buurt` (zoals in `data.json`), een voedingsgebied is de id van de Capaciteitskaart (bijvoorbeeld `ZYV`). Nieuwe bronnen kunnen in een eigen bestand in `data/` met die sleutels.
+De site is statisch: HTML, CSS en JavaScript zonder framework en zonder bouwstap voor de code. De browser haalt per pagina alleen de bestanden op die daar nodig zijn.
+
+| Map | Inhoud |
+|---|---|
+| `index.html`, `css/`, `js/` | De hoofdsite. `js/kern/` bevat de gedeelde onderdelen, `js/kaart/` de 3D-kaart, `js/inhoud/` de teksten en rekenregels, `js/paginas/` één bestand per pagina |
+| `verdieping/` | De verdiepingspagina's, met een eigen script per pagina |
+| `data/` | De gegevens die de site leest, gemaakt door de scripts |
+| `bronnen/` | Opgehaalde open bronnen, uitgeknipt voor Drenthe, en `register.json` met de herkomst en voorwaarden van alle bronnen |
+| `scripts/` | Python-scripts die van bronnen de bestanden in `data/` maken |
+| `tests/` | Automatische test die alle pagina's opent |
+| `.github/workflows/` | Bronnen ophalen, ETM-cijfers ophalen en controleren op GitHub |
+
+Alle bestanden gebruiken dezelfde sleutels. Een buurt is `gemeente|wijk|buurt`, een voedingsgebied is de code van de Capaciteitskaart (bijvoorbeeld `ZYV`). In links heeft een gebied een leesbaar adres, zoals `emmen/klazienaveen`. Coördinaten zijn kaarteenheden van ongeveer 6,5 meter; de omrekening staat in `scripts/site/gemeen.py`.
 
 ## Bekijken en hosten
 
-De site is statisch: `index.html` plus de map `data/`. Er is geen database of serversoftware nodig.
+- **GitHub Pages**: Settings, Pages, *Deploy from a branch*, branch `main`, map `/ (root)`. De site staat op <https://jeroenhut.github.io/energiebeeld-drenthe/>.
+- **Andere hosting**: zet de hele map op een webserver. Pas dan in `index.html` en `verdieping/index.html` het adres bij `og:url` en `og:image` aan. Die regels en `voorbeeld.jpg` bepalen wat je ziet als iemand de link deelt.
+- **Lokaal**: start in deze map `python -m http.server` en open <http://localhost:8000>. Dubbelklikken op `index.html` werkt niet, omdat browsers dan geen databestanden mogen laden.
 
-- **GitHub Pages**: Settings, Pages, *Deploy from a branch*, branch `main`, map `/ (root)`. De site staat daarna op `https://jeroenhut.github.io/energiebeeld-drenthe/`.
-- **Andere hosting**: zet de hele map op een webserver of statische hosting.
-- **Lokaal**: dubbelklikken op `index.html` werkt niet, omdat browsers lokale databestanden blokkeren. Start in deze map `python -m http.server` en open `http://localhost:8000`.
+## Iets aanpassen
 
-## Bijwerken met nieuwe data
+| Wat | Waar |
+|---|---|
+| Tekst, cijfers en vragen bij een thema | `js/inhoud/themas.js` |
+| Regels voor knelpunten, ontwikkelingen en kansen in een gebied | `js/inhoud/signalen.js` |
+| Planning, rollen en ontbrekende gegevens | `js/inhoud/proces.js` |
+| Namen en bronnen van de verdiepingspagina's | `js/inhoud/verdieping.js` |
+| Een bron toevoegen of wijzigen | `bronnen/register.json` |
+| Een regel op de pagina Wijzigingen | `js/inhoud/wijzigingen.js` |
+| Kleuren en vormgeving | `css/stijl.css` (gedeeld), `css/paginas.css` en `verdieping/stijl.css` |
 
-De ruwe brondata staat niet in deze repository (te groot, en niet alles mag openbaar). De scripts lezen hun invoer uit de map waarin je ze draait of uit de bestanden die je meegeeft, en schrijven naar `data/` in deze repository. Een ander uitvoerpad kan als laatste argument.
+Draai daarna, voordat je vastlegt:
 
-Benodigd: Python 3.10 of nieuwer met `pip install duckdb pandas numpy shapely openpyxl geopandas pyogrio pyproj`.
+```
+pip install -r scripts/requirements.txt
+python scripts/bouw.py
+python scripts/controle.py
+```
 
-Draai de scripts in deze volgorde:
+`bouw.py` maakt alle data die uit deze repository te maken is opnieuw, werkt de bronnentabel hieronder bij en zet achter elk bestand een kenmerk van de inhoud. Daardoor haalt een browser na een wijziging alleen op wat er anders is. De twee workflows hieronder doen dit zelf.
 
-1. **Energiegebiedsprofielen voorbereiden**: `filter_drenthe.py`, `wijkanalyse.py` en `risico.py`. Deze voorbewerking staat niet in de repository; de invoer is de download van de Energiegebiedsprofielen.
-2. `python scripts/bouw_website_data.py` maakt `data.json` en `geo.json`.
-3. `python scripts/bouw_tijd_data.py` maakt `tijd/`, `buurt/` en `kwartier/` (draaien in de map met `drenthe.parquet` en `tijd_kw.npy`).
-4. `python scripts/bouw_net_data.py` maakt `net.json`, `verrijking.json` en `stroom.json`. Invoer in de map `netcapaciteit/`: de CSV-export van de Capaciteitskaart, `pc6_centroid_2024.csv`, de lijnen uit de TenneT-netkaart, de Enexis-bestanden en de grootverbruikprofielen.
-5. `python scripts/net110.py data/net.json` voegt het schematische 110 kV-net toe.
-6. `python scripts/bouw_kansen.py` maakt `kansen.json`.
-7. `python scripts/bouw_ibis.py <ibis.gpkg> data/ibis.json` maakt `ibis.json`.
-8. `python scripts/bouw_woningbouw.py <planniveau.xlsx> <projecten-shapes.geojson>` maakt `woningbouw.json`. Plannen zonder plangrens worden op naam aan een buurt of wijk gekoppeld, anders aan de gemeente.
-9. `python scripts/bouw_warmte.py <bodemenergieopslag.gpkg> <omgevingswarmte.gpkg> <reststromen.gpkg>` maakt `warmte.json`.
-10. `python scripts/bouw_logistiek.py <rustplaatsen_deel1.xlsx> <rustplaatsen_deel2.xlsx> <dc.gpkg> <Truckparking.xml> <charging.geojson.gz> <DF1_5_major_road_source.gpkg> <omgevingswarmte.gpkg>` maakt `logistiek.json`. De buurtlaag 2014 uit `omgevingswarmte.gpkg` koppelt CBS-buurtcodes 2024 aan de buurten van 2025.
-11. `python scripts/bouw_energiebeeld.py <wndo_trace_wgs84.json>` maakt `energiebeeld.json`. De projecten en mijlpalen staan in het script zelf. Het tracé is gedigitaliseerd uit de overzichtskaart van het voorkeursalternatief.
-12. `python scripts/bouw_opwek.py <RES_projecten.xlsx> <reststromen.gpkg>` maakt `opwek.json`, met de pocketindeling van het pMIEK 2.0 per gemeente (`pmiek_pockets.py`). De RES-download heeft geen coördinaten, dus projecten zijn op naam aan dorp, buurt of wijk gekoppeld (tabel `HAND` in het script). Zodra er geodata van de RES-projecten is, vervangt die deze koppeling.
-13. `python scripts/bouw_topo.py <EnergieTopo.json>` maakt `topo.json` (na stap 12).
-14. `python scripts/bouw_koppel.py` maakt `koppel.json`. Dit script leest bijna alle andere bestanden, dus draai het als laatste.
-15. **ETM-cijfers**: start op GitHub *Actions*, *ETM-cijfers ophalen*, *Run workflow* (draait ook elke eerste van de maand). Het script `bouw_etm.py` haalt via de ETM-API de cijfers op voor de gebieden en scenario's in `scripts/etm_scenarios.json` en legt `data/etm.json` vast. Vul daar de scenario-id's in zodra de ETM-basisset van het LOE er is; zonder id gebruikt het script de startsituatie van het ETM. Lokaal kan ook: `python scripts/bouw_etm.py`.
-16. Verhoog `VER` in `index.html` (bijvoorbeeld `20270115a`), zodat browsers de nieuwe bestanden ophalen in plaats van de oude uit hun cache.
+## Nieuwe data
 
-### Pagina's aanpassen
+**Open bronnen.** Start op GitHub *Actions*, *Open bronnen ophalen*, *Run workflow*. Leeg laten haalt alles op; met bijvoorbeeld `cbs knmi` alleen die bronnen. Het script `scripts/bronnen/ophalen.py` knipt Drenthe eruit en zet het resultaat in `bronnen/`.
 
-`index.html` is de bron. Pas die direct aan. De patchscripts in `scripts/patch/` laten zien hoe onderdelen zijn toegevoegd en zijn al verwerkt; je hoeft ze niet opnieuw te draaien. De scripts in `scripts/patch/energiebeeld/` kunnen veilig opnieuw draaien (`python apply6.py ../../../index.html`), in de volgorde `apply2` tot en met `apply6`.
+**Energietransitiemodel.** Start *Actions*, *ETM-cijfers ophalen*, *Run workflow*. Dit draait ook elke eerste van de maand. Welke gebieden en scenario's worden opgehaald, staat in `scripts/etm_scenarios.json`. Vul daar de scenarionummers in zodra de basisset voor de energiebeelden er is.
 
-Nieuwe regels voor de pagina *Wijzigingen* gaan in de lijst `LOG` in `scripts/patch/energiebeeld/apply5.py`; draai dat script daarna op `index.html`.
+**Bronnen die niet in deze repository staan.** Ze zijn te groot of mogen niet openbaar. De scripts lezen ze van je eigen computer en schrijven naar `data/`. Draai ze in deze volgorde en daarna `scripts/bouw.py`:
 
-## Bronnen en rechten
+| Script | Invoer | Maakt |
+|---|---|---|
+| `bouw_website_data.py` | Voorbewerkte energiegebiedsprofielen (map `wijkanalyse_drenthe`) en buurtgrenzen van het CBS | `data.json`, `geo.json` |
+| `bouw_tijd_data.py` | Kwartierdata van de energiegebiedsprofielen (`drenthe.parquet`) | `tijd/`, `buurt/`, `kwartier/` |
+| `bouw_net_data.py` | Map `netcapaciteit`: export van de Capaciteitskaart, middelpunten van postcodes, open data van Enexis en profielen grootverbruik | `net.json`, `verrijking.json`, `stroom.json` |
+| `bouw_kansen.py` | Tussenbestand `tijd_kw.npy` van `bouw_tijd_data.py` | `kansen.json` |
+| `bouw_ibis.py` | IBIS Bedrijventerreinen (gpkg) | `ibis.json` |
+| `bouw_woningbouw.py` | Planniveau (xlsx) en plangrenzen (geojson) van de Nationale Woningbouwkaart | `woningbouw.json` |
+| `bouw_warmte.py` | Drie potentiekaarten van RVO (gpkg) | `warmte.json` |
+| `bouw_logistiek.py` | Rustplaatsen van het CBS, distributiecentra van de TU Delft, laadpunten en truckparkings van NDW, hoofdwegen van IenW | `logistiek.json` |
+| `bouw_opwek.py` | Projectenlijst van de RES (xlsx) en reststromen van RVO (gpkg) | `opwek.json` |
+| `bouw_topo.py` | Energieobjecten uit de TOP10NL | `topo.json`, en plaatsen in `opwek.json` |
 
-Per bron: waar de data vandaan komt, in welk bestand hij terechtkomt en onder welke voorwaarden hij gebruikt mag worden. De licenties zijn gecontroleerd op data.overheid.nl, PDOK en de sites van de bronhouders (december 2026). Waar een bron geen licentie noemt, staat dat er zo bij. Controleer bij een nieuwe versie van een bron of de voorwaarden nog gelden.
+Bovenaan elk script staat hoe je het start. De voorbewerking van de energiegebiedsprofielen (`filter_drenthe.py`, `wijkanalyse.py` en `risico.py`) staat niet in deze repository.
 
-### Energiedata en netten
+## Controles
 
-| Bron | Wat | Bestand | Peildatum | Licentie en voorwaarden |
+Bij elke push draait GitHub drie controles (`.github/workflows/controle.yml`):
+
+1. `python scripts/bouw.py --controle`: hoort de data bij de bronnen en scripts die in de repository staan?
+2. `python scripts/controle.py`: kloppen de sleutels, heeft elk bestand een bron, staan er geen links die niet mogen en geen persoonsgegevens of niet-openbare gegevens in?
+3. `node tests/rooktest.mjs`: opent elke pagina op een groot scherm en op telefoonformaat, in de lichte en de donkere stand, en let op fouten, lege grafieken en tekst die buiten beeld valt.
+
+Een keer per maand kijkt `scripts/links.py` of de links naar de bronnen nog werken.
+
+## Bronnen en voorwaarden
+
+De voorwaarden zijn in december 2026 nagekeken op data.overheid.nl, PDOK en de site van de bronhouder. Staat er *geen licentie vermeld*, dan is er geen gevonden. Kijk bij een nieuwe versie van een bron of de voorwaarden nog gelden.
+
+<!-- bronnen: gemaakt door scripts/bronnenlijst.py -->
+
+### Stroom, opwek en het net
+
+| Bron | Wat | Periode | Voorwaarden | Bestanden |
 |---|---|---|---|---|
-| Energiegebiedsprofielen, gezamenlijke regionale netbeheerders (Energie Dataportaal) | Afname en teruglevering per kwartier per gebied | `data.json`, `tijd/`, `buurt/`, `kwartier/`, `stroom.json` | 1 okt 2025 tot en met 30 sep 2026 | Open data onder de gebruiksvoorwaarden van het Energie Dataportaal. Verplichte bronvermelding (zie hieronder). Geen links naar het portaal of naar sites van netbeheerders zonder schriftelijke toestemming. De netbeheerders behouden hun databankenrecht. |
-| Energiegebiedsprofielen Grootverbruik (netbeheerders, gepubliceerd met VNG) | Profielen grootverbruik per gebied | `verrijking.json` | mei 2025 tot en met apr 2026 | Zelfde voorwaarden als de Energiegebiedsprofielen |
-| Enexis Netbeheer, open data (verbruiksdata en assetdata) | Aansluitingen, opwek en kleinverbruik per postcode; middenspanningsstations | `verrijking.json`, `net.json` | verbruik 2025 (stand 1 jan 2026), opwek 1 jul 2026 | **CC0 1.0** (data.overheid.nl). Bronvermelding wel zo netjes. |
-| Capaciteitskaart elektriciteitsnet (netbeheerders via Netbeheer Nederland) | Beschikbare transportcapaciteit afname en invoeding per voedingsgebied | `net.json` | export 30 nov 2026 | Geen licentie vermeld. Openbaar ter informatie, indicatief en een momentopname. Alleen met bronvermelding. |
-| TenneT, netkaart en congestieonderzoeken | Hoogspanningsnet en congestiegebieden | `net.json` | 2026 | Geen licentie vermeld. Openbaar ter informatie. De lijnen zijn overgetrokken uit de netkaart. |
-| **Netschema 110 kV Groningen–Drenthe** (14-10-2024) | Schematisch 110 kV-net met stations | `net.json` (`tk.s110`), `net110.py` | 14-10-2024 | **Niet openbaar.** Aangeleverd voor intern gebruik. Zie [Beperkingen](#verplichte-bronvermelding-en-beperkingen). |
+| Energiegebiedsprofielen, Gezamenlijke regionale netbeheerders | Afname en teruglevering per kwartier en per buurt. Zonder schriftelijke toestemming mag er geen link staan naar het portaal of naar netbeheerders. Kleine buurten zijn afgeschermd. Aansluitingen direct op het net van TenneT en een deel van de grote parken ontbreken. | 1 okt 2025 tot en met 30 sep 2026 | Gebruiksvoorwaarden Energie Dataportaal, bronvermelding verplicht | `data/gebied.json`<br>`data/dagen.gz`<br>`data/profielen.gz`<br>`data/data.json`<br>`data/tijd/`<br>`data/kwartier/`<br>`data/buurt/`<br>`data/stroom.json`<br>`data/koppel.json`<br>`data/kansen.json` |
+| Energiegebiedsprofielen grootverbruik, Gezamenlijke regionale netbeheerders en VNG | Profielen van grote aansluitingen per gebied. | mei 2025 tot en met apr 2026 | Gebruiksvoorwaarden Energie Dataportaal, bronvermelding verplicht | `data/verrijking.json` |
+| Open data over aansluitingen en opwek, Enexis Netbeheer | Aansluitingen, zonnepanelen en gasgebruik van kleine aansluitingen, middenspanningsstations. | 2025 en 1 jul 2026 | CC0 1.0 | `data/gebied.json`<br>`data/verrijking.json`<br>`data/net.json`<br>`data/kansen.json` |
+| Capaciteitskaart elektriciteitsnet, Netbeheerders | Ruimte, wachtrij en verwacht jaar van uitbreiding per voedingsgebied. Indicatief en een momentopname. De netbeheerder beslist per aanvraag. | 30 nov 2026 | Geen licentie vermeld; openbaar ter informatie | `data/net.json`<br>`data/lagen/net.json`<br>`data/gebied.json`<br>`data/kansen.json` |
+| Congestieonderzoeken Drenthe, TenneT | Congestiegebieden, knelpunten, deelnetten en nieuwe stations op het 110 kV-net. De plek van de nieuwe stations is bij benadering. De route van een knelpunt is de kortste weg over de lijnen op de kaart, niet een opgave van TenneT. | aug 2023, okt 2024 en dec 2025 | Geen licentie vermeld; openbaar ter informatie | `data/net.json`<br>`data/lagen/net.json`<br>`data/lagen/osm.json` |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright), OpenStreetMap-bijdragers | Hoogspanningslijnen en stations in en rond Drenthe met hun spanning, en de contouren van zonneparken. Een bewerking van deze gegevens valt onder dezelfde licentie. Ze staan daarom in een eigen bestand. Vrijwilligers houden de kaart bij; hij kan onvolledig zijn. | dec 2026 | ODbL 1.0 | [`bronnen/osm/energie.geojson`](bronnen/osm/energie.geojson)<br>[`bronnen/osm/hoogspanning.geojson`](bronnen/osm/hoogspanning.geojson)<br>`data/lagen/osm.json` |
+| [TOP10NL, hoogspanningslijnen](https://www.pdok.nl/introductie/-/article/basisregistratie-topografie-brt-topnl), Kadaster | Bovengrondse hoogspanningslijnen. Alleen gebruikt als controle: 99% van deze lijnen ligt binnen 100 meter van een lijn uit OpenStreetMap. De spanning staat er niet bij. | dec 2026 | CC BY 4.0 | [`bronnen/kadaster/hoogspanningslijnen.geojson`](bronnen/kadaster/hoogspanningslijnen.geojson) |
+| [TOP10NL, energieobjecten](https://www.pdok.nl/introductie/-/article/basisregistratie-topografie-brt-topnl), Kadaster | Zonneparken, windparken, centrales en transformatorstations. | 2016 tot en met 2022 | CC BY 4.0 | `data/topo.json` |
+| [Windturbines, vermogen en ashoogte](https://data.overheid.nl/en/dataset/54341-windturbines---vermogen), RIVM | Plaats, vermogen, ashoogte en rotor van elke windmolen. | dec 2026 | Public Domain Mark 1.0 | [`bronnen/rivm/windturbines.geojson`](bronnen/rivm/windturbines.geojson)<br>`data/lagen/opwek.json`<br>`data/gebied.json` |
+| Projectenlijst RES Drenthe, Drentse Energieaanpak | Projecten voor zon en wind met hun fase. Projecten in het voortraject of met een lopende vergunningaanvraag zijn niet openbaar; die staan er alleen opgeteld in. | dec 2025 | Openbaar | `data/opwek.json`<br>`data/lagen/opwek.json`<br>`data/gebied.json` |
+| Begrippenkader RES, Nationaal Programma RES | Definities van projectfasen en wat openbaar mag. | jan 2026 | Geen licentie vermeld | `data/opwek.json` |
+| [Zonnestroom; vermogen per gemeente](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85005NED/table), CBS | Zonnepanelen op kleine daken, grote daken en veld. | 2019 tot en met 2025 | CC BY 4.0 | [`bronnen/cbs/zonnestroom-gemeenten-2019-2025.csv`](bronnen/cbs/zonnestroom-gemeenten-2019-2025.csv)<br>`data/trends.json`<br>`data/gebied.json` |
+| [Zonnestroom van woningen per buurt](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86044NED/table), CBS | Aantal installaties met zonnepanelen op woningen en hun vermogen. Nog niet op de site. De cijfers van Enexis zijn nieuwer (1 juli 2026), maar gelden alleen waar Enexis de netbeheerder is. | 2022 | CC BY 4.0 | [`bronnen/cbs/zonnestroom-woningen-buurten-2022.csv`](bronnen/cbs/zonnestroom-woningen-buurten-2022.csv) |
+| [Windenergie op land per provincie](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70960ned/table), CBS | Aantal windmolens en vermogen vanaf 1990. | 1990 tot en met 2025 | CC BY 4.0 | [`bronnen/cbs/wind-op-land-provincies-1990-2025.csv`](bronnen/cbs/wind-op-land-provincies-1990-2025.csv)<br>`data/trends.json` |
+| [Hernieuwbare energie per RES-regio](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85004NED/table), CBS | Opwek voor de Regionale Energiestrategie. Opgehaald als controle; nog niet op de site. | 2018 tot en met 2025 | CC BY 4.0 | [`bronnen/cbs/hernieuwbaar-res-regio-2018-2025.csv`](bronnen/cbs/hernieuwbaar-res-regio-2018-2025.csv) |
+| [SDE-projecten in beheer](https://www.rvo.nl/subsidies-financiering/sde/aanvragen/feiten-en-cijfers), RVO | Aantal projecten met subsidie per gemeente en techniek. Alleen aantallen; namen van aanvragers zijn weggelaten. Nog niet op de site. | okt 2026 | Geen licentie vermeld | [`bronnen/rvo/sde-projecten-okt2026.csv`](bronnen/rvo/sde-projecten-okt2026.csv) |
+| [Uurgegevens Eelde en Hoogeveen](https://www.knmi.nl/nederland-nu/klimatologie/uurgegevens), KNMI | Temperatuur, zon en wind per uur. | okt 2025 tot en met sep 2026 | CC BY 4.0 | [`bronnen/knmi/uurgegevens-hoogeveen-eelde-okt2025-sep2026.csv`](bronnen/knmi/uurgegevens-hoogeveen-eelde-okt2025-sep2026.csv)<br>`data/dagen.json` |
 
-### Ruimte, warmte en mobiliteit
+### Energievraag
 
-| Bron | Wat | Bestand | Peildatum | Licentie en voorwaarden |
+| Bron | Wat | Periode | Voorwaarden | Bestanden |
 |---|---|---|---|---|
-| CBS en Kadaster, Wijk- en Buurtkaart 2025 (via PDOK) | Gemeente-, wijk- en buurtgrenzen, huishoudens | `geo.json`, `data.json` | 2025 | **CC BY 4.0**. Bronvermelding: CBS, Kadaster. |
-| CBS, postcode-6 centroïden 2024 | Koppeling postcode aan buurt | `net.json`, `verrijking.json` | 2024 | **CC BY 4.0** (CBS) |
-| IBIS Bedrijventerreinen (Interprovinciaal Overleg) | Ligging en kenmerken bedrijventerreinen | `ibis.json` | 2024 | **CC0 1.0** (data.overheid.nl) |
-| Nationale Woningbouwkaart (Landelijke Monitor Voortgang Woningbouw, ABF Research, in opdracht van BZK) | Woningbouwplannen op planniveau met plangrenzen | `woningbouw.json` | voorjaar 2026 | Geen licentie vermeld. Alleen openbare plannen; vertrouwelijke plannen ontbreken. Momentopname, geen rechten aan te ontlenen. Bronvermelding: Nationale Woningbouwkaart. |
-| RVO, Potentiekaarten (WarmteAtlas Nederland) via PDOK: omgevingswarmte, bodemenergie, reststromen | WKO-potentie, diepe geothermie, biogas en biomassa | `warmte.json`, `opwek.json` | rond 2014 (gebiedsindeling 2014) | Openbaar, op PDOK aangeduid als *Public Domain Mark 1.0*. Indicatief; RVO aanvaardt geen aansprakelijkheid. |
-| Kadaster, BRT TOP10NL (EnergieTopo) | Zonneparken, windparken, centrales, transformatorstations | `topo.json` | 2016 tot 2022 | **CC BY 4.0**. Bronvermelding: Kadaster. |
-| CBS, Rustplaatsen bedrijfsvoertuigen 2024 (maatwerk voor IenW, met ElaadNL) | Vracht- en bestelauto's van bedrijven per buurt | `logistiek.json` | 2024 (km en verbruik 2023) | **CC BY 4.0** (CBS). Bronvermelding: CBS. |
-| TU Delft, Dutch Distribution Centres 2021 (4TU.ResearchData) | Distributiecentra | `logistiek.json` | 2021 | **CC BY-SA 4.0**. Bronvermelding verplicht, en een bewerking moet onder dezelfde licentie worden gedeeld. |
-| NDW, open data (laadpunten en truckparkings) | Snelladers vanaf 50 kW, truckparkings | `logistiek.json` | 10 dec 2026 | Open data van NDW. Licentie niet op de site vermeld; gebruik met bronvermelding: NDW. |
-| Ministerie van IenW, geluidbron hoofdwegen 2023 (via PDOK) | Hoofdwegen met intensiteit | `logistiek.json` | 2023 | Open data via PDOK. Bronvermelding: IenW. |
-| ElaadNL, Outlook Logistiek 2025 | Kentallen laadvraag logistiek (2030, middenscenario) | `logistiek.json`, in het script | 2025 | Publicatie. Alleen kentallen overgenomen, met bronvermelding. |
+| [Kerncijfers wijken en buurten 2025](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86165NED/table), CBS | Inwoners, huishoudens, woningen, bedrijven, gas en stroom per woning. | 2025 | CC BY 4.0 | [`bronnen/cbs/kerncijfers-buurten-2025.csv`](bronnen/cbs/kerncijfers-buurten-2025.csv)<br>`data/gebied.json` |
+| [Energieverbruik van woningen](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/81528NED/table), CBS | Gas en stroom per woning, per buurt en als reeks per gemeente. Niet gecorrigeerd voor het weer. Stroom is wat het net levert, dus zonder eigen zonnestroom. | 2010 tot en met 2025 | CC BY 4.0 | [`bronnen/cbs/energieverbruik-woningen-gemeenten-2010-2025.csv`](bronnen/cbs/energieverbruik-woningen-gemeenten-2010-2025.csv)<br>[`bronnen/cbs/energieverbruik-woningen-buurten-2025.csv`](bronnen/cbs/energieverbruik-woningen-buurten-2025.csv)<br>`data/trends.json` |
+| [Levering aan bedrijven per gemeente](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/82538NED/table), CBS | Stroom en gas voor bedrijven, per branche. Het CBS houdt een branche geheim als er een enkel bedrijf in te herkennen is. | 2010 tot en met 2025 | CC BY 4.0 | [`bronnen/cbs/levering-bedrijven-gemeenten-2010-2025.csv`](bronnen/cbs/levering-bedrijven-gemeenten-2010-2025.csv)<br>`data/trends.json`<br>`data/gebied.json` |
+| [Levering aan bedrijventerreinen](https://www.cbs.nl/nl-nl/maatwerk/2023/29/levering-aardgas-en-elektriciteit-aan-bedrijventerreinen-2020-en-2021), CBS | Stroom en gas per bedrijventerrein. Opgehaald, nog niet op de site. | 2020 en 2021 | CC BY 4.0 | [`bronnen/cbs/levering-bedrijventerreinen-2020-2021.csv`](bronnen/cbs/levering-bedrijventerreinen-2020-2021.csv) |
+| [Monitor Energiearmoede](https://www.cbs.nl/nl-nl/maatwerk/2026/30/monitor-energiearmoede-2019-2024), CBS | Huishoudens met een laag inkomen en hoge energiekosten of een slecht geïsoleerd huis. Voor 188 van de 679 buurten bekend. | 2019 tot en met 2024 | CC BY 4.0 | [`bronnen/cbs/energiearmoede-buurten-2019-2024.csv`](bronnen/cbs/energiearmoede-buurten-2019-2024.csv)<br>`data/gebied.json` |
+| [Uitstoot van industrie per installatie](https://www.emissieautoriteit.nl/documenten/2024/04/24/industriele-emissies-per-installatie-2021-2023), Nederlandse Emissieautoriteit | CO₂-uitstoot van installaties onder de CO₂-heffing. De bron noemt geen plaats. Die hebben wij per installatie opgezocht. | 2021 tot en met 2025 | CC0 1.0 | [`bronnen/nea/uitstoot-installaties-2021-2025.csv`](bronnen/nea/uitstoot-installaties-2021-2025.csv)<br>`data/lagen/uitstoot.json`<br>`data/gebied.json` |
+| [Klimaatmonitor](https://klimaatmonitor.databank.nl/), Rijkswaterstaat | Energiegebruik, hernieuwbare energie en CO₂-uitstoot per gemeente. | 2010 tot en met 2024 | Public Domain Mark 1.0 | [`bronnen/klimaatmonitor/drenthe-2010-2024.csv`](bronnen/klimaatmonitor/drenthe-2010-2024.csv)<br>`data/trends.json` |
+| [Landbouw per gemeente](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/80781ned/table), CBS | Landbouwbedrijven, vee en glastuinbouw. Opgehaald voor groen gas en warmte; nog niet op de site. | 2020 tot en met 2025 | CC BY 4.0 | [`bronnen/cbs/landbouw-gemeenten.csv`](bronnen/cbs/landbouw-gemeenten.csv) |
 
-### Energie Transitie Model
+### Warmte
 
-| Bron | Wat | Bestand | Peildatum | Licentie en voorwaarden |
+| Bron | Wat | Periode | Voorwaarden | Bestanden |
 |---|---|---|---|---|
-| Energie Transitie Model, Quintel Intelligence ([energytransitionmodel.com](https://energytransitionmodel.com/), [API](https://docs.energytransitionmodel.com/api/intro)) | Uitkomsten van ETM-scenario's per gebied: vraag, aanbod, import, residuele last | `etm.json` | datum van ophalen, in het bestand | Het ETM is open source (MIT); de definities van de cijfers staan in [quintel/etsource](https://github.com/quintel/etsource) en de regionale datasets in [quintel/etlocal](https://github.com/quintel/etlocal), beide onder de MIT-licentie. Bronvermelding: Energie Transitie Model (Quintel). De scenario's zelf zijn van wie ze maakt. |
+| [Startanalyse aardgasvrije buurten 2026](https://www.pbl.nl/publicaties/actualisatie-startanalyse-aardgasvrije-buurten-2026), Planbureau voor de Leefomgeving | Warmteoptie met de laagste nationale kosten, labels en bouwjaren per buurt. Een startpunt, geen keuze. Het rapport gebruikt in de hoofdberekening geen klimaatneutraal gas voor losse installaties, de gemeentedata wel. Daarom tonen we beide uitkomsten. | 2026 | CC BY 4.0 | [`bronnen/pbl/startanalyse-2026-strategie-buurten.csv`](bronnen/pbl/startanalyse-2026-strategie-buurten.csv)<br>[`bronnen/pbl/startanalyse-2026-gebouwen-buurten.csv`](bronnen/pbl/startanalyse-2026-gebouwen-buurten.csv)<br>`data/gebied.json` |
+| [Hoofdverwarming van woningen](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85677NED/table), CBS | Cv-ketel, stadswarmte of elektrisch per buurt. | 2022 | CC BY 4.0 | [`bronnen/cbs/hoofdverwarming-buurten-2022.csv`](bronnen/cbs/hoofdverwarming-buurten-2022.csv)<br>`data/gebied.json` |
+| [Potentiekaarten uit de WarmteAtlas](https://www.pdok.nl/introductie/-/article/potentiekaart-omgevingswarmte), RVO | Bodemenergie, geothermie, biogas en biomassa. Oude, indicatieve kaarten. | rond 2014 | Public Domain Mark 1.0 | `data/warmte.json`<br>`data/opwek.json`<br>`data/gebied.json` |
+| [Warmte uit afvalwater](https://data.overheid.nl/dataset/57011-thermische-energie-afvalwater--tea---potentie--rwzi-s-en-rioolgemalen), RVO, waterschappen | Rioolwaterzuiveringen, gemalen en leidingen met gezuiverd water. Theoretische hoeveelheden. Hoeveel ervan bruikbaar is, hangt af van afstand en vraag. | 2024 | Public Domain Mark 1.0 | [`bronnen/rvo/aquathermie-rwzi.geojson`](bronnen/rvo/aquathermie-rwzi.geojson)<br>[`bronnen/rvo/aquathermie-rioolgemalen.geojson`](bronnen/rvo/aquathermie-rioolgemalen.geojson)<br>[`bronnen/rvo/aquathermie-effluentleidingen.geojson`](bronnen/rvo/aquathermie-effluentleidingen.geojson)<br>`data/lagen/warmte.json` |
+| [Warmtenetten](https://www.warmteatlas.nl/), RVO | Buurten met een warmtenet en netten in ontwikkeling. | 2023 en jun 2026 | CC0 1.0 en Public Domain Mark 1.0 | [`bronnen/rvo/warmtenetten.geojson`](bronnen/rvo/warmtenetten.geojson)<br>[`bronnen/rvo/warmtenetten-in-ontwikkeling.geojson`](bronnen/rvo/warmtenetten-in-ontwikkeling.geojson)<br>`data/lagen/warmte.json` |
+| [Glastuinbouw](https://www.warmteatlas.nl/), RVO, Kadaster | Kassen met hun oppervlak. | 2020 | CC0 1.0 | [`bronnen/rvo/glastuinbouw.geojson`](bronnen/rvo/glastuinbouw.geojson)<br>`data/lagen/warmte.json` |
 
-### Beleid, plannen en proces
+### Vervoer
 
-Uit deze documenten zijn feiten en kentallen overgenomen en samengevat. De documenten zelf staan niet in de repository.
+| Bron | Wat | Periode | Voorwaarden | Bestanden |
+|---|---|---|---|---|
+| [Voertuigen per buurt](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86489NED/table), CBS | Personenauto's per buurt. | 2025 | CC BY 4.0 | [`bronnen/cbs/voertuigen-buurten-2025.csv`](bronnen/cbs/voertuigen-buurten-2025.csv)<br>`data/gebied.json` |
+| [Gereden kilometers per gemeente](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86409NED/table), CBS | Personenauto's en kilometers naar brandstof. | 2025 | CC BY 4.0 | [`bronnen/cbs/personenautos-gemeenten-2025.csv`](bronnen/cbs/personenautos-gemeenten-2025.csv)<br>`data/gebied.json` |
+| [Openbare laadpunten](https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden), Nationaal Dataportaal Wegverkeer | Alle openbare laadpunten met hun vermogen. | dec 2026 | CC0 1.0 | [`bronnen/ndw/laadpunten.geojson`](bronnen/ndw/laadpunten.geojson)<br>`data/lagen/laden.json`<br>`data/gebied.json`<br>`data/logistiek.json` |
+| [Truckparkings](https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden), Nationaal Dataportaal Wegverkeer | Parkeerplaatsen voor vrachtauto's. | dec 2026 | CC0 1.0 | `data/logistiek.json` |
+| [Rustplaatsen van bedrijfsvoertuigen](https://www.cbs.nl/nl-nl/maatwerk/2026/16/rustplaatsen-bedrijfsvoertuigen-2024), CBS, in opdracht van IenW | Waar vracht- en bestelauto's overnachten. | 2024 | CC BY 4.0 | `data/logistiek.json`<br>`data/gebied.json` |
+| [Dutch Distribution Centres 2021](https://data.4tu.nl/datasets/61e28011-f96d-4b01-900e-15145b77ee59), TU Delft | Distributiecentra. Een bewerking moet onder dezelfde licentie worden gedeeld. | 2021 | CC BY-SA 4.0 | `data/logistiek.json` |
+| [Geluidbron hoofdwegen](https://data.overheid.nl/dataset/76174-hoofdwegen-volgens-richtlijn-omgevingslawaai-2022--inspire-), Ministerie van IenW | Hoofdwegen met verkeersintensiteit. | 2022, uitgegeven in 2023 | Public Domain Mark 1.0 | `data/logistiek.json` |
+| [Outlook Logistiek 2025](https://elaad.nl/wp-content/uploads/downloads/Outlook_Logistiek_2025Q1_def.pdf), ElaadNL | Kentallen voor de laadvraag van logistiek in 2030. | 2025 | Publicatie; alleen kentallen overgenomen | `data/logistiek.json` |
 
-| Bron | Wat | Bestand | Status |
-|---|---|---|---|
-| Provincie Drenthe, pMIEK 2.0 (2025) en uitvoeringsagenda | Projecten energie-infrastructuur, energieclusters, pocketstructuur per gemeente (figuur 5) | `energiebeeld.json` (in `bouw_energiebeeld.py`), `opwek.json` (in `pmiek_pockets.py`) | Openbaar |
-| Provincie Drenthe, uitvraag pMIEK 3.0 | Opzet van de uitvraag per CBS-buurt | `index.html` | Opzet |
-| Ministerie van KGG, Waterstofnetwerk Drenthe Overijssel | Voorkeursalternatief (2025), ontwerp-projectbesluit (2026); tracé gedigitaliseerd | `energiebeeld.json` | Openbaar |
-| RES Drenthe, projectenlijst (december 2025) | Opwekprojecten zon en wind met fase | `opwek.json` | Openbaar. Projecten in voortraject of vergunningaanvraag zijn volgens het Begrippenkader RES niet openbaar en staan alleen opgeteld per gemeente op de site. Uitzondering met akkoord: Zonneroute A37. |
-| NP RES, Begrippenkader RES (januari 2026) | Definities van projectfasen | `bouw_opwek.py` | Openbaar |
-| Nationaal Plan Energiesysteem, actualisatie 2026; Nota Ruimte (november 2026); Kamerbrief voortgang aanpak netcongestie | Beleidskaders | `index.html` | Openbaar |
-| LOE i.o., Handreiking energiebeelden (december 2026) | Processtappen, vijf elementen, rollen, GEO-lagen | `index.html` (pagina Proces) | Openbaar |
-| Plan van aanpak Energiebeeld Drenthe (oktober 2026) | Planning en rollen, zonder namen, uren en bedragen | `index.html` (pagina Proces) | **Concept, niet vastgesteld** |
-| Concept-programmakader Drentse Energieaanpak 2027–2030 | Samenhang met het programma | `index.html` | **Concept** |
+### Ruimte
+
+| Bron | Wat | Periode | Voorwaarden | Bestanden |
+|---|---|---|---|---|
+| [Wijk- en buurtkaart 2025](https://www.pdok.nl/introductie/-/article/cbs-wijken-en-buurten), CBS, Kadaster | Grenzen van gemeenten, wijken en buurten. | 2025 | CC BY 4.0 | [`bronnen/cbs/buurtgrenzen-2025.geojson`](bronnen/cbs/buurtgrenzen-2025.geojson)<br>`data/kaart.json`<br>`data/geo.json` |
+| [Postcodes, middelpunten 2024](https://www.cbs.nl/nl-nl/longread/diversen/2025/statistische-gegevens-per-vierkant-en-postcode-2022-2023-2024), CBS | Koppelt postcodes aan buurten. De postcodevlakken zijn gemaakt door ESRI Nederland. | 2024 | CC BY 4.0 | `data/net.json`<br>`data/verrijking.json` |
+| [Nationale Woningbouwkaart](https://nationalewoningbouwkaart.nl/toelichting), ABF Research in opdracht van het ministerie van BZK | Woningbouwplannen met aantallen en planfase. Vertrouwelijke plannen ontbreken en van Aa en Hunze staat er geen enkel plan in. 113 van de 299 plannen hebben geen plangrens; die staan op buurt-, wijk- of gemeenteniveau. | voorjaar 2026 | Geen licentie vermeld; alleen openbare plannen | `data/woningbouw.json`<br>`data/lagen/ruimte.json`<br>`data/gebied.json` |
+| [IBIS Bedrijventerreinen](https://data.overheid.nl/dataset/ibis-bedrijventerreinen), Interprovinciaal Overleg | Ligging, oppervlak en uitgeefbare hectares. | 2024 | CC0 1.0 | `data/ibis.json`<br>`data/lagen/ruimte.json`<br>`data/gebied.json` |
+| [Natura 2000](https://www.pdok.nl/datasets), RVO | Begrenzing van Natura 2000-gebieden. | 2026 | Public Domain Mark 1.0 | [`bronnen/rvo/natura2000.geojson`](bronnen/rvo/natura2000.geojson)<br>`data/lagen/natuur.json`<br>`data/gebied.json` |
+| [Natuurnetwerk Nederland](https://www.pdok.nl/introductie/-/article/natuurnetwerk-nederland-nnn-), Gezamenlijke provincies | Begrenzing van het Natuurnetwerk. | 2026 | CC BY 4.0 | [`bronnen/provincies/natuurnetwerk.geojson`](bronnen/provincies/natuurnetwerk.geojson)<br>`data/lagen/natuur.json`<br>`data/gebied.json` |
+| [Grondwaterbeschermingsgebieden](https://www.pdok.nl/introductie/-/article/grondwaterbeschermingsgebieden), Gezamenlijke provincies | Gebieden waar grondwater voor drinkwater wordt beschermd. | 2026 | Public Domain Mark 1.0 | [`bronnen/provincies/grondwaterbescherming.geojson`](bronnen/provincies/grondwaterbescherming.geojson)<br>`data/lagen/natuur.json`<br>`data/gebied.json` |
+
+### Toekomst
+
+| Bron | Wat | Periode | Voorwaarden | Bestanden |
+|---|---|---|---|---|
+| [Koersvaste Middenweg voor Drenthe](https://docs.energytransitionmodel.com/main/intro), Landelijk scenario in het Energietransitiemodel | Vraag, opwek en import in 2023, 2040 en 2050. Landelijke versie, nog niet door Drenthe aangepast. In januari 2027 volgt de basisset voor de energiebeelden. | 2025 | Openbaar scenario; het model is open source (MIT) | [`bronnen/etm/km-scenarios-drenthe.csv`](bronnen/etm/km-scenarios-drenthe.csv)<br>`data/etm.json`<br>`data/trends.json` |
+| [Energietransitiemodel, startsituatie per gemeente](https://github.com/quintel/etsource), Quintel | Vraag, opwek en import per gemeente in 2023. | dec 2026 | MIT (model en definities) | `data/etm.json` |
+| [Regionale bevolkingsprognose](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85171NED/table), CBS | Inwoners tot en met 2050 voor Drenthe en de grotere gemeenten. | 2023 tot en met 2050 | CC BY 4.0 | [`bronnen/cbs/prognose-bevolking-gemeenten-2023-2050.csv`](bronnen/cbs/prognose-bevolking-gemeenten-2023-2050.csv)<br>`data/trends.json` |
+
+### Beleid en eigen berekeningen
+
+| Bron | Wat | Periode | Voorwaarden | Bestanden |
+|---|---|---|---|---|
+| [pMIEK 2.0, uitvoeringsagenda en plan van aanpak pMIEK 3.0](https://www.provincie.drenthe.nl/onderwerpen/natuur-milieu/energietransitie/drents-actieprogramma-netcongestie/pmiek/), Provincie Drenthe | Projecten voor energie-infrastructuur, energieclusters, de indeling in pockets en de planning van de volgende ronde. | 2025 | Openbaar document | `data/energiebeeld.json`<br>`data/lagen/ruimte.json`<br>`data/gebied.json`<br>`js/inhoud/proces.js` |
+| [Nationaal Plan Energiesysteem, Nota Ruimte en Kamerbrief netcongestie](https://www.rvo.nl/onderwerpen/nationaal-plan-energiesysteem-npe), Rijksoverheid | Landelijke kaders voor energie en ruimte. | 2026 | Openbare stukken | `verdieping/index.html` |
+| [Waterstofnetwerk Drenthe Overijssel](https://www.rvo.nl/onderwerpen/bureau-energieprojecten/lopende-projecten/waterstofnetwerk-do), Ministerie van KGG | Voorkeurstracé, door ons overgetrokken. Indicatief. | 2025 en 2026 | Openbaar document | [`bronnen/eigen/waterstofnetwerk-trace.json`](bronnen/eigen/waterstofnetwerk-trace.json)<br>`data/energiebeeld.json`<br>`data/lagen/ruimte.json` |
+| Handreiking energiebeelden, Landelijk ondersteuningsprogramma energiebeelden (in oprichting) | Processtappen, vijf elementen, rollen en kaartlagen. | dec 2026 | Openbaar document | `js/inhoud/proces.js` |
+| Plan van aanpak Energiebeeld Drenthe, Projectgroep energiebeeld | Planning en rollen. Zonder namen, uren en bedragen. | okt 2026 | Concept, niet vastgesteld | `js/inhoud/proces.js` |
+| Programmakader Drentse Energieaanpak 2027–2030, Drentse Energieaanpak | Samenhang met het programma. | 2026 | Concept, niet vastgesteld | `verdieping/index.html` |
+| [Koppelkansen](https://github.com/jeroenhut/energiebeeld-drenthe/blob/main/scripts/bouw_koppel.py), Drentse Energieaanpak, eigen berekening | Plekken waar vraag, opwek, warmte of ruimte samenvallen. Verkennend. Signalen om samen na te lopen, geen advies. | 2026 | EUPL-1.2 | `data/koppel.json`<br>`data/gebied.json` |
+
+### Bekeken, niet gebruikt
+
+- Eigendommen van TenneT (ArcGIS): alle rechten voorbehouden.
+- Netschema 110 kV Groningen en Drenthe: niet openbaar; in december 2026 vervangen door lijnen en stations uit OpenStreetMap.
+- Deelnetten 2025, 2035 en 2045: niet openbaar; in december 2026 uit de site en de geschiedenis gehaald.
+- Energielevering aan bedrijven per wijk 2023 en 2024 (CBS): bestand niet gevonden op de aangegeven plek.
+- Grote batterijen (CBS): alleen een landelijk totaal.
+- Prognose van huishoudens (CBS): tabel tijdelijk niet beschikbaar.
+- Personenauto's naar brandstof (CBS): alleen per provincie.
+- Energielabels per gebouw (RIVM): 3,5 GB; de labels per buurt komen nu uit de Startanalyse.
+- Warmte uit oppervlaktewater (RVO): betekenis van de kolommen niet duidelijk genoeg.
+- Kaartviewer van de provincie Drenthe: vraagt om een account.
+
+<!-- /bronnen -->
 
 ## Verplichte bronvermelding en beperkingen
 
-**Energiegebiedsprofielen.** Deze tekst moet bij de data staan (staat in de voettekst en op de pagina *Over de data*):
+**Energiegebiedsprofielen.** Deze tekst moet bij de gegevens staan. Hij staat onderaan elke pagina en op de pagina Bronnen:
 
 > Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).
 
-De gebruiksvoorwaarden van het Energie Dataportaal staan geen links naar het portaal of naar sites van netbeheerders toe zonder schriftelijke toestemming. Voeg die dus niet toe.
+De gebruiksvoorwaarden van het Energie Dataportaal staan geen links naar dat portaal of naar websites van netbeheerders toe zonder schriftelijke toestemming. Voeg die dus niet toe.
 
-**CC BY 4.0** (CBS, Kadaster): noem de bron bij de kaart of tabel. **CC BY-SA 4.0** (TU Delft): noem de bron, en de bewerkte distributiecentra in `data/logistiek.json` vallen onder dezelfde licentie.
+**CC BY 4.0** (onder andere CBS, Kadaster en PBL): noem de bron bij de kaart of tabel. **CC BY-SA 4.0** (TU Delft): noem de bron en deel een bewerking onder dezelfde licentie; dat geldt voor de distributiecentra in `data/logistiek.json`. **ODbL** (OpenStreetMap): vermeld *© OpenStreetMap-bijdragers* en deel een bewerking van de gegevens onder dezelfde licentie; dat geldt voor `bronnen/osm/` en `data/lagen/osm.json`.
 
-**Niet openbare en onduidelijke bronnen.** Deze repository is openbaar. Eén onderdeel is afgeleid van een bron die niet openbaar is: het schematische 110 kV-net in `data/net.json` (`tk.s110`) en in `scripts/net110.py`, op basis van het netschema 110 kV Groningen–Drenthe (14-10-2024). Vraag de bronhouder om toestemming, of haal het uit de data en de geschiedenis.
+**Niet openbaar.** Deze repository is openbaar. Zet er geen bestanden in die dat niet zijn, zoals netschema's, netgrenzen op postcodeniveau of ruwe kwartierdata per aansluiting. Opwekprojecten in voortraject of vergunningaanvraag zijn volgens het Begrippenkader RES niet openbaar en staan alleen opgeteld per gemeente op de site. De uitzondering, met akkoord, is Zonneroute A37.
 
-De aangeleverde deelnetten (netgrenzen 2025, 2035 en 2045 op PC6-niveau) zijn op 17 december 2026 uit de site en uit de geschiedenis van deze repository gehaald. In plaats daarvan staat de openbare pocketindeling per gemeente uit het pMIEK 2.0 op de kaart.
+**Eigen berekeningen.** Pieken per huishouden, het netsignaal bij woningbouw, kansen per buurt, koppelkansen, stromen tussen buurten en de score voor energiehubs zijn berekend door de Drentse Energieaanpak en verkennend. De rekenwijze staat in de scripts en op de pagina *Rekenwijze en beperkingen*.
 
-## Eigen bewerkingen
+## Licentie
 
-De Drentse Energieaanpak heeft de brondata bewerkt: gefilterd op Drenthe, gekoppeld aan CBS-buurten 2025, opgeteld, vereenvoudigd en omgerekend naar kaartcoördinaten. Afgeleide indicatoren zijn eigen werk en verkennend: omkeerfactor, pieken per huishouden, netsignaal woningbouw (aanname 1, 2 of 3 kW per woning), kansen per buurt, koppelkansen, energiestromen tussen buurten en de energiehub-score. De methode staat in de scripts en op de pagina *Over de data*.
-
-## Licentie van deze repository
-
-De code (`index.html` en `scripts/`) valt onder de **European Union Public Licence 1.2** (EUPL-1.2), zie [`LICENSE`](LICENSE). Je mag de code vrij gebruiken, aanpassen en verspreiden. Een aangepaste versie die je verspreidt, valt onder dezelfde of een verenigbare licentie.
+De code valt onder de **European Union Public Licence 1.2** (EUPL-1.2), zie [`LICENSE`](LICENSE). Je mag de code gebruiken, aanpassen en verspreiden. Een aangepaste versie die je verspreidt, valt onder dezelfde of een verenigbare licentie.
 
 © 2026 Drentse Energieaanpak
 
-De EUPL geldt niet voor de data in `data/` en ook niet voor het logo. Voor de data gelden de voorwaarden van de bronnen hierboven.
+De EUPL geldt niet voor `data/`, `bronnen/` en het logo: voor de gegevens gelden de voorwaarden per bron. Het lettertype Archivo (`fonts/`) valt onder de SIL Open Font License en `js/vendor/earcut.js` onder de ISC-licentie.

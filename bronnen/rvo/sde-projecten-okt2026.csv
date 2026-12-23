@@ -1,0 +1,95 @@
+gemeente,techniek,opstelling,gerealiseerd,projecten
+Aa en Hunze,Biomassa,n.v.t.,Ja,1
+Aa en Hunze,Biomassa warmte,n.v.t.,Ja,1
+Aa en Hunze,CO2-arme warmte,n.v.t.,Ja,1
+Aa en Hunze,Groen gas,n.v.t.,Ja,2
+Aa en Hunze,Wind op land,n.v.t.,Ja,16
+Aa en Hunze,Zon,Daksysteem,Ja,27
+Aa en Hunze,Zon,Veldsysteem,Ja,3
+Aa en Hunze,Zon,n.b.,Ja,36
+Assen,Groen gas,n.v.t.,Nee,1
+Assen,Zon,Daksysteem,Ja,74
+Assen,Zon,Veldsysteem,Ja,4
+Assen,Zon,n.b.,Ja,20
+Borger-Odoorn,Biomassa,n.v.t.,Ja,2
+Borger-Odoorn,Biomassa warmte,n.v.t.,Ja,3
+Borger-Odoorn,Groen gas,n.v.t.,Ja,1
+Borger-Odoorn,Wind op land,n.v.t.,Ja,29
+Borger-Odoorn,Zon,Daksysteem,Ja,22
+Borger-Odoorn,Zon,Daksysteem,Nee,1
+Borger-Odoorn,Zon,Veldsysteem,Ja,20
+Borger-Odoorn,Zon,n.b.,Ja,31
+Coevorden,Biomassa,n.v.t.,Ja,3
+Coevorden,Biomassa,n.v.t.,Nee,1
+Coevorden,Biomassa warmte,n.v.t.,Ja,1
+Coevorden,CO2-arme productie,n.v.t.,Ja,1
+Coevorden,CO2-arme productie,n.v.t.,Nee,2
+Coevorden,Groen gas,n.v.t.,Ja,4
+Coevorden,Groen gas,n.v.t.,Nee,14
+Coevorden,Wind op land,n.v.t.,Ja,10
+Coevorden,Zon,Daksysteem,Ja,65
+Coevorden,Zon,Daksysteem,Nee,2
+Coevorden,Zon,Veldsysteem,Ja,10
+Coevorden,Zon,n.b.,Ja,37
+De Wolden,Biomassa,n.v.t.,Ja,1
+De Wolden,Groen gas,n.v.t.,Nee,46
+De Wolden,Wind op land,n.v.t.,Ja,6
+De Wolden,Zon,Daksysteem,Ja,34
+De Wolden,Zon,n.b.,Ja,20
+Emmen,Biomassa,n.v.t.,Ja,4
+Emmen,Biomassa,n.v.t.,Nee,3
+Emmen,Biomassa warmte,n.v.t.,Ja,5
+Emmen,CO2-arme warmte,n.v.t.,Ja,1
+Emmen,CO2-arme warmte,n.v.t.,Nee,8
+Emmen,Groen gas,n.v.t.,Nee,1
+Emmen,Wind op land,n.v.t.,Ja,1
+Emmen,Zon,Daksysteem,Ja,108
+Emmen,Zon,Daksysteem,Nee,6
+Emmen,Zon,Veldsysteem,Ja,13
+Emmen,Zon,Veldsysteem,Nee,1
+Emmen,Zon,n.b.,Ja,39
+Hoogeveen,Biomassa,n.v.t.,Ja,2
+Hoogeveen,Biomassa warmte,n.v.t.,Ja,1
+Hoogeveen,Groen gas,n.v.t.,Nee,6
+Hoogeveen,Zon,Daksysteem,Ja,30
+Hoogeveen,Zon,Daksysteem,Nee,1
+Hoogeveen,Zon,Veldsysteem,Ja,13
+Hoogeveen,Zon,Veldsysteem,Nee,1
+Hoogeveen,Zon,n.b.,Ja,14
+Meppel,Biomassa,n.v.t.,Nee,1
+Meppel,Biomassa warmte,n.v.t.,Ja,1
+Meppel,CO2-arme warmte,n.v.t.,Ja,1
+Meppel,Groen gas,n.v.t.,Nee,2
+Meppel,Zon,Daksysteem,Ja,26
+Meppel,Zon,Daksysteem,Nee,1
+Meppel,Zon,Veldsysteem,Ja,2
+Meppel,Zon,n.b.,Ja,6
+Midden-Drenthe,Afval,n.v.t.,Ja,1
+Midden-Drenthe,Biomassa,n.v.t.,Ja,2
+Midden-Drenthe,Biomassa,n.v.t.,Nee,1
+Midden-Drenthe,CO2-arme productie,n.v.t.,Nee,1
+Midden-Drenthe,Groen gas,n.v.t.,Ja,6
+Midden-Drenthe,Groen gas,n.v.t.,Nee,4
+Midden-Drenthe,Zon,Daksysteem,Ja,41
+Midden-Drenthe,Zon,Veldsysteem,Ja,6
+Midden-Drenthe,Zon,n.b.,Ja,20
+Noordenveld,Biomassa,n.v.t.,Ja,1
+Noordenveld,Biomassa warmte,n.v.t.,Ja,1
+Noordenveld,Groen gas,n.v.t.,Nee,13
+Noordenveld,Zon,Daksysteem,Ja,32
+Noordenveld,Zon,Veldsysteem,Ja,3
+Noordenveld,Zon,Veldsysteem,Nee,2
+Noordenveld,Zon,n.b.,Ja,10
+Tynaarlo,Biomassa,n.v.t.,Ja,4
+Tynaarlo,Groen gas,n.v.t.,Ja,1
+Tynaarlo,Groen gas,n.v.t.,Nee,4
+Tynaarlo,Zon,Daksysteem,Ja,43
+Tynaarlo,Zon,Daksysteem,Nee,4
+Tynaarlo,Zon,Veldsysteem,Ja,3
+Tynaarlo,Zon,n.b.,Ja,16
+Tynaarlo,Zon warmte,n.v.t.,Ja,2
+Westerveld,Biomassa,n.v.t.,Ja,1
+Westerveld,Groen gas,n.v.t.,Nee,3
+Westerveld,Zon,Daksysteem,Ja,15
+Westerveld,Zon,Veldsysteem,Ja,2
+Westerveld,Zon,n.b.,Ja,21

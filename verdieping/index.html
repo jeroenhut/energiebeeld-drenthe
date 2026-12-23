@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verdieping · Energiebeeld Drenthe</title>
+<meta name="description" content="Alle kaarten, tabellen en rekenhulpen achter het energiebeeld van Drenthe.">
+<meta name="theme-color" content="#170b1e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Energiebeeld Drenthe: verdieping">
+<meta property="og:description" content="Alle kaarten, tabellen en rekenhulpen achter het energiebeeld van Drenthe.">
+<meta property="og:url" content="https://jeroenhut.github.io/energiebeeld-drenthe/verdieping/">
+<meta property="og:image" content="https://jeroenhut.github.io/energiebeeld-drenthe/voorbeeld.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Kleurstand zetten voordat er iets getekend wordt. */
+(() => {
+  let k; try { k = localStorage.getItem('kleur'); } catch { /* opslag staat uit */ }
+  if (k ? k === 'donker' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.kleur = 'donker';
+})();
+</script>
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/stijl.css?v=af31920c">
+<link rel="stylesheet" href="stijl.css?v=f4bd7b6d">
+<script type="importmap">{"imports":{"./../js/app.js":"./../js/app.js?v=3d0a8d2f","./../js/inhoud/gebied.js":"./../js/inhoud/gebied.js?v=f870e6fb","./../js/inhoud/proces.js":"./../js/inhoud/proces.js?v=2a97c69c","./../js/inhoud/signalen.js":"./../js/inhoud/signalen.js?v=d541d7eb","./../js/inhoud/themas.js":"./../js/inhoud/themas.js?v=b2dbb7ec","./../js/inhoud/verdieping.js":"./../js/inhoud/verdieping.js?v=0f0800f8","./../js/inhoud/wijzigingen.js":"./../js/inhoud/wijzigingen.js?v=b5bb8337","./../js/kaart/kaart.js":"./../js/kaart/kaart.js?v=8167a267","./../js/kaart/lagen.js":"./../js/kaart/lagen.js?v=e8dac6ab","./../js/kaart/landschap.js":"./../js/kaart/landschap.js?v=4ce522fb","./../js/kern/basis.js":"./../js/kern/basis.js?v=a54245b0","./../js/kern/data.js":"./../js/kern/data.js?v=5c2e16ad","./../js/kern/docx.js":"./../js/kern/docx.js?v=81cea976","./../js/kern/grafiek.js":"./../js/kern/grafiek.js?v=b642e52d","./../js/kern/kleur.js":"./../js/kern/kleur.js?v=59cfa78d","./../js/kern/model.js":"./../js/kern/model.js?v=87fb272a","./../js/kern/notities.js":"./../js/kern/notities.js?v=72ea05bd","./../js/kern/schil.js":"./../js/kern/schil.js?v=2ffe0cca","./../js/paginas/bronnen.js":"./../js/paginas/bronnen.js?v=4d2ce45d","./../js/paginas/stand.js":"./../js/paginas/stand.js?v=942fe1f3","./../js/paginas/start.js":"./../js/paginas/start.js?v=c629b9f9","./../js/paginas/uitwerken.js":"./../js/paginas/uitwerken.js?v=7ad23a00","./../js/paginas/verkennen.js":"./../js/paginas/verkennen.js?v=af434e34","./../js/vendor/earcut.js":"./../js/vendor/earcut.js?v=52d07e62"}}</script>
+</head>
+<body data-pagina="verdieping" data-thuis="../">
+<a class="spring" href="#inhoud">Naar de inhoud</a>
+<header class="kop"><div class="wikkel">
+  <a class="merk" href="../#start"><img src="../logo.png" alt="Drentse Energieaanpak" height="36"><span>Energiebeeld Drenthe</span></a>
+  <nav class="hoofdnav" id="hoofdnav" aria-label="Hoofdmenu"></nav>
+  <div class="extra" id="extra"></div>
+</div></header>
+<details class="proef" id="proef"><summary><span>Proef van de Drentse Energieaanpak, niet gecontroleerd door de netbeheerders.</span> <u>Wat betekent dat?</u></summary><div class="wikkel">
+  <p>Deze website is een proef. Hij is niet samen met de netbeheerders gemaakt en niet door hen gecontroleerd. De site is grotendeels met AI (Claude) gemaakt: controleer cijfers en conclusies voordat je ze gebruikt.</p>
+  <p>De cijfers zijn niet geschikt voor individuele of operationele besluiten, en niet om zelf vast te stellen óf er netcongestie is.</p>
+</div></details>
+<div class="diep">
+<aside class="zij"><button type="button" id="zijknop" aria-expanded="false" aria-controls="zijnav">Verdieping: <b></b></button><nav id="zijnav" aria-label="Verdieping"></nav></aside>
+<main id="inhoud" tabindex="-1">
+<noscript><p style="padding:40px 0">Deze site heeft JavaScript nodig om de kaarten en de cijfers te tonen.</p></noscript>
+<p id="laadt" class="stil" role="status">De gegevens worden geladen.</p>
+<section class="view" id="v-overzicht" hidden></section>
+
+<section class="view" id="v-kaart" hidden>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h1>Kaart met alle cijfers</h1><p class="lead">Scroll of knijp om in te zoomen, sleep om te verschuiven, klik op een gebied voor de details.</p></div></div>
+    <div class="grid2">
+      <div><div class="map" id="m2"></div><div class="mleg" id="m2leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Niveau</div><div class="seg"><button data-l="gemeente">Gemeenten</button><button data-l="wijk" aria-pressed="true">Wijken</button><button data-l="buurt">Buurten</button></div></div>
+        <label for="mvar">Kleur op<select id="mvar"></select></label>
+        <label for="find">Zoek een gebied<input id="find" list="areas" placeholder="Bijvoorbeeld Kloosterveen"></label><datalist id="areas"></datalist>
+        <div><div class="sm mute" style="margin-bottom:4px">Extra kaartlagen</div><div class="seg lagen"><button type="button" data-cb="ib-kaart" aria-pressed="false">Bedrijventerreinen</button><button type="button" data-cb="wb-kaart" aria-pressed="false">Woningbouwplannen</button></div><input type="checkbox" id="ib-kaart" hidden><input type="checkbox" id="wb-kaart" hidden></div>
+        <div class="card info" id="m2info"><p class="mute">Klik of tik op een gebied voor de cijfers.</p></div>
+      </div>
+    </div>
+    <p class="note">Grenzen: CBS Wijk- en Buurtkaart 2025 (bron: CBS, Kadaster). Grijs: geen of afgeschermde energiedata.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-tijdlijn" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Tijdlijn</h1>
+    <p class="lead">Een jaar elektriciteit per kwartier, van 1 oktober 2025 tot en met 30 september 2026. Kies een moment of speel af; klik op een gebied voor het dagprofiel.</p>
+    <div class="ctl" style="margin-top:18px">
+      <div><div class="sm mute" style="margin-bottom:4px">Niveau</div><div class="seg" id="tl-lvl"><button data-v="gemeente">Gemeenten</button><button data-v="wijk">Wijken</button><button data-v="buurt" aria-pressed="true">Buurten</button></div></div>
+      <div><div class="sm mute" style="margin-bottom:4px">Kaartlaag</div><div class="seg" id="tl-lay"><button data-v="net" aria-pressed="true">Netto</button><button data-v="af">Afname</button><button data-v="inv">Teruglevering</button></div></div>
+      <div><div class="sm mute" style="margin-bottom:4px">Weergave</div><div class="seg" id="tl-norm"><button data-v="hh" aria-pressed="true">Per huishouden</button><button data-v="abs">Totaal</button></div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div><div class="map" id="m3"></div><div class="mleg" id="m3leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div class="card"><div class="sm mute" id="tl-aname">Drenthe</div><div class="val" id="tl-aval">–</div><div class="sm mute" id="tl-asub"></div>
+          <div class="sec-h" style="margin:14px 0 0"><b class="sm">Profiel</b><div class="seg" id="tl-span"><button data-v="dag" aria-pressed="true">Dag</button><button data-v="week">Week</button></div></div>
+          <div class="legend"><span><i style="background:var(--af)"></i>afname</span><span><i style="background:var(--inv)"></i>teruglevering</span><span><i style="background:var(--ink)"></i>netto</span><span id="tl-unit"></span></div>
+          <div class="fig small" id="tl-chart" style="cursor:pointer"></div><p class="note">Klik in de grafiek om naar dat moment te gaan.</p>
+          <button id="tl-drenthe" style="margin-top:8px">Toon heel Drenthe</button> <button id="tl-open" class="pri" style="margin-top:8px" hidden>Open gebiedsprofiel</button></div>
+      </div>
+    </div>
+    <div class="tlbar">
+      <div class="tlhead"><b id="tl-time">Laden…</b><span class="sm mute" id="tl-status"></span></div>
+      <input type="range" id="tl-r" min="0" max="35035" value="0" aria-label="Tijdstip">
+      <div class="ticks" id="tl-ticks"></div>
+      <div class="tlbtns">
+        <button id="tl-dback" aria-label="Dag terug">−1 dag</button><button id="tl-back" aria-label="Stap terug">‹</button>
+        <button id="tl-play">Afspelen</button>
+        <button id="tl-fwd" aria-label="Stap vooruit">›</button><button id="tl-dfwd" aria-label="Dag vooruit">+1 dag</button>
+        <label class="sm" style="display:flex;gap:6px;align-items:center">Stap<select id="tl-step"><option value="1">kwartier</option><option value="4" selected>uur</option><option value="96">dag</option></select></label>
+        <label class="sm" style="display:flex;gap:6px;align-items:center">Tempo<select id="tl-speed"><option value="500">rustig</option><option value="220" selected>normaal</option><option value="90">snel</option></select></label>
+        <label class="sm" style="display:flex;gap:6px;align-items:center">Ga naar<select id="tl-jump"><option value="">kies…</option></select></label>
+      </div>
+    </div>
+    <p class="note">Kleuren hebben een vaste schaal over het hele jaar. Gearceerd/grijs: geen of afgeschermde data, of geen huishoudens (bij "per huishouden"). Op 29 maart 2026 ontbreekt 02:00–03:00 door de zomertijd; op 26 oktober 2025 is het dubbele uur gemiddeld.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-gebied" hidden>
+  <div class="band"><div class="wrap">
+    <div class="ctl"><label for="gem">Gemeente<select id="gem"></select></label><label for="wijk">Wijk<select id="wijk"></select></label><label for="buurt">Buurt<select id="buurt"></select></label></div>
+    <div class="mute sm" id="g-area" style="margin-top:26px"></div>
+    <h1 id="g-title"></h1>
+    <p class="drv" id="g-drv"></p>
+    <h3 style="margin-top:26px" id="g-rh">Pieken en netbelasting, concreet</h3>
+    <div class="kpis" id="g-risk"></div>
+    <h3 style="margin-top:28px">Energie over het jaar</h3>
+    <div class="kpis" id="g-kpi"></div>
+    <p class="note" id="g-dek"></p>
+    <h3 style="margin-top:28px">Net en capaciteit</h3>
+    <div class="kpis" id="g-net"></div>
+    <p class="note">Bron: Capaciteitskaart elektriciteitsnet (netbeheerders, export 30-11-2026) en TenneT. Kleuren gewogen naar woningen per postcode.</p>
+    <h3 style="margin-top:28px">Aansluitingen, opwek en verbruik</h3>
+    <div class="kpis" id="g-ver"></div>
+    <p class="note" id="g-vern"></p>
+    <div id="g-ext"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h3>Wanneer neemt dit gebied af, en wanneer levert het terug?</h3>
+    <div class="legend"><span><i class="sw" style="background:var(--af)"></i>netto afname</span><span><i class="sw" style="background:var(--inv)"></i>netto teruglevering</span><span id="hmscale"></span></div>
+    <div class="fig" id="hm" style="min-height:360px"></div><div class="read" id="hmread">Wijs een vakje aan voor de waarde.</div>
+  </div></div>
+  <div class="band"><div class="wrap charts">
+    <div><h3>Gemiddelde dag: afname</h3><div class="legend lgS"></div><div class="fig small" id="dp1"></div></div>
+    <div><h3>Gemiddelde dag: teruglevering</h3><div class="legend lgS"></div><div class="fig small" id="dp2"></div></div>
+    <div><h3>Per maand</h3><div class="legend"><span><i class="sw" style="background:var(--af)"></i>afname</span><span><i class="sw" style="background:var(--inv)"></i>teruglevering</span><span>MWh</span></div><div class="fig small" id="mt"></div></div>
+    <div><h3>Belastingduurkromme</h3><div class="legend"><span><i style="background:var(--af)"></i>afname</span><span><i style="background:var(--inv)"></i>teruglevering</span><span><i style="background:var(--ink)"></i>netto</span><span>MW</span></div><div class="fig small" id="dk"></div><p class="note">Vermogen dat gedurende het aangegeven deel van het jaar wordt bereikt of overschreden. Het steile begin links zijn de piekuren die met sturing of opslag af te vlakken zijn.</p></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><h3 id="b-title">Buurten</h3><button id="cp-b">Kopieer als CSV</button></div>
+    <div class="scroll"><table class="stack" id="b-tab"></table></div><button class="more" id="b-more" hidden></button>
+  </div></div>
+</section>
+
+<section class="view" id="v-pieken" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Welke piek is maatgevend: afname of teruglevering?</h1>
+    <p class="lead">Is in een gebied de hoogste vraag of het grootste zonne-overschot bepalend, hoe ver liggen die pieken uit elkaar, en om hoeveel vermogen gaat het? Dat zegt waar slim sturen, opslag of lokaal gebruik het meest kan opleveren. Of het net daar vol zit, kun je uit deze data niet afleiden: de netcapaciteit zit er niet in.</p>
+    <div class="explain">
+      <div class="card"><span class="sm mute">Teruglevering t.o.v. afname</span><b>Omkeerfactor</b><p class="sm">Piek teruglevering ÷ piek afname. Rond 1 zijn de pieken vergelijkbaar. Boven 1 is er op zonnige middagen een overschot dat groter is dan de hoogste vraag; onder 1 is de afname maatgevend.</p></div>
+      <div class="card"><span class="sm mute">Concreet per adres</span><b>Netto kW per huishouden</b><p class="sm">Het grootste netto overschot (of de grootste netto vraag) van het gebied, gedeeld door het aantal huishoudens. Zo zie je hoe groot de piek per woonadres is.</p></div>
+      <div class="card"><span class="sm mute">Wat sturing oplevert</span><b>Afvlakpotentieel in MW</b><p class="sm">Hoeveel de piek daalt als het vermogen in de drukste 1% van de tijd (ongeveer 88 uur per jaar) wordt begrensd, bijvoorbeeld met opslag, slim laden of het begrenzen van zonnestroom.</p></div>
+    </div>
+    <div class="sec-h"><div class="seg" id="rk-mode"><button data-m="all" aria-pressed="true">Alle wijken</button><button data-m="gem">Wijken in gemeente</button><button data-m="gmn">Gemeenten</button></div>
+      <div class="ctl"><label for="rk-dir">Richting<select id="rk-dir"><option value="">Beide</option><option value="teruglevering">Teruglever-piek hoger</option><option value="afname">Afname-piek hoger</option></select></label><label for="rk-typ">Gebiedstype<select id="rk-typ"><option value="">Alle</option><option>wonen/gemengd</option><option>bedrijven/buitengebied</option></select></label><button id="cp-r">Kopieer als CSV</button></div></div>
+    <div class="scroll"><table class="stack" id="rk"></table></div><button class="more" id="rk-more" hidden></button>
+    <div class="prose">
+      <h3>Hoe de ranglijst werkt</h3>
+      <ul>
+        <li>De volgorde is op het <b>verschil tussen de pieken</b>: hoe ver de omkeerfactor van 1 af ligt. Een factor 2 (teruglever-piek twee keer zo hoog) en 0,5 (afname-piek twee keer zo hoog) tellen even zwaar.</li>
+        <li><b>Teruglevering maatgevend</b>: teruglever-piek minstens 1,5× de afname-piek. <b>Afname maatgevend</b>: afname-piek minstens 1,5× de teruglever-piek. Daartussen: <b>pieken vergelijkbaar</b>.</li>
+        <li>Alleen buurten waarvan zowel afname als invoeding bekend is, tellen mee voor de omkeerfactor, zodat de twee pieken over hetzelfde gebied gaan.</li>
+        <li>In <b>bedrijventerreinen en buitengebieden</b> (minder dan 50 huishoudens, of meer dan 20.000 kWh afname per huishouden) zeggen maten per huishouden weinig; daar staat "n.v.t.".</li>
+      </ul>
+      <div class="callout"><b>Dit is geen congestiekaart.</b> De data bevat geen netcapaciteit en geen netindeling, wijkgrenzen volgen geen netgrenzen, en de waarden voor huishoudens en kleine bedrijven zijn berekend uit standaardprofielen, niet gemeten. Een gebied waar de teruglevering maatgevend is, kan een net hebben dat dat prima aankan, en omgekeerd. Gebruik de ranglijst om te verkennen en het gesprek met de netbeheerder gericht te voeren.</div>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-vergelijken" hidden>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h1 id="c-title">Vergelijken</h1><p class="lead">Klik op een balk of bol om het gebiedsprofiel te openen. Alle cijfers staan in de tabel onderaan.</p></div>
+      <div class="ctl"><div class="seg" id="c-mode"><button data-m="gem" aria-pressed="true">Alle Drentse gemeenten</button><button data-m="wijk">Wijken binnen een gemeente</button><button data-m="buurt">Buurten</button></div><label for="c-gem" id="c-geml" hidden>Gemeente<select id="c-gem"></select></label><label for="c-wijk" id="c-wijkl" hidden>Wijk<select id="c-wijk"></select></label><button id="cp-c">Kopieer als CSV</button></div></div>
+    <div class="kpis" id="c-sum" style="margin-top:6px"></div>
+    <div class="grid2 cvis" style="margin-top:22px"><div><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h3 id="c-bf-t">Afname tegenover teruglevering</h3><div class="seg" id="c-met"><button data-m="mwh" aria-pressed="true">Per jaar</button><button data-m="piek">Piek</button><button data-m="hh">Per huishouden</button></div></div>
+      <p class="sm mute" style="margin-top:4px">Langste balk bovenaan. De richting die het minst speelt is flets gekleurd. Klik op een rij voor het gebiedsprofiel.</p><div class="fig" id="c-bf" style="margin-top:8px"></div></div>
+      <div><h3>Waar is teruglevering maatgevend?</h3><p class="sm mute" style="margin-top:4px">Elke bol is een gebied, de grootte staat voor het aantal huishoudens. Boven de stippellijn is de piek in teruglevering hoger dan die in afname; in het gouden vlak minstens anderhalf keer zo hoog.</p><div class="fig" id="c-sc" style="margin-top:8px"></div></div></div>
+    <details class="ctab" style="margin-top:24px"><summary><b>Alle cijfers in een tabel</b> <span class="sm mute">(sorteren, kopiëren)</span></summary>
+    <div class="scroll" style="margin-top:10px"><table class="stack" id="cmp"></table></div></details>
+  </div></div>
+</section>
+
+<section class="view" id="v-etm" hidden>
+  <div class="band"><div class="wrap">
+    <h1>ETM-cijfers</h1>
+    <p class="lead">Het energiebeeld rekent met het Energietransitiemodel (ETM) van Quintel. De handreiking vraagt vier inzichten: de vraag per sector, het aanbod per energiedrager, het verschil tussen vraag en aanbod in de tijd, en de besparing. Hier staan ze per gebied bij elkaar.</p>
+    <div class="ctl" style="margin-top:18px">
+      <label for="et-gem">Gebied<select id="et-gem"></select></label>
+      <div><div class="sm mute" style="margin-bottom:4px">Scenario</div><div class="seg" id="et-sc"></div></div>
+      <a id="et-link" href="https://energytransitionmodel.com/" rel="noopener">Open in het ETM</a>
+    </div>
+    <p class="note" id="et-alleen" hidden>Per gemeente is er nu alleen de startsituatie. De scenario’s per gemeente komen met de basisset van het LOE, in januari 2027. Voor heel Drenthe staan 2040 en 2050 er al wel.</p>
+    <div class="kpis" id="et-kpi" style="margin-top:16px"></div>
+    <p class="note" id="et-meta"></p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Vraag: finaal energiegebruik</h2><p class="lead">In petajoule (PJ), zonder energie als grondstof. <span id="et-uitleg"></span></p></div><div class="ctl"><button id="cp-et">Kopieer als CSV</button></div></div>
+    <div class="grid2 etg" style="margin-top:12px"><div><h3>Per sector</h3><div class="etbars" id="et-sec"></div></div><div><h3>Per energiedrager</h3><div class="etbars" id="et-dra"></div></div></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Aanbod: elektriciteitsproductie per bron</h2>
+    <p class="lead">Elektriciteit die in het gebied wordt opgewekt, in petajoule. 1 PJ is 0,28 TWh.</p>
+    <div class="etbars" id="et-aan" style="margin-top:12px;max-width:760px"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Vraag en aanbod in de tijd</h2>
+    <p class="lead">Voor elk uur van het jaar de vraag min het aanbod in het gebied, <span id="et-uurjaar"></span>. Per dag staat het bereik tussen het laagste en het hoogste uur.</p>
+    <div class="kpis" id="et-rlk" style="margin-top:12px"></div>
+    <div id="et-rl" style="margin-top:18px"></div>
+    <p class="note">Het ETM houdt geen rekening met de transportcapaciteit van het net binnen het gebied.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Besparing en gemeten vraag</h2>
+    <p class="lead">Hoeveel primaire energie het gebruik kost, en hoe de elektriciteitsvraag in het ETM zich verhoudt tot de gemeten afname van het net.</p>
+    <div class="kpis" id="et-bes" style="margin-top:12px"></div>
+    <p class="note">Gemeten is alleen de afname van het net, in buurten met data. Zonnestroom die direct in huis of bedrijf wordt gebruikt telt daarin niet mee, en grootverbruik dat direct op het hoogspanningsnet zit ook niet. Het ETM rekent met het hele elektriciteitsgebruik. Een verschil is dus te verwachten; het getal is een ijkpunt, geen controle.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-woningbouw" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Woningbouw</h1>
+    <p class="lead">De openbare woningbouwplannen uit de Nationale Woningbouwkaart, gekoppeld aan de energieprofielen van de buurt waarin ze liggen en aan de Capaciteitskaart. Zo zie je waar nieuwe woningen komen in een gebied waar het net voor afname al krap is, en waar je dus vroeg met de netbeheerder om tafel wilt.</p>
+    <label for="wb-gem" class="rugem">Gemeente<select id="wb-gem"><option value="">Alle Drentse gemeenten</option></select></label><div class="kpis" id="wb-kpi" style="margin-top:16px"></div>
+    <div data-kader="woningbouw"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid2">
+      <div><div class="map" id="m10"></div><div class="mleg" id="m10leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Kleur van de plannen</div><div class="seg" id="wb-lay"><button data-v="sig" aria-pressed="true">Netsignaal</button><button data-v="af">Wachtrij afname</button><button data-v="n">Aantal woningen</button><button data-v="hz">Hard of zacht</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Aanname: extra piek per nieuwe woning</div><div class="seg" id="wb-kw"><button data-v="1">1 kW</button><button data-v="2" aria-pressed="true">2 kW</button><button data-v="3">3 kW</button></div>
+          <p class="sm mute" style="margin-top:4px">Gelijktijdige piek op het net per all-electric woning. 1 kW: goed geïsoleerd met warmtepomp. 2 kW: met warmtepomp en laadpaal. 3 kW: ruime marge.</p></div>
+        <div class="card info" id="m10info"><p class="mute">Klik of tik op een woningbouwplan voor de cijfers.</p></div>
+      </div>
+    </div>
+    <p class="note" id="wb-note">Plannen: Nationale Woningbouwkaart (LMVW). Plannen zonder plangrens staan als cirkel in het midden van de buurt of wijk uit hun naam; vertrouwelijke plannen ontbreken. Energie en wachtrij horen bij de CBS-buurt waarin het plan ligt.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Per voedingsgebied: wat vragen de plannen van het net?</h2>
+    <p class="lead">De extra piek van alle plannen met een plangrens of een buurt of wijk, opgeteld per voedingsgebied, naast de ruimte die de netbeheerder voor afname verwacht in 2030. Klik op een rij voor het voedingsgebied op de pagina Netcapaciteit.</p>
+    <div class="scroll" style="margin-top:12px"><table class="stack" id="wb-vg"></table></div>
+    <p class="note">Ruimte 2030 = aanwezige min benodigde capaciteit voor afname in 2030 volgens de Capaciteitskaart (negatief = tekort). De prognoses van de netbeheerder houden vaak al rekening met bekende woningbouw: tel de extra piek er dus niet zomaar bij op. Het is een ordegrootte om het gesprek mee te beginnen.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Alle plannen</h2><p class="lead">Sorteer op een kolom, of kies een rij om het plan op de kaart te tonen. Plannen waarvan alleen de gemeente bekend is, staan alleen in de tabel.</p></div><div class="ctl"><button id="cp-wb">Kopieer als CSV</button></div></div>
+    <div class="scroll" style="max-height:620px;overflow:auto"><table class="stack" id="wb-tab"></table></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Hoe komt het netsignaal tot stand?</h2>
+    <p class="lead">Woningen zijn kleinverbruik: ze vallen niet onder de wachtrij van de Capaciteitskaart en krijgen in principe een aansluiting. Maar een nieuwe wijk vraagt om nieuwe transformatorstations en soms om verzwaring verderop in het net, en dat kost jaren. Het netsignaal combineert twee eenvoudige vragen.</p>
+    <div style="margin-top:12px" id="wb-exp"></div>
+    <p class="note">Eigen, eenvoudige weging van de Drentse Energieaanpak; geen advies en niet gecontroleerd door de netbeheerders. De extra piek is een aanname (zie de knop bij de kaart). Sloop is al afgetrokken (netto plancapaciteit); dat gesloopte woningen vaak op gas zaten en weinig stroom vroegen, is niet meegerekend.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-bedrijven" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Bedrijventerreinen</h1>
+    <p class="lead">Alle Drentse bedrijventerreinen uit IBIS, gekoppeld aan de energieprofielen van de buurt waarin ze liggen, de Capaciteitskaart en de opwek bij grote aansluitingen. Met een eerste inschatting waar een energiehub kansrijk is.</p>
+    <label for="ib-gem" class="rugem">Gemeente<select id="ib-gem"><option value="">Alle Drentse gemeenten</option></select></label><div class="kpis" id="ib-kpi" style="margin-top:16px"></div>
+    <div data-kader="bedrijven"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid2">
+      <div><div class="map" id="m9"></div><div class="mleg" id="m9leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Kleur van de terreinen</div><div class="seg" id="ib-lay"><button data-v="hub" aria-pressed="true">Hubkans</button><button data-v="af">Wachtrij afname</button><button data-v="op">Wachtrij teruglevering</button><button data-v="nog">Nog uitgeefbaar</button></div></div>
+        <div class="card info" id="m9info"><p class="mute">Klik of tik op een bedrijventerrein voor de cijfers.</p></div>
+      </div>
+    </div>
+    <p class="note">Terreinen: IBIS, 2024 (peildatum 1-1-2024, alleen terreinen met een vastgesteld plan). Energie, wachtrij en opwek horen bij de CBS-buurt waarin het terrein ligt; als die buurt veel groter is dan het terrein, tellen ook woningen en andere bedrijven mee. Afgeschermde grote aansluitingen ontbreken in de buurtdata.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Alle terreinen</h2><p class="lead">Sorteer op een kolom, of kies een rij om het terrein op de kaart te tonen.</p></div><div class="ctl"><button id="cp-ib">Kopieer als CSV</button></div></div>
+    <div class="scroll" style="max-height:620px;overflow:auto"><table class="stack" id="ib-tab"></table></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Hoe komt de hubkans tot stand?</h2>
+    <p class="lead">Een energiehub is een groep bedrijven die opwek, opslag en verbruik onderling afstemt, zodat ze samen minder van het net vragen. Dat helpt vooral als het net in beide richtingen vol zit en er lokaal zowel opwek als verbruik is. De score (0–100) telt vijf onderdelen op; 60 of meer is een sterke kans, 35–59 kansrijk.</p>
+    <div style="margin-top:12px" id="ib-exp"></div>
+    <p class="note">Eigen, eenvoudige weging van de Drentse Energieaanpak; geen advies en niet gecontroleerd door de netbeheerders. Of een hub echt werkt, hangt af van de profielen van de individuele bedrijven, die niet openbaar zijn.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-laden" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Laden logistiek</h1>
+    <p class="lead">Waar staan de vrachtauto's en bestelbussen van bedrijven 's nachts, hoeveel stroom vragen ze als ze elektrisch worden, en past dat op het net? Per buurt het wagenpark van het CBS, met distributiecentra, snelladers, verkeer op de hoofdwegen, de Capaciteitskaart en de opwek in de buurt. Zo zie je waar laadpleinen of gedeelde laadoplossingen kansrijk zijn, en waar je vroeg met de netbeheerder om tafel moet.</p>
+    <div class="kpis" id="la-kpi" style="margin-top:16px"></div>
+    <div data-kader="laden"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid2">
+      <div><div class="map" id="m12"></div><div class="mleg" id="m12leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Hoeveel is elektrisch?</div><div class="seg" id="la-sc"><button data-v="30" aria-pressed="true">2030 (ElaadNL midden)</button><button data-v="100">Volledig elektrisch</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Hoe wordt geladen?</div><div class="seg" id="la-ld"><button data-v="o" aria-pressed="true">Ongestuurd</button><button data-v="s">Slim, over de nacht</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Kleur van de buurten</div><div class="seg" id="la-lay"><button data-v="pk" aria-pressed="true">Extra piek MW</button><button data-v="rel">Extra piek t.o.v. nu</button><button data-v="vr">Vrachtauto's</button><button data-v="be">Bestelauto's</button><button data-v="af">Wachtrij afname</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Lagen</div><div class="seg lagen"><button data-cb="la-dc" aria-pressed="true">Distributiecentra</button><button data-cb="la-cp" aria-pressed="true">Snelladers</button><button data-cb="la-wg" aria-pressed="true">Hoofdwegen</button></div>
+          <input type="checkbox" id="la-dc" checked hidden><input type="checkbox" id="la-cp" checked hidden><input type="checkbox" id="la-wg" checked hidden></div>
+        <div class="card info" id="m12info"><p class="mute">Klik of tik op een buurt voor de cijfers.</p></div>
+      </div>
+    </div>
+    <p class="note" id="la-note"></p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Buurten met de grootste laadvraag</h2><p class="lead">Sorteer op een kolom, of kies een rij om de buurt op de kaart te tonen.</p></div><div class="ctl"><label for="la-gem" class="rugem" style="margin:0 8px 0 0">Gemeente<select id="la-gem"><option value="">Alle Drentse gemeenten</option></select></label><button id="cp-la">Kopieer als CSV</button></div></div>
+    <div class="scroll" style="max-height:620px;overflow:auto"><table class="stack" id="la-tab"></table></div>
+    <p class="note">Extra piek = de laadvraag op de plek waar de voertuigen 's nachts staan, volgens de knoppen bij de kaart. Huidige piek = de hoogste afname van de buurt in de energieprofielen (okt 2025 – sep 2026), zonder afgeschermde grote aansluitingen. Zon = opgesteld vermogen zonnepanelen kleinverbruik plus zonneparken en grote daken in bedrijf (Enexis). Wachtrij afname = Capaciteitskaart.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Hoe is dit berekend?</h2>
+    <div style="margin-top:12px" id="la-exp"></div>
+    <p class="note">Eigen, eenvoudige rekenmethode van de Drentse Energieaanpak op basis van de kentallen van ElaadNL; geen netberekening en niet gecontroleerd door de netbeheerders. Grote aansluitingen van transportbedrijven zitten niet in de buurtpieken: de werkelijke ruimte kan dus kleiner of groter zijn.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-warmte" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Warmtebronnen</h1>
+    <p class="lead">Hoeveel warmte en koude kun je per hectare uit de bodem halen met een warmte-koudeopslag (WKO), en waar ligt diepe geothermie of biomassa voor de hand? De potentiekaarten van RVO (WarmteAtlas), bijgeknipt tot Drenthe. Een collectieve bron vraagt minder stroom op het koudste moment dan losse luchtwarmtepompen, en is daarmee ook een oplossing voor het net.</p>
+    <div class="kpis" id="wa-kpi" style="margin-top:16px"></div>
+    <div data-kader="warmte"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid2">
+      <div><div class="map" id="m11"></div><div class="mleg" id="m11leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Bron</div><div class="seg" id="wa-lay"><button data-v="0" aria-pressed="true">Open WKO</button><button data-v="1">Gesloten WKO, warmte</button><button data-v="2">Gesloten WKO, koude</button><button data-v="3">Diepe geothermie</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Weergave</div><div class="seg" id="wa-vw"><button data-v="r" aria-pressed="true">Raster 250 m</button><button data-v="b">Per buurt</button></div></div>
+        <div class="card info" id="m11info"><p class="mute">Klik of tik op een buurt voor de cijfers.</p></div>
+      </div>
+    </div>
+    <p class="note" id="wa-note"></p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Per gemeente</h2><p class="lead">Gemiddelde potentie over het hele grondgebied, de potentie van biogas en biomassa (hout), en de geologische kans op een geothermieput. Wijs een getal aan voor de onderdelen; de CSV bevat alles. Klik op een rij om naar de gemeente te zoomen.</p></div><div class="ctl"><button id="cp-wa">Kopieer als CSV</button></div></div>
+    <div class="scroll" style="margin-top:12px"><table class="stack" id="wa-tab"></table></div>
+    <p class="note">Alle getallen in GJ per hectare per jaar: een dichtheid, geen totaal. WKO en geothermie: gemiddelde van het raster of van de buurten van 2014, gewogen naar oppervlakte. Biogas en biomassa: zoals in de bron per gemeente (gemeentegrenzen 2014, in Drenthe sindsdien gelijk). Bij Aa en Hunze staan GFT en snoeiafval in de bron op nul; dat is waarschijnlijk een gat in de bron.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Biogas en groen gas: potentie tegenover het gasverbruik</h2><p class="lead">Hoeveel biogas kan er in theorie per gemeente gemaakt worden uit restafval van akkerbouw, vloeibare mest en GFT, en hoe verhoudt zich dat tot het aardgasverbruik van woningen en kleine bedrijven? Theoretische potentie: wat praktisch en economisch haalbaar is, ligt lager.</p></div><div class="ctl"><button id="cp-bio">Kopieer als CSV</button></div></div>
+    <div class="kpis" id="bio-kpi" style="margin-top:12px"></div>
+    <div class="scroll" style="margin-top:12px"><table class="stack" id="bio-tab"></table></div>
+    <p class="note">Potentie: RVO Potentiekaarten (WarmteAtlas), reststromen per gemeente (2014), in GJ per hectare maal het landoppervlak. Aardgasequivalent met 31,65 MJ per m³; groen gas na opwerking is iets minder. Gasverbruik: Enexis kleinverbruik; waar minder dan driekwart van de huishoudens een Enexis-gasaansluiting heeft (vooral het RENDO-gebied) is het verbruik niet compleet en staat er geen verhouding. Projecten groen gas uit het pMIEK staan op <a href="#energiebeeld">Energiebeeld</a> (laag Warmte en groen gas).</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Hoe lees je dit?</h2>
+    <div style="margin-top:12px" id="wa-exp"></div>
+    <p class="note">Bron: RVO, Potentiekaarten (WarmteAtlas Nederland), via PDOK. De kaarten zijn openbaar; RVO streeft naar correcte en actuele informatie, maar de gegevens kunnen onjuist of onvolledig zijn en RVO aanvaardt geen aansprakelijkheid. Indicatief: of een WKO op een plek mag en past, hangt ook af van grondwaterbeschermingsgebieden, boringsvrije zones, andere bodemsystemen en de vergunning. Die staan niet op deze kaart.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-netwerk" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Opbouw van het net</h1>
+    <p class="lead">Hoe het elektriciteitsnet in elkaar zit, waar de stations liggen, welk gebied elk station voedt, en hoe de stroom op verschillende momenten van het jaar tussen opwek en verbruik heen en weer gaat.</p>
+    <div data-kader="netwerk"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Vier netten, elk met een eigen taak</h2>
+    <p class="lead">Het elektriciteitsnet is opgebouwd als een wegennet: van snelweg tot straat. Op elk niveau sluiten andere gebruikers aan, en elk niveau kan apart vol raken. Per net: wat het doet, en wat er gebeurt als het vol zit.</p>
+    <div class="steps" id="w-steps" style="margin-top:18px"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Kaart: welk station voedt welk gebied</h2>
+      <p class="lead">Elk vlak is een voedingsgebied: het deel van Drenthe dat vooral vanuit één 110 kV-station wordt gevoed. De lijnen en stations liggen waar ze echt liggen, volgens OpenStreetMap. Zoom in voor de namen van de andere stations.</p></div></div>
+    <div class="grid2">
+      <div><div class="map" id="m5" style="aspect-ratio:1/1.08"></div><div class="mleg" id="m5leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Toon netten</div><div class="seg" id="w-nets">
+          <button data-v="hs" aria-pressed="true">380/220 kV</button><button data-v="t110" aria-pressed="true">110 kV</button><button data-v="ms" aria-pressed="false">Middenspanning</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Kleur van de vlakken</div><div class="seg" id="w-lay">
+          <button data-v="tn" aria-pressed="true">TenneT-gebied</button><button data-v="vg">Voedingsgebied</button><button data-v="af">Wachtrij afname</button><button data-v="op">Wachtrij teruglevering</button></div></div>
+        <div class="card info" id="m5info"><p class="mute">Klik of tik op een voedingsgebied voor de cijfers.</p></div>
+      </div>
+    </div>
+    <p class="note">Lijnen, kabels en stations: © OpenStreetMap-bijdragers (ODbL). Vrijwilligers houden die kaart bij, hij kan onvolledig zijn. Hoe zwaar een verbinding is en hoe het net geschakeld staat, is niet openbaar en staat hier niet op. Knelpunten en nieuwe koppelstations: TenneT, congestieonderzoek Drenthe (december 2025). De plek van de nieuwe stations is bij benadering. Middenspanningsverdeelstations: open data van Enexis, alleen het gebied van Enexis. Voedingsgebieden: Capaciteitskaart (export 30 november 2026).</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Energiestromen: waar gaat de stroom heen?</h2>
+      <p class="lead" style="max-width:80ch">Op elk moment telt het net in een voedingsgebied verbruik en opwek bij elkaar op. Wat overblijft gaat naar het station: als er meer wordt opgewekt dan verbruikt, stroomt het overschot via het 110 kV-net naar elders; als er meer wordt verbruikt, komt het van boven. Kies een moment.</p></div></div>
+    <div class="seg" id="s-pre" style="margin-top:6px"></div>
+    <div class="tlbar"><div class="tlhead"><b id="s-when">–</b><span class="mute sm" id="s-sum"></span></div>
+      <div class="ctl" style="margin-top:8px"><label for="s-date">Datum<input type="date" id="s-date" style="min-width:0"></label><label for="s-hour" style="flex:1;min-width:200px"><span>Uur: <span id="s-hl">12:00</span></span><input type="range" id="s-hour" min="0" max="23" value="12"></label><button id="s-play" style="min-width:150px">Speel de dag af</button></div></div>
+    <div class="grid2" style="margin-top:16px">
+      <div><div class="map" id="m6" style="aspect-ratio:1/1.08"></div><div class="mleg" id="m6leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div class="kpis" id="s-kpi" style="margin-top:0;grid-template-columns:1fr 1fr"></div>
+        <p class="sm" id="s-gv" style="margin:0"></p>
+        <div class="card"><h3>Grootste stromen op dit moment</h3><div class="scroll"><table id="s-top" style="margin-top:8px"></table></div></div>
+        <div><h3>Drenthe over deze dag</h3><div class="legend"><span><i class="sw" style="background:var(--af)"></i>netto afname (omhoog)</span><span><i class="sw" style="background:var(--inv)"></i>netto teruglevering (omlaag)</span><span>MW · klik op een uur</span></div><div class="fig small" id="s-day" style="min-height:180px"></div></div>
+      </div>
+    </div>
+    <div class="callout" style="border-color:var(--lilac);margin-top:18px"><b>Wat dit wel en niet laat zien.</b> Per voedingsgebied tellen we de netto belasting van de Drentse buurten op (afname min teruglevering, uurgemiddelde uit de energieprofielen). De bol op het station is dat saldo. Hoe het zich daarna over de 110 kV-lijnen verdeelt, hangt af van hoe het net geschakeld staat en is hier niet berekend. Grote wind- en zonneparken zitten vaak niet in de buurtdata: ze zijn afgeschermd (één grote aansluiting in een buurt) of rechtstreeks op het TenneT-net aangesloten. Volgens de profielen van grootverbruik leverden de gemeenten Aa en Hunze, Borger-Odoorn, Hoogeveen en Midden-Drenthe in okt 2025 – apr 2026 2 tot 21 keer zoveel terug als in de buurtdata staat. Het werkelijke overschot op zonnige of winderige momenten is dus groter dan deze kaart toont. Kleinverbruik is in de bron berekend met standaardprofielen.</div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Hoe Drenthe vastzit aan de buren</h2>
+    <p class="lead" id="w-buurlead"></p>
+    <div class="grid3" id="w-buren" style="margin-top:18px"></div>
+  </div></div>
+</section>
+
+<section class="view" id="v-net" hidden>
+  <div class="band"><div class="wrap">
+    <h1 id="n-title">Netcapaciteit</h1>
+    <p class="lead">Waar het net vol zit, in welke richting, wanneer er ruimte komt, en hoe dat zich verhoudt tot de pieken in de buurt. De kleuren en capaciteiten komen van de netbeheerders; de pieken uit de energieprofielen op deze site.</p>
+    <div class="kpis" id="n-kpi"></div>
+    <div class="callout" style="border-color:var(--lilac)"><b>Zo lees je dit.</b> De netcongestiestatus op deze pagina komt van de netbeheerders (Capaciteitskaart elektriciteitsnet) en van TenneT. De gemeten pieken uit de energieprofielen zijn een ander soort getal: ze tellen alleen openbare buurtdata op, zonder grote aansluitingen op het hoogspanningsnet, afgeschermde buurten en gecontracteerde maar nog niet gebruikte capaciteit. Ze zeggen dus niet óf er ruimte is, wel hoe de belasting zich gedraagt in een gebied waar het net vol zit.</div>
+    <div data-kader="net"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><h2>Kaart: capaciteit en pieken</h2></div>
+    <div class="grid2">
+      <div><div class="map" id="m4"></div><div class="mleg" id="m4leg" style="margin-top:10px"></div></div>
+      <div class="side">
+        <div><div class="sm mute" style="margin-bottom:4px">Kaartlaag</div><div class="seg" id="n-lay">
+          <button data-v="x" aria-pressed="true">Kruisverband</button><button data-v="af">Wachtrij afname</button><button data-v="op">Wachtrij teruglevering</button><button data-v="vg">Voedingsgebieden</button></div></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Niveau</div><div class="seg" id="n-lvl"><button data-v="buurt" aria-pressed="true">Buurten</button><button data-v="wijk">Wijken</button></div></div>
+        <div class="card info" id="m4info"><p class="mute">Klik of tik op een gebied voor de cijfers.</p></div>
+        <p class="note" id="n-layexp" style="margin:0"></p>
+      </div>
+    </div>
+    <p class="note">De kleur per buurt is de kleur van de Capaciteitskaart die voor de meeste woningen in de buurt geldt (postcodes gewogen naar aantal woningen). Binnen een buurt kunnen postcodes verschillen; het gebiedsprofiel toont de verdeling.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Voedingsgebieden: capaciteit naast de gemeten pieken</h2>
+      <p class="lead">Een voedingsgebied is het gebied dat vanuit één hoogspanningsstation wordt gevoed. Per gebied: wat het net aankan, wat al is vastgelegd, wat in de wachtrij staat, en de hoogste gelijktijdige netto belasting uit de energieprofielen.</p></div>
+      <div class="seg" id="n-dir"><button data-v="af" aria-pressed="true">Afname</button><button data-v="in">Teruglevering</button></div></div>
+    <div class="legend" id="n-barleg"></div>
+    <div id="n-bars" class="vgl"></div>
+    <details style="margin-top:14px"><summary class="sm" style="cursor:pointer">Voedingsgebieden die grotendeels buiten Drenthe liggen</summary><div class="scroll"><table id="n-out" style="margin-top:8px"></table></div></details>
+    <p class="note">Aanwezige en benodigde transportcapaciteit, wachtrij en kleur: Capaciteitskaart elektriciteitsnet (export van de netbeheerders). Benodigd = capaciteit die nodig is om bestaande contracten tijdens spitsmomenten uit te voeren. Gemeten piek: hoogste kwartier van de opgetelde netto belasting (afname min teruglevering) van de Drentse buurten in het gebied, 1 okt 2025 – 30 sep 2026; buurten die over meerdere voedingsgebieden verdeeld zijn, tellen naar rato van hun postcodes mee.</p>
+  </div></div>
+
+  <div class="band" id="n-detail-band"><div class="wrap">
+    <div class="sec-h"><div><div class="sm mute" id="nd-sub"></div><h2 id="nd-title">Kies een voedingsgebied</h2></div><label for="nd-sel">Voedingsgebied<select id="nd-sel"></select></label></div>
+    <p class="drv" id="nd-drv" style="margin-top:0"></p>
+    <div class="kpis" id="nd-kpi"></div>
+    <div class="charts" style="margin-top:26px">
+      <div><h3>Capaciteit per jaar volgens de netbeheerder</h3><div class="legend"><span><i style="background:var(--ink)"></i>aanwezig</span><span><i style="background:var(--af)"></i>benodigd afname</span><span><i style="background:var(--inv)"></i>benodigd teruglevering</span><span>MW</span></div><div class="fig small" id="nd-yr"></div>
+        <p class="note">Benodigde capaciteit groeit door autonome groei en vastgelegde contracten. Waar de lijn van benodigd boven aanwezig uitkomt, is er zonder uitbreiding geen ruimte.</p></div>
+      <div><h3>Hoogste netto belasting per maand, energieprofielen</h3><div class="legend"><span><i class="sw" style="background:var(--af)"></i>netto afname</span><span><i class="sw" style="background:var(--inv)"></i>netto teruglevering</span><span>MW, Drentse buurten in dit gebied</span></div><div class="fig small" id="nd-mm"></div>
+        <p class="note">Laat zien in welke maanden het gebied het zwaarst belast wordt in elke richting. Alleen openbare buurtdata; aansluitingen op het hoogspanningsnet ontbreken.</p></div>
+    </div>
+    <p style="margin-top:18px"><button class="pri" id="nd-kans">Verken oplossingen voor dit gebied</button></p>
+    <h3 style="margin-top:26px">Geplande netuitbreidingen</h3>
+    <div class="scroll"><table class="stack" id="nd-pr"></table></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Wanneer komt er ruimte?</h2>
+    <p class="lead">Per voedingsgebied het jaar waarin de netbeheerder verwacht de wachtrij te kunnen oplossen, met de geplande uitbreidingen. Daarboven TenneT: zolang het hoogspanningsnet vol zit, blijft teruglevering ook in een opgelost voedingsgebied beperkt.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--af)"></i>wachtrij afname</span><span><i class="sw" style="background:var(--inv)"></i>wachtrij teruglevering</span><span><i class="sw hatch" style="background-color:transparent"></i>einddatum onbekend</span><span>● geplande uitbreiding (regionaal)</span><span>◆ TenneT-project</span></div>
+    <div class="fig" id="n-gantt" style="min-height:560px"></div>
+    <div class="read" id="n-gread">Wijs een balk of punt aan voor details.</div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>TenneT: het 110 kV-net van Drenthe en de drie deelnetten</h2>
+    <p class="lead" id="n-tlead"></p>
+    <div class="grid2" style="margin-top:20px">
+      <div><div class="map" id="n-schema" style="aspect-ratio:1/.96"></div>
+        <div class="mleg" id="n-schemaleg" style="margin-top:10px"></div>
+        <p class="note">De vlakken zijn de voedingsgebieden van de Capaciteitskaart, in de kleur van het deelnet waar het station straks bij hoort. Lijnen en stations: © OpenStreetMap-bijdragers. De plek van de nieuwe stations is bij benadering. Meer over de stations en de buurprovincies staat bij <a href="#netwerk">Opbouw van het net</a>.</p></div>
+      <div class="side"><div class="card" id="n-tot"></div></div>
+    </div>
+    <div class="grid3" id="n-deel" style="margin-top:18px"></div>
+    <div class="charts" style="margin-top:28px">
+      <div><h3>110 kV-net Drenthe, teruglevering, tot de opsplitsing</h3><div class="legend"><span><i style="background:var(--ink)"></i>aanwezig</span><span><i style="background:var(--mute)"></i>technische grens (met congestiemanagement)</span><span><i style="background:var(--inv)"></i>benodigd</span><span><i class="stip2" style="color:var(--inv)"></i>gevraagd, met wachtlijst</span><span>MW</span></div><div class="fig small" id="n-tn"></div></div>
+      <div><h3>Waar de vraag vandaan komt</h3><div class="scroll"><table id="n-tnt"></table></div><p class="note" id="n-tnote"></p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Gemeenten: net en profiel naast elkaar</h2><p class="lead">Aandeel woningen in een gebied met wachtrij, naast de maatgevende piek en de mate van teruglevering uit de energieprofielen.</p></div><button id="cp-n">Kopieer als CSV</button></div>
+    <div class="scroll"><table class="stack" id="n-gem"></table></div>
+    <p class="note">Wachtrij: de status in onderzoek of tekort op de Capaciteitskaart. Aandeel gewogen naar woningen per postcode. TenneT-gebied: congestiegebied voor teruglevering op het hoogspanningsnet.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <p class="note">De Capaciteitskaart is een momentopname en indicatief; er kunnen geen rechten aan worden ontleend. Voor concrete plannen is de netbeheerder het aanspreekpunt. Deze pagina is een verkenning door de Drentse Energieaanpak en is niet door de netbeheerders gecontroleerd.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-energiebeeld" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Energiebeeld-kaart</h1>
+    <p class="lead">Het energiebeeld agendeert de energie-opgaven: de grote verschilmakers en de vele kleine die samen veel uitmaken. Deze pagina legt cijfers, ruimte en net over elkaar om ze te vinden: koppelkansen per buurt en bedrijventerrein, de meerjarenplanning, opwek en de opgaven per energiecluster. Hoe het proces loopt en welke data nog ontbreekt, staat bij <a href="../#stand">Stand van zaken</a>.</p>
+    <p class="note">Het energiebeeld zelf wordt gezamenlijk opgesteld door provincie, gemeenten en netbeheerders. Deze site is daar een bron voor, geen vervanging. Getallen zijn feitelijk; er worden geen keuzes of prioriteiten in gemaakt.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Alles over elkaar</h2><p class="lead">Leg de bouwstenen van het energiebeeld over elkaar: koppelkansen en energiestromen, netsituatie, pockets, opwek, projecten in de energie-infrastructuur, woningbouw, bedrijventerreinen en logistiek. Kies een gemeente, een achtergrond en zet lagen aan of uit. Klik op een buurt, rondje, ruit, lijn of bedrijventerrein voor de toelichting.</p></div></div>
+    <div class="grid2" id="eb-mapwrap" style="margin-top:12px">
+      <div><div class="map" id="m14"></div><p class="sm mute" id="eb-zl" style="margin:8px 0 0"></p><div class="mleg" id="m14leg" style="margin-top:6px"></div></div>
+      <div class="side">
+        <div><label for="eb-gem" class="rugem" style="margin:0">Gemeente<select id="eb-gem"></select></label></div>
+        <div><div class="sm mute" style="margin-bottom:4px">Achtergrond (kies één)</div><div class="seg" id="eb-bg"><button data-v="kk" aria-pressed="true">Koppelkansen</button><button data-v="cl">Energiecluster</button><button data-v="af">Afname</button><button data-v="op">Teruglevering</button><button data-v="dn">Pocket (pMIEK)</button><button data-v="res">Opwek RES</button><button data-v="bio">Biogas totaal</button><button data-v="gft">Biogas uit GFT</button></div></div>
+        <div class="ebside-grp"><div class="sm mute" style="margin-bottom:4px">Koppelkansen</div><div class="seg lagen"><button type="button" data-cb="eb-kp" aria-pressed="true">Kansen</button><button type="button" data-cb="eb-fl" aria-pressed="true">Lokaal delen per station</button><button type="button" data-cb="eb-ib" aria-pressed="true">Bedrijventerreinen (hubscore)</button></div>
+          <label for="eb-kt" id="eb-ktw" class="sm mute" style="display:block;margin-top:6px">Soort koppelkans <select id="eb-kt"></select></label></div>
+        <div class="ebside-grp"><div class="sm mute" style="margin-bottom:4px">Projecten energie-infrastructuur</div><div class="seg lagen"><button type="button" data-cb="eb-e" aria-pressed="true">Elektriciteit</button><button type="button" data-cb="eb-h" aria-pressed="true">Waterstof</button><button type="button" data-cb="eb-w" aria-pressed="true">Warmte en groen gas</button></div></div>
+        <div class="ebside-grp"><div class="sm mute" style="margin-bottom:4px">Opwek (RES)</div><div class="seg lagen"><button type="button" data-cb="eb-z" aria-pressed="true">Zon op veld</button><button type="button" data-cb="eb-wi" aria-pressed="true">Wind</button></div></div>
+        <div class="ebside-grp"><div class="sm mute" style="margin-bottom:4px">Ruimte en net</div><div class="seg lagen"><button type="button" data-cb="eb-wb" aria-pressed="false">Woningbouw</button><button type="button" data-cb="eb-lg" aria-pressed="false">Logistiek</button><button type="button" data-cb="eb-st" aria-pressed="false">Stations</button><button type="button" data-cb="eb-tp" aria-pressed="false">Parken en trafo’s (TOP10NL)</button><button type="button" data-cb="eb-dg" aria-pressed="false">Pocketgrenzen</button></div></div>
+        <input type="checkbox" id="eb-e" checked hidden><input type="checkbox" id="eb-h" checked hidden><input type="checkbox" id="eb-w" checked hidden><input type="checkbox" id="eb-z" checked hidden><input type="checkbox" id="eb-wi" checked hidden><input type="checkbox" id="eb-wb" hidden><input type="checkbox" id="eb-ib" checked hidden><input type="checkbox" id="eb-fl" checked hidden><input type="checkbox" id="eb-kp" checked hidden><input type="checkbox" id="eb-tp" hidden><input type="checkbox" id="eb-lg" hidden><input type="checkbox" id="eb-st" hidden><input type="checkbox" id="eb-dg" hidden>
+        <div class="card info" id="m14info"></div>
+      </div>
+    </div>
+    <p class="note" id="eb-note"></p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2 id="kk-t">Koppelkansen in Drenthe</h2><p class="lead">Waar liggen vraag en aanbod zo dicht bij elkaar dat ze aan elkaar gekoppeld kunnen worden? Per buurt is gekeken naar het kwartierprofiel van een jaar (okt 2025 – sep 2026): wanneer is er overschot, wanneer is er vraag, en valt dat samen met een buurt onder hetzelfde station? Daarnaast: laadvraag van logistiek naast zonnestroom, bedrijventerreinen naast opwek, woningbouw in volle gebieden of op WKO-potentie, en bedrijven dicht bij het waterstoftracé.</p></div><div class="ctl"><button id="cp-kk">Kopieer als CSV</button></div></div>
+    <div id="kk-body" style="margin-top:12px"></div>
+    <p class="note">Energiestroom: het deel van het overschot van een buurt dat in hetzelfde kwartier valt met netto-afname in een andere buurt binnen 6 km en hetzelfde voedingsgebied (minstens 15 MWh per jaar). Indicatief: het zegt waar delen technisch zinvol is, niet dat het contractueel of netbeheertechnisch al kan. Hubscore bedrijventerrein (0–100): opwek en overschot binnen 3 km, wachtrij voor afname, aandeel vraag overdag, distributiecentra en laadvraag. Kies je bij de kaart een gemeente, dan volgen deze kansen en de meerjarenplanning mee.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2 id="mj-t">Meerjarenplanning Drenthe</h2><p class="lead">Alles wat de komende jaren op het energiesysteem afkomt, op één tijdlijn: netverzwaringen van TenneT en de regionale netbeheerders, het moment dat er weer netruimte is, pMIEK-projecten, het waterstofnetwerk, woningbouw en de beleidsmijlpalen. Zo is te zien wat samenvalt en waar een project op een ander wacht.</p></div></div>
+    <div id="mj-body" style="margin-top:8px"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Hernieuwbare opwek (RES)</h2><p class="lead">Wind en zon uit de projectenlijst van de RES Drenthe, per fase volgens het Begrippenkader RES: in bedrijf, in de pijplijn en ambitie. Met de verwachte opbrengst van de pijplijn na de realisatiegraad, die bij zon op veld afhangt van de netcongestie op de plek.</p></div></div>
+    <div class="kpis" id="op-kpi" style="margin-top:12px"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h3>Voortgang per monitormoment, GWh per jaar</h3><div id="op-ts" style="margin-top:12px"></div><p class="sm mute" style="margin-top:12px">Theoretische productie (vermogen × standaard vollasturen), zonder realisatiegraad. Zon op dak volgens de Klimaatmonitor.</p></div>
+      <div class="card"><h3>Hoe lees je dit?</h3><ul class="sm" style="margin:8px 0 0 18px;padding:0"><li><b>Huidig</b>: in bedrijf. <b>Pijplijn</b>: voortraject, vergunningaanvraag, vergunningverlening, subsidiebeschikking en bouw. <b>Ambitie</b>: deel van het bod dat nog moet worden uitgewerkt, vaak een zoekgebied.</li><li><b>Realisatiegraad</b> (Begrippenkader): wind 10–95%, zon op veld 10–90% naar fase. Zon op veld in vergunningverlening: 80, 60, 30 of 10% bij een vrije, beperkte, onderzochte of volle Capaciteitskaart voor teruglevering.</li><li><b>Niet openbaar</b>: projecten in voortraject en vergunningaanvraag tellen mee in de totalen, maar staan zonder naam en locatie op de site.</li><li><b>Locatie</b>: de projectenlijst heeft (nog) geen coördinaten. Projecten zijn op naam aan een dorp, buurt of wijk gekoppeld; de exacte geodata wordt intern opgevraagd.</li></ul></div>
+    </div>
+    <div class="sec-h" style="margin-top:22px"><div><h3>Per gemeente</h3></div><div class="ctl"><button id="cp-op">Kopieer projecten als CSV</button></div></div>
+    <div class="scroll" style="margin-top:8px"><table class="stack" id="op-tab"></table></div>
+    <p class="note">Opwek / afname: theoretische opwek in bedrijf tegenover de gemeten elektriciteitsafname van alle aansluitingen (okt 2025 – sep 2026); geen dekkingsgraad op kwartierbasis. Klik op een rij voor het gebiedsprofiel.</p>
+    <details style="margin-top:12px"><summary class="sm"><b>Alle openbare projecten vanaf 0,1 MW</b></summary><div class="scroll" style="margin-top:8px"><table class="stack" id="op-pj"></table></div></details>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Opgaven uit de plannen, per energiecluster</h2>
+    <p class="lead">Wat al in het pMIEK 2.0, de Nota Ruimte en de plannen voor het waterstofnetwerk staat. De clusters zijn de gebieden waarin gemeenten in het pMIEK samen met de netbeheerders werken. Cijfers, signalen en keuzes per cluster staan in het dossier.</p>
+    <div id="eb-opg"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>pMIEK 3.0: wat kan deze site voorinvullen?</h2><p class="lead">Voor het pMIEK 3.0 vraagt de provincie gemeenten om hun ontwikkelingen per CBS-buurt op te geven, in zeven tabbladen. Veel daarvan staat al op deze site. De CSV hieronder is een startlijst per gemeente om aan te vullen, geen ingevulde uitvraag.</p></div><div class="ctl"><button id="cp-pm3">Kopieer startlijst als CSV</button></div></div>
+    <div class="scroll" style="margin-top:12px"><table class="stack" id="pm3-tab"></table></div>
+    <p class="note">De startlijst bevat woningbouwplannen, bedrijventerreinen, openbare RES-projecten en pMIEK-projecten warmte, groen gas en waterstof, met gemeente en wijk of buurt (CBS-indeling 2025). Velden als verwarmingsmethode, netbewuste bouw en exacte fasering vullen gemeenten zelf in.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Kaders die meewegen</h2>
+    <div class="grid3 veeg" id="eb-kd" style="margin-top:12px"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Alle projecten energie-infrastructuur</h2><p class="lead">Projecten uit het pMIEK 2.0 (concreet, verkenning en groslijst) en het waterstofnetwerk. Voor de projecten per voedingsgebied van Enexis, RENDO en TenneT: zie Netcapaciteit.</p></div><div class="ctl"><button id="cp-eb">Kopieer als CSV</button></div></div>
+    <div class="scroll" style="margin-top:12px"><table class="stack" id="eb-tab"></table></div>
+  </div></div>
+</section>
+
+<section class="view" id="v-oplossingen" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Oplossingen per gebied</h1>
+    <p class="lead">Kies een oplossing en zie in welke voedingsgebieden die het meeste nut heeft, en waarom. De kaart hieronder laat per gebied zien welke oplossing er het beste past.</p>
+    <div class="grid5" id="o-cards" style="margin-top:20px"></div>
+    <div data-kader="oplossingen"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Kaart: welke oplossing past waar het beste?</h2>
+    <p class="lead">Per voedingsgebied de oplossing met de hoogste score; hoe voller de kleur, hoe sterker de kans. Het getal is de score (0–100).</p>
+    <div class="grid2" style="margin-top:14px">
+      <div><div class="map" id="m7"></div><div class="mleg" id="m7leg" style="margin-top:10px"></div></div>
+      <div class="side"><div><div class="sm mute" style="margin-bottom:4px">Extra kaartlaag</div><div class="seg lagen"><button type="button" data-cb="ib-opl" aria-pressed="false">Bedrijventerreinen</button></div><input type="checkbox" id="ib-opl" hidden></div><div class="card info" id="m7info"><p class="mute">Klik of tik op een voedingsgebied voor de cijfers.</p></div></div>
+    </div>
+    <h3 style="margin-top:32px">Per regio: wat heeft het meeste nut?</h3><p class="sm mute" style="margin-top:4px">Scores van de voedingsgebieden, gewogen naar de omvang van hun pieken. De balk laat de verhouding tussen de oplossingen zien.</p>
+    <div class="grid3" id="o-reg" style="margin-top:14px"></div>
+  </div></div>
+
+  <div class="band" id="bk-band"><div class="wrap">
+    <h2 style="font-size:clamp(24px,2.8vw,34px)">Kansen per buurt: warmte, laden, hub en opslag</h2>
+    <p class="lead">Fijner dan het voedingsgebied: per buurt vier concrete oplossingen, uit de energieprofielen, de Capaciteitskaart, de opwek, de warmtepotentie van de bodem en het wagenpark van bedrijven. Kies een oplossing of bekijk welke het beste past.</p>
+    <div id="bk-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div><div class="map" id="m13"></div><div class="mleg" id="m13leg" style="margin-top:10px"></div></div>
+      <div class="side"><div><div class="sm mute" style="margin-bottom:4px">Toon</div><div class="seg" id="bk-sel"></div></div>
+        <div class="card info" id="m13info"><p class="mute">Klik of tik op een buurt voor de cijfers.</p></div></div>
+    </div>
+    <div class="sec-h" style="margin-top:24px"><div><h3>Buurten met de sterkste kans</h3><p class="sm mute">Sorteer op een kolom, of kies een rij om de buurt op de kaart te tonen.</p></div><div class="ctl"><label for="bk-gem" class="rugem" style="margin:0 8px 0 0">Gemeente<select id="bk-gem"><option value="">Alle Drentse gemeenten</option></select></label><button id="cp-bk">Kopieer als CSV</button></div></div>
+    <div class="scroll" style="max-height:620px;overflow:auto"><table class="stack" id="bk-tab"></table></div>
+    <h3 style="margin-top:24px">Hoe komt de score tot stand?</h3><p class="sm mute">Elke oplossing krijgt per buurt 0 tot 100 punten uit vier onderdelen (maximale punten rechts). 40–66 is kansrijk, 67 of meer een sterke kans.</p>
+    <div style="margin-top:10px" id="bk-exp"></div>
+    <p class="note">Eigen, eenvoudige weging van de Drentse Energieaanpak; geen advies en niet gecontroleerd door de netbeheerders. Laden: 2030, middenscenario ElaadNL, ongestuurd. Opwek en gas: Enexis (Rendo- en Liander-buurten hebben daardoor lagere scores op opwek en warmtevraag). Warmte: RVO WarmteAtlas. Grote aansluitingen zijn in de buurtpieken afgeschermd.</p>
+  </div></div>
+  <div class="band" id="o-detail"><div class="wrap">
+    <h2 id="op-title" style="font-size:clamp(24px,2.8vw,34px)">–</h2>
+    <p class="lead" id="o-wat"></p>
+    <p style="margin-top:8px"><b>Belangrijkste nut:</b> <span id="o-nut"></span></p>
+    <div class="grid2" style="margin-top:20px">
+      <div><h3>Rangorde van de voedingsgebieden</h3><div class="legend" id="o-rleg"></div><div class="fig" id="o-rank" style="min-height:360px"></div><div class="read" id="o-read">Wijs een balk aan voor de opbouw van de score.</div></div>
+      <div><h3>Op de kaart</h3><div class="map" id="m8"></div><div class="mleg" id="m8leg" style="margin-top:10px"></div></div>
+    </div>
+    <div class="card" style="margin-top:28px"><h3>Hoe komt de score tot stand?</h3>
+      <p class="sm" style="margin-top:6px">Elke oplossing krijgt per voedingsgebied 0 tot 100 punten. De punten komen uit een paar onderdelen; belangrijke onderdelen kunnen meer punten opleveren. Een gebied krijgt per onderdeel een deel van de punten, naar hoe goed het erop scoort.</p>
+      <div class="olev"><span><i style="background:var(--mute)"></i>0–39 beperkt: andere oplossingen passen beter</span><span><i style="background:#c08a00"></i>40–66 kansrijk: nader onderzoeken</span><span><i style="background:#2a7f62"></i>67–100 sterke kans: eerst hier kijken</span></div>
+      <label style="margin-top:12px;display:block">Voorbeeld voor gebied <select id="o-exsel"></select></label><p class="sm" id="o-exlev" style="margin-top:8px"></p>
+      <div id="o-exrows" style="margin-top:8px"></div></div>
+    <h3 style="margin-top:28px">De drie beste gebieden, en waarom</h3>
+    <div class="grid3" id="op-top" style="margin-top:12px"></div>
+    <p class="note">Score 0–100 uit een paar kenmerken met vaste gewichten (zie hierboven): wachtrij op de Capaciteitskaart, piekduur en omvang uit de energieprofielen (uurwaarden), het deel van het overschot dat dezelfde dag nodig is, en opgesteld en geplande opwek (Enexis). Het is een eigen, eenvoudige weging om gebieden te vergelijken, geen advies: bespreek de uitkomst met de netbeheerder. Alleen voedingsgebieden die grotendeels in Drenthe liggen.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-kansen" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Rekenhulp</h1>
+    <p class="lead">De data maken lokale verschillen zichtbaar. Daarmee kun je per gebied verkennen welke oplossingen kansrijk zijn bij netcongestie: opslag, flexibel verbruik, aftoppen van zonnestroom of een energiehub waarin bedrijven opwek en verbruik delen. Betere benutting van het net kan ruimte maken voor nieuwe aansluitingen.</p>
+    <div class="callout" style="border-color:var(--lilac)"><b>Verkenning, geen ontwerp.</b> De berekeningen op deze pagina zijn indicatief: uurwaarden van de Drentse buurten per voedingsgebied, zonder grote aansluitingen die in de buurtdata ontbreken en zonder netberekening. Ze helpen om te kiezen wáár je verder kijkt en wélke oplossing je onderzoekt. Of er werkelijk ruimte ontstaat, bepaalt de netbeheerder.</div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Vier soorten oplossingen, en waaraan je ze herkent</h2>
+    <div class="grid4" id="k-types" style="margin-top:16px"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Welke oplossing past waar?</h2>
+      <p class="lead">Per voedingsgebied de kenmerken van de pieken en een eerste richting. Klik op een gebied om er in de rekenhulp hieronder mee te rekenen.</p></div><button id="cp-k">Kopieer als CSV</button></div>
+    <div class="scroll"><table class="stack" id="k-tab"></table></div>
+    <p class="note">Piekduur = aantal uren per jaar dat de netto belasting boven 75% van de hoogste waarde ligt: hoe korter, hoe beter flexibiliteit en opslag helpen. Batterij voor −25%: vermogen en opslag die nodig zijn om de hoogste netto piek met een kwart te verlagen, uitgaande van één laad- en ontlaadcyclus per dag. Zelfde dag nodig = deel van het netto overschot dat op dezelfde dag elders in het gebied als netto afname terugkomt. Uurwaarden 1 okt 2025 – 30 sep 2026, Drentse buurten per voedingsgebied.</p>
+  </div></div>
+
+  <div class="band" id="k-sim-band"><div class="wrap">
+    <div class="sec-h"><div><h2>Rekenhulp: wat als je hier iets doet?</h2>
+      <p class="lead">Kies een gebied en zet maatregelen aan. De rekenhulp speelt het hele jaar uur voor uur af met de netto belasting van de buurten in dat gebied.</p></div>
+      <label for="k-sel">Gebied<select id="k-sel"></select></label></div>
+    <div class="rekenknoppen">
+        <div class="card"><h3>Batterij</h3>
+          <label class="sl">Vermogen: <b id="k-bp-l"></b><input type="range" id="k-bp" min="0" max="60" step="0.5" value="0"></label>
+          <label class="sl">Opslagduur: <b id="k-bh-l"></b><input type="range" id="k-bh" min="1" max="8" step="1" value="2"></label>
+          <div class="sm mute" style="margin:6px 0 4px">Inzet</div><div class="seg" id="k-bm"><button data-v="piek" aria-pressed="true">Pieken scheren</button><button data-v="lokaal">Zoveel mogelijk lokaal gebruiken</button></div><p class="sm" id="k-bm-n" style="margin-top:8px"></p></div>
+        <div class="card"><h3>Flexibele afname</h3><p class="sm mute">Slim laden, warmtepompen en bedrijfsprocessen schuiven verbruik binnen dezelfde dag naar rustiger uren.</p>
+          <label class="sl">Afname begrenzen op: <b id="k-fa-l"></b><input type="range" id="k-fa" min="50" max="100" step="1" value="100"></label></div>
+        <div class="card"><h3>Aftoppen teruglevering</h3><p class="sm mute">Zonneparken en daken leveren op de zonnigste uren niet alles terug (of slaan het op).</p>
+          <label class="sl">Teruglevering begrenzen op: <b id="k-ct-l"></b><input type="range" id="k-ct" min="40" max="100" step="1" value="100"></label></div>
+        <div class="card"><h3>Extra opwek</h3><p class="sm mute">Wat gebeurt er als er zon bij komt, bijvoorbeeld wat nu in aanleg is?</p>
+          <label class="sl">Extra zon: <b id="k-pv-l"></b><input type="range" id="k-pv" min="0" max="100" step="1" value="0"></label><p class="sm mute" id="k-pv-n" style="margin-top:4px"></p></div>
+        <div class="callout"><b>Wat het oplevert</b><p class="drv" id="k-drv"></p></div>
+    </div>
+    <div class="kpis" id="k-kpi"></div>
+    <div class="naast" style="margin-top:28px">
+      <div>
+        <h3>Het hele jaar in één lijn</h3><p class="sm mute" style="margin-top:4px">Alle 8.760 uren van het jaar op volgorde gezet, van de drukste afname (links) naar de grootste teruglevering (rechts). Hoe dichter de lijn bij 0 blijft, hoe minder het net hoeft te doen. Het groene vlak is wat de maatregelen veranderen.</p><div class="legend" style="margin-top:6px"><span><i style="background:var(--mute);opacity:.55"></i>nu</span><span><i style="background:var(--ink)"></i>met maatregelen</span><span><i class="sw" style="background:#2a7f62;opacity:.35"></i>verschil door maatregelen</span><span><i style="background:var(--ink);height:0;border-top:2px dashed var(--ink)"></i>aanwezige capaciteit (netbeheerder)</span></div>
+        <div class="fig small" id="k-dk" style="min-height:260px"></div>
+      </div>
+      <div>
+        <h3>Zo werkt het in de drukste week</h3><p class="sm mute" style="margin-top:4px" id="k-wk-t">De week met de grootste teruglevering, uur voor uur. Boven de nullijn neemt het gebied stroom af, eronder levert het terug.</p><div class="legend" style="margin-top:6px"><span><i style="background:var(--mute);opacity:.55"></i>nu</span><span><i style="background:var(--ink)"></i>met maatregelen</span><span><i class="sw" style="background:#2a7f62;opacity:.35"></i>verschil door maatregelen</span><span class="kbleg"><i class="sw" style="background:var(--lilac)"></i>batterij: hoe vol (onderste strook)</span></div>
+        <div class="fig small" id="k-wk" style="min-height:300px"></div>
+      </div>
+    </div>
+    <p class="note">Rekenwijze: uurwaarden, dus kwartierpieken liggen hoger. Batterij met 90% rendement; bij 'lokaal gebruiken' laadt hij elk netto overschot en ontlaadt bij elke netto afname, bij 'pieken scheren' laadt hij alleen boven 75% van de hoogste teruglevering, ontlaadt hij boven de afnamegrens en in de avond, en loopt hij 's nachts leeg naar het net zolang dat onder de grens blijft, zodat hij de volgende dag weer ruimte heeft. De rekenhulp kiest de inzet die voor dit gebied de wachtrij het meest helpt; je kunt zelf wisselen. Flexibele afname schuift verbruik boven de grens naar de uren met de laagste afname op dezelfde dag, zolang daar ruimte is. Extra zon volgt het profiel van de huidige netto teruglevering in het gebied (benadering). De aanwezige capaciteit geldt voor het hele voedingsgebied, ook het deel buiten Drenthe en de aansluitingen die niet in de buurtdata zitten: vergelijk dus met beleid.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="sec-h"><div><h2>Energiehubs: waar vullen opwek en verbruik van bedrijven elkaar aan?</h2>
+      <p class="lead">In een energiehub delen bedrijven hun aansluitingen of afspraken met de netbeheerder, zodat opwek van de een direct verbruik van de ander dekt. Per gemeente: hoeveel stroom van grote aansluitingen er op hetzelfde uur zowel wordt teruggeleverd als afgenomen.</p></div></div>
+    <div class="scroll"><table class="stack" id="k-hub"></table></div>
+    <p class="note">Bron: Energiegebiedsprofielen Grootverbruik, uurwaarden per gemeente, mei 2025 – apr 2026; opgesteld vermogen: Enexis open data (1-7-2026). Uitwisselbaar = per uur het kleinste van afname en teruglevering, opgeteld over het jaar. Op gemeenteniveau is dit een bovengrens: een echte hub is een bedrijventerrein of cluster, en de netbeheerder beoordeelt of het kan.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-over" hidden>
+  <div class="band"><div class="wrap prose">
+    <h1>Rekenwijze en beperkingen</h1>
+    <p class="lead">Hoe de cijfers op deze site zijn berekend, en wat je er wel en niet uit kunt aflezen. Herkomst, peildatum en licentie staan per bron bij <a href="../#bronnen">Bronnen</a>.</p>
+
+    <h2>Waarvoor wel, waarvoor niet</h2>
+    <p>De cijfers zijn geschikt voor analyses en verkenningen van netbenutting, verduurzaming en ruimtelijke keuzes. Ze zijn niet geschikt voor individuele of operationele besluiten, en niet om zelf vast te stellen of er netcongestie is.</p>
+    <p>Deze site is een proef. De Drentse Energieaanpak heeft hem zelf gemaakt, vooral met openbare data en grotendeels met AI. Hij is niet samen met de netbeheerders (Enexis, Rendo, Liander, TenneT) ontwikkeld en niet door hen gecontroleerd. Bewerkingen, koppelingen tussen bronnen, kaarten van het net, scores en de rekenhulp zijn eigen werk en kunnen fouten bevatten.</p>
+    <p>De bronnen hebben verschillende peildata, periodes en dekkingen. Ze zijn naast elkaar gezet, niet tot één sluitend geheel gemaakt. Vergelijk getallen uit verschillende bronnen daarom met beleid.</p>
+
+    <h2>Elektriciteit per kwartier</h2>
+    <p>Per buurt de afname en teruglevering van elektriciteit per kwartier, van 1 oktober 2025 tot en met 30 september 2026. Grootverbruik is gemeten. Kleinverbruik (huishoudens en kleine bedrijven) is berekend: het standaard jaarvolume per aansluiting, verdeeld over het jaar met landelijke profielfracties. Het patroon van huishoudens over de dag en het seizoen is dus een standaardpatroon, geen meting van die buurt.</p>
+    <h3>Wat er volgens de netbeheerders niet in zit</h3>
+    <ul>
+      <li>Grote aansluitingen zonder telemetrie, en kleine aansluitingen waarvoor geen standaard jaarvolume te bepalen is.</li>
+      <li>Onbemeterde aansluitingen, en aansluitingen zoals gemalen, openbare verlichting en verkeersregelinstallaties.</li>
+      <li>Gebieden die om redenen van privacy of veiligheid niet getoond mogen worden. In de praktijk zijn dat buurten met minder dan 10 aansluitingen, of waar één grote aansluiting het beeld zou verraden. Op de kaarten zijn die grijs.</li>
+      <li>Aansluitingen die niet eenduidig aan een buurt te koppelen zijn.</li>
+    </ul>
+    <h3>Wat er daardoor in Drenthe ontbreekt</h3>
+    <p>Aansluitingen direct op het net van TenneT, en grote zonne- en windparken in afgeschermde buurten. In Aa en Hunze, Borger-Odoorn, Hoogeveen en Midden-Drenthe leveren de profielen van grootverbruikers 2 tot 21 keer zoveel terug als de buurtdata laat zien.</p>
+
+    <h2>Optellen en omrekenen</h2>
+    <ul>
+      <li>Wijk- en gemeentecijfers zijn sommen van de buurten. Afgeschermde buurten tellen niet mee, dus een totaal is een ondergrens. Per gebied staat hoeveel buurten wel data hebben.</li>
+      <li>MW is het gemiddelde vermogen binnen een kwartier (kWh × 4 ÷ 1000). Tijden zijn Nederlandse tijd; de dubbele kwartieren bij de overgang naar wintertijd zijn gemiddeld.</li>
+      <li>Netto vermogen, het percentage teruglevering en de omkeerfactor gebruiken alleen buurten waarvan afname en teruglevering allebei bekend zijn.</li>
+      <li>Per huishouden is het piekvermogen gedeeld door het aantal huishoudens (CBS 2025) in de buurten met data. Bedrijven in de wijk tellen mee, dus dit is een maat voor de belasting per woonadres en niet het verbruik van een gemiddeld huishouden.</li>
+      <li>Het afvlakpotentieel is de piek min het vermogen dat 1% van de tijd wordt overschreden.</li>
+    </ul>
+
+    <h2>Netcapaciteit</h2>
+    <ul>
+      <li>Status, capaciteit, wachtrij, verwachte einddatum en projecten komen uit een export van de Capaciteitskaart van 30 november 2026. Die kaart is een momentopname en indicatief; er kunnen geen rechten aan worden ontleend.</li>
+      <li>De status is een indicatie voor aansluitingen groter dan 3×80 A. De wachtrij telt ook klanten mee die op TenneT wachten en zegt niets over de wachttijd. Een 0 kan ook betekenen dat de gegevens niet volledig zijn.</li>
+      <li>De Capaciteitskaart werkt per postcode. Elke Drentse postcode is via haar middelpunt (CBS, 2024) aan een buurt gekoppeld. Per buurt, wijk en gemeente telt de status die voor de meeste woningen geldt; de verdeling staat in het gebiedsprofiel.</li>
+      <li>Gebieden, capaciteiten en projecten op het net van TenneT komen uit het congestieonderzoek Drenthe van december 2025.</li>
+      <li>De lijnen en stations van 110, 220 en 380 kV komen uit OpenStreetMap. Van de lijnen in de topografische kaart van het Kadaster ligt 99% binnen 100 meter van een lijn uit OpenStreetMap. Welk station bij welk voedingsgebied hoort, is op naam gekoppeld. De route van een knelpunt is de kortste weg over de getekende lijnen tussen de twee stations die TenneT noemt. De plek van nieuwe stations is bij benadering.</li>
+      <li>De gemeten pieken per voedingsgebied zijn sommen van de Drentse buurten, naar rato van hun postcodes in dat gebied. Dat is niet hetzelfde als de belasting die een netbeheerder op een station meet.</li>
+    </ul>
+
+    <h2>Energiestromen</h2>
+    <p>Per voedingsgebied tellen we per uur de afname en teruglevering van de Drentse buurten op. Het verschil is de netto belasting op het station; die laat de pijl zien. Hoe de stroom zich daarna over het net van 110 kV verdeelt, is niet berekend: daarvoor zijn de netconfiguratie en de eigenschappen van de lijnen nodig. Het deel van een voedingsgebied buiten Drenthe en de verliezen in het net zitten er niet in.</p>
+
+    <h2>Oplossingen, scores en rekenhulp</h2>
+    <p>De scores zijn een eigen, eenvoudige weging. Ze zijn een startpunt voor het gesprek, geen advies. De opbouw staat op elke pagina erbij.</p>
+    <ul>
+      <li><b>Oplossingen per gebied</b> (0–100): kenmerken van de pieken en de wachtrij met vaste gewichten, alleen voor voedingsgebieden die grotendeels in Drenthe liggen.</li>
+      <li><b>Kans op een energiehub per bedrijventerrein</b> (0–100): wachtrij in beide richtingen in de buurt (30), opwek bij grote aansluitingen (25), hoogste afname van de buurt (20), omvang van het terrein (15) en parkmanagement (10). De buurt is vaak groter dan het terrein.</li>
+      <li><b>Netsignaal per woningbouwplan</b>: krapte voor afname in de buurt van het plan, en de omvang van het plan (extra piek van 1 MW of meer, of minstens 25% van de huidige buurtpiek). De extra piek is het netto aantal woningen maal een aanname van 1, 2 of 3 kW per woning, standaard 2 kW. Woningen zijn kleinverbruik en vallen niet onder de wachtrij; het signaal gaat over de netuitbreiding die een plan vraagt.</li>
+      <li><b>Rekenhulp</b>: rekent met de netto belasting per uur, en kwartierpieken liggen hoger. Piekduur, batterijgrootte en wat dezelfde dag nodig is, zijn vuistregels met één cyclus per dag, zonder netberekening, prijzen of verdienmodel.</li>
+      <li><b>Energiehubs per gemeente</b>: uurprofielen van grootverbruik van mei 2025 tot en met april 2026. Op gemeenteniveau is de uitwisselbare stroom een bovengrens; een echte hub is kleiner.</li>
+    </ul>
+    <p>Een berekende piekverlaging betekent niet dat er ruimte komt voor nieuwe aansluitingen. De buurtdata bevat alleen het Drentse deel van een voedingsgebied en niet de afgeschermde grote aansluitingen. De netbeheerder beoordeelt of er ruimte is.</p>
+
+    <h2>Voorwaarden en bronvermelding</h2>
+    <p>De elektriciteitscijfers komen uit het dataproduct Energiegebiedsprofielen, opgesteld namens de gezamenlijke regionale netbeheerders en beheerd door EDSN. Het is open data. De voorwaarden vragen om deze bronvermelding:</p>
+    <p class="callout"><b>Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).</b></p>
+    <p>De netbeheerders stellen de data met zorg samen, maar geven geen garantie dat de gegevens volledig, juist of actueel zijn. Aan de gegevens kunnen geen rechten worden ontleend. Gebruik is op eigen verantwoordelijkheid; de netbeheerders en de beheerder aanvaarden geen aansprakelijkheid voor schade door het gebruik ervan.</p>
+    <p>Dat geldt ook voor deze site. Voor de actuele netcapaciteit, wachtrijen en concrete plannen is de netbeheerder het aanspreekpunt.</p>
+
+    <h2>Colofon</h2>
+    <p>Gemaakt door de Drentse Energieaanpak als werkinstrument, ook voor gebruik met gemeenten. De analyse, de berekeningen en de website zijn grotendeels gemaakt met AI (Claude, van Anthropic). Controleer cijfers voordat je ze gebruikt. De code en de bewerkte data staan op <a href="https://github.com/jeroenhut/energiebeeld-drenthe">GitHub</a>. Opmerkingen en fouten horen we graag via de Drentse Energieaanpak.</p>
+  </div></div>
+</section>
+
+
+<section class="view" id="v-wijzigingen" hidden></section>
+<!-- /WIJZIGINGEN -->
+
+<p class="bronregel" id="bronregel" hidden></p>
+</main>
+</div>
+<footer class="voet" id="voet"></footer>
+<dialog id="zoek" aria-label="Zoeken"></dialog>
+<script type="application/json" id="versies">{"data/buurt/aa-en-hunze.json":"151f7632","data/buurt/assen.json":"379c9964","data/buurt/borger-odoorn.json":"4e6e9b4c","data/buurt/coevorden.json":"23fb9fd5","data/buurt/de-wolden.json":"2860a8bc","data/buurt/emmen.json":"a0ecd872","data/buurt/hoogeveen.json":"e9062777","data/buurt/meppel.json":"8abbe15c","data/buurt/midden-drenthe.json":"776b6cbd","data/buurt/noordenveld.json":"24ea6531","data/buurt/tynaarlo.json":"c76e3403","data/buurt/westerveld.json":"34440555","data/dagen.gz":"010269a1","data/dagen.json":"51d815a5","data/data.json":"7c149063","data/energiebeeld.json":"e5f1007b","data/etm.json":"a3138d5a","data/gebied.json":"c41bc8c9","data/geo.json":"f3176db5","data/ibis.json":"c2de0135","data/kaart.json":"72c25792","data/kansen.json":"ee563876","data/koppel.json":"c90c2544","data/kwartier/aa-en-hunze.json":"9744e45d","data/kwartier/assen.json":"feededb3","data/kwartier/borger-odoorn.json":"985a26ea","data/kwartier/coevorden.json":"a38d0020","data/kwartier/de-wolden.json":"317f0803","data/kwartier/emmen.json":"947c9b0e","data/kwartier/hoogeveen.json":"19806876","data/kwartier/meppel.json":"85221d66","data/kwartier/midden-drenthe.json":"df0a3e1a","data/kwartier/noordenveld.json":"159a3ee8","data/kwartier/tynaarlo.json":"e9011924","data/kwartier/westerveld.json":"a6c864ee","data/lagen/laden.json":"69ba64f4","data/lagen/natuur.json":"90187297","data/lagen/net.json":"35adcfca","data/lagen/opwek.json":"515dea1a","data/lagen/osm.json":"add608c9","data/lagen/ruimte.json":"f55efca3","data/lagen/uitstoot.json":"3a278309","data/lagen/warmte.json":"a71d942a","data/logistiek.json":"b4811cb0","data/net.json":"6c78b2a1","data/opwek.json":"f379e5e1","data/profielen.gz":"e4a3f9ad","data/stroom.json":"f90bf497","data/tijd/2025-10.txt":"9275a70a","data/tijd/2025-11.txt":"83b461da","data/tijd/2025-12.txt":"958020f7","data/tijd/2026-01.txt":"52d81fe7","data/tijd/2026-02.txt":"d502d29e","data/tijd/2026-03.txt":"41b82cc8","data/tijd/2026-04.txt":"a8d9e93e","data/tijd/2026-05.txt":"8ab0d513","data/tijd/2026-06.txt":"100f1dcf","data/tijd/2026-07.txt":"aab59b81","data/tijd/2026-08.txt":"55881ea6","data/tijd/2026-09.txt":"97eb6e50","data/tijd/idx.json":"b8c99191","data/topo.json":"c040f5c5","data/trends.json":"8c7c8ce4","data/verrijking.json":"bd7d1a50","data/warmte.json":"1fd551e5","data/woningbouw.json":"e2319a2d","bronnen/register.json":"4c51b1b2"}</script>
+<script type="module" src="js/menu.js?v=456e3b14"></script>
+<script defer src="js/basis.js?v=082ab127"></script>
+<script defer src="js/figuren.js?v=6fc1ce17"></script>
+<script defer src="js/kaart.js?v=cb27783a"></script>
+<script defer src="js/gebied.js?v=18e14194"></script>
+<script defer src="js/kaartpagina.js?v=38c3f26a"></script>
+<script defer src="js/pieken.js?v=91642e8b"></script>
+<script defer src="js/vergelijken.js?v=12aad85b"></script>
+<script defer src="js/tijdlijn.js?v=e97c94b6"></script>
+<script defer src="js/netcapaciteit.js?v=a805576f"></script>
+<script defer src="js/netwerk.js?v=7e7ad8d4"></script>
+<script defer src="js/rekenhulp.js?v=d549844c"></script>
+<script defer src="js/oplossingen.js?v=1fc388e8"></script>
+<script defer src="js/bedrijven.js?v=f42b07d0"></script>
+<script defer src="js/woningbouw.js?v=902139c5"></script>
+<script defer src="js/warmte.js?v=3820a777"></script>
+<script defer src="js/laden.js?v=f107b5a6"></script>
+<script defer src="js/buurtkansen.js?v=defcc6d9"></script>
+<script defer src="js/energiebeeld.js?v=13422b75"></script>
+<script defer src="js/koppelkansen.js?v=f7d63958"></script>
+<script defer src="js/etm.js?v=40c2533d"></script>
+<script defer src="js/start.js?v=625178e9"></script>
+</body>
+</html>

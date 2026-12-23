@@ -1,0 +1,130 @@
+/**
+ * Wat er in één gebied opvalt, afgeleid uit de cijfers met vaste regels. Dit is de basis onder de gebiedspagina en
+ * de gebiedsuitwerking. Volgorde en aantal zeggen niets over belang: het energiebeeld geeft geen prioriteiten.
+ *
+ * Elk punt: { groep, soort: feit | signaal | mist, thema, titel, tekst, bron }.
+ */
+import { nl, nlv, energie, opsom } from '../kern/basis.js';
+import { json } from '../kern/data.js';
+import { voedingsgebieden } from './themas.js';
+
+export const GROEPEN = [
+  ['knelpunten', 'Knelpunten op het net', 'Waar vraag of opwek nu al tegen een grens aanloopt.'],
+  ['opgaven', 'Opgaven', 'Waar dit gebied afwijkt van het Drentse gemiddelde.'],
+  ['ontwikkelingen', 'Ontwikkelingen', 'Wat er volgens openbare plannen bij komt.'],
+  ['kansen', 'Kansen om te combineren', 'Berekende signalen: plekken waar vraag, opwek, warmte of ruimte samenvallen. Om samen na te lopen.'],
+  ['blind', 'Wat we nog niet weten', 'Gegevens die ontbreken of niet openbaar zijn.'],
+];
+const KANS = {
+  uit: ['flex', 'Overschot delen met buurten dichtbij'], ont: ['flex', 'Vraag verschuiven naar zonnige uren'], hub: ['werken', 'Bedrijventerrein als energiehub'],
+  opsl: ['flex', 'Overschot opslaan'], laad: ['vervoer', 'Laadplein bij opwek in de buurt'], wbn: ['wonen', 'Nieuwbouw die rekening houdt met het net'],
+  h2: ['werken', 'Bedrijventerrein dicht bij het waterstoftracé'], wko: ['warmte', 'Nieuwbouw met bodemenergie'], pv: ['opwek', 'Gepland zonnepark met vraag in de buurt'],
+};
+const ZONDER_PARKEN = ['aa-en-hunze', 'borger-odoorn', 'hoogeveen', 'midden-drenthe'];
+
+/** Deel van de huishoudens (in %) waarvoor een status geldt. */
+export function aandeelStatus(m, i, kolom, status) {
+  let t = 0, som = 0;
+  for (const b of m.gebieden[i].leden) { const j = m.eerste + b, h = m.waarde('hh', j) || 0; som += h; if (m.waarde(kolom, j) === status) t += h; }
+  return som ? t / som * 100 : 0;
+}
+
+/**
+ * Per thema één voorwaarde waaraan een buurt wel of niet voldoet. Komen er meer samen, dan is het zinvol die plek
+ * in één keer te bekijken. De grenzen zijn door ons gekozen en gelden voor heel Drenthe.
+ */
+export const SAMENLOOP = {
+  wonen: ['Minstens 10 extra woningen gepland', W => W('wbn') >= 10],
+  werken: ['Uitgeefbaar bedrijventerrein', W => W('uitg') > 0],
+  vervoer: ["Minstens 100 vracht- en bestelauto's die hier overnachten", W => W('rust') >= 100],
+  opwek: ['Meer teruglevering dan afname op 1.500 uur per jaar of vaker', W => W('nuren') >= 1500],
+  warmte: ['Warmtenet heeft de laagste nationale kosten', W => W('pbl') === 1 || W('pbl') === 2],
+  net: ['Wachtrij voor extra afname', W => W('naf') >= 2],
+  flex: ['Minstens 2 koppelkansen gevonden', W => W('kk') >= 2],
+  ruimte: ['Ruim een derde is natuur of beschermt drinkwater', W => Math.max(W('nnn') || 0, W('n2k') || 0, W('gwb') || 0) > 33],
+};
+/** Buurten waar de meeste thema's samenkomen: [{ gebied, themas }], meeste eerst. */
+export function samenloop(m, i, hoeveel = 12) {
+  return m.gebieden[i].leden.map(b => { const g = m.buurt(b); return { gebied: g, themas: Object.keys(SAMENLOOP).filter(t => SAMENLOOP[t][1](k => m.waarde(k, g.i))) }; })
+    .filter(x => x.themas.length > 1).sort((a, b) => b.themas.length - a.themas.length || a.gebied.naam.localeCompare(b.gebied.naam, 'nl')).slice(0, hoeveel);
+}
+
+/** Koppelkansen in een gebied, per soort opgeteld. */
+export async function kansen(m, i) {
+  const { kk } = await json('koppel'), uit = {};
+  for (const b of m.gebieden[i].leden) {
+    const g = m.buurt(b);
+    for (const [soort, score, tekst] of kk[g.sleutel] || []) (uit[soort] ??= []).push({ soort, score, tekst, gebied: g });
+  }
+  return Object.entries(uit).map(([soort, l]) => ({ soort, thema: KANS[soort][0], titel: KANS[soort][1], lijst: l.sort((a, b) => b.score - a.score) })).sort((a, b) => b.lijst.length - a.lijst.length);
+}
+
+export async function signalen(m, i) {
+  const g = m.gebieden[i], W = (k, j = i) => m.waarde(k, j), D = k => m.waarde(k, 0), uit = [], voeg = (groep, soort, thema, titel, tekst, bron) => uit.push({ groep, soort, thema, titel, tekst, bron });
+  const gem = m.gemeenteVan(i), namen = new Set(m.gemeenten.filter(x => m.inGebied(x, i)).map(x => m.gebieden[x].naam));
+  const [net, ruimte, warmte, trends, kk] = await Promise.all([json('lagen/net'), json('lagen/ruimte'), json('lagen/warmte'), json('trends'), kansen(m, i)]);
+
+  /* ---------- knelpunten ---------- */
+  const vg = voedingsgebieden(m, i).filter(v => v.deel > .02 && net.vg[v.id]).map(v => net.vg[v.id]);
+  for (const [kolom, s, wat, wacht, jaar, thema] of [['naf', 'af', 'extra afname', 'waf', 'oaf', 'net'], ['nop', 'op', 'extra opwek', 'win', 'oin', 'opwek']]) {
+    const deel = aandeelStatus(m, i, kolom, 3), onderzoek = aandeelStatus(m, i, kolom, 2), vol = vg.filter(v => v[s] === 3);
+    if (deel >= 1) voeg('knelpunten', 'feit', thema, `Tekort aan ruimte voor ${wat}`,
+      `${deel > 99 ? `Dit geldt voor heel ${g.naam}.` : `${nl(deel)}% van de huishoudens woont in een gebied met een tekort en een wachtrij.`} ${vol.length ? `Het gaat om ${opsom(vol.slice(0, 5).map(v => `${v.naam} (${nl(v[wacht])} MW in de wachtrij${v[jaar] ? `, naar verwachting opgelost in ${v[jaar]}` : ''})`))}${vol.length > 5 ? ` en nog ${vol.length - 5}` : ''}.` : ''}`, 'capaciteitskaart');
+    else if (onderzoek >= 1) voeg('knelpunten', 'feit', thema, `Ruimte voor ${wat} wordt onderzocht`, `${onderzoek > 99 ? `Dit geldt voor heel ${g.naam}` : `Dit geldt voor ${nl(onderzoek)}% van de huishoudens`}; er is al een wachtrij.`, 'capaciteitskaart');
+  }
+  if (W('ptl') != null && W('ptl') > W('paf') * 1.05) voeg('knelpunten', 'feit', 'opwek', 'De piek van opwek is hoger dan die van de vraag', `De hoogste teruglevering was ${nlv(W('ptl'))} MW, de hoogste afname ${nlv(W('paf'))} MW. Op zonnige dagen wordt het net hier dus zwaarder belast dan op koude avonden.`, 'netbeheerders-kwartierdata');
+  const krap = g.leden.reduce((s, b) => { const j = m.eerste + b; return W('naf', j) >= 2 ? [s[0] + (W('wbn', j) || 0), s[1] + (W('uitg', j) || 0)] : s; }, [0, 0]);
+  if (krap[0] >= 20) voeg('knelpunten', 'signaal', 'wonen', 'Woningbouw waar het net krap is', `${nl(krap[0])} van de ${nl(W('wbn'))} geplande woningen liggen in buurten met een wachtrij voor extra afname. Of een aansluiting kan, bepaalt de netbeheerder per plan.`, 'woningbouwkaart');
+  if (krap[1] >= 1) voeg('knelpunten', 'signaal', 'werken', 'Bedrijventerrein waar het net krap is', `${nl(krap[1], krap[1] < 10 ? 1 : 0)} hectare uitgeefbaar terrein ligt in buurten met een wachtrij voor extra afname.`, 'ibis');
+
+  /* ---------- opgaven ---------- */
+  const meer = (k, f) => i && W(k) != null && D(k) && W(k) > D(k) * f;
+  if (meer('gasw', 1.15)) voeg('opgaven', 'feit', 'wonen', 'Hoog gasgebruik per woning', `${nl(W('gasw'))} m³ per jaar, ${nl((W('gasw') / D('gasw') - 1) * 100)}% meer dan gemiddeld in Drenthe (${nl(D('gasw'))} m³).`, 'cbs-kerncijfers');
+  if (meer('lab', 1.3)) voeg('opgaven', 'feit', 'wonen', 'Veel woningen met een slecht label', `${nl(W('lab'))}% van de gelabelde woningen heeft label E, F of G; in Drenthe is dat ${nl(D('lab'))}%.`, 'pbl-startanalyse');
+  if (meer('arm', 1.25)) voeg('opgaven', 'feit', 'wonen', 'Meer energiearmoede dan gemiddeld', `${nl(W('arm'), 1)}% van de huishoudens heeft een laag inkomen en een hoge energierekening of een slecht geïsoleerd huis; in Drenthe is dat ${nl(D('arm'), 1)}%.`, 'cbs-energiearmoede');
+  if (W('ets')) voeg('opgaven', 'feit', 'werken', 'Grote industrie die moet verduurzamen', `Installaties onder de CO₂-heffing stootten in 2025 samen ${nl(W('ets') / 1000)} kiloton CO₂ uit.`, 'nea-uitstoot');
+  if (W('rust') > 200 && W('rust') / D('rust') > (W('hh') || 0) / D('hh') * 1.3) voeg('opgaven', 'signaal', 'vervoer', 'Veel bedrijfsvoertuigen die hier overnachten', `Ongeveer ${nl(W('rust'))} vracht- en bestelauto's, ${nl(W('rust') / D('rust') * 100, 1)}% van Drenthe. Als ze elektrisch worden, komt de laadvraag vooral hier terecht.`, 'cbs-rustplaatsen');
+  const lt = pblDeel(m, i);
+  if (lt.som && lt.t[2] / lt.som > .5) voeg('opgaven', 'signaal', 'warmte', 'Warmtenet op lage temperatuur vaak het goedkoopst', `Voor ${nl(lt.t[2] / lt.som * 100)}% van de woningen, als er geen klimaatneutraal gas beschikbaar is. In ${lt.dicht} van de ${lt.buurten} buurten scheelt dat minder dan 20% met de volgende optie.`, 'pbl-startanalyse');
+
+  /* ---------- ontwikkelingen ---------- */
+  if (W('wbn')) voeg('ontwikkelingen', 'feit', 'wonen', `${nl(W('wbn'))} extra woningen in plannen`, `Daarvan zitten er ${nl(W('wbh'))} in harde plannen. Dat is ${nl(W('wbn') / W('won') * 100, 1)}% van het aantal woningen nu.`, 'woningbouwkaart');
+  if (W('uitg')) voeg('ontwikkelingen', 'feit', 'werken', `${nl(W('uitg'), 1)} hectare bedrijventerrein uitgeefbaar`, `Op een totaal van ${nl(W('ter'))} hectare netto.`, 'ibis');
+  if (W('resp')) voeg('ontwikkelingen', 'feit', 'opwek', `${nl(W('resp'))} GWh zon en wind in de pijplijn`, `Gerealiseerd is ${nl(W('resh'))} GWh per jaar. Projecten zonder vergunning tonen we alleen opgeteld.`, 'res-projectenlijst');
+  const inVak = binnenGebied(m, i), pj = ruimte.projecten.filter(p => inVak(p[3], p[4]));
+  if (pj.length) voeg('ontwikkelingen', 'feit', 'net', `${pj.length} ${pj.length === 1 ? 'energieproject' : 'energieprojecten'} uit het pMIEK`, opsom(pj.slice(0, 6).map(p => p[0].replace(/ \(verkenning\)/, ', verkenning') + (/\d/.test(p[5]) ? ` (${p[5]})` : ''))) + (pj.length > 6 ? ` en nog ${pj.length - 6}.` : '.'), 'pmiek');
+  const bv = trends.bevolking.w[g.id];
+  if (bv) { const [a, z] = [bv[0], bv.at(-1)]; voeg('ontwikkelingen', 'feit', 'wonen', z < a ? 'Bevolking krimpt volgens de prognose' : 'Bevolking groeit volgens de prognose', `Van ${nl(a, 1)} duizend inwoners in 2023 naar ${nl(z, 1)} duizend in 2050.`, 'cbs-prognose'); }
+
+  /* ---------- kansen ---------- */
+  if (W('deel') > 100) voeg('kansen', 'signaal', 'flex', 'Overschot dat een buurt verderop kan gebruiken', `Volgens onze berekening ${energie(W('deel'))} per jaar, op hetzelfde moment en binnen 6 kilometer.`, 'eigen-koppelkansen');
+  for (const k of kk.filter(k => k.soort !== 'uit' || !(W('deel') > 100))) {
+    const plekken = [...new Set(k.lijst.map(x => x.gebied.naam))];
+    voeg('kansen', 'signaal', k.thema, k.titel, g.soort === 'buurt' ? k.lijst[0].tekst : `${plekken.length === 1 ? 'Eén plek' : `${plekken.length} plekken`}: ${opsom(plekken.slice(0, 4))}${plekken.length > 4 ? ' en andere' : ''}.`, 'eigen-koppelkansen');
+  }
+  const rwzi = warmte.rwzi.filter(x => inVak(x[0], x[1]));
+  if (rwzi.length) voeg('kansen', 'signaal', 'warmte', 'Warmte uit gezuiverd rioolwater', `${opsom(rwzi.map(x => `${x[2]} (theoretisch ${nl(x[5] / 1000)} TJ per jaar)`))}.`, 'rvo-aquathermie');
+
+  /* ---------- blinde vlekken ---------- */
+  if (W('dek') != null && W('dek') < 95) voeg('blind', 'mist', 'net', 'Niet alle buurten zijn gemeten', `Voor ${nl(100 - W('dek'))}% van de huishoudens zijn de meetgegevens afgeschermd of niet geleverd.`, 'netbeheerders-kwartierdata');
+  const zp = ZONDER_PARKEN.filter(id => m.inGebied(m.nr.get(id), i) || m.nr.get(id) === gem);
+  if (zp.length) voeg('blind', 'mist', 'opwek', 'Grote parken ontbreken in de meetdata per buurt', `In ${opsom(zp.map(id => m.vind(id).naam))} levert het totaal van grote aansluitingen veel meer terug dan de buurten samen.`, 'netbeheerders-kwartierdata');
+  const tak = trends.takken, v = tak.elek[m.gebieden[gem ?? 0].id];
+  if (gem != null && v?.at(-1) > .5) voeg('blind', 'mist', 'werken', 'Bedrijven die het CBS niet uitsplitst', `Van ${nl(v.at(-1), 1)} GWh stroom in ${m.gebieden[gem].naam} is niet bekend welke branche die gebruikt.`, 'cbs-bedrijven-energie');
+  if (gem != null && !m.waarde('wbn', gem)) voeg('blind', 'mist', 'wonen', 'Geen woningbouwplannen in de openbare bron', `${m.gebieden[gem].naam} staat niet in de Nationale Woningbouwkaart. Dat betekent niet dat er niets gebouwd wordt.`, 'woningbouwkaart');
+  voeg('blind', 'mist', 'werken', 'Plannen en restwarmte van bedrijven', 'Welke bedrijven willen elektrificeren en waar restwarmte vrijkomt, staat niet in openbare bronnen.', null);
+  voeg('blind', 'mist', 'net', 'Belasting per station en kabel', 'De netbeheerder weet dit wel. Voor de gebiedsuitwerking is een concrete vraag nodig.', null);
+  voeg('blind', 'mist', 'ruimte', 'Omgevingsplannen en landschap', 'Gemeentelijke en provinciale plannen, cultuurhistorie en bodem zijn nog niet verwerkt.', null);
+  return uit;
+}
+
+/** Woningen per warmteoptie zonder klimaatneutraal gas, en in hoeveel buurten de opties dicht bij elkaar liggen. */
+function pblDeel(m, i) {
+  const t = [0, 0, 0, 0]; let buurten = 0, dicht = 0;
+  for (const b of m.gebieden[i].leden) { const j = m.eerste + b, v = m.waarde('pblz', j); if (v == null) continue; t[v] += m.waarde('won', j) || 0; buurten++; if ((m.waarde('pbld', j) ?? 99) < 20) dicht++; }
+  return { t, som: t.reduce((a, b) => a + b, 0), buurten, dicht };
+}
+/** Ligt een kaartpunt binnen een gebied? */
+function binnenGebied(m, i) {
+  return (x, y) => m.gebieden[i].leden.some(b => { const v = m.vakken[b]; if (x < v[0] || x > v[2] || y < v[1] || y > v[3]) return false; let in_ = false; for (const r of m.kaart.ringen[b]) for (let a = 0, c = r.length - 2; a < r.length; c = a, a += 2) if ((r[a + 1] > y) !== (r[c + 1] > y) && x < (r[c] - r[a]) * (y - r[a + 1]) / (r[c + 1] - r[a + 1]) + r[a]) in_ = !in_; return in_; });
+}

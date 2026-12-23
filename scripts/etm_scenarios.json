@@ -1,117 +1,121 @@
 {
-  "_uitleg": "Per gebied (CBS-code) de ETM-scenario-id's. Leeg (null) = het script maakt een nieuw scenario aan met de startsituatie van het ETM. Vul de id's in zodra de ETM-basisset van het LOE er is (januari 2027). Het id staat in de ETM-link: energytransitionmodel.com/scenarios/<id>.",
-  "soorten": {
-    "start": "Startsituatie ETM (geen scenario ingevuld)",
-    "basis": "KM25-basisscenario (LOE)",
-    "verrijkt": "Lokaal verrijkt scenario",
-    "visie": "Visiescenario"
+ "_uitleg": "Per gebied (CBS-code) de ETM-scenario-id's. De startsituatie haalt het script altijd op; leeg (null) slaat een scenario over. KM 2040 en 2050 voor Drenthe zijn de provinciale scenario's Koersvaste Middenweg van Netbeheer Nederland (opgeslagen scenario's 21169 en 21190). Vul basis, verrijkt en visie in zodra de ETM-basisset van het LOE er is (januari 2027).",
+ "soorten": {
+  "start": "Startsituatie ETM",
+  "km40": "Koersvaste Middenweg 2040",
+  "km50": "Koersvaste Middenweg 2050",
+  "basis": "KM25-basisscenario (LOE)",
+  "verrijkt": "Lokaal verrijkt scenario",
+  "visie": "Visiescenario"
+ },
+ "gebieden": {
+  "PV22": {
+   "naam": "Drenthe"
   },
-  "gebieden": {
-    "PV22": {
-      "naam": "Drenthe"
-    },
-    "GM1680": {
-      "naam": "Aa en Hunze"
-    },
-    "GM0106": {
-      "naam": "Assen"
-    },
-    "GM1681": {
-      "naam": "Borger-Odoorn"
-    },
-    "GM0109": {
-      "naam": "Coevorden"
-    },
-    "GM1690": {
-      "naam": "De Wolden"
-    },
-    "GM0114": {
-      "naam": "Emmen"
-    },
-    "GM0118": {
-      "naam": "Hoogeveen"
-    },
-    "GM0119": {
-      "naam": "Meppel"
-    },
-    "GM1731": {
-      "naam": "Midden-Drenthe"
-    },
-    "GM1699": {
-      "naam": "Noordenveld"
-    },
-    "GM1730": {
-      "naam": "Tynaarlo"
-    },
-    "GM1701": {
-      "naam": "Westerveld"
-    }
+  "GM1680": {
+   "naam": "Aa en Hunze"
   },
-  "scenarios": {
-    "PV22": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM1680": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM0106": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM1681": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM0109": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM1690": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM0114": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM0118": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM0119": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM1731": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM1699": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM1730": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    },
-    "GM1701": {
-      "basis": null,
-      "verrijkt": null,
-      "visie": null
-    }
+  "GM0106": {
+   "naam": "Assen"
+  },
+  "GM1681": {
+   "naam": "Borger-Odoorn"
+  },
+  "GM0109": {
+   "naam": "Coevorden"
+  },
+  "GM1690": {
+   "naam": "De Wolden"
+  },
+  "GM0114": {
+   "naam": "Emmen"
+  },
+  "GM0118": {
+   "naam": "Hoogeveen"
+  },
+  "GM0119": {
+   "naam": "Meppel"
+  },
+  "GM1731": {
+   "naam": "Midden-Drenthe"
+  },
+  "GM1699": {
+   "naam": "Noordenveld"
+  },
+  "GM1730": {
+   "naam": "Tynaarlo"
+  },
+  "GM1701": {
+   "naam": "Westerveld"
   }
+ },
+ "scenarios": {
+  "PV22": {
+   "km40": 1388163,
+   "km50": 1388253,
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM1680": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM0106": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM1681": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM0109": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM1690": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM0114": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM0118": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM0119": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM1731": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM1699": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM1730": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  },
+  "GM1701": {
+   "basis": null,
+   "verrijkt": null,
+   "visie": null
+  }
+ }
 }

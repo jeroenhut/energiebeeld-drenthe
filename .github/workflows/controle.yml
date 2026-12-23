@@ -1,0 +1,46 @@
+name: Controle
+
+# Bouwt de data opnieuw, controleert de gegevens en opent elke pagina. Zie "Controles" in README.md.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    name: Data en regels
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -q -r scripts/requirements.txt
+      - name: Gegevens, regels en verwijzingen
+        run: python scripts/controle.py
+      - name: Hoort de data bij de bronnen en scripts?
+        if: ${{ !cancelled() }}
+        run: python scripts/bouw.py --controle
+
+  paginas:
+    name: Elke pagina openen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node tests/rooktest.mjs

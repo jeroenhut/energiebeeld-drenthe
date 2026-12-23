@@ -1,10 +1,20 @@
-# IBIS bedrijventerreinen Drenthe -> data/ibis.json
+"""Bouwt data/ibis.json: de bedrijventerreinen in Drenthe uit IBIS, gekoppeld aan de buurten van de site.
+
+Gebruik:
+  python scripts/bouw_ibis.py <ibis_bedrijventerreinen.gpkg> data/ibis.json
+
+- ibis_bedrijventerreinen.gpkg: open data van de provincies (tabel 'merged'), via data.overheid.nl.
+- cbs_drenthe_2025.json: buurten en wijken van de CBS Wijk- en Buurtkaart 2025, in de map waar je het script start.
+- Een terrein hoort bij de buurten waar minstens 5% van zijn oppervlak in ligt.
+Benodigd: pip install shapely
+"""
 import os
-import sqlite3, json, math, sys
+import sqlite3, json, sys
 from shapely import wkb
 from shapely.geometry import shape
-from shapely.ops import transform, unary_union
+from shapely.ops import transform
 from shapely.strtree import STRtree
+from tekst import terreinnaam
 GP=sys.argv[1]; OUT=sys.argv[2]
 def rd2wgs(x,y):
     dX=(x-155000)*1e-5; dY=(y-463000)*1e-5
@@ -44,7 +54,7 @@ for r in rows:
     ov.sort(reverse=True);tot=sum(o[0] for o in ov) or 1
     cen=g.representative_point()
     gm=r['gemeentenaam'].title().replace('En ','en ').replace('De Wolden','De Wolden')
-    out.append(dict(id=r['rin_nummer'],n=r['plan_naam'],kern=(r['kern_naam'] or '').title(),gem=gm,
+    out.append(dict(id=r['rin_nummer'],n=terreinnaam(r['plan_naam']),kern=(r['kern_naam'] or '').title(),gem=gm,
       bruto=num(r['bruto_oppervlakte']),netto=num(r['netto_oppervlakte']),uit=num(r['oppervlakte_totaal_terstond_uitgeefbaar']),
       nog=(num(r['oppervlakte_uitgeefbaar_gemeente']) or 0)+(num(r['oppervlakte_uitgeefbaar_particulier']) or 0),
       typ=r['werklocatie_type'],mc=r['maximale_milieucategorie'],pm=r['park_management'],spoor=r['spoor_ontsluiting'],water=r['water_ontsluiting'],

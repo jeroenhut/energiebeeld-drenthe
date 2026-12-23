@@ -1,0 +1,881 @@
+WijkenEnBuurten,Naam,Personenauto_1,Motorfiets_2,VoertuigenMetBromfietskenteken_3
+GM0106,Assen,31854,3444,3548
+WK010600,Centrum,3072,259,301
+BU01060000,Brinkkwartier,143,21,32
+BU01060001,Erfgoedkwartier,12,0,
+BU01060002,Overcingel,230,14,13
+BU01060003,Oranjebuurt,414,34,39
+BU01060004,Galgenveld,340,28,48
+BU01060005,Koopmanskwartier,540,31,63
+BU01060006,Cultureelkwartier,188,15,
+BU01060007,Oude Gasfabriek,119,18,16
+BU01060008,De Hertenkamp,320,18,20
+BU01060009,Asserbos,15,,0
+BU01060010,De Esch,328,38,27
+BU01060011,Bomenbuurt,245,28,12
+BU01060012,Zuiderpark,178,,18
+WK010601,Lariks,2353,208,322
+BU01060100,De Lariks Oost,541,40,65
+BU01060101,Landgoed Lariks,344,16,28
+BU01060102,De Lariks West,608,70,96
+BU01060103,Luchiesland Zuid,392,31,43
+BU01060104,Zuid Molukse Buurt,174,16,35
+BU01060105,Luchiesland Noord,294,35,55
+WK010602,Noorderpark,3740,462,494
+BU01060200,Oude Molenbuurt,819,89,99
+BU01060201,Dichtershof,307,22,28
+BU01060202,Veningerland,824,153,159
+BU01060203,Zwarte Water,541,68,65
+BU01060204,Componistenbuurt West,332,48,30
+BU01060205,Componistenbuurt Oost,917,82,113
+WK010603,Assen-Oost,3933,431,401
+BU01060302,Houtlaan,199,20,17
+BU01060303,Vreebergen/Amelterhout,242,25,13
+BU01060304,Schildersbuurt,514,48,57
+BU01060305,Vredeveld Noord,887,121,102
+BU01060306,Sluisdennen,169,,12
+BU01060307,Vredeveld Zuid,913,102,94
+BU01060308,De Dorpen,448,57,71
+BU01060309,GGZ-terrein,,,
+BU01060310,Park Diepstroeten,535,44,25
+BU01060311,Vanboeijen,,0,
+WK010604,Pittelo,1596,139,219
+BU01060400,Pittelo Zuid,,,
+BU01060401,Pittelo Midden,683,49,108
+BU01060402,Pittelo Noord,698,61,93
+BU01060403,Recreatiepark Pittelo,,,
+WK010605,Assen-West,2094,242,188
+BU01060500,De Maten,30,0,
+BU01060501,De Boskamp,,,0
+BU01060502,Baggelhuizen Zuid,589,72,47
+BU01060503,Baggelhuizen Midden,817,106,75
+BU01060504,Baggelhuizen Noord,252,16,46
+BU01060505,Lauwers,57,,
+BU01060506,Huize Nassau,,,0
+BU01060507,Kazerneterrein,,0,0
+BU01060508,Westerpark,332,37,
+BU01060509,Sportpark Stadsbroek,0,0,0
+WK010606,Peelo,3050,328,363
+BU01060600,De Venen/De Wallen,450,48,61
+BU01060601,De Velden/De Stukken,781,99,75
+BU01060602,De Landen/De Akkers,1037,95,128
+BU01060603,De Kampen/De Essen,746,76,87
+BU01060604,Peelerpark,36,10,12
+WK010607,Marsdijk,5987,687,580
+BU01060700,Messchenveld,70,18,10
+BU01060701,De Messchen,435,41,37
+BU01060702,De Hamels,264,30,17
+BU01060703,De Kleuven,600,53,68
+BU01060704,De Dreven,513,59,46
+BU01060705,De Breeën,502,51,35
+BU01060706,De Hoven,440,52,29
+BU01060707,De Heugten,582,69,65
+BU01060708,De Beemden,365,37,46
+BU01060709,De Hullen,474,51,44
+BU01060710,De Stoepen,1110,139,82
+BU01060711,De Goorns,325,37,33
+BU01060712,Bedrijventerrein Marsdijk West,92,13,15
+BU01060713,Bedrijventerrein West,,0,
+BU01060714,Bedrijventerrein Oost,40,9,
+BU01060715,Bedrijventerrein Marsdijk Oost,100,21,28
+BU01060716,Havenkanaal Noordzijde,,0,0
+BU01060717,Havenkanaal Zuidzijde,41,7,14
+WK010608,Kloosterveen,5372,574,567
+BU01060800,Kloosterveste,384,24,32
+BU01060801,Kloostertuinen,414,59,47
+BU01060802,Kloosterhaven,187,21,13
+BU01060803,Kloosterlanen,426,59,51
+BU01060804,Kloosterhoven,533,40,51
+BU01060805,Kloosterstede,448,48,50
+BU01060806,Kloostergaarde,189,7,23
+BU01060807,Kloosterhage,419,52,67
+BU01060808,Kloosterkade,252,36,23
+BU01060809,Sterrenbeeldenbuurt,277,43,24
+BU01060810,Planetenbuurt,463,41,32
+BU01060811,De Zoom,,0,0
+BU01060812,De Hoogspanning,14,,
+BU01060813,Groene Dijk,,,
+BU01060815,Kloosterhout,516,69,65
+BU01060816,Kloosterbos,610,46,53
+BU01060817,Kloosterakker,194,18,25
+BU01060899,Uitbreidingsgebied Kloosterveen,33,,
+WK010699,Buitengebied,657,114,113
+BU01069900,Loon,158,14,13
+BU01069901,Buitengebied Loon,,,
+BU01069902,Het Grote Veld,19,0,0
+BU01069903,Buitengebied Ubbena Oost,29,11,
+BU01069904,Ubbena,55,10,10
+BU01069905,Buitengebied Ubbena West,10,,
+BU01069906,Rhee,25,,
+BU01069907,Buitengebied Ter Aard,,0,0
+BU01069908,Ter Aard,55,14,9
+BU01069909,Zeijerveld,49,12,8
+BU01069910,Bos en Golf,36,5,
+BU01069911,Buitengebied Witten,52,12,6
+BU01069912,Witten,47,,26
+BU01069913,Graswijkbuurt,33,10,9
+BU01069914,Buitengebied Anreep,0,0,0
+BU01069915,Anreep/Schieven,25,,10
+BU01069916,Buitengebied Schieven,33,8,6
+BU01069917,Natuurgebied Amelte,0,0,0
+BU01069918,Dijkveld,21,,
+GM0109,Coevorden,19313,2455,2274
+WK010910,Wijk 10 Coevorden,7126,760,774
+BU01091000,Coevorden-Centrum,1127,117,104
+BU01091001,Lootuinen,590,63,85
+BU01091002,Poppenhare,499,26,89
+BU01091003,Binnenvree Buitenvree Pikveld,1457,138,169
+BU01091004,De Heege,1130,110,81
+BU01091006,Klooster,112,25,13
+BU01091007,Ballast,861,100,82
+BU01091008,De Loo,607,72,77
+BU01091009,Verspreide huizen Coevorden,48,9,10
+BU01091010,Holwert,18,,0
+BU01091011,Hare,69,22,8
+BU01091012,Leeuwerikenveld,25,,12
+BU01091013,De Heege en De Mars,5,0,
+BU01091014,Klinkenvlier,84,9,
+BU01091015,Ossehaar,494,63,39
+WK010911,Wijk 11 Steenwijksmoer,531,100,85
+BU01091116,Steenwijksmoer,378,76,66
+BU01091117,Verspreide huizen Steenwijksmoer,153,24,19
+WK010912,Wijk 12 Nieuwe Krim,89,29,20
+BU01091218,Nieuwe Krim,89,29,20
+BU01091219,Verspreide huizen Nieuwe Krim,0,0,0
+WK010913,Wijk 13 Weijerswold,39,,
+BU01091320,Verspreide huizen Weijerswold,39,,
+WK010914,Wijk 14 Vlieghuis en Padhuis,73,,
+BU01091421,Verspreide huizen Vlieghuis en Padhuis,73,,
+WK010920,Wijk 20 Dalen,3207,396,372
+BU01092022,Dalen,1919,210,222
+BU01092023,Verspreide huizen Dalen,223,34,18
+BU01092024,Wachtum,177,10,14
+BU01092025,Verspreide huizen Wachtum,52,,
+BU01092026,Dalerpeel,348,62,53
+BU01092027,Verspreide huizen Dalerpeel,134,22,23
+BU01092028,Dalerveen,194,30,20
+BU01092029,Verspreide huizen Dalerveen,28,,6
+BU01092030,Stieltjeskanaal,87,13,10
+BU01092031,Verspreide huizen Stieltjeskanaal,45,8,
+WK010930,Wijk 30 Oosterhesselen,2505,344,342
+BU01093032,Oosterhesselen,1025,140,98
+BU01093033,Verspreide huizen Oosterhesselen,75,16,12
+BU01093034,Gees,323,39,55
+BU01093035,Verspreide huizen Gees,45,7,
+BU01093036,Zwinderen,173,23,21
+BU01093037,Verspreide huizen Zwinderen,60,,
+BU01093038,Geesbrug,408,48,86
+BU01093039,Verspreide huizen Geesbrug,359,60,57
+BU01093068,Verspreide huizen Nieuwlande,37,,6
+WK010940,Wijk 40 Sleen,3941,556,533
+BU01094040,Sleen,1329,152,146
+BU01094041,Diphoorn,48,,
+BU01094042,Verspreide huizen Sleen,20,,
+BU01094043,Noord-Sleen,309,51,32
+BU01094044,'t Haantje,135,24,22
+BU01094045,Verspreide huizen 't Haantje,11,,0
+BU01094046,Verspreide huizen Noord-Sleen,36,,
+BU01094047,Schoonoord,1092,130,151
+BU01094048,De Kiel,170,38,28
+BU01094049,Verspreide huizen De Kiel,61,9,13
+BU01094050,Verspreide huizen Kibbelveen,18,,
+BU01094051,Verspreide huizen Schoonoord,74,7,16
+BU01094052,Verspreide huizen Veenoord,26,8,6
+BU01094053,Erm,238,35,45
+BU01094054,Achterste Erm,49,8,5
+BU01094055,Holsloot,66,22,10
+BU01094056,Verspreide huizen Holsloot,53,19,
+BU01094057,Verspreide huizen Erm,206,38,39
+WK010950,Wijk 50 Zweeloo,1802,259,143
+BU01095058,Zweeloo,197,31,21
+BU01095059,Aalden,958,102,63
+BU01095060,Verspreide huizen Zweeloo,36,,
+BU01095061,Meppen,202,42,24
+BU01095062,Verspreide huizen Meppen,38,8,
+BU01095063,Wezup,128,41,14
+BU01095064,Wezuperbrug,114,13,9
+BU01095065,Benneveld,83,9,
+BU01095066,Verspreide huizen Benneveld,20,,
+BU01095067,Verspreide huizen Wezuperbrug,26,0,0
+GM0114,Emmen,55992,5740,7367
+WK011401,Wijk 01 Nieuw-Weerdinge,1926,285,237
+BU01140100,Derde Kruisdiep,336,75,63
+BU01140101,Eerste Kruisdiep,1063,108,102
+BU01140102,Tramwijk,137,32,27
+BU01140103,Achterdiep,136,33,18
+BU01140104,Weerdingerkanaal,142,24,17
+BU01140106,Siepelveen,49,,5
+BU01140109,Verspreide huizen Nieuw-Weerdinge,63,,5
+WK011402,Wijk 02 Roswinkel,499,103,80
+BU01140200,Roswinkel-Centrum,232,54,37
+BU01140206,Oude Schuttingskanaal,72,,10
+BU01140208,Roswinkelerstraat,120,,24
+BU01140209,Verspreide huizen Roswinkel,75,21,9
+WK011403,Wijk 03 Emmer-Compascuum,4368,542,721
+BU01140300,Emmer-Compascuum-Centrum,2642,274,389
+BU01140301,Emmer-Erfscheidenveen,1049,149,197
+BU01140302,Foxel,248,36,32
+BU01140303,Oosterdiep,307,59,71
+BU01140304,Hoofdkanaal,60,12,12
+BU01140309,Verspreide huizen Emmer-Compascuum,62,12,20
+WK011404,Wijk 04 Barger-Compascuum,1164,108,196
+BU01140400,Barger-Compascuum-Centrum,796,66,111
+BU01140401,Scholtenskanaal,131,11,40
+BU01140402,Verlengde Oosterdiep,130,23,24
+BU01140408,Limietweg,90,,
+BU01140409,Verspreide huizen Barger-Compascuum,17,,
+WK011405,Wijk 05 Nieuw-Dordrecht,1165,158,207
+BU01140500,Nieuw-Dordrecht-Centrum,736,98,128
+BU01140502,Oranjedorp,267,41,44
+BU01140503,Vastenow,102,12,19
+BU01140504,Herenstreek,55,7,16
+BU01140509,Verspreide huizen Nieuw-Dordrecht,5,0,0
+WK011406,Wijk 06 Nieuw-Amsterdam,2563,324,436
+BU01140600,Nieuw-Amsterdam-Centrum,2312,297,374
+BU01140601,Barger-Erfscheidenveen,49,,22
+BU01140608,Langs de Vaart,129,14,24
+BU01140609,Verspreide huizen Nieuw-Amsterdam,73,,16
+WK011407,Wijk 07 Erica,2635,318,353
+BU01140700,Erica-Centrum,2160,246,264
+BU01140701,Amsterdamscheveld,104,,
+BU01140702,Beekweg,121,24,31
+BU01140707,Verlengde Vaart,17,,
+BU01140708,Ericasestraat,125,23,20
+BU01140709,Verspreide huizen Erica,108,11,19
+WK011408,Wijk 08 Klazienaveen,6448,694,875
+BU01140800,Klazienaveen-Noord,2556,302,329
+BU01140801,Klazienaveen-Zuid,3207,293,421
+BU01140802,Barger-Oosterveen,202,29,51
+BU01140803,Kloostermanswijk,126,18,28
+BU01140804,Dordsedijk,88,,16
+BU01140806,Derksweg,83,14,12
+BU01140807,Tuinbouwcentrum Klazienaveen,89,,9
+BU01140809,Verspreide huizen Klazienaveen,97,20,9
+WK011409,Wijk 09 Zwartemeer,1708,237,308
+BU01140900,Zwartemeer-Centrum,1573,208,284
+BU01140901,Kamerlingswijk,111,22,
+BU01140909,Verspreide huizen Zwartemeer,24,7,
+WK011410,Wijk 10 Schoonebeek,2737,297,301
+BU01141000,Schoonebeek,2161,224,223
+BU01141001,Oosterse Bos en Middendorp,103,,
+BU01141002,Westerse Bos,67,10,11
+BU01141003,Zandpol,253,30,29
+BU01141004,Industrieterrein De Vierslagen,24,,
+BU01141009,Verspreide huizen Schoonebeek,129,17,22
+WK011413,Wijk 13 Veenoord,1157,137,181
+BU01141300,Veenoord,1146,137,181
+BU01141308,Ermerveen,,0,0
+BU01141309,Verspreide huizen Veenoord,,0,0
+WK011421,Wijk 21 Nieuw-Schoonebeek,754,97,131
+BU01142100,Nieuw-Schoonebeek,499,52,76
+BU01142101,Westelijk Nieuw-Schoonebeek,100,12,20
+BU01142102,Oostelijk Nieuw-Schoonebeek,130,21,26
+BU01142109,Verspreide huizen Nieuw-Schoonebeek,25,12,9
+WK011432,Wijk 32 Weiteveen,883,100,174
+BU01143200,Weiteveen,799,88,155
+BU01143201,Westelijk en oostelijk Weiteveen,,12,19
+BU01143209,Verspreide huizen Weiteveen,,0,0
+WK011440,Wijk 40 Emmen-Centrum,2136,,193
+BU01144000,Emmen-Centrum,2136,,193
+WK011441,Wijk 41 Emmen-Centrum Oost,1461,127,159
+BU01144100,Emmen-omgeving Oude Roswinkelerweg,700,66,61
+BU01144101,Emmen over 't spoor,761,61,98
+WK011442,Wijk 42 Emmermeer,2804,225,342
+BU01144200,Emmermeer,2804,225,342
+WK011443,Wijk 43 Angelslo,3308,264,426
+BU01144300,Angelslo,3308,264,426
+WK011444,Wijk 44 Emmerhout,3264,215,316
+BU01144400,Emmerhout,3264,215,316
+WK011445,Wijk 45 Emmerschans,547,80,83
+BU01144500,Emmerschans,547,80,83
+WK011446,Wijk 46 Bargeres,4109,308,497
+BU01144600,Bargeres,4109,308,497
+WK011447,Wijk 47 Rietlanden,4704,399,427
+BU01144700,Rietlanden,4704,399,427
+WK011448,Wijk 48 Parc Sandur,1190,111,105
+BU01144800,Parc Sandur,1190,111,105
+WK011449,Wijk 49 Delftlanden,1048,87,102
+BU01144900,Delftlanden,1048,87,102
+WK011450,Wijk 50 Barger-Oosterveld,1645,207,238
+BU01145000,Barger-Oosterveld,1645,207,238
+WK011451,Wijk 51 Kern Emmen Noord,886,129,184
+BU01145100,Weerdinge,343,51,58
+BU01145101,Westenesch,93,16,33
+BU01145109,Verspreide huizen Emmen,450,62,93
+WK011452,Wijk 52 Kern Emmen Zuid,858,107,95
+BU01145200,Noordbarge,640,79,75
+BU01145201,Zuidbarge,218,28,20
+WK011453,Wijk 53 Kern Emmen Industrieterreinen,25,,0
+BU01145300,Industrieterrein Bargermeer,25,,0
+BU01145301,Bedrijvenpark A37,0,0,0
+GM0118,Hoogeveen,27429,2702,3802
+WK011850,Wijk 50 Hoogeveen,11707,1085,1648
+BU01185000,Centrum,692,35,69
+BU01185001,Noord,720,91,84
+BU01185002,Bentinckspark,276,43,41
+BU01185003,Krakeel,2234,189,303
+BU01185004,Wolfsbos,1964,169,227
+BU01185005,Zuid,2938,252,476
+BU01185006,Venesluis,897,81,107
+BU01185007,West,906,100,129
+BU01185008,Oost,1080,125,212
+WK011851,Wijk 51 De Weide,6742,565,618
+BU01185100,Steenbergerweiden,519,,39
+BU01185101,Kinholt,513,49,
+BU01185102,Grittenhof,49,,
+BU01185103,Schoonvelde-West,809,71,90
+BU01185104,Schoonvelde-Oost,656,36,62
+BU01185105,Schutlanden-Oost,466,35,31
+BU01185106,Schutlanden-West,655,66,67
+BU01185107,Kattouw,578,44,66
+BU01185108,Trasselt,870,88,52
+BU01185109,Erflanden,1627,143,180
+WK011852,Wijk 52 Fluitenberg,325,42,48
+BU01185200,Fluitenberg kern,282,,
+BU01185201,Verspreide huizen Fluitenberg,43,,
+WK011853,Wijk 53 Elim,1353,141,201
+BU01185300,Elim Kern,877,69,140
+BU01185301,Verspreide huizen Elim-Noord,102,14,13
+BU01185302,Verspreide huizen Elim-Zuid,374,58,48
+WK011854,Wijk 54 Hollandscheveld,2380,222,347
+BU01185400,Hollandscheveld kern,1904,131,247
+BU01185401,Verspreide huizen Hollandscheveld-West,171,17,37
+BU01185402,Verspreide huizen Hollandscheveld-Oost,305,74,63
+WK011855,Wijk 55 Noordscheschut,1054,113,201
+BU01185500,Noordscheschut kern,847,88,169
+BU01185501,Verspreide huizen Noordscheschut,207,25,32
+WK011856,Wijk 56 Nieuwlande,784,118,153
+BU01185600,Nieuwlande kern,771,118,
+BU01185601,Verspreide huizen Nieuwlande,13,0,
+WK011857,Wijk 57 Nieuweroord,485,59,90
+BU01185700,Nieuweroord kern,277,29,49
+BU01185701,Verspreide huizen Nieuweroord,208,30,41
+WK011858,Wijk 58 Tiendeveen,383,58,100
+BU01185800,Tiendeveen kern,203,27,67
+BU01185801,Verspreide huizen Tiendeveen,180,31,33
+WK011859,Wijk 59 Stuifzand,397,61,93
+BU01185900,Stuifzand kern,218,31,59
+BU01185901,Verspreide huizen Stuifzand,179,30,34
+WK011860,Wijk 60 Pesse,1044,119,123
+BU01186000,Pesse kern,640,67,77
+BU01186001,Verspreide huizen Pesse-Oost,229,29,30
+BU01186002,Verspreide huizen Pesse-West,45,7,
+BU01186003,Verspreide huizen Pesse-Zuid,130,16,
+WK011861,Wijk 61 Zuideropgaande Nieuw Moscou,352,31,82
+BU01186100,Zuideropgaande Nieuw Moscou,352,31,82
+WK011862,Wijk 62 Industrie- en verspr. gebieden,423,88,98
+BU01186201,Industriegebied Toldijk,6,0,
+BU01186202,Industriegebied Noord A,42,,15
+BU01186203,Industriegebied Noord B,63,35,16
+BU01186204,Industriegebied Buitenvaart,178,34,43
+BU01186205,Verspreide huizen Alteveer,94,,13
+BU01186206,Verspreide huizen Nijstad,40,9,
+GM0119,Meppel,16906,1552,1583
+WK011900,Centrum,2995,264,253
+BU01190000,Historisch Centrum,1139,95,126
+BU01190001,Indische buurt,671,62,45
+BU01190002,Koninginnebuurt,1185,107,82
+WK011901,Watertoren,198,19,21
+BU01190100,Galgenkamp,174,,
+BU01190101,Oude Vaart,24,,
+WK011902,Haveltermade,1675,155,212
+BU01190200,Heinsiusbuurt,487,39,60
+BU01190201,Staatsliedenbuurt,603,50,76
+BU01190202,Zeeheldenbuurt,585,66,76
+WK011903,Koedijkslanden,2862,248,335
+BU01190300,Hesselingen,832,52,109
+BU01190301,Koeberg,622,23,67
+BU01190302,Reestlanden,258,22,16
+BU01190303,Schildersbuurt,1150,151,143
+WK011904,Berggierslanden,1683,131,116
+BU01190400,Plantenbuurt,881,71,58
+BU01190401,Scheepsbuurt,802,60,58
+WK011905,Ezinge,325,45,48
+BU01190500,Bloemenbuurt,305,,
+BU01190501,"Onderwijs-, sportpark",20,,
+WK011906,Oosterboer,3595,319,274
+BU01190600,Veldenbuurt,1062,100,93
+BU01190601,Vlinderbuurt,771,72,52
+BU01190602,Vogelbuurt,498,42,47
+BU01190603,Verzetsbuurt,1264,105,82
+WK011907,Nieuwveenselanden,1033,101,92
+BU01190700,Drukkersbuurt,580,42,38
+BU01190701,Nieuwveenselanden,453,59,54
+WK011908,Blankenstein,16,,
+BU01190800,Blankenstein,16,,
+WK011909,Industrieterrein Noord,31,,
+BU01190900,Industrieterrein Noord I,,0,0
+BU01190901,Industrieterrein Noord II,,,
+WK011910,Industrie Oevers,52,11,
+BU01191000,Industrie Oevers A,0,0,0
+BU01191001,Industrie Oevers B,5,0,0
+BU01191002,Industrie Oevers C,12,,
+BU01191003,Industrie Oevers D,14,,
+BU01191004,Industrie Oevers E,21,,
+WK011911,Verspreid gebied Meppel,53,9,8
+BU01191100,Verspreid gebied Meppel Noord,45,9,
+BU01191101,Verspreid gebied Meppel Oost,8,0,
+BU01191102,Verspreid gebied Meppel Zuid,0,0,0
+WK011912,Nijeveen,2219,219,194
+BU01191200,Nijeveen Oost,81,,
+BU01191201,Griftebuurt,625,79,54
+BU01191202,Vogelbuurt,500,38,49
+BU01191203,Danninge Erve,528,45,38
+BU01191204,Spijkerserve,42,,
+BU01191205,Tussenboerslanden,80,5,
+BU01191206,Kolderveen,130,14,19
+BU01191207,Kolderveense Bovenboer,71,,9
+BU01191208,Nijeveense Bovenboer,81,12,
+BU01191209,Verspreid gebied Nijeveen,81,13,7
+WK011913,Rogat,169,21,20
+BU01191300,Rogat,69,,12
+BU01191301,Broekhuizen,62,8,
+BU01191302,De Schiphorst,38,,
+GM1680,Aa en Hunze,14340,1772,1441
+WK168000,Wijk 00 Annen,2002,214,200
+BU16800000,Annen,1906,204,189
+BU16800009,Verspreide huizen Annen,96,10,11
+WK168001,Wijk 01 Eext,851,115,92
+BU16800100,Eext,752,108,81
+BU16800109,Verspreide huizen Eext,99,7,11
+WK168002,Wijk 02 Anloo,225,27,25
+BU16800200,Anloo,181,,19
+BU16800209,Verspreide huizen Anloo,44,,6
+WK168003,Wijk 03 Gasteren,249,31,16
+BU16800300,Gasteren,,31,16
+BU16800309,Verspreide huizen Gasteren,,0,0
+WK168004,Wijk 04 Anderen,155,26,
+BU16800400,Anderen,,,
+BU16800409,Verspreide huizen Anderen,,,0
+WK168005,Wijk 05 Schipborg,369,28,35
+BU16800500,Schipborg,353,,
+BU16800509,Verspreide huizen Schipborg,16,,
+WK168006,Wijk 06 Eexterveen,287,55,37
+BU16800600,Eexterveen,278,,
+BU16800609,Verspreide huizen Eexterveen,9,,
+WK168007,Wijk 07 Spijkerboor,99,14,11
+BU16800700,Spijkerboor,99,14,11
+BU16800709,Verspreide huizen Spijkerboor,0,0,0
+WK168008,Wijk 08 Nieuw-Annerveen,70,10,8
+BU16800800,Nieuw-Annerveen,70,10,8
+BU16800809,Verspreide huizen Nieuw-Annerveen,0,0,0
+WK168009,Wijk 09 Oud-Annerveen,77,14,11
+BU16800900,Oud-Annerveen,77,14,11
+BU16800909,Verspreide huizen Oud-Annerveen,0,0,0
+WK168011,Wijk 11 Annerveenschekanaal,245,31,27
+BU16801100,Annerveenschekanaal,245,31,27
+BU16801109,Verspreide huizen Annerveenschekanaal,0,0,0
+WK168012,Wijk 12 Eexterveenschekanaal,153,24,22
+BU16801200,Eexterveenschekanaal,,24,22
+BU16801209,Verspreide huizen Eexterveenschekanaal,,0,0
+WK168013,Wijk 13 Eexterzandvoort,92,7,
+BU16801300,Eexterzandvoort,83,7,
+BU16801309,Verspreide huizen Eexterzandvoort,9,0,
+WK168014,Wijk 14 Gasselte,1073,121,92
+BU16801400,Gasselte,902,93,68
+BU16801401,Kostvlies,81,13,14
+BU16801409,Verspreide huizen Gasselte,90,15,10
+WK168015,Wijk 15 Gasselternijveen,1053,149,130
+BU16801500,Gasselternijveen,1027,144,
+BU16801501,Gasselterboerveen,26,5,
+BU16801509,Verspreide huizen Gasselternijveen,0,0,0
+WK168016,Wijk 16 Gasselternijveenschemond,377,75,48
+BU16801600,Gasselternijveenschemond,360,69,
+BU16801601,Gasselterboerveenschemond,,,
+BU16801609,Verspr.h. Gasselternijveenschemond,,,0
+WK168017,Wijk 17 Gieten,2701,267,207
+BU16801700,Gieten,2596,251,199
+BU16801709,Verspreide huizen Gieten,105,16,8
+WK168018,Wijk 18 Gieterveen,741,137,84
+BU16801800,Gieterveen,401,80,48
+BU16801801,Bonnerveen,56,11,6
+BU16801802,Nieuwediep,170,28,21
+BU16801809,Verspreide huizen Gieterveen,114,18,9
+WK168019,Wijk 19 Rolde,2583,256,235
+BU16801900,Rolde,1994,200,177
+BU16801901,Ballo,79,6,9
+BU16801902,Nijlande,50,6,10
+BU16801903,Deurze,48,5,6
+BU16801908,Verspreide huizen Nooitgedacht,330,30,27
+BU16801909,Verspreide huizen Rolde,82,9,6
+WK168020,Wijk 20 Grolloo,667,135,65
+BU16802000,Grolloo,354,75,46
+BU16802001,Schoonloo,103,,
+BU16802008,Verspreide huizen Papenvoort,84,,
+BU16802009,Verspreide huizen Grolloo,126,39,10
+WK168021,Wijk 21 Ekehaar,271,36,82
+BU16802100,Ekehaar,146,24,35
+BU16802101,Amen,56,,32
+BU16802109,Verspreide huizen Ekehaar,69,,15
+GM1681,Borger-Odoorn,14662,1908,1930
+WK168100,Valthe,712,137,114
+BU16810001,Valthe,618,112,82
+BU16810009,Valthe Buitengebied,94,25,32
+WK168101,Valthermond,1970,270,276
+BU16810101,Kavelingen,320,48,
+BU16810102,Valthermond Plaats 60,616,38,80
+BU16810103,Valthermond Mondenweg,440,60,65
+BU16810104,Valthermond Plaats 84,528,118,79
+BU16810109,Valthermond Buitengebied,66,6,
+WK168102,Westdorp,87,17,7
+BU16810209,Westdorp,87,17,7
+WK168103,Zandberg,27,,
+BU16810309,Zandberg,27,,
+WK168179,1e Exloërmond,212,25,25
+BU16817901,1e Exloërmond,212,25,25
+BU16817909,1e Exloërmond Buitengebied,0,0,0
+WK168180,2e Exloërmond,1293,181,157
+BU16818001,2e Exloërmond Oost,296,67,33
+BU16818002,2e Exloërmond West,374,41,47
+BU16818003,Kijlen,623,73,77
+BU16818009,2e Exloërmond Buitengebied,0,0,0
+WK168181,2e Valthermond,67,11,11
+BU16818109,2e Valthermond,67,11,11
+WK168182,Borger,2689,250,270
+BU16818201,Marslanden,283,19,27
+BU16818202,Oud Borger,236,26,33
+BU16818203,Hunzedal,690,59,65
+BU16818204,Daalkampen,528,48,37
+BU16818205,Noordesch,301,28,36
+BU16818206,Borger-Centrum,498,32,47
+BU16818209,Borger Buitengebied,153,38,25
+WK168183,Bronneger,68,10,
+BU16818309,Bronneger,68,10,
+WK168184,Bronnegerveen,48,,
+BU16818409,Bronnegerveen,48,,
+WK168185,Buinen,507,89,71
+BU16818501,Buinen,476,84,
+BU16818509,Buinen Buitengebied,31,5,
+WK168186,Buinerveen,299,62,35
+BU16818601,Buinerveen,,,
+BU16818609,Buinerveen Buitengebied,,,
+WK168187,Drouwen,317,34,32
+BU16818701,Drouwen,229,28,17
+BU16818709,Drouwen Buitengebied,88,6,15
+WK168188,Drouwenermond,319,63,58
+BU16818801,Drouwenermond,311,63,
+BU16818809,Drouwenermond Buitengebied,8,0,
+WK168189,Drouwenerveen,144,26,13
+BU16818909,Drouwenerveen,144,26,13
+WK168190,Ees,211,26,44
+BU16819001,Ees,147,17,29
+BU16819009,Ees Buitengebied,64,9,15
+WK168191,Eesergroen,124,15,8
+BU16819109,Eesergroen,124,15,8
+WK168192,Eeserveen,93,27,11
+BU16819209,Eeserveen,93,27,11
+WK168193,Ellertshaar,14,9,7
+BU16819309,Ellertshaar,14,9,7
+WK168194,Exloërveen,52,9,
+BU16819409,Exloërveen,52,9,
+WK168195,Exloo,996,100,201
+BU16819501,Westeresch,329,36,53
+BU16819502,Noorderesch,255,18,9
+BU16819503,Oud Exloo,262,28,66
+BU16819509,Exloo Buitengebied,150,18,73
+WK168196,Klijndijk,448,60,78
+BU16819601,Klijndijk,300,42,55
+BU16819609,Klijndijk Buitengebied,148,18,23
+WK168197,Nieuw-Buinen,2652,307,349
+BU16819701,Parklaan west,568,42,
+BU16819702,Parklaan Oost,811,93,92
+BU16819703,Nieuw-Buinen Oost,579,60,72
+BU16819704,Nieuw-Buinen Midden,282,,54
+BU16819705,Nieuw-Buinen West,388,71,82
+BU16819709,Nieuw-Buinen Buitengebied,24,,
+WK168198,Odoorn,1050,114,112
+BU16819801,Langhietskamp,488,56,51
+BU16819802,Oud Odoorn,180,16,16
+BU16819803,Nieuwe Kampen,328,32,26
+BU16819809,Odoorn Buitengebied,54,10,19
+WK168199,Odoornerveen,263,57,35
+BU16819901,Odoornerveen,207,47,30
+BU16819909,Odoornerveen Buitengebied,56,10,5
+GM1690,De Wolden,13700,1749,1611
+WK169000,Wijk 00 Zuidwolde,3424,366,298
+BU16900000,Zuidwolde kern,2911,307,234
+BU16900009,Verspreide huizen Zuidwolde,513,59,64
+WK169001,Wijk 01 Alteveer,478,64,59
+BU16900100,Alteveer,299,43,34
+BU16900109,Verspreide huizen Alteveer,179,21,25
+WK169002,Wijk 02 Kerkenveld,509,64,77
+BU16900200,Kerkenveld,359,32,54
+BU16900209,Verspreide huizen Kerkenveld,150,32,23
+WK169003,Wijk 03 Drogteropslagen,350,63,41
+BU16900300,Drogteropslagen,212,38,20
+BU16900309,Verspreide huizen Drogteropslagen,138,25,21
+WK169004,Wijk 04 Linde,330,34,56
+BU16900400,Linde,78,6,7
+BU16900409,Verspreide huizen Linde,252,28,49
+WK169005,Wijk 05 Fort,424,69,46
+BU16900500,Fort,183,31,16
+BU16900509,Verspreide huizen Fort,241,38,30
+WK169006,Wijk 06 Veeningen,392,62,43
+BU16900600,Veeningen,166,22,11
+BU16900609,Verspreide huizen Veeningen,226,40,32
+WK169007,Wijk 07 Echten,189,,42
+BU16900700,Echten,88,,30
+BU16900709,Verspreide huizen Echten,101,5,12
+WK169008,Wijk 08 Ruinen,2005,288,334
+BU16900800,Ruinen,1511,215,191
+BU16900801,Oldenhave,46,,87
+BU16900802,Ruinerweide,22,,
+BU16900803,Leeuwte,54,9,
+BU16900804,Hees,53,6,9
+BU16900809,Verspreide huizen Ruinen,319,51,40
+WK169009,Wijk 09 Eursinge,61,,19
+BU16900900,Eursinge en Pesse,39,,7
+BU16900909,Verspreide huizen Pesse,22,,12
+WK169010,Wijk 10 Ansen,216,19,24
+BU16901000,Ansen,161,12,16
+BU16901009,Verspreide huizen Ansen,55,7,8
+WK169011,Wijk 11 Ruinerwold,2185,308,222
+BU16901100,Ruinerwold,1326,165,99
+BU16901101,Haakswold,89,17,
+BU16901102,Oosteinde,170,20,17
+BU16901103,Berghuizen,94,17,22
+BU16901104,Weerwille,40,10,
+BU16901105,Oosteinde-Buiten,285,57,30
+BU16901109,Ruinerwold-Buiten,181,22,43
+WK169012,Wijk 12 Koekange,1487,191,190
+BU16901200,Koekange,677,79,79
+BU16901201,Koekange Noord,214,40,34
+BU16901202,Koekange Zuid,79,7,12
+BU16901203,Koekangerveld,89,14,16
+BU16901209,Verspreide huizen Koekange,428,51,49
+WK169013,Wijk 13 De Wijk,1650,195,160
+BU16901300,De Wijk,1463,175,150
+BU16901309,Verspreide huizen De Wijk,187,20,10
+GM1699,Noordenveld,16778,1637,2007
+WK169900,Wijk 00 Roden,8950,820,935
+BU16990000,Roden,3578,317,369
+BU16990010,Roden West,3494,272,311
+BU16990020,Industrieterrein Roden,231,26,47
+BU16990030,Nieuw-Roden,699,84,103
+BU16990040,Nietap,495,61,34
+BU16990050,Leutingewolde,81,10,
+BU16990060,Foxwolde,99,15,23
+BU16990070,Roderwolde,167,28,22
+BU16990080,Sandebuur,21,,
+BU16990090,Lieveren,85,,11
+WK169901,Wijk 01 Roden,792,100,111
+BU16990100,Roderesch,143,20,21
+BU16990110,Steenbergen,69,15,11
+BU16990120,Buitengebied Roden Noord,59,8,10
+BU16990130,Buitengebied Roden Zuid,348,35,46
+BU16990140,Buitengebied Roden West,173,22,23
+WK169903,Wijk 03 Norg,3701,388,469
+BU16990300,Norg,2110,183,215
+BU16990310,Een,296,40,28
+BU16990320,Langelo,136,20,30
+BU16990330,Peest,59,,10
+BU16990340,Zuidvelde,39,,14
+BU16990350,Westervelde,104,9,13
+BU16990360,Veenhuizen,503,68,68
+BU16990370,Verspreide huizen Huis ter Heide,61,10,23
+BU16990380,Verspreide huizen Een-West,126,23,26
+BU16990390,Verspreide huizen Norg,267,24,42
+WK169904,Wijk 04 Norg,380,67,48
+BU16990400,Verspreide huizen Een,161,25,26
+BU16990410,Verspreide huizen Langelo,,0,0
+BU16990420,Verspreide huizen Peest,,,
+BU16990430,Verspreide huizen Zuidvelde,76,,
+BU16990440,Verspreide huizen Westervelde,0,0,0
+BU16990450,Verspreide huizen Veenhuizen,132,32,13
+WK169906,Wijk 06 Peize,2955,262,444
+BU16990600,Peize,2297,194,311
+BU16990610,Altena,189,,43
+BU16990620,Peizermade,60,,17
+BU16990630,Verspreide huizen Peize Noord,409,41,73
+GM1701,Westerveld,11095,1254,1058
+WK170100,Wijk 00 Diever,1681,137,123
+BU17010000,Diever,1300,108,88
+BU17010003,Wittelte,99,5,7
+BU17010009,Verspreide huizen Diever,282,24,28
+WK170101,Wijk 01 Wapse,371,37,39
+BU17010100,Wapse,333,31,34
+BU17010109,Verspreide huizen Wapse,38,6,5
+WK170102,Wijk 02 Zorgvlied,290,39,48
+BU17010200,Zorgvlied,114,9,25
+BU17010209,Verspreide huizen Zorgvlied,176,30,23
+WK170103,Wijk 03 Dwingeloo,1578,180,128
+BU17010300,Dwingeloo,1386,152,110
+BU17010301,Westeinde,69,,
+BU17010302,Stroovledder,21,,
+BU17010303,Dwingelderveld,31,13,0
+BU17010309,Verspreide huizen Dwingeloo,71,9,10
+WK170104,Wijk 04 Lhee,273,36,21
+BU17010400,Lhee,164,23,15
+BU17010401,Lheebroek,93,,
+BU17010409,Verspreide huizen Lhee,16,,
+WK170105,Wijk 05 Eemster,215,34,34
+BU17010500,Eemster,110,16,25
+BU17010509,Verspreide huizen Eemster,105,18,9
+WK170106,Wijk 06 Geeuwenbrug,263,53,25
+BU17010600,Geeuwenbrug,130,26,15
+BU17010601,Leggeloo,73,14,
+BU17010609,Verspreide huizen Geeuwenbrug,60,13,
+WK170107,Wijk 07 Dieverbrug,209,27,23
+BU17010700,Dieverbrug,188,,
+BU17010709,Verspreide huizen Dieverbrug,21,,
+WK170108,Wijk 08 Havelte,2588,273,234
+BU17010800,Havelte,1763,171,128
+BU17010801,Darp,351,34,45
+BU17010802,Havelterberg,117,17,15
+BU17010809,Verspreide huizen Havelte,357,51,46
+WK170109,Wijk 09 Uffelte,859,114,76
+BU17010900,Uffelte,760,104,67
+BU17010909,Verspreide huizen Uffelte,99,10,9
+WK170110,Wijk 10 Wapserveen,417,59,35
+BU17011000,Wapserveen midden,283,36,25
+BU17011001,Wapserveen-West,43,13,
+BU17011002,Wapserveen-Oost,67,5,
+BU17011009,Verspreide huizen Wapserveen,24,5,
+WK170111,Wijk 11 Vledder,1097,111,85
+BU17011100,Vledder,1003,,75
+BU17011109,Verspreide huizen Vledder,94,,10
+WK170112,Wijk 12 Frederiksoord,180,17,27
+BU17011200,Frederiksoord,76,9,11
+BU17011209,Verspreide huizen Frederiksoord,104,8,16
+WK170113,Wijk 13 Nijensleek,287,39,45
+BU17011300,Nijensleek,237,,
+BU17011309,Verspreide huizen Nijensleek,50,,
+WK170114,Wijk 14 Vledderveen,223,32,43
+BU17011400,Vledderveen,143,24,36
+BU17011409,Verspreide huizen Vledderveen,80,8,7
+WK170115,Wijk 15 Wilhelminaoord,482,60,58
+BU17011500,Wilhelminaoord,391,47,52
+BU17011509,Verspreide huizen Wilhelminaoord,91,13,6
+WK170116,Wijk 16 Doldersum,72,,6
+BU17011600,Doldersum,29,,
+BU17011609,Verspreide huizen Doldersum,43,,
+WK170117,Wijk 17 Boschoord,10,,8
+BU17011709,Verspreide huizen Boschoord,10,,8
+GM1730,Tynaarlo,17645,1615,1829
+WK173000,Wijk 00 Zuidlaren,3785,334,292
+BU17300000,Zuidlaren,2068,199,173
+BU17300001,Zuid-Es,,135,119
+BU17300009,Verspreide huizen Zuidlaren,,0,0
+WK173001,Wijk 01 De Groeve,285,42,47
+BU17300100,De Groeve,255,37,
+BU17300109,Verspreide huizen De Groeve,30,5,
+WK173002,Wijk 02 Zuidlaarderveen,201,18,44
+BU17300200,Zuidlaarderveen,166,18,
+BU17300209,Verspreide huizen Zuidlaarderveen,35,0,
+WK173003,Wijk 03 Midlaren,207,17,16
+BU17300300,Midlaren,116,12,
+BU17300309,Verspreide huizen Midlaren,91,5,
+WK173004,Wijk 04 Westlaren,1015,92,104
+BU17300400,Westlaren,725,67,57
+BU17300401,Westlaren Noord,216,19,25
+BU17300402,Verspreide huizen Westlaren,74,6,22
+BU17300403,Westlaren-West,0,0,0
+WK173005,Wijk 05 Schuilingsoord,211,37,26
+BU17300500,Schuilingsoord,182,,
+BU17300509,Verspreide huizen Schuilingsoord,29,,
+WK173006,Wijk 06 Paterswolde,1942,143,193
+BU17300600,Paterswolde,,143,
+BU17300609,Verspreide huizen Paterswolde,,0,
+WK173007,Wijk 07 Eelde,3515,300,344
+BU17300700,Eelde,3356,268,318
+BU17300701,Oosterbroek en vliegveld,79,23,19
+BU17300709,Verspreide huizen Eelde,80,9,7
+WK173008,Wijk 08 Eelderwolde,1376,64,141
+BU17300800,Eelderwolde,129,11,17
+BU17300805,Ter Borch,1152,48,115
+BU17300809,Verspreide huizen Eelderwolde,95,5,9
+WK173009,Wijk 09 Vries,2172,186,179
+BU17300900,Vries,2136,,
+BU17300909,Verspreide huizen Vries,36,,
+WK173010,Wijk 10 Donderen,288,33,57
+BU17301000,Donderen,246,,44
+BU17301009,Verspreide huizen Donderen,42,,13
+WK173011,Wijk 11 Bunne,197,20,19
+BU17301100,Bunne,80,9,
+BU17301101,Winde,59,,
+BU17301108,Verspreide huizen Winde,6,,0
+BU17301109,Verspreide huizen Bunne,52,,8
+WK173012,Wijk 12 Yde,628,86,122
+BU17301200,Yde,464,58,82
+BU17301201,De Punt,109,,31
+BU17301208,Verspreide huizen De Punt,13,,
+BU17301209,Verspreide huizen Yde,42,,
+WK173013,Wijk 13 Tynaarlo,1034,139,156
+BU17301300,Tynaarlo,913,116,145
+BU17301309,Verspreide huizen Tynaarlo,121,23,11
+WK173014,Wijk 14 Zeegse,365,51,34
+BU17301400,Zeegse,142,11,12
+BU17301401,Oudemolen,40,10,
+BU17301402,Taarlo,57,12,7
+BU17301407,Verspreide huizen Zeegse,105,18,10
+BU17301408,Verspreide huizen Oudemolen,5,0,
+BU17301409,Verspreide huizen Taarlo,16,0,
+WK173015,Wijk 15 Zeijen,424,53,55
+BU17301500,Zeijen,378,48,43
+BU17301509,Verspreide huizen Zeijen,46,5,12
+GM1731,Midden-Drenthe,18271,2350,2080
+WK173100,Wijk 00 Beilen,5731,700,581
+BU17310000,Beilen,4606,538,440
+BU17310001,Lieving Makkum,85,9,18
+BU17310002,Holthe,73,,10
+BU17310003,Brunsting,52,,9
+BU17310009,Verspreide huizen Beilen,915,143,104
+WK173101,Wijk 01 Hijken,615,88,82
+BU17310100,Hijken,399,59,53
+BU17310101,Oranje,56,12,15
+BU17310109,Verspreide huizen Hijken,160,17,14
+WK173102,Wijk 02 Hooghalen,860,165,156
+BU17310200,Hooghalen,486,102,62
+BU17310201,Laaghalen,58,26,10
+BU17310209,Verspreide huizen Hooghalen,316,37,84
+WK173103,Wijk 03 Wijster,618,85,71
+BU17310300,Wijster,438,59,48
+BU17310309,Verspreide huizen Wijster,180,26,23
+WK173104,Wijk 04 Spier,210,36,32
+BU17310400,Spier,67,,7
+BU17310409,Verspreide huizen Spier,143,,25
+WK173105,Wijk 05 Drijber,264,34,43
+BU17310500,Drijber,64,5,10
+BU17310509,Verspreide huizen Drijber,200,29,33
+WK173106,Wijk 06 Smilde,2444,251,291
+BU17310600,Smilde-Centrum,2006,184,228
+BU17310601,Smilde-Noord,187,24,27
+BU17310602,Smilde-Zuid,168,34,29
+BU17310609,Verspreide huizen Smilde,83,9,7
+WK173107,Wijk 07 Bovensmilde,1852,286,216
+BU17310700,Bovensmilde-Centrum,1499,211,172
+BU17310701,Bovensmilde-Noord,119,30,14
+BU17310702,Bovensmilde-Zuid,95,24,13
+BU17310709,Verspreide huizen Bovensmilde,139,21,17
+WK173108,Wijk 08 Hoogersmilde,978,142,162
+BU17310800,Hoogersmilde-Centrum,474,57,64
+BU17310801,Hoogersmilde-Noord,260,43,48
+BU17310802,Hoogersmilde-Zuid,87,12,10
+BU17310809,Verspreide huizen Hoogersmilde,157,30,40
+WK173109,Wijk 09 Westerbork,2718,268,199
+BU17310900,Westerbork,2580,257,187
+BU17310901,Eursinge,33,,5
+BU17310909,Verspreide huizen Westerbork,105,,7
+WK173110,Wijk 10 Elp,280,50,25
+BU17311000,Elp,209,39,
+BU17311001,Zuidveld,43,,
+BU17311009,Verspreide huizen Elp,28,,0
+WK173111,Wijk 11 Witteveen,360,44,39
+BU17311100,Witteveen,248,33,27
+BU17311109,Verspreide huizen Witteveen,112,11,12
+WK173112,Wijk 12 Nieuw-Balinge,545,104,68
+BU17311200,Nieuw-Balinge,486,79,58
+BU17311209,Verspreide huizen Nieuw-Balinge,59,25,10
+WK173113,Wijk 13 Nieuweroord,60,7,7
+BU17311309,Verspreide huizen Nieuweroord,60,7,7
+WK173114,Wijk 14 Zwiggelte,290,31,49
+BU17311400,Zwiggelte,199,,29
+BU17311409,Verspreide huizen Zwiggelte,91,,20
+WK173115,Wijk 15 Orvelte,122,26,16
+BU17311500,Orvelte,45,8,8
+BU17311509,Verspreide huizen Orvelte,77,18,8
+WK173116,Wijk 16 De Broekstreek,324,33,43
+BU17311600,Garminge,70,,5
+BU17311601,Balinge,74,6,6
+BU17311602,Mantinge,104,16,22
+BU17311609,Verspreide huizen de Broekstreek,76,,10

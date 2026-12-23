@@ -2,7 +2,7 @@
 """Bouwt data/energiebeeld.json: projecten energie-infrastructuur, tracé
 Waterstofnetwerk Drenthe Overijssel, energieclusters en mijlpalen voor de pagina Energiebeeld.
 
-Gebruik:  py bouw_energiebeeld.py <wndo_trace_wgs84.json> [data]
+Gebruik:  python scripts/bouw_energiebeeld.py   (na scripts/site/bouw_lagen.py osm)
 
 Bronnen (handmatig overgenomen, zie de lijst PROJ en MIJL hieronder):
   - pMIEK 2.0 Drenthe (provincie, jan 2025) en Uitvoeringsagenda pMIEK (6 mei 2025)
@@ -10,12 +10,12 @@ Bronnen (handmatig overgenomen, zie de lijst PROJ en MIJL hieronder):
     Integrale Effectenanalyse (13 feb 2025), Staatscourant 2026-37731 (ontwerp-projectbesluit)
   - NPE Actualisatie 2026 (EZK, sep 2026), Nota Ruimte (nov 2026), Concept-handreiking
     Energiebeelden (nov 2026), Plan van aanpak Energiebeeld Drenthe (concept)
-Het tracé (wndo_trace_wgs84.json) is gedigitaliseerd uit de overzichtskaart van het
+Het tracé (bronnen/eigen/waterstofnetwerk-trace.json) is gedigitaliseerd uit de overzichtskaart van het
 voorkeursalternatief (figuur 1): de gele (hergebruik), roze (nieuw) en blauwe lijn
 (H2-leiding Emmen) zijn uit de kaart gelezen en gegeorefereerd op 7 plaatsen
 (afwijking circa 0,2 km). Indicatief, niet voor gebruik op perceelniveau.
 """
-import json, sys, os
+import json, os
 
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065
 def xy(lon, lat): return [round((lon - minx) * cx * K), round((maxy - lat) * K)]
@@ -35,7 +35,7 @@ CLUSTER = {'A': ['Assen', 'Midden-Drenthe', 'Noordenveld', 'Tynaarlo'], 'B': ['A
 
 # drager: e=elektriciteit, h=waterstof, w=warmte, g=groen gas
 # fase: v=verkenning, p=in procedure / planuitwerking, u=in uitvoering, k=gereed (aangelegd)
-# loc: ['st', stationsnaam uit net.json] of [lon, lat] of None (geen locatie in de bron)
+# loc: ['st', naam van het station op OpenStreetMap, of van een nieuw station uit net.json] of [lon, lat] of None (geen locatie in de bron)
 PROJ = [
  # pMIEK 2.0 concrete projecten (pMIEK-status)
  dict(n='Deelnet Emmen: nieuw station Emmen Noord 110/20 kV', d='e', f='v', gem='Emmen', loc=['st', 'Emmen Weerdinge'], pl='TenneT 2031–2033, Enexis 2035', wie='Enexis, TenneT', pm='pMIEK 2.0 concreet',
@@ -75,7 +75,7 @@ PROJ = [
 ]
 for s, gm in [('Zeijerveen', 'Assen'), ('Marsdijk', 'Assen'), ('Beilen', 'Midden-Drenthe'), ('Gasselte Kraanlanden', 'Aa en Hunze'), ('Coevorden', 'Coevorden'), ('Veenoord', 'Emmen'),
               ('Bargermeer', 'Emmen'), ('Emmen Weerdinge', 'Emmen'), ('Klazienaveen Zwet', 'Emmen'), ('Hoogeveen', 'Hoogeveen'), ('Meppel', 'Meppel')]:
-    PROJ.append(dict(n=f'Uitbreiden station {s}', d='e', f='u', gem=gm, loc=['st', s], pl='zie Netcapaciteit', wie='Enexis', pm='groslijst pMIEK 2.0', t='In de investeringsplannen 2024–2033; planning en fase per voedingsgebied op de pagina Netcapaciteit.'))
+    PROJ.append(dict(n=f'Uitbreiden station {s}', d='e', f='u', gem=gm, loc=['st', s], pl=None, wie='Enexis', pm='groslijst pMIEK 2.0', t='In de investeringsplannen 2024–2033.'))  # pl: zie uitbreiding()
 
 LIJN = [  # tracé-onderdelen; volgorde en lengtes uit het voorkeursalternatief
  dict(k='hergebruik', n='Waterstofnetwerk Drenthe Overijssel: hergebruik aardgasleiding', d='h', f='p',
@@ -88,7 +88,7 @@ LIJN = [  # tracé-onderdelen; volgorde en lengtes uit het voorkeursalternatief
 
 MIJL = [  # [jaar of periode, tekst, soort: d=Drenthe, n=nationaal, h=waterstof, e=elektriciteit, 1=uit conceptstuk]
  ['30 okt – 10 dec 2026', 'Ontwerp-projectbesluit Waterstofnetwerk Drenthe Overijssel ter inzage', 'h'],
- ['1 feb 2027', 'pMIEK 3.0 (tweejaarlijks, uiterlijk 1 februari van de oneven jaren)', 'd'],
+ ['1 feb 2027', 'pMIEK 3.0 vastgesteld (planning provincie: uiterlijk eind januari; daarna elke twee jaar)', 'd'],
  ['2027', 'Provinciale energiebeelden; duidelijkheid over opgave hernieuwbaar op land (NPE)', 'n'],
  ['Q2–Q3 2027', 'Brede werksessie: toetsing conceptbeeld Energiebeeld Drenthe', 'd', 1],
  ['Q4 2027', 'Eerste Energiebeeld Drenthe: basisjaar 2023, twee scenario’s voor 2050', 'd', 1],
@@ -97,15 +97,31 @@ MIJL = [  # [jaar of periode, tekst, soort: d=Drenthe, n=nationaal, h=waterstof,
  ['eind 2029', 'Waterstofnetwerk in Drenthe operationeel (planning met 90% waarschijnlijkheid, pMIEK 2.0)', 'h'],
  ['2029', 'Nieuw NPE; slimme warmtepompen en laadpalen als norm; tijdsafhankelijke transporttarieven kleinverbruik', 'n'],
  ['2029–2030', 'Koppelstation Wijster 220/110 kV', 'e'],
- ['2030', 'Aftakking waterstofbackbone Emmen; landelijk 500 energiehubs en 200.000 nieuwe warmtenetaansluitingen', 'h'],
+ ['2030', 'Landelijk 500 energiehubs en 200.000 nieuwe warmtenetaansluitingen (NPE)', 'n'],
  ['2031–2034', 'Veenoord Boerdijk 380/110 kV en deelnet Emmen (TenneT)', 'e'],
  ['2035', 'Enexis: Emmen Noord en Zeijerveen 2 (verkenning, mogelijk later)', 'e'],
 ]
 
-def main(trace, out):
-    N = json.load(open(os.path.join(out, 'net.json'), encoding='utf-8'))
-    st = {s['n']: s['c'] for s in N['st']}
-    T = json.load(open(trace, encoding='utf-8'))
+HIER = os.path.dirname(os.path.abspath(__file__))
+
+def lees(*pad):
+    with open(os.path.join(HIER, '..', *pad), encoding='utf-8') as f: return json.load(f)
+
+FASE = {'scheduled': 'gepland', 'approved': 'goedgekeurd', 'inProgress': 'in uitvoering'}
+
+def uitbreiding(net, station):
+    """Jaar en fase waarin een station meer capaciteit krijgt, volgens de Capaciteitskaart. Leeg als daar geen project bij staat."""
+    vg = next(v for v in net['vg'].values() if v['n'] == station)
+    projecten = [(jaar, FASE[fase]) for _, jaar, fase, _ in vg['pr'] if fase in FASE]
+    if not projecten: return ''
+    jaar, fase = max(projecten)
+    return f'{jaar}, {fase}' if int(jaar) >= vg['yr']['j'][0] else f'{fase}, jaar volgens de bron {jaar}'
+
+def main():
+    net = lees('data', 'net.json')
+    st = {s[0]: s[2:4] for s in lees('data', 'lagen', 'osm.json')['stations']}
+    st.update({f'{naam} ({wanneer})': [x, y] for naam, wanneer, x, y, _ in net['nieuw']})
+    T = lees('bronnen', 'eigen', 'waterstofnetwerk-trace.json')
     lijnen = []
     for L in LIJN:
         for seg in T[L['k']]:
@@ -118,11 +134,12 @@ def main(trace, out):
     for p in PROJ:
         loc = p['loc']
         c = st.get(loc[1]) if isinstance(loc, list) and loc[0] == 'st' else hds if loc == 'hds' else xy(*loc) if isinstance(loc, list) else None
-        if isinstance(loc, list) and loc[0] == 'st' and c is None: print('station onbekend:', loc[1])
-        pj.append([p['n'], p['d'], p['f'], p['gem'], gc.get(p['gem']), c, p['pl'], p['wie'], p['pm'], p['t']])
+        if isinstance(loc, list) and loc[0] == 'st' and c is None: raise SystemExit(f'station onbekend: {loc[1]}')
+        pj.append([p['n'], p['d'], p['f'], p['gem'], gc.get(p['gem']), c, uitbreiding(net, loc[1]) if p['pl'] is None else p['pl'], p['wie'], p['pm'], p['t']])
     res = dict(pj=pj, lijn=lijnen, ln={L['k']: [L['n'], L['d'], L['f'], L['t']] for L in LIJN}, cl=CLUSTER, mijl=MIJL)
-    json.dump(res, open(os.path.join(out, 'energiebeeld.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(len(pj), 'projecten,', len(lijnen), 'lijnstukken ->', os.path.join(out, 'energiebeeld.json'))
+    uit = os.path.join(HIER, '..', 'data', 'energiebeeld.json')
+    with open(uit, 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, separators=(',', ':'))
+    print(len(pj), 'projecten,', len(lijnen), 'lijnstukken in data/energiebeeld.json')
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data'))
+    main()

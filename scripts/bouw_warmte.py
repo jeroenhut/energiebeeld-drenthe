@@ -11,11 +11,10 @@ Invoer (RVO, Potentiekaarten):
 """
 import json, re, sys
 from pathlib import Path
-import geopandas as gpd, pyogrio
+import pyogrio
 from pyproj import Transformer
-from shapely.geometry import Polygon, MultiPolygon
+from shapely.geometry import Polygon
 from shapely.ops import unary_union, transform
-from shapely import STRtree
 
 BOD, OMG, REST = sys.argv[1:4]
 WEB = Path(sys.argv[4]) if len(sys.argv) > 4 else Path(__file__).resolve().parent.parent / "data"

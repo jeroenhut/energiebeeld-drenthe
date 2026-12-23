@@ -1,0 +1,23 @@
+name: Links nakijken
+
+# Kijkt elke maand, en na een wijziging in het bronnenregister, of de links naar bronnen nog werken.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 2 * *"   # elke tweede van de maand, 06:41 Nederlandse wintertijd
+  push:
+    paths: ["bronnen/register.json", "scripts/links.py", ".github/workflows/links.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python scripts/links.py

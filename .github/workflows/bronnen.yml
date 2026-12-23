@@ -1,0 +1,46 @@
+name: Open bronnen ophalen
+
+# Haalt de open bronnen op (scripts/bronnen/ophalen.py), knipt Drenthe eruit, zet ze in bronnen/ en bouwt data/ opnieuw.
+# Starten: tabblad Actions > Open bronnen ophalen > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      welke:
+        description: "Alleen deze bronnen (begin van de id, bijvoorbeeld: cbs knmi). Leeg = alles."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bronnen
+  cancel-in-progress: false
+
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r scripts/bronnen/requirements.txt -r scripts/requirements.txt
+      - name: Bronnen ophalen
+        env:
+          WELKE: ${{ inputs.welke }}
+        run: |
+          WELKE="$(printf '%s' "$WELKE" | tr -cd 'a-z0-9 -')"
+          python scripts/bronnen/ophalen.py $WELKE
+      - name: Data opnieuw bouwen en controleren
+        run: python scripts/bouw.py && python scripts/controle.py
+      - name: Wijziging vastleggen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bronnen data README.md index.html verdieping/index.html
+          if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
+          git commit -m "Open bronnen bijgewerkt ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

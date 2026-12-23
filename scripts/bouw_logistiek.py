@@ -15,7 +15,7 @@ Koppeling CBS-buurtcodes 2024 -> buurten van de site (CBS 2025, sleutel gemeente
 import collections, gzip, json, re, sys
 from pathlib import Path
 import openpyxl, pyogrio
-from shapely.geometry import Polygon, Point, shape
+from shapely.geometry import Polygon, Point
 from shapely.ops import unary_union, transform
 
 D1, D2, DCG, TPX, CPG, ROAD, OMG = sys.argv[1:8]

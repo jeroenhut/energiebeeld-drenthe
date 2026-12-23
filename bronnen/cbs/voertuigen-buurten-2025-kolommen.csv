@@ -1,0 +1,5 @@
+kolom,titel,eenheid,toelichting
+WijkenEnBuurten,Wijken en buurten,,
+Personenauto_1,Personenauto,aantal,"Voertuigen bestemd voor vervoer van personen, met ten hoogste acht zitplaatsen, die van de bestuurder niet meegerekend. "
+Motorfiets_2,Motorfiets,aantal,"Voertuig voor het wegverkeer op twee, drie of vier wielen met een onbeladen gewicht van maximaal 400 kg. Dergelijke motorvoertuigen met een cilinderinhoud van meer dan 50 cm³ vallen hieronder, alsook motorvoertuigen met een cilinderinhoud van minder dan 50 cm³ die niet aan de definitie van bromfiets beantwoorden."
+VoertuigenMetBromfietskenteken_3,Voertuigen met bromfietskenteken,aantal,"Voertuig met een Nederlands bromfietskenteken en toegelaten tot deelname aan het verkeer op de openbare weg. Het totaal van alle snorfietsen, bromfietsen, speedpedelecs, brommobielen en overige voertuigen met een bromfietskenteken (zoals bromfiets-quads, bakbromfietsen, 3-wielige brommers en gehandicapten-voertuigen)."

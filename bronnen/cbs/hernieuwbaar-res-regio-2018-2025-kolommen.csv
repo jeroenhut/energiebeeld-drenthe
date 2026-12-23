@@ -1,0 +1,7 @@
+kolom,titel,eenheid,toelichting
+RegioS,Regio's,,
+BronEnTechniek,Bron en techniek,,
+Perioden,Perioden,,
+OpgesteldElektrischVermogen_1,Opgesteld elektrisch vermogen,megawatt(piek),"Het vermogen dat op 31 december van het verslagjaar in gebruik is. Voor windenergie is de eenheid megawatt, MW. Voor zonnestroom is de eenheid megawattpiek, MWp. Het elektrisch vermogen is de hoeveelheid elektriciteit die per tijdseenheid kan worden opgewekt bij normaal gebruik van alle beschikbare installaties die elektriciteit produceren. Voor zonnestroom betreft dit het paneelvermogen. Naast he"
+NietGenormaliseerdeProductie_2,Niet-genormaliseerde productie,mln kWh,"Bruto productie (niet-genormaliseerd): Daadwerkelijke (gemeten) hernieuwbare elektriciteitsproductie in een verslagperiode, niet gecorrigeerd voor weersomstandigheden. "
+GenormaliseerdeProductie_3,Genormaliseerde productie,mln kWh,"Bruto productie (genormaliseerd): De genormaliseerde elektriciteitsproductie is uitgerekend volgens definities uit de EU-Richtlijn Hernieuwbare Energie, dit is alleen voor windenergie van toepassing. Het doel is de productie te corrigeren voor veranderingen in weersomstandigheden, en daarmee de fluctuaties in het windaanbod te neutraliseren. De genormaliseerde productie voor alle windenergie in Ne"

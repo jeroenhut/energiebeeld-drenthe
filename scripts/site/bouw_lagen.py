@@ -1,0 +1,254 @@
+"""Bouwt data/lagen/*.json: punten, lijnen en vlakken die over de kaart heen getekend worden.
+
+Alle coördinaten zijn kaarteenheden (zie gemeen.py). Vlakken zijn vereenvoudigd tot ongeveer 40 meter nauwkeurig,
+genoeg om te zien waar iets ligt en te weinig om er een perceel mee te toetsen.
+OpenStreetMap staat in een eigen bestand, omdat daar een andere licentie (ODbL) op zit.
+"""
+import heapq
+import json
+import math
+import re
+import sys
+from collections import defaultdict
+
+import shapely
+from shapely.geometry import shape
+
+from gemeen import BRON, DATA, METER, indeling, lees, naar_kaart, schrijf, tabel
+
+DREMPEL = 40 / METER
+
+
+def feats(pad):
+    for f in json.loads((BRON / pad).read_text(encoding="utf-8"))["features"]:
+        if f["geometry"]:
+            yield f["properties"], f["geometry"]
+
+
+def op_kaart(geom):
+    g = shapely.make_valid(shape(geom) if isinstance(geom, dict) else geom)
+    return shapely.transform(g, naar_kaart, interleaved=False)
+
+
+def plat(ring):
+    return [round(v) for p in ring.coords for v in p[:2]]
+
+
+def vlakken(g, drempel=DREMPEL, minimaal=0):
+    """Alle ringen van een vlak als [x0,y0,x1,y1,…]; gaten zijn gewoon extra ringen (even-odd vullen)."""
+    g = g.simplify(drempel)
+    uit = []
+    for d in getattr(g, "geoms", [g]):
+        if d.geom_type == "Polygon" and d.area * (METER / 100) ** 2 >= minimaal:
+            uit += [plat(d.exterior)] + [plat(i) for i in d.interiors if shapely.Polygon(i).area * (METER / 100) ** 2 >= max(minimaal, 1)]
+    return uit
+
+
+def lijnstukken(g, drempel=DREMPEL):
+    g = g.simplify(drempel)
+    return [plat(d) for d in getattr(g, "geoms", [g]) if d.geom_type == "LineString"]
+
+
+def punt(geom):
+    x, y = naar_kaart(*geom["coordinates"][:2])
+    return [round(x), round(y)]
+
+
+def tekst(s):
+    """Herstelt namen die bij de bron dubbel gecodeerd zijn ('ExloÃ«r' wordt 'Exloër')."""
+    try:
+        return str(s).encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return str(s)
+
+
+def bewaar(naam, d):
+    (DATA / "lagen").mkdir(exist_ok=True)
+    schrijf(f"lagen/{naam}.json", d)
+
+
+def opwek():
+    molens = [punt(g) + [p["kw"], p["ashoogte"], p["rotor"]] for p, g in feats("rivm/windturbines.geojson")]
+    res = [[p[0], {"z": "zon", "w": "wind"}.get(p[1], "zon"), p[2], p[3], p[4], p[5], *p[7]] for p in lees("data/opwek.json")["pj"] if p[1] in "zw" and p[7] and p[2] in ("b", "r", "h")]
+    bewaar("opwek", {"molens": molens, "res": res})
+
+
+def laden():
+    bewaar("laden", {"punten": [punt(g) + [p["n"], round(p["kw"]), int(p["dc"])] for p, g in feats("ndw/laadpunten.geojson")]})
+
+
+def zuiveringen():
+    """Rioolwaterzuiveringen met hun theoretische warmte. Staat dezelfde twee keer in de bron, dan houden we er één."""
+    uit = {}
+    for p, g in feats("rvo/aquathermie-rwzi.geojson"):
+        naam = re.sub(r"^RWZI ", "", tekst(p["naamgeving"]))
+        naam = naam.title() if naam.isupper() else naam
+        uit.setdefault((naam, p["effluent_w"]), punt(g) + [naam, round(p["effluent_w"] or 0), p["temp_w"], p.get("tp_w_jaar") or 0])
+    return list(uit.values())
+
+
+def warmte():
+    kas = shapely.union_all([op_kaart(g).buffer(60 / METER) for _, g in feats("rvo/glastuinbouw.geojson")])
+    clusters = [[*map(round, d.centroid.coords[0]), 0.0] for d in getattr(kas, "geoms", [kas])]
+    boom = shapely.STRtree(list(getattr(kas, "geoms", [kas])))
+    for p, g in feats("rvo/glastuinbouw.geojson"):
+        clusters[int(boom.nearest(op_kaart(g).centroid))][2] += p["opp_ha"] or 0
+    bewaar("warmte", {
+        "rwzi": zuiveringen(),
+        "effluent": [l for _, g in feats("rvo/aquathermie-effluentleidingen.geojson") for l in lijnstukken(op_kaart(g))],
+        "gemalen": [punt(g) + [tekst(p["naamgeving"]), round(p["tp_w_jaar"])] for p, g in feats("rvo/aquathermie-rioolgemalen.geojson") if (p.get("tp_w_jaar") or 0) > 0],
+        "netten": [[p["BU_NAAM"], p["GM_NAAM"], p["WONINGEN"], p["P_STADVERW"], vlakken(op_kaart(g))] for p, g in feats("rvo/warmtenetten.geojson")],
+        "plannen": [[p["wijkdorp"], vlakken(op_kaart(g))] for p, g in feats("rvo/warmtenetten-in-ontwikkeling.geojson")],
+        "kassen": [[x, y, round(ha, 1)] for x, y, ha in clusters if ha >= .5],
+    })
+
+
+def natuur():
+    def laag(pad, minimaal):
+        return vlakken(shapely.union_all([op_kaart(g) for _, g in feats(pad)]), minimaal=minimaal)
+    bewaar("natuur", {"n2k": [[p["naam"], vlakken(op_kaart(g), minimaal=2)] for p, g in feats("rvo/natura2000.geojson")],
+                      "nnn": laag("provincies/natuurnetwerk.geojson", 5), "gwb": laag("provincies/grondwaterbescherming.geojson", 2)})
+
+
+def pad_naar_ringen(d):
+    """SVG-pad 'M1 2 L3 4Z' naar ringen [x,y,x,y,…]."""
+    uit = []
+    for stuk in filter(None, d.replace("Z", "").split("M")):
+        uit.append([int(float(v)) for p in stuk.split("L") for v in p.replace(",", " ").split()])
+    return uit
+
+
+def ruimte():
+    wb = [[p["n"], p["gem"], p["netto"], int(p["hz"] == "Hard"), *p["c"], p["lv"]] for p in lees("data/woningbouw.json")["t"] if p.get("c") and p["netto"] > 0]
+    ibis = [[t["n"], t["gem"], t["netto"], t["uit"], int(t["mc"] or 0) if str(t["mc"]).isdigit() else 0, *t["c"], pad_naar_ringen(t["p"])] for t in lees("data/ibis.json")["t"]]
+    eb = lees("data/energiebeeld.json")
+    pj = [[p[0], p[2], p[3], *p[5], p[6], p[7], p[8], p[9]] for p in eb["pj"] if p[5]]
+    waterstof = [[soort, pad_naar_ringen(d)] for soort, d in eb["lijn"]]
+    bewaar("ruimte", {"woningbouw": wb, "terreinen": ibis, "projecten": pj, "waterstof": waterstof})
+
+
+def net():
+    bron = lees("data/net.json")
+    velden = ["aaf", "baf", "ain", "bin", "waf", "win", "vaf", "vin", "oaf", "oin"]
+    vg = {k: {"naam": v["n"].title() if v["n"].isupper() else v["n"], "af": v["af"], "op": v["op"], "gem": v["gem"], **{x: v["cap"].get(x) for x in velden}} for k, v in bron["vg"].items()}
+    bewaar("net", {"nieuw": [s[:4] for s in bron["nieuw"]], "vg": vg})
+
+
+# Stations heten bij de netbeheerder soms anders dan op OpenStreetMap; de andere hebben dezelfde naam.
+OSM_NAAM = {"BGMR": "Emmen Bargermeer", "EMW": "Weerdinge", "MAK": "Assen Marsdijk"}
+# Verbindingen die volgens TenneT te zwaar belast zijn (congestieonderzoek Drenthe, december 2025).
+KNELPUNTEN = [("Bargermeer", "Musselkanaal Zandberg"), ("Hardenberg", "Ommen Dante")]
+DICHTBIJ = 400 / METER                         # stationsdelen en lijnen binnen 400 meter horen bij elkaar
+
+
+def stations(features):
+    """Stations vanaf 110 kV: [naam, hoogste spanning, x, y, voedingsgebied of None].
+
+    Een station met drie spanningen staat drie keer op de kaart van OpenStreetMap. Hier wordt dat één punt."""
+    gebied = {OSM_NAAM.get(k, v["n"]): (k, v["n"]) for k, v in lees("data/net.json")["vg"].items()}
+    los = []
+    for p, g in features:
+        if p["soort"] == "station" and p["naam"] and p["functie"] != "transition":
+            naam = re.sub(r"^\d+ kV ", "", p["naam"])
+            vg, naam = gebied.pop(naam, (None, naam)) if p["kv"][-1] == 110 else (None, naam)
+            los.append([naam, p["kv"][0], *punt(g), vg])
+    if gebied:
+        raise SystemExit(f"geen station gevonden voor {sorted(gebied)}")
+    uit = []
+    for s in sorted(los, key=lambda s: (-s[1], s[4] is None)):
+        ander = next((u for u in uit if math.dist(u[2:4], s[2:4]) < DICHTBIJ and not (u[4] and s[4])), None)
+        if ander is None:
+            uit.append(s)
+        elif s[4]:
+            ander[0], ander[4] = s[0], s[4]
+    return uit
+
+
+def netwerk(lijnen, punten):
+    """Knopen en afstanden van het lijnennet: {punt: {buurpunt: afstand}}.
+
+    Een lijn sluit aan op een station binnen 400 meter, op een lijn waar hij binnen 50 meter van eindigt, en op een
+    lijn die hij kruist: daar hangen beide aan dezelfde mast. Of ze echt verbonden zijn, staat niet in de bron."""
+    buren = defaultdict(dict)
+
+    def verbind(p, q):
+        if p != q:
+            buren[p][q] = buren[q][p] = math.dist(p, q)
+    knopen = [list(zip(l[::2], l[1::2])) for l in lijnen]
+    stukken = [(p, q) for k in knopen for p, q in zip(k, k[1:])]
+    for p, q in stukken:
+        verbind(p, q)
+    lijntjes = [shapely.LineString(s) for s in stukken]
+    boom = shapely.STRtree(lijntjes)
+    for i, j in boom.query(lijntjes, predicate="crosses").T:
+        kruising = shapely.intersection(lijntjes[i], lijntjes[j]).coords[0]
+        for p in (*stukken[i], *stukken[j]):
+            verbind(kruising, p)
+    for eind in {e for k in knopen for e in (k[0], k[-1])}:
+        for i in boom.query(shapely.Point(eind), predicate="dwithin", distance=50 / METER):
+            for p in stukken[i]:
+                verbind(eind, p)
+        for s in punten:
+            if math.dist(eind, s) < DICHTBIJ:
+                verbind(eind, s)
+    return buren
+
+
+def route(buren, a, b):
+    """Kortste weg over het net van a naar b (Dijkstra): de punten achter elkaar, en de lengte."""
+    rij, klaar = [(0, a, None)], {}
+    while rij:
+        d, p, vorige = heapq.heappop(rij)
+        if p in klaar:
+            continue
+        klaar[p] = vorige
+        if p == b:
+            weg = [p]
+            while klaar[weg[-1]]:
+                weg.append(klaar[weg[-1]])
+            return [v for p in reversed(weg) for v in p], d
+        for q, stuk in buren[p].items():
+            heapq.heappush(rij, (d + stuk, q, p))
+    raise SystemExit(f"geen verbinding tussen {a} en {b}")
+
+
+def osm():
+    """Hoogspanningsnet in en rond Drenthe en zonneparken. © OpenStreetMap-bijdragers, ODbL: blijft daarom in een eigen bestand."""
+    net_ = list(feats("osm/hoogspanning.geojson"))
+    lijn, zon = defaultdict(list), []
+    for p, g in net_:
+        if p["soort"] != "station":
+            for kv in {110, 220, 380}.intersection(p["kv"]):
+                lijn[kv, p["soort"]] += lijnstukken(op_kaart(g))
+    st = stations(net_)
+    plek = {s[0]: tuple(s[2:4]) for s in st}
+    buren = netwerk([l for (kv, _), v in lijn.items() if kv == 110 for l in v], plek.values())
+    knel = []
+    for a, b in KNELPUNTEN:
+        weg, lang = route(buren, plek[a], plek[b])
+        print(f"  knelpunt {a} - {b}: {lang * METER / 1000:.1f} km over de lijn, {math.dist(plek[a], plek[b]) * METER / 1000:.1f} km hemelsbreed")
+        knel.append([a, b, [[round(v) for v in weg]]])
+    for p, g in feats("osm/energie.geojson"):
+        if p["soort"] == "plant" and p["bron"] == "solar" and "Polygon" in g["type"]:
+            v = op_kaart(g)
+            zon.append([p["naam"] or "", round(v.area * (METER / 100) ** 2, 1), vlakken(v, 15 / METER)])
+    bewaar("osm", {"bron": "© OpenStreetMap-bijdragers, Open Database License (ODbL)",
+                   "lijnen": [[kv, s, v] for (kv, s), v in sorted(lijn.items(), reverse=True)], "stations": st, "knel": knel,
+                   "zonneparken": [z for z in zon if z[2]]})
+
+
+def uitstoot():
+    """Installaties van de NEa. De bron noemt geen adres: de plek op de kaart is het midden van de plaats of het dorp."""
+    lijst = indeling()
+    uit = []
+    for r in tabel("nea/uitstoot-installaties-2021-2025.csv"):
+        uit.append([r["installatie"], r["plaats"], r["gemeente"], [int(r[str(j)]) if r[str(j)] else None for j in range(2021, 2026)]])
+    if {u[2] for u in uit} - {x["naam"] for x in lijst}:
+        raise SystemExit("onbekende gemeente bij de NEa-installaties")
+    bewaar("uitstoot", {"jaren": list(range(2021, 2026)), "installaties": sorted(uit, key=lambda u: -(u[3][-1] or 0))})
+
+
+if __name__ == "__main__":
+    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, ruimte, net, osm, uitstoot)}
+    for naam in sys.argv[1:] or LAGEN:                               # zonder namen erachter: alle lagen
+        LAGEN[naam]()
