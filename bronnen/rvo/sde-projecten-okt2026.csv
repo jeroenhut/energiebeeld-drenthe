@@ -1,284 +1,95 @@
-gemeente,thema,techniek,gerealiseerd,aantal,vermogen,productie
-Aa en Hunze,2008 Zon-PV,Zon,,6,0.0,0
-Aa en Hunze,2009 Zon-PV groot,Zon,,1,0.0,0
-Aa en Hunze,2009 Zon-PV klein,Zon,,5,0.0,0
-Aa en Hunze,2010 Zon-PV groot,Zon,,1,0.0,0
-Aa en Hunze,2010 Zon-PV klein,Zon,,21,0.0,0
-Aa en Hunze,2011 Zon-PV,Zon,,2,0.0,0
-Aa en Hunze,2014 Zon-PV,Zon,,7,0.0,0
-Aa en Hunze,2015 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,1,0.0,0
-Aa en Hunze,2016 Wind op land,Wind op land,,16,0.0,0
-Aa en Hunze,2016 Zon-PV,Zon,,1,0.0,0
-Aa en Hunze,2017 Zon-PV,Zon,,11,0.0,0
-Aa en Hunze,2017 Zon-PV < 1 MWp,Zon,,1,0.0,0
-Aa en Hunze,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,8,0.0,0
-Aa en Hunze,2019 Ketel vaste biomassa < 5 MW (HW/E),Biomassa,,1,0.0,0
-Aa en Hunze,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,1,0.0,0
-Aa en Hunze,2020+ Elektrische boiler,CO2-arme warmte,,1,0.0,0
-Aa en Hunze,2021 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-Aa en Hunze,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,1,0.0,0
-Aa en Hunze,2024 Monomestvergisting <= 110 kW (HG),Groen gas,,1,0.0,0
-Assen,2008 Zon-PV,Zon,,4,0.0,0
-Assen,2009 Zon-PV klein,Zon,,2,0.0,0
-Assen,2010 Zon-PV groot,Zon,,2,0.0,0
-Assen,2010 Zon-PV klein,Zon,,12,0.0,0
-Assen,2014 Zon-PV,Zon,,4,0.0,0
-Assen,2016 Zon-PV,Zon,,11,0.0,0
-Assen,2017 Zon-PV,Zon,,8,0.0,0
-Assen,2017 Zon-PV < 1 MWp,Zon,,10,0.0,0
-Assen,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,10,0.0,0
-Assen,2019 Zon-PV >= 1 MWp veld- of water,Zon,,2,0.0,0
-Assen,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,12,0.0,0
-Assen,2020 Zon-PV >= 15 kWp en < 1 MWp,Zon,,10,0.0,0
-Assen,2020+ Zon-PV >= 15 kWp en < 1 MWp,Zon,,2,0.0,0
-Assen,2021 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,2,0.0,0
-Assen,2022 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,5,0.0,0
-Assen,2023 Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Assen,2023 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-Assen,2024 Monomestvergisting <= 110 kW (HG),Groen gas,,1,0.0,0
-Borger-Odoorn,2008 Zon-PV,Zon,,3,0.0,0
-Borger-Odoorn,2009 Zon-PV klein,Zon,,2,0.0,0
-Borger-Odoorn,2010 Zon-PV klein,Zon,,21,0.0,0
-Borger-Odoorn,2011 Zon-PV,Zon,,4,0.0,0
-Borger-Odoorn,"2013 Ketel vaste biomassa >= 0,5 MW (HW)",Biomassa warmte,,1,0.0,0
-Borger-Odoorn,2013 Zon-PV,Zon,,1,0.0,0
-Borger-Odoorn,2014 Zon-PV,Zon,,2,0.0,0
-Borger-Odoorn,2016 Mestvergisting VL (HG),Groen gas,,1,0.0,0
-Borger-Odoorn,2016 Wind op land,Wind op land,,29,0.0,0
-Borger-Odoorn,2016 Zon-PV,Zon,,1,0.0,0
-Borger-Odoorn,2017 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,2,0.0,0
-Borger-Odoorn,2017 Zon-PV,Zon,,12,0.0,0
-Borger-Odoorn,2017 Zon-PV < 1 MWp,Zon,,4,0.0,0
-Borger-Odoorn,2018 Ketel vaste biomassa < 5 MW (HW/E),Biomassa,,1,0.0,0
-Borger-Odoorn,2018 Zon-PV >= 1 MWp,Zon,,8,0.0,0
-Borger-Odoorn,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,4,0.0,0
-Borger-Odoorn,2019 Zon-PV >= 1 MWp veld- of water,Zon,,6,0.0,0
-Borger-Odoorn,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,1,0.0,0
-Borger-Odoorn,2020 Ketel vaste biomassa < 5 MW (HW/E),Biomassa,,1,0.0,0
-Borger-Odoorn,2021 Zon-PV >= 1 MWp veld,Zon,,3,0.0,0
-Borger-Odoorn,2021 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-Borger-Odoorn,2023 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-Coevorden,***,CO2-arme productie,,1,0.0,0
-Coevorden,2008 Zon-PV,Zon,,1,0.0,0
-Coevorden,2009 Zon-PV groot,Zon,,4,0.0,0
-Coevorden,2009 Zon-PV klein,Zon,,6,0.0,0
-Coevorden,2010 Vergisting en verbranding <= 10 MW (HE),Biomassa,,1,0.0,0
-Coevorden,2010 Zon-PV groot,Zon,,3,0.0,0
-Coevorden,2010 Zon-PV klein,Zon,,15,0.0,0
-Coevorden,2011 Zon-PV,Zon,,6,0.0,0
-Coevorden,2013 Wind op land < 6 MWe,Wind op land,,3,0.0,0
-Coevorden,2013 Zon-PV,Zon,,2,0.0,0
-Coevorden,2014 Mestvergisting (HEW),Biomassa,,1,0.0,0
-Coevorden,2014 Wind op land < 6 MWe,Wind op land,,1,0.0,0
-Coevorden,2014 Zon-PV,Zon,,9,0.0,0
-Coevorden,2015 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,1,0.0,0
-Coevorden,2016 Allesvergisting (HG),Groen gas,,1,0.0,0
-Coevorden,2016 Mestvergisting (HG),Groen gas,,1,0.0,0
-Coevorden,2016 Zon-PV,Zon,,5,0.0,0
-Coevorden,2017 Wind op land,Wind op land,,6,0.0,0
-Coevorden,2017 Zon-PV,Zon,,16,0.0,0
-Coevorden,2017 Zon-PV < 1 MWp,Zon,,2,0.0,0
-Coevorden,2018 Ketel vaste biomassa >= 5 MW staffel (HW/E),Biomassa,,1,0.0,0
-Coevorden,2018 Zon-PV >= 1 MWp,Zon,,4,0.0,0
-Coevorden,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,10,0.0,0
-Coevorden,2019 Allesvergisting (HG),Groen gas,,2,0.0,0
-Coevorden,2019 Zon-PV >= 1 MWp veld- of water,Zon,,4,0.0,0
-Coevorden,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,9,0.0,0
-Coevorden,2020 Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Coevorden,2020 Zon-PV >= 15 kWp en < 1 MWp,Zon,,7,0.0,0
-Coevorden,2020+ Zon-PV >= 15 kWp en < 1 MWp,Zon,,1,0.0,0
-Coevorden,2021 Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Coevorden,2021 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,2,0.0,0
-Coevorden,"2022 CCU pre-comb, bestaand, vervloei",CO2-arme productie,,1,0.0,0
-Coevorden,2022 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,4,0.0,0
-Coevorden,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,5,0.0,0
-Coevorden,2023 Monomestvergisting > 450 kW (HG),Groen gas,,1,0.0,0
-Coevorden,2023 Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Coevorden,2024 Allesvergisting VL ombouw naar gas (HG),Groen gas,,1,0.0,0
-Coevorden,2024 Monomestvergisting <= 110 kW (HG),Groen gas,,3,0.0,0
-Coevorden,2024 Monomestvergisting > 110 kW <= 450 kW (HEW),Biomassa,,1,0.0,0
-Coevorden,2024 Zon-PV >= 15 kWp en < 1 MWp dakaanpassing,Zon,,1,0.0,0
-Coevorden,"2025 CCU4000, n.Proc, n.Vervl.",CO2-arme productie,,1,0.0,0
-Coevorden,2025 Monomestvergisting <= 110 kW (HG),Groen gas,,4,0.0,0
-De Wolden,2008 Zon-PV,Zon,,6,0.0,0
-De Wolden,2009 Zon-PV klein,Zon,,1,0.0,0
-De Wolden,2010 Zon-PV groot,Zon,,1,0.0,0
-De Wolden,2010 Zon-PV klein,Zon,,10,0.0,0
-De Wolden,2011 Zon-PV,Zon,,1,0.0,0
-De Wolden,2013 Zon-PV,Zon,,1,0.0,0
-De Wolden,2014 Zon-PV,Zon,,5,0.0,0
-De Wolden,2016 Wind op land,Wind op land,,1,0.0,0
-De Wolden,2016 Zon-PV,Zon,,6,0.0,0
-De Wolden,2017 Tender monomest (HEW),Biomassa,,1,0.0,0
-De Wolden,2017 Zon-PV,Zon,,7,0.0,0
-De Wolden,2017 Zon-PV < 1 MWp,Zon,,3,0.0,0
-De Wolden,2018 Zon-PV >= 1 MWp,Zon,,1,0.0,0
-De Wolden,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,9,0.0,0
-De Wolden,2019 Wind op land,Wind op land,,5,0.0,0
-De Wolden,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,1,0.0,0
-De Wolden,2021 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-De Wolden,2022 Monomestvergisting <= 400 kW (HG),Groen gas,,1,0.0,0
-De Wolden,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,29,0.0,0
-De Wolden,2023 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-De Wolden,2024 Monomestvergisting <= 110 kW (HG),Groen gas,,12,0.0,0
-De Wolden,2024 Monomestvergisting > 110 kW en <= 450 kW (HG),Groen gas,,1,0.0,0
-De Wolden,2025 Monomestvergisting <= 110 kW (HG),Groen gas,,3,0.0,0
-Emmen,2008 Zon-PV,Zon,,7,0.0,0
-Emmen,2009 Zon-PV groot,Zon,,2,0.0,0
-Emmen,2009 Zon-PV klein,Zon,,4,0.0,0
-Emmen,2010 Zon-PV klein,Zon,,22,0.0,0
-Emmen,2011 Zon-PV,Zon,,2,0.0,0
-Emmen,"2013 Ketel vaste biomassa >= 0,5 MW (HW)",Biomassa warmte,,1,0.0,0
-Emmen,2013 Zon-PV,Zon,,2,0.0,0
-Emmen,2014 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,2,0.0,0
-Emmen,2014 Zon-PV,Zon,,8,0.0,0
-Emmen,2015 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,1,0.0,0
-Emmen,2016 Zon-PV,Zon,,16,0.0,0
-Emmen,2017 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,1,0.0,0
-Emmen,2017 Tender monomest (HEW),Biomassa,,1,0.0,0
-Emmen,2017 Zon-PV,Zon,,25,0.0,0
-Emmen,2017 Zon-PV < 1 MWp,Zon,,21,0.0,0
-Emmen,2018 Wind op land,Wind op land,,1,0.0,0
-Emmen,2018 Zon-PV >= 1 MWp,Zon,,5,0.0,0
-Emmen,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,21,0.0,0
-Emmen,2019 Ketel vaste biomassa < 5 MW (HW/E),Biomassa,,3,0.0,0
-Emmen,2019 Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Emmen,2019 Zon-PV >= 1 MWp veld- of water,Zon,,4,0.0,0
-Emmen,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,5,0.0,0
-Emmen,2020 Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Emmen,2020 Zon-PV >= 1 MWp veld- of water,Zon,,1,0.0,0
-Emmen,2020 Zon-PV >= 15 kWp en < 1 MWp,Zon,,3,0.0,0
-Emmen,2020+ Stoomketel duurzame houtpellet >= 5 MW(HW/E),Biomassa,,1,0.0,0
-Emmen,2020+ WP gesloten systeem,CO2-arme warmte,,1,0.0,0
-Emmen,2020+ Zon-PV >= 15 kWp en < 1 MWp,Zon,,4,0.0,0
-Emmen,2022 Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Emmen,2022 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,2,0.0,0
-Emmen,2023 Zon-PV >= 1 MWp dak,Zon,,4,0.0,0
-Emmen,2023 Zon-PV >= 1 MWp en < 20 MWp veld,Zon,,1,0.0,0
-Emmen,2023 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,2,0.0,0
-Emmen,2024 Allesvergisting (HG),Groen gas,,1,0.0,0
-Emmen,2024 Elektrische boiler voor overige toepassingen,CO2-arme warmte,,1,0.0,0
-Emmen,2024 Lucht-water WP best. (glastuin)bouw => 40 °C,CO2-arme warmte,,6,0.0,0
-Emmen,2024 Monomestvergisting > 110 kW <= 450 kW (HEW),Biomassa,,1,0.0,0
-Emmen,2024 Zon-PV >= 1 MWp dakaanpassing,Zon,,2,0.0,0
-Emmen,2025 Lucht-water WP best. (glastuin)bouw >= 40 °C,CO2-arme warmte,,1,0.0,0
-Emmen,2025 Monomestvergisting > 110 kW & <= 275 kW (HEW),Biomassa,,1,0.0,0
-Emmen,2025 Zon-PV >= 15 kWp & < 1 MWp dak,Zon,,1,0.0,0
-Hoogeveen,2008 Zon-PV,Zon,,1,0.0,0
-Hoogeveen,2009 Zon-PV klein,Zon,,2,0.0,0
-Hoogeveen,2010 Zon-PV klein,Zon,,9,0.0,0
-Hoogeveen,2013 Zon-PV,Zon,,2,0.0,0
-Hoogeveen,2014 Zon-PV,Zon,,9,0.0,0
-Hoogeveen,2015 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,1,0.0,0
-Hoogeveen,2016 Zon-PV,Zon,,4,0.0,0
-Hoogeveen,2017 Zon-PV,Zon,,2,0.0,0
-Hoogeveen,2017 Zon-PV < 1 MWp,Zon,,2,0.0,0
-Hoogeveen,2018 Ketel vaste biomassa < 5 MW (HW/E),Biomassa,,1,0.0,0
-Hoogeveen,2018 Zon-PV >= 1 MWp,Zon,,6,0.0,0
-Hoogeveen,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,7,0.0,0
-Hoogeveen,2019 Zon-PV >= 1 MWp veld- of water,Zon,,4,0.0,0
-Hoogeveen,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,4,0.0,0
-Hoogeveen,2020+ Zon-PV >= 1 MWp veld,Zon,,1,0.0,0
-Hoogeveen,2020+ Zon-PV >= 15 kWp en < 1 MWp,Zon,,2,0.0,0
-Hoogeveen,2021 Monomestvergisting <= 400 kW (HEW),Biomassa,,1,0.0,0
-Hoogeveen,2021 Zon-PV >= 1 MWp veld,Zon,,2,0.0,0
-Hoogeveen,2022 Zon-PV >= 1 MWp en < 15 MWp veld,Zon,,1,0.0,0
-Hoogeveen,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,1,0.0,0
-Hoogeveen,2023 Monomestvergisting <= 450 kW VL ombouw g (HG),Groen gas,,1,0.0,0
-Hoogeveen,2024 Monomestvergisting <= 110 kW (HG),Groen gas,,2,0.0,0
-Hoogeveen,2025 Monomestvergisting <= 110 kW (HG),Groen gas,,2,0.0,0
-Hoogeveen,2025 Zon-PV >= 15 kWp & < 1 MWp dak,Zon,,1,0.0,0
-Meppel,2009 Zon-PV klein,Zon,,1,0.0,0
-Meppel,2010 Zon-PV klein,Zon,,4,0.0,0
-Meppel,2011 Zon-PV,Zon,,1,0.0,0
-Meppel,2014 Zon-PV,Zon,,4,0.0,0
-Meppel,2016 Zon-PV,Zon,,1,0.0,0
-Meppel,2017 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,1,0.0,0
-Meppel,2017 Zon-PV,Zon,,8,0.0,0
-Meppel,2017 Zon-PV < 1 MWp,Zon,,4,0.0,0
-Meppel,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,4,0.0,0
-Meppel,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,6,0.0,0
-Meppel,2020+ Zon-PV >= 1 MWp dak,Zon,,1,0.0,0
-Meppel,2022 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-Meppel,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,2,0.0,0
-Meppel,2024 Industriële WP gesloten systeem (8.000 uur),CO2-arme warmte,,1,0.0,0
-Meppel,2024 Monomestvergisting > 110 kW <= 450 kW (HEW),Biomassa,,1,0.0,0
-Midden-Drenthe,2008 Zon-PV,Zon,,2,0.0,0
-Midden-Drenthe,2009 Zon-PV groot,Zon,,1,0.0,0
-Midden-Drenthe,2009 Zon-PV klein,Zon,,3,0.0,0
-Midden-Drenthe,2010 Overige vergisting (HG),Groen gas,,1,0.0,0
-Midden-Drenthe,2010 Zon-PV klein,Zon,,13,0.0,0
-Midden-Drenthe,2011 Allesvergisting hub (HG),Groen gas,,2,0.0,0
-Midden-Drenthe,2012 Afvalverbranding uitbreiding (HW),Afval,,1,0.0,0
-Midden-Drenthe,2013 Zon-PV,Zon,,1,0.0,0
-Midden-Drenthe,2014 Allesvergisting VL (HG),Groen gas,,1,0.0,0
-Midden-Drenthe,2014 Zon-PV,Zon,,7,0.0,0
-Midden-Drenthe,2016 Zon-PV,Zon,,5,0.0,0
-Midden-Drenthe,2017 Mest covergisting VL (HEW),Biomassa,,2,0.0,0
-Midden-Drenthe,2017 Zon-PV,Zon,,9,0.0,0
-Midden-Drenthe,2017 Zon-PV < 1 MWp,Zon,,5,0.0,0
-Midden-Drenthe,2017 Zon-PV >= 1 MWp,Zon,,1,0.0,0
-Midden-Drenthe,2018 Zon-PV >= 1 MWp,Zon,,2,0.0,0
-Midden-Drenthe,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,8,0.0,0
-Midden-Drenthe,2019 Monomestvergisting > 400 kW (HEW),Biomassa,,1,0.0,0
-Midden-Drenthe,2019 Monomestvergisting > 400 kW (HG),Groen gas,,1,0.0,0
-Midden-Drenthe,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,3,0.0,0
-Midden-Drenthe,2020 Zon-PV >= 1 MWp veld- of water,Zon,,1,0.0,0
-Midden-Drenthe,2020 Zon-PV >= 15 kWp en < 1 MWp,Zon,,4,0.0,0
-Midden-Drenthe,2022 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,2,0.0,0
-Midden-Drenthe,2023 Allesvergisting VL (HG),Groen gas,,2,0.0,0
-Midden-Drenthe,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,1,0.0,0
-Midden-Drenthe,2024 Allesvergisting VL (HG),Groen gas,,1,0.0,0
-Midden-Drenthe,2025 Allesvergisting (HG),Groen gas,,1,0.0,0
-Midden-Drenthe,"2025 CCU4000, best.Proc, n.Vervl.",CO2-arme productie,,1,0.0,0
-Noordenveld,2008 Zon-PV,Zon,,1,0.0,0
-Noordenveld,2009 Zon-PV klein,Zon,,3,0.0,0
-Noordenveld,2010 Zon-PV klein,Zon,,6,0.0,0
-Noordenveld,2016 Zon-PV,Zon,,1,0.0,0
-Noordenveld,2017 Ketel vaste biomassa < 5 MW (HW),Biomassa warmte,,1,0.0,0
-Noordenveld,2017 Tender monomest (HEW),Biomassa,,1,0.0,0
-Noordenveld,2017 Zon-PV,Zon,,7,0.0,0
-Noordenveld,2017 Zon-PV < 1 MWp,Zon,,1,0.0,0
-Noordenveld,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,9,0.0,0
-Noordenveld,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,1,0.0,0
-Noordenveld,2020 Zon-PV >= 1 MWp dak,Zon,,2,0.0,0
-Noordenveld,2020 Zon-PV >= 15 kWp en < 1 MWp,Zon,,5,0.0,0
-Noordenveld,2020+ Zon-PV >= 15 kWp en < 1 MWp,Zon,,5,0.0,0
-Noordenveld,2021 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,2,0.0,0
-Noordenveld,2022 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,1,0.0,0
-Noordenveld,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,13,0.0,0
-Noordenveld,2023 Zon-PV >= 20 MWp veld,Zon,,3,0.0,0
-Tynaarlo,2008 Zon-PV,Zon,,4,0.0,0
-Tynaarlo,2009 Zon-PV klein,Zon,,2,0.0,0
-Tynaarlo,2010 Zon-PV klein,Zon,,8,0.0,0
-Tynaarlo,2011 Mestvergisting (HEW),Biomassa,,1,0.0,0
-Tynaarlo,2011 Zon-PV,Zon,,2,0.0,0
-Tynaarlo,2013 Mestvergisting (HEW),Biomassa,,1,0.0,0
-Tynaarlo,2014 Mestvergisting VL (HEW),Biomassa,,1,0.0,0
-Tynaarlo,2014 Zon-PV,Zon,,2,0.0,0
-Tynaarlo,2016 Mestvergisting VL (HEW),Biomassa,,1,0.0,0
-Tynaarlo,2016 Zon-PV,Zon,,2,0.0,0
-Tynaarlo,2017 Zon-PV,Zon,,10,0.0,0
-Tynaarlo,2017 Zon-PV < 1 MWp,Zon,,6,0.0,0
-Tynaarlo,2017 Zonthermie,Zon warmte,,2,0.0,0
-Tynaarlo,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,9,0.0,0
-Tynaarlo,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,9,0.0,0
-Tynaarlo,2020 Zon-PV >= 15 kWp en < 1 MWp,Zon,,5,0.0,0
-Tynaarlo,2021 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,2,0.0,0
-Tynaarlo,2023 Allesvergisting VL ombouw naar gas (HG),Groen gas,,1,0.0,0
-Tynaarlo,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,4,0.0,0
-Tynaarlo,2023 Zon-PV >= 15 kWp en < 1 MWp dak,Zon,,5,0.0,0
-Westerveld,2008 Zon-PV,Zon,,4,0.0,0
-Westerveld,2009 Zon-PV groot,Zon,,1,0.0,0
-Westerveld,2009 Zon-PV klein,Zon,,3,0.0,0
-Westerveld,2010 Zon-PV klein,Zon,,11,0.0,0
-Westerveld,2011 Zon-PV,Zon,,2,0.0,0
-Westerveld,2014 Zon-PV,Zon,,1,0.0,0
-Westerveld,2016 Zon-PV,Zon,,4,0.0,0
-Westerveld,2017 Tender monomest (HEW),Biomassa,,1,0.0,0
-Westerveld,2017 Zon-PV,Zon,,6,0.0,0
-Westerveld,2017 Zon-PV < 1 MWp,Zon,,3,0.0,0
-Westerveld,2018 Zon-PV >= 15 kWp en < 1 MWp,Zon,,2,0.0,0
-Westerveld,2019 Zon-PV >= 15 kWp en < 1 MWp,Zon,,1,0.0,0
-Westerveld,2023 Monomestvergisting <= 450 kW (HG),Groen gas,,1,0.0,0
-Westerveld,2024 Monomestvergisting <= 110 kW (HG),Groen gas,,2,0.0,0
+gemeente,techniek,opstelling,gerealiseerd,projecten
+Aa en Hunze,Biomassa,n.v.t.,Ja,1
+Aa en Hunze,Biomassa warmte,n.v.t.,Ja,1
+Aa en Hunze,CO2-arme warmte,n.v.t.,Ja,1
+Aa en Hunze,Groen gas,n.v.t.,Ja,2
+Aa en Hunze,Wind op land,n.v.t.,Ja,16
+Aa en Hunze,Zon,Daksysteem,Ja,27
+Aa en Hunze,Zon,Veldsysteem,Ja,3
+Aa en Hunze,Zon,n.b.,Ja,36
+Assen,Groen gas,n.v.t.,Nee,1
+Assen,Zon,Daksysteem,Ja,74
+Assen,Zon,Veldsysteem,Ja,4
+Assen,Zon,n.b.,Ja,20
+Borger-Odoorn,Biomassa,n.v.t.,Ja,2
+Borger-Odoorn,Biomassa warmte,n.v.t.,Ja,3
+Borger-Odoorn,Groen gas,n.v.t.,Ja,1
+Borger-Odoorn,Wind op land,n.v.t.,Ja,29
+Borger-Odoorn,Zon,Daksysteem,Ja,22
+Borger-Odoorn,Zon,Daksysteem,Nee,1
+Borger-Odoorn,Zon,Veldsysteem,Ja,20
+Borger-Odoorn,Zon,n.b.,Ja,31
+Coevorden,Biomassa,n.v.t.,Ja,3
+Coevorden,Biomassa,n.v.t.,Nee,1
+Coevorden,Biomassa warmte,n.v.t.,Ja,1
+Coevorden,CO2-arme productie,n.v.t.,Ja,1
+Coevorden,CO2-arme productie,n.v.t.,Nee,2
+Coevorden,Groen gas,n.v.t.,Ja,4
+Coevorden,Groen gas,n.v.t.,Nee,14
+Coevorden,Wind op land,n.v.t.,Ja,10
+Coevorden,Zon,Daksysteem,Ja,65
+Coevorden,Zon,Daksysteem,Nee,2
+Coevorden,Zon,Veldsysteem,Ja,10
+Coevorden,Zon,n.b.,Ja,37
+De Wolden,Biomassa,n.v.t.,Ja,1
+De Wolden,Groen gas,n.v.t.,Nee,46
+De Wolden,Wind op land,n.v.t.,Ja,6
+De Wolden,Zon,Daksysteem,Ja,34
+De Wolden,Zon,n.b.,Ja,20
+Emmen,Biomassa,n.v.t.,Ja,4
+Emmen,Biomassa,n.v.t.,Nee,3
+Emmen,Biomassa warmte,n.v.t.,Ja,5
+Emmen,CO2-arme warmte,n.v.t.,Ja,1
+Emmen,CO2-arme warmte,n.v.t.,Nee,8
+Emmen,Groen gas,n.v.t.,Nee,1
+Emmen,Wind op land,n.v.t.,Ja,1
+Emmen,Zon,Daksysteem,Ja,108
+Emmen,Zon,Daksysteem,Nee,6
+Emmen,Zon,Veldsysteem,Ja,13
+Emmen,Zon,Veldsysteem,Nee,1
+Emmen,Zon,n.b.,Ja,39
+Hoogeveen,Biomassa,n.v.t.,Ja,2
+Hoogeveen,Biomassa warmte,n.v.t.,Ja,1
+Hoogeveen,Groen gas,n.v.t.,Nee,6
+Hoogeveen,Zon,Daksysteem,Ja,30
+Hoogeveen,Zon,Daksysteem,Nee,1
+Hoogeveen,Zon,Veldsysteem,Ja,13
+Hoogeveen,Zon,Veldsysteem,Nee,1
+Hoogeveen,Zon,n.b.,Ja,14
+Meppel,Biomassa,n.v.t.,Nee,1
+Meppel,Biomassa warmte,n.v.t.,Ja,1
+Meppel,CO2-arme warmte,n.v.t.,Ja,1
+Meppel,Groen gas,n.v.t.,Nee,2
+Meppel,Zon,Daksysteem,Ja,26
+Meppel,Zon,Daksysteem,Nee,1
+Meppel,Zon,Veldsysteem,Ja,2
+Meppel,Zon,n.b.,Ja,6
+Midden-Drenthe,Afval,n.v.t.,Ja,1
+Midden-Drenthe,Biomassa,n.v.t.,Ja,2
+Midden-Drenthe,Biomassa,n.v.t.,Nee,1
+Midden-Drenthe,CO2-arme productie,n.v.t.,Nee,1
+Midden-Drenthe,Groen gas,n.v.t.,Ja,6
+Midden-Drenthe,Groen gas,n.v.t.,Nee,4
+Midden-Drenthe,Zon,Daksysteem,Ja,41
+Midden-Drenthe,Zon,Veldsysteem,Ja,6
+Midden-Drenthe,Zon,n.b.,Ja,20
+Noordenveld,Biomassa,n.v.t.,Ja,1
+Noordenveld,Biomassa warmte,n.v.t.,Ja,1
+Noordenveld,Groen gas,n.v.t.,Nee,13
+Noordenveld,Zon,Daksysteem,Ja,32
+Noordenveld,Zon,Veldsysteem,Ja,3
+Noordenveld,Zon,Veldsysteem,Nee,2
+Noordenveld,Zon,n.b.,Ja,10
+Tynaarlo,Biomassa,n.v.t.,Ja,4
+Tynaarlo,Groen gas,n.v.t.,Ja,1
+Tynaarlo,Groen gas,n.v.t.,Nee,4
+Tynaarlo,Zon,Daksysteem,Ja,43
+Tynaarlo,Zon,Daksysteem,Nee,4
+Tynaarlo,Zon,Veldsysteem,Ja,3
+Tynaarlo,Zon,n.b.,Ja,16
+Tynaarlo,Zon warmte,n.v.t.,Ja,2
+Westerveld,Biomassa,n.v.t.,Ja,1
+Westerveld,Groen gas,n.v.t.,Nee,3
+Westerveld,Zon,Daksysteem,Ja,15
+Westerveld,Zon,Veldsysteem,Ja,2
+Westerveld,Zon,n.b.,Ja,21
