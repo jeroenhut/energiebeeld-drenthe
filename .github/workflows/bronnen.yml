@@ -9,9 +9,6 @@ on:
         description: "Alleen deze bronnen (begin van de id, bijvoorbeeld: cbs knmi). Leeg = alles."
         required: false
         default: ""
-  push:
-    branches: [herbouw]
-    paths: ["scripts/bronnen/*.py"]
 
 permissions:
   contents: write
@@ -33,10 +30,8 @@ jobs:
       - name: Bronnen ophalen
         env:
           WELKE: ${{ inputs.welke }}
-          BERICHT: ${{ github.event.head_commit.message }}
-        # Bij een push kan een regel "Bronnen: cbs-autos pbl" in het commitbericht de keuze beperken.
         run: |
-          WELKE="${WELKE:-$(printf '%s\n' "$BERICHT" | sed -n 's/^Bronnen: *//p' | tr -cd 'a-z0-9 -')}"
+          WELKE="$(printf '%s' "$WELKE" | tr -cd 'a-z0-9 -')"
           python scripts/bronnen/ophalen.py $WELKE
       - name: Data opnieuw bouwen en controleren
         run: python scripts/bouw.py && python scripts/controle.py

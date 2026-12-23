@@ -208,7 +208,8 @@ function regie(verhaal, L, m, d, koppel) {
     return { l: 0, r: 0, o: Math.min(onder, L.h * .52), b: Math.min(vak.offsetHeight + 24, L.h * .3) };
   }
   function beeld(kantel, draai, duur = 1500, vak = heel) {
-    L.uitsnede = smal() ? ruimteSmal() : { l: Math.min(560, L.b * .4), r: 30, o: 90, b: 110 };
+    // Rechtsonder staat de klok of de legenda: schuif de kaart daarvoor iets omhoog.
+    L.uitsnede = smal() ? ruimteSmal() : { l: Math.min(560, L.b * .45), r: 30, o: Math.min((scene > 2 ? leg : klok).offsetHeight + 30, L.h * .21), b: 70 };
     L.naarVak(vak, duur, { kantel, draai });
   }
   function hoogste(dagNr, r, half, aantal, hoogte) {
@@ -217,7 +218,7 @@ function regie(verhaal, L, m, d, koppel) {
   }
 
   const SCENES = [
-    () => { dag = richting = 0; licht('nacht'); lijn(); beeld(.99, -.32, 0); klok.hidden = false; leg.hidden = true; speel(20, 71); },
+    () => { dag = richting = 0; licht('nacht'); lijn(); klok.hidden = false; leg.hidden = true; beeld(.99, -.32, 0); speel(20, 71); },
     () => { dag = richting = 0; licht('nacht'); lijn(); klok.hidden = false; leg.hidden = true; stop(); q = 71; uur(71, 700); beeld(.93, -.5, 1800); labels = hoogste(0, 0, 35, 3, top[0]); },
     () => { dag = richting = 1; licht('dag'); lijn(); klok.hidden = false; leg.hidden = true; beeld(.93, .12, 1800); uur(24, 700); setTimeout(() => scene === 2 && speel(24, 54), rustig ? 0 : 700); labels = hoogste(1, 1, 27, 3, top[1]); },
     () => { stop(); licht('dag'); klok.hidden = true;
@@ -264,7 +265,7 @@ function regie(verhaal, L, m, d, koppel) {
   K('speel').addEventListener('click', () => { if (speelt !== false) stop(); else speel(q >= 94 ? 0 : q, 95); });
   const kijk = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { const s = +e.target.dataset.stap; if (s !== scene) { scene = s; SCENES[s](); $$('.hs', verhaal).forEach(h => h.classList.toggle('nu', h === e.target)); } } }, { rootMargin: '-50% 0px -50% 0px' });
   $$('.hs', verhaal).forEach(h => kijk.observe(h));
-  const einde = new IntersectionObserver(([e]) => { const kop = document.querySelector('.kop'); if (!e.isIntersecting) kop.classList.remove('nacht'); else kop.classList.toggle('nacht', verhaal.dataset.licht === 'nacht'); }, { rootMargin: '0px 0px -92% 0px' });
+  const einde = new IntersectionObserver(([e]) => { const kop = document.querySelector('.kop'); if (!e.isIntersecting && e.boundingClientRect.top < 0) kop.classList.remove('nacht'); else kop.classList.toggle('nacht', verhaal.dataset.licht === 'nacht'); }, { rootMargin: '0px 0px -92% 0px' });
   einde.observe(verhaal);
   let breed = L.b;
   L.herpas = () => { if (scene >= 0 && Math.abs(L.b - breed) > 40) { breed = L.b; const c = L.camNaar || L.cam; beeld(c.kantel, c.draai, 0); } };

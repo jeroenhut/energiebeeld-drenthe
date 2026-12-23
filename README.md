@@ -43,7 +43,7 @@ Alle bestanden gebruiken dezelfde sleutels. Een buurt is `gemeente|wijk|buurt`, 
 ## Bekijken en hosten
 
 - **GitHub Pages**: Settings, Pages, *Deploy from a branch*, branch `main`, map `/ (root)`. De site staat op <https://jeroenhut.github.io/energiebeeld-drenthe/>.
-- **Andere hosting**: zet de hele map op een webserver.
+- **Andere hosting**: zet de hele map op een webserver. Pas dan in `index.html` en `verdieping/index.html` het adres bij `og:url` en `og:image` aan. Die regels en `voorbeeld.jpg` bepalen wat je ziet als iemand de link deelt.
 - **Lokaal**: start in deze map `python -m http.server` en open <http://localhost:8000>. Dubbelklikken op `index.html` werkt niet, omdat browsers dan geen databestanden mogen laden.
 
 ## Iets aanpassen
