@@ -1,0 +1,64 @@
+/** Kop, voet, zoeken en de kleurstand. De hoofdsite en de verdieping gebruiken dezelfde schil. */
+import { $, zet, html, icoon, diepte } from './basis.js';
+import { laadModel } from './model.js';
+import { THEMAS } from '../inhoud/themas.js';
+import { VERDIEPING } from '../inhoud/verdieping.js';
+
+/** Pad naar de hoofdsite: leeg op de hoofdsite zelf, '../' in de verdieping (staat op <body data-thuis>). */
+const THUIS = document.body.dataset.thuis ?? '';
+const TITEL = { verkennen: 'Verkennen', uitwerken: 'Uitwerken', stand: 'Stand van zaken', bronnen: 'Bronnen' };
+
+export function navigatie(r) {
+  const g = r.gebied || 'drenthe', hier = p => r.pagina === p ? html`aria-current="page"` : '';
+  const diep = [['start', '#start', 1, 'Begrijpen'], ['verkennen', r.pagina === 'verkennen' ? location.hash : `#gebied/${g}`, 2, 'Verkennen'], ['uitwerken', `#uitwerken${r.gebied && r.gebied !== 'drenthe' ? '/' + g : ''}`, 3, 'Uitwerken']];
+  zet($('#hoofdnav'), html`${diep.map(([p, h, n, t]) => html`<a href="${THUIS + h}" ${hier(p)}>${diepte(n)}${t}</a>`)}<a href="${THUIS}#stand" ${hier('stand')}>Stand van zaken</a><a href="${THUIS}#bronnen" ${hier('bronnen')}>Bronnen</a>`);
+  document.title = (r.titel || TITEL[r.pagina] ? `${r.titel || TITEL[r.pagina]} · ` : '') + 'Energiebeeld Drenthe';
+}
+
+export function schilAan() {
+  zet($('#extra'), html`<button type="button" id="z-open" aria-label="Zoeken">${icoon('zoek')}<span class="breed">Zoeken</span></button><button type="button" id="kleur" aria-label="Lichte of donkere weergave">${icoon('licht')}</button><button type="button" class="menuknop" id="menu" aria-expanded="false" aria-controls="hoofdnav" aria-label="Menu">${icoon('menu')}</button>`);
+  $('#menu').onclick = () => { const o = $('.kop').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); };
+  $('#kleur').onclick = () => {
+    const d = document.documentElement, k = d.dataset.kleur === 'donker' ? 'licht' : 'donker';
+    if (k === 'donker') d.dataset.kleur = k; else delete d.dataset.kleur;
+    try { localStorage.setItem('kleur', k); } catch { /* opslag staat uit */ }
+    dispatchEvent(new CustomEvent('kleurstand'));
+  };
+  const links = (kop, l) => html`<div><h4>${kop}</h4><ul>${l.map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></div>`;
+  zet($('#voet'), html`<div class="wikkel">
+    <div><h4>Energiebeeld Drenthe</h4><p>Proef van de Drentse Energieaanpak: gemeenten, provincie, waterschappen, netbeheerders en maatschappelijke partners werken er samen aan energie. Netbeheerders hebben deze site niet gecontroleerd.</p><p>Meetdata: Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).</p></div>
+    ${links('Op deze site', [['#start', 'Het verhaal'], ['#thema/wonen', 'Per thema'], ['#gebied/drenthe', 'Per gebied'], ['#uitwerken', 'Gebiedsuitwerking voorbereiden'], ['#stand', 'Stand van zaken']].map(([h, t]) => [THUIS + h, t]))}
+    ${links('Achtergrond', [[THUIS + 'verdieping/', 'Verdieping: alle kaarten en tabellen'], [THUIS + '#bronnen', 'Bronnen en licenties'], [THUIS + 'verdieping/#over', 'Rekenwijze en beperkingen'], [THUIS + 'verdieping/#wijzigingen', 'Wijzigingen'], ['https://github.com/jeroenhut/energiebeeld-drenthe', 'Code en data op GitHub']])}</div>`);
+  document.addEventListener('click', e => { if (e.target.closest('#z-open,[data-zoek]')) zoekvak(); });
+  document.addEventListener('keydown', e => { if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); zoekvak(); } });
+  addEventListener('hashchange', () => { $('.kop').classList.remove('open'); $('#menu').setAttribute('aria-expanded', false); });
+}
+
+/* ---------- zoeken ---------- */
+const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Alles wat te vinden is: thema's, gebieden, losse pagina's en de verdieping. */
+function vindbaar(m) {
+  const soort = g => ['gemeente', 'provincie'].includes(g.soort) ? g.soort : g.soort === 'cluster' ? 'energiecluster' : `${g.soort} in ${m.gebieden[m.gemeenteVan(g.i)].naam}`;
+  return [...THEMAS.map(t => [t.naam, 'thema', '#thema/' + t.id]), ...m.gebieden.map(g => [g.naam, soort(g), '#gebied/' + g.id]), ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
+    ...VERDIEPING.flatMap(g => g.paginas.map(p => [p.naam, 'verdieping', 'verdieping/#' + p.id]))].map(([t, s, l]) => ({ t, s, l: THUIS + l, p: plat(t) }));
+}
+
+async function zoekvak() {
+  const d = $('#zoek'), lijst = vindbaar(await laadModel());
+  zet(d, html`<div class="zoek"><label class="vh" for="z-in">Zoek een thema, gemeente, wijk of buurt</label><input id="z-in" type="search" autocomplete="off" placeholder="Zoek een gemeente, dorp, buurt of thema" role="combobox" aria-expanded="true" aria-controls="z-uit"><ul id="z-uit"></ul></div>`);
+  let op = 0, uit = [];
+  const teken = () => zet($('#z-uit'), uit.length ? html`${uit.map((x, i) => html`<li><a href="${x.l}" class="${i === op ? 'op' : ''}">${x.t}<span>${x.s}</span></a></li>`)}` : html`<li><p class="stil" style="padding:12px 14px">Niets gevonden. Probeer de naam van een dorp of gemeente.</p></li>`);
+  const zoek = () => {
+    const v = plat($('#z-in').value.trim());
+    uit = (v ? lijst.filter(x => x.p.includes(v)).sort((a, b) => (b.p === v) - (a.p === v) || b.p.startsWith(v) - a.p.startsWith(v) || lijst.indexOf(a) - lijst.indexOf(b)) : lijst.slice(0, THEMAS.length)).slice(0, 12);
+    op = 0; teken();
+  };
+  $('#z-in').oninput = zoek;
+  d.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); op = (op + (e.key === 'ArrowDown' ? 1 : -1) + uit.length) % uit.length; teken(); $('.op', d)?.scrollIntoView({ block: 'nearest' }); }
+    if (e.key === 'Enter' && uit[op]) { e.preventDefault(); location.href = uit[op].l; d.close(); }
+  };
+  d.onclick = e => { if (e.target === d || e.target.closest('a')) d.close(); };
+  zoek(); d.showModal();
+}
