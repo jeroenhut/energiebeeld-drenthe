@@ -6,6 +6,8 @@ data/etm/uren/<...>.gz    elk uur van het jaar, samengevoegd tot vijftien groepe
 data/etm/saldo.gz         per uur over (+) of tekort (-), voor elke provincie en Nederland
 data/etm/schuifjes.json   de schuifjes met hun waarden, en wat er lokaal over bekend is
 data/etm/groepen.json     schuifjes die samen 100% zijn, met de waarden voor Drenthe in 2040 en 2050
+data/etm/warmtenetten.json  aandeel, warmtevraag en bronnen van de warmtenetten, zodat bronnen meegroeien als je het aandeel verandert
+data/etm/knoppen.json     verschilmakers: wat er verandert als een keuze anders uitvalt; knoppen.gz heeft het uursaldo erbij
 """
 import csv
 import gzip
@@ -225,40 +227,49 @@ def uurbestanden():
 def saldi():
     """Over (+) of tekort (-) per uur; elk gebied krijgt zijn eigen maat, zodat het in twee bytes past."""
     r = gz_tabel("etm/uren/saldo.csv.gz")
-    kop, rijen = r[0][1:], [[int(x) for x in rij[1:]] for rij in r[1:]]
-    delen, reeks = [], {}
-    b = b""
-    for i, k in enumerate(kop):
-        v = [rij[i] for rij in rijen]
+    reeks = {k: [int(rij[i + 1]) for rij in r[1:]] for i, k in enumerate(r[0][1:])}
+    return bewaar_saldi("etm/saldo.gz", reeks), reeks
+
+
+def bewaar_saldi(naam, reeksen):
+    """Zet reeksen van 8.760 uren achter elkaar in een bestand. Geeft per reeks de naam en de maat (MW per stap)."""
+    delen, b = [], b""
+    for k, v in reeksen.items():
         maat = max(1, math.ceil(max(max(v), -min(v)) / 32000))
         b += array("h", [round(x / maat) for x in v]).tobytes()
         delen.append([k, maat])
-        reeks[k] = v
-    gz("etm/saldo.gz", b)
-    return delen, reeks
+    gz(naam, b)
+    return delen
+
+
+def teken(d, top=None):
+    """Per uur 1 (over), -1 (tekort) of 0. Een klein saldo, minder dan 2% van het hoogste, telt als in balans."""
+    grens = .02 * (top or max(map(abs, d)))
+    return [(x > grens) - (x < -grens) for x in d]
+
+
+def tel(d, t):
+    """[uren over, uren tekort, GWh over, GWh tekort, langste tekort in uren]"""
+    langste = nu = 0
+    for x in t:
+        nu = nu + 1 if x < 0 else 0
+        langste = max(langste, nu)
+    return [t.count(1), t.count(-1), round(sum(x for x, y in zip(d, t) if y > 0) / 1000), round(-sum(x for x, y in zip(d, t) if y < 0) / 1000), langste]
 
 
 def balans(reeks):
     """Uren met stroom over en tekort per gebied en jaar, en hoe vaak een ander gebied stroom over heeft als Drenthe die over heeft of tekort komt.
 
-    balans[gebied][soort] = [uren over, uren tekort, GWh over, GWh tekort, langste tekort in uren]
-    samen[soort][gebied]  = [% van de uren met overschot in Drenthe, % van de uren met tekort in Drenthe]
-    Uren met een klein saldo (minder dan 2% van het hoogste) tellen als in balans."""
-    teken = {}
-    for k, d in reeks.items():
-        grens = .02 * max(map(abs, d))
-        teken[k] = [(x > grens) - (x < -grens) for x in d]
+    balans[gebied][soort] = wat tel() geeft
+    samen[soort][gebied]  = [% van de uren met overschot in Drenthe, % van de uren met tekort in Drenthe]"""
+    tekens = {k: teken(d) for k, d in reeks.items()}
     uit, samen = {}, {}
     for k, d in reeks.items():
         g, s = k.split("-")
-        t = teken[k]
-        langste = nu = 0
-        for x in t:
-            nu = nu + 1 if x < 0 else 0
-            langste = max(langste, nu)
-        uit.setdefault(g, {})[s] = [t.count(1), t.count(-1), round(sum(x for x, y in zip(d, t) if y > 0) / 1000), round(-sum(x for x, y in zip(d, t) if y < 0) / 1000), langste]
+        t = tekens[k]
+        uit.setdefault(g, {})[s] = tel(d, t)
         if g != "PV22":
-            dr = teken[f"PV22-{s}"]
+            dr = tekens[f"PV22-{s}"]
             samen.setdefault(s, {})[g] = [round(100 * sum(x > 0 for x, y in zip(t, dr) if y == kant) / max(1, dr.count(kant))) for kant in (1, -1)]
     return uit, samen
 
@@ -274,7 +285,60 @@ def gemeten():
     return uit
 
 
+# ------------------------------------------------------------ verschilmakers
+# De cijfers die de site laat zien (js/vooruit/verschil.js en UITKOMST in js/vooruit/uitgangspunten.js).
+KNOPCIJFERS = ["drager.electricity", "drager.natural_gas_and_derivatives", "stroomaanbod.solar_pv_roof", "stroomaanbod.solar_pv_on_land", "stroomaanbod.wind_onshore",
+               "stroomaanbod.import", "stroomvraag.curtailment", "dashboard.import", "dashboard.hernieuwbaar", "net.lv_net_piek", "net.mv_net_piek", "net.hv_net_piek",
+               "net.lv_afname", "net.lv_terug", "net.mv_afname", "net.mv_terug", "net.hv_afname", "net.hv_terug"]
+
+
+def knoppen(plaatselijk):
+    """Per knop de cijfers, de schuifjes die anders staan en het saldo per uur; steeds eerst het scenario zelf ('basis')."""
+    lijst = lees("scripts/etm_knoppen.json")["knoppen"]
+    namen = ["basis", *[k["id"] for k in lijst]]
+    rijen = {f"{r['groep']}.{r['cijfer']}": r for r in tabel("etm/knoppen.csv")}
+    if set(namen) - set(next(iter(rijen.values()))):
+        raise SystemExit("bronnen/etm/knoppen.csv mist een knop uit scripts/etm_knoppen.json. Haal ze op met: python scripts/bronnen/etm.py knoppen")
+    # Een paar woningen meer of minder verschuift sommige pieken al. Kleinere verschillen dan anderhalf keer die ruis betekenen niets.
+    ruis = {}
+    for r in tabel("etm/knoppen_ruis.csv"):
+        b = getal(r["basis"])
+        ruis[f"{r['groep']}.{r['cijfer']}"] = max(abs(getal(v) / b - 1) for k, v in r.items() if k[0] in "+-") if b else 0
+    r = gz_tabel("etm/uren/knoppen.csv.gz")
+    saldo = {k: [int(rij[r[0].index(k)]) for rij in r[1:]] for k in namen}
+    top = max(map(abs, saldo["basis"]))
+    gezet = defaultdict(list)
+    for x in tabel("etm/knoppen_schuifjes.csv"):
+        if x["schuifje"]:
+            gezet[x["knop"]].append(x)
+    dag = next(x["opgehaald"] for x in tabel("etm/knoppen_schuifjes.csv"))
+    uit = []
+    for k in lijst:
+        # eerst wat de knop zelf doet, dan hoeveel schuifjes er vanzelf meebewegen
+        eigen = plaatselijk if k["waarden"] == "lokaal" else k["waarden"]
+        zelf = [x for x in gezet[k["id"]] if x["schuifje"] in eigen]
+        anders = [x for x in gezet[k["id"]] if x not in zelf and abs(getal(x["was"]) - getal(x["wordt"])) > 1e-9]
+        uit.append({**{a: k[a] for a in ("id", "soort", "thema", "naam", "wat")},
+                    "schuif": [[x["schuifje"], x["eenheid"], rond(getal(x["was"])), rond(getal(x["wordt"]))] for x in zelf], "mee": len(anders)})
+    schrijf("etm/knoppen.json", {
+        "opgehaald": dag, "q": {k: [rond(getal(rijen[k][n])) for n in namen] for k in KNOPCIJFERS},
+        "ruis": {k: round(150 * ruis[k], 1) for k in KNOPCIJFERS if ruis[k] > .003},
+        "balans": [[*tel(saldo[n], teken(saldo[n], top)), -min(saldo[n])] for n in namen],
+        "delen": bewaar_saldi("etm/knoppen.gz", saldo), "knoppen": uit})
+
+
 # ------------------------------------------------------------ schuifjes
+def warmtenetten(waarde):
+    """Aandeel en warmtevraag per soort warmtenet in 2040 en 2050, en de bronnen erachter. waarde(schuifje) -> [2040, 2050]."""
+    cijfers = {r["gquery"]: [getal(r[f"PV22-{s}"]) or 0 for s in ("km40", "km50")] for r in tabel("etm/kerncijfers.csv")}
+    uit = {}
+    for t, net in lees("scripts/etm_schuifjes.json")["warmtenetten"].items():
+        uit[t] = {"aandeel": {i: {"deel": waarde(i), "pj": [rond(x) for x in cijfers.get(q, [0, 0])]} for i, q in net["aandeel"].items()},
+                  "vast": [rond(sum(cijfers[q][n] for q in net["vast"])) for n in (0, 1)],
+                  "bronnen": {i: waarde(i) for i in net["bronnen"] if any(waarde(i))}}
+    return uit
+
+
 def schuifjes(lokaal):
     r = gz_tabel("etm/schuifjes.csv.gz")
     kop = r[0]
@@ -284,6 +348,7 @@ def schuifjes(lokaal):
     groep = {i: k for k, leden in lijst["groepen"].items() for i in leden}
     drenthe = [kop.index(f"PV22-{x}") for x in ("km40", "km50")]
     schrijf("etm/groepen.json", {k: {i: [float(rij[i][n] or 0) for n in drenthe] for i in leden if i in rij} for k, leden in lijst["groepen"].items()})
+    schrijf("etm/warmtenetten.json", warmtenetten(lambda i: [float(rij[i][n] or 0) for n in drenthe] if i in rij else [0, 0]))
     for s in lijst["schuifjes"]:
         if s["id"] not in rij:
             print("    schuifje ontbreekt:", s["id"])
@@ -311,7 +376,9 @@ def main():
     schrijf("etm/kern.json", k)
     schrijf("etm/stromen.json", stromen(config))
     from etm_lokaal import lokaal
-    schrijf("etm/schuifjes.json", schuifjes(lokaal()))
+    plaatselijk = lokaal()
+    schrijf("etm/schuifjes.json", schuifjes(plaatselijk))
+    knoppen({i for i, x in plaatselijk.items() if "km50" in x.get("w", {})})
     print(f"data/etm/uren: {sum(p.stat().st_size for p in (DATA / 'etm' / 'uren').iterdir()) / 1e6:.1f} MB")
 
 

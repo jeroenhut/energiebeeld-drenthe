@@ -38,6 +38,13 @@ export async function saldi() {
   return (g, j) => { const i = nr.get(`${g}-${SOORT[j]}`); return i == null ? null : { mw: a.subarray(i * UREN, (i + 1) * UREN), maat: e.saldo[i][1] }; };
 }
 
+/** Verschilmakers: de cijfers per knop, en los daarvan het saldo per uur (over(nummer) geeft 8.760 waarden in MW; nummer 0 is het scenario zelf). */
+export const knoppen = () => json('etm/knoppen');
+export async function knopsaldi() {
+  const [k, b] = await Promise.all([knoppen(), uitgepakt('etm/knoppen')]), a = new Int16Array(b);
+  return nr => Float32Array.from(a.subarray(nr * UREN, (nr + 1) * UREN), x => x * k.delen[nr][1]);
+}
+
 const DAGEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], MAAND = 'januari februari maart april mei juni juli augustus september oktober november december'.split(' ');
 export const maandbegin = DAGEN.map((_, i) => DAGEN.slice(0, i).reduce((t, d) => t + d, 0));
 /** Dagnummer 0..364 als datum. */

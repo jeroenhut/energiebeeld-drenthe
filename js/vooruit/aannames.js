@@ -55,3 +55,19 @@ export function vulAan(waarden, groepen, i) {
   }
   return uit;
 }
+
+/**
+ * Laat de warmtebronnen meegroeien of krimpen met de warmtenetten. Doe je dat niet, dan vult het ETM het tekort aan met gasketels.
+ * Vult iemand zelf een bron van een warmtenet in, dan blijven alle bronnen van dat net zoals ze zijn.
+ * @param {Record<string, number>} waarden na vulAan()  @param {object} netten uit data/etm/warmtenetten.json  @param {number} i 0 = 2040, 1 = 2050
+ */
+export function schaalWarmte(waarden, netten, i) {
+  const uit = { ...waarden };
+  for (const { aandeel, vast, bronnen } of Object.values(netten)) {
+    const delen = Object.entries(aandeel), ids = Object.keys(bronnen);
+    if (!delen.some(([id]) => id in waarden) || ids.some(id => id in waarden)) continue;
+    const oud = delen.reduce((t, [, d]) => t + d.pj[i], vast[i]), nieuw = delen.reduce((t, [id, d]) => t + (d.deel[i] ? d.pj[i] * (waarden[id] ?? d.deel[i]) / d.deel[i] : 0), vast[i]);
+    if (oud > 0) for (const id of ids) uit[id] = bronnen[id][i] * nieuw / oud;
+  }
+  return uit;
+}

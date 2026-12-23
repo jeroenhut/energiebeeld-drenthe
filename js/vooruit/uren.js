@@ -1,11 +1,10 @@
 /** Uur voor uur: wanneer er stroom over is en wanneer er te weinig is, een jaar in één beeld en daarna per dag of week. */
 import { html, zet, $, nl } from '../kern/basis.js';
-import { uitCss, css, NUL } from '../kern/kleur.js';
 import { uurcijfers, saldi, UREN, maandbegin, dagnaam } from '../kern/etm.js';
 import { AANBOD, VRAAG } from '../inhoud/etm.js';
 import { adres, etmBron, naarEtm } from '../paginas/vooruit.js';
+import { tekenJaar, DAGEN, MND } from './jaarbeeld.js';
 
-const DAGEN = 365, MND = 'jan feb mrt apr mei jun jul aug sep okt nov dec'.split(' ');
 const mw = v => `${nl(Math.abs(v))} MW`, uur = u => `${u % 24}.00 uur`, gwh = v => `${nl(v, v < 10 ? 1 : 0)} GWh`;
 /** Tekort telt vanaf 2% van het hoogste saldo, net als in de cijfers per gebied (zie scripts/site/bouw_etm.py). */
 function langsteTekort(s) {
@@ -50,18 +49,7 @@ export async function maak(el, etm, s) {
   }
   const som = (l, i) => l.reduce((t, x) => t + x[2].reduce((u, k) => u + d.groep(k)[i], 0), 0) * d.maat;
 
-  /* ---------- het jaar: 365 bij 24 vakjes ---------- */
-  function teken() {
-    const c = kaart.getContext('2d'), beeld = c.createImageData(DAGEN, 24), nul = NUL(), goud = uitCss('--opwek-vlak'), paars = uitCss('--vraag');
-    const l = Array.from(sal, Math.abs).sort((x, y) => x - y), hoog = l[Math.floor(UREN * .985)] || 1;
-    for (let i = 0; i < UREN; i++) {
-      const t = Math.min(1, Math.abs(sal[i]) / hoog) ** .75, k = sal[i] > 0 ? goud : paars, p = ((i % 24) * DAGEN + Math.floor(i / 24)) * 4;
-      for (let q = 0; q < 3; q++) beeld.data[p + q] = (nul[q] + (k[q] - nul[q]) * t) * 255;
-      beeld.data[p + 3] = 255;
-    }
-    c.putImageData(beeld, 0, 0);
-    $('.saldoleg i', el).style.background = `linear-gradient(90deg,${css(paars)},${css(nul)},${css(goud)})`;
-  }
+  const teken = () => { $('.saldoleg i', el).style.background = tekenJaar(kaart, sal); };
   const raak = e => { const r = raster.getBoundingClientRect(); return [Math.max(0, Math.min(DAGEN - 1, Math.floor((e.clientX - r.left) / r.width * DAGEN))), Math.max(0, Math.min(23, Math.floor((e.clientY - r.top) / r.height * 24)))]; };
   const tip = document.createElement('div'); tip.className = 'stroomtip'; tip.hidden = true; raster.append(tip);
   raster.addEventListener('pointermove', e => {

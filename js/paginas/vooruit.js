@@ -3,9 +3,9 @@ import { html, zet, $, icoon } from '../kern/basis.js';
 import { laadEtm, JAREN } from '../kern/etm.js';
 import { GEBIEDEN, TABS } from '../inhoud/etm.js';
 
-const MAAK = { nu: () => import('../vooruit/nu.js'), uren: () => import('../vooruit/uren.js'), buren: () => import('../vooruit/buren.js'), uitgangspunten: () => import('../vooruit/uitgangspunten.js') };
+const MAAK = { nu: () => import('../vooruit/nu.js'), uren: () => import('../vooruit/uren.js'), buren: () => import('../vooruit/buren.js'), verschil: () => import('../vooruit/verschil.js'), uitgangspunten: () => import('../vooruit/uitgangspunten.js') };
 /** Welke keuzes een tabblad gebruikt: gebied, jaar en of 2023 erbij hoort. */
-const KEUZE = { nu: [true, true], uren: [true, true], buren: [false, false], uitgangspunten: [false, false] };
+const KEUZE = { nu: [true, true], uren: [true, true], buren: [false, false], verschil: [false, false], uitgangspunten: [false, false] };
 
 export const adres = (tab, g = 'drenthe', j = 2050) => `#vooruit/${tab}` + (g === 'drenthe' && j === 2050 ? '' : `?${new URLSearchParams({ ...(g === 'drenthe' ? {} : { g }), ...(j === 2050 ? {} : { j }) })}`);
 
@@ -27,6 +27,7 @@ export async function toon(el, r) {
     zet($('.vtabs', el), html`${TABS.map(([t, naam]) => html`<a href="${adres(t, s.id, s.j)}" ${t === s.tab ? html`aria-current="page"` : ''}>${naam}</a>`)}`);
     zet($('.vkeuze', el), html`${metGebied ? html`<div class="keuzes" role="group" aria-label="Gebied">${GEBIEDEN.map(([id, , naam]) => html`<a href="${adres(s.tab, id, s.j)}" ${id === s.id ? html`aria-current="true"` : ''}>${naam}</a>`)}</div>` : ''}
       ${metJaar ? html`<div class="keuzes jaren" role="group" aria-label="Jaar">${JAREN.map(j => html`<a href="${adres(s.tab, s.id, j)}" ${j === s.j ? html`aria-current="true"` : ''}>${j}</a>`)}</div>` : ''}`);
+    $('.vkeuze', el).hidden = !metGebied && !metJaar;
     if (blad && nu === s.tab) { await blad.werkBij(s); spring(s.naar); return; }
     blad?.weg?.(); blad = null; nu = s.tab;
     zet(vak, html`<p class="stil" style="padding:40px 0">De cijfers worden opgehaald.</p>`);

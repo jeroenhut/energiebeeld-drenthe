@@ -59,7 +59,7 @@ export async function maak(el, etm, s) {
       ${kaart('7 en 8', 'Van buiten nodig', html`<table class="kaal"><thead><tr><td></td>${JAREN.map(x => html`<th scope="col" class="${x === j ? 'nu' : ''}">${x}</th>`)}</tr></thead><tbody>
         ${[['Energie van buiten', imp.map(v => v < 0 ? 'levert ' + pct(-v) : pct(v))], ['Uren met stroom te kort', b.map(x => nl(x[1]))], ['Uren met stroom over', b.map(x => nl(x[0]))], ['Langste tekort, in dagen', b.map(x => nl(x[4] / 24, x[4] < 240 ? 1 : 0))]].map(([t, w]) => html`<tr><th scope="row">${t}</th>${w.map((v, i) => html`<td class="${JAREN[i] === j ? 'nu' : ''}">${v}</td>`)}</tr>`)}</tbody></table>`,
     html`Een jaar heeft 8.760 uur. <a href="#vooruit/uren${g === 'PV22' ? '' : '?g=' + naam.toLowerCase()}">Bekijk elk uur van het jaar</a>`)}
-      ${kaart('9', 'Wat het net moet aankunnen', netbalken(etm, g, j), html`Het ETM rekent met één net voor heel ${naam}. Waar het plaatselijk knelt, zie je bij <a href="#thema/net">Net</a>.`)}`);
+      ${kaart('9', 'Wat het net moet aankunnen', netbalken(etm, g, j), html`${dubbel(etm, g) ? 'De pieken van 2023 zijn waarschijnlijk te hoog, want zonneparken tellen in dat jaar dubbel. ' : ''}Het ETM rekent met één net voor heel ${naam}. Waar het plaatselijk knelt, zie je bij <a href="#thema/net">Net</a>.`)}`);
   }
   speel.onclick = () => {
     stop(); const st = vorig; speel.disabled = true; stroom(st, 2023, 900);
@@ -80,13 +80,14 @@ function jaarbalken(delen, j, eenheid, maal) {
     <ul class="jaarleg">${mee.map(k => html`<li><i style="background:${per[0][k].kleur}"></i><span>${per[0][k].naam}</span><b>${f(per[i][k].v)}</b><span class="stiller">${j === 2023 ? eenheid : per[0][k].v < top * .001 ? 'nieuw' : anders(per[0][k].v, per[i][k].v)}</span></li>`)}</ul>`;
 }
 
-/** Hoogste belasting per netvlak, naast wat het net er volgens het model nu ligt. */
+/** Hoogste afname en teruglevering per netvlak in 2040 en 2050. Voor 2023 geeft het ETM één piek, zonder richting. */
 function netbalken(etm, g, j) {
-  const top = Math.max(...NETTEN.flatMap(([k]) => JAREN.map(x => Math.max(etm.w(`net.${k}_piek`, g, x), etm.w(`net.${k}_capaciteit_nu`, g, x)))));
-  return html`<div class="netbalken">${NETTEN.map(([k, naam, uitleg]) => {
-    const piek = etm.w(`net.${k}_piek`, g, j), ligt = etm.w(`net.${k}_capaciteit_nu`, g, j), te = piek - ligt;
-    return html`<div role="img" aria-label="${naam}: hoogste piek ${nl(piek)} megawatt, ligt er nu ${nl(ligt)} megawatt"><p><b>${naam}</b> <span class="stil klein">${uitleg}</span></p><div class="baan"><i style="width:${(piek / top * 100).toFixed(1)}%"></i><em style="left:${(ligt / top * 100).toFixed(1)}%"></em></div><p class="klein"><b>${nl(piek)} MW</b> <span class="stil">${te > ligt * .02 ? `is ${nl(te)} MW meer dan er ligt` : 'past volgens het model binnen wat er ligt'}</span></p></div>`;
-  })}<p class="klein stil legregel"><i class="blok"></i>hoogste piek in ${j}<em></em>wat er nu ligt volgens het model</p></div>`;
+  const w = (k, wat, x = j) => etm.w(`net.${k}_${wat}`, g, x) || 0, nu = j === 2023;
+  const top = Math.max(...NETTEN.flatMap(([k]) => JAREN.map(x => w(k, 'net_piek', x)))), breed = v => (v / top * 100).toFixed(1) + '%';
+  const balk = (v, soort, naam) => html`<div class="piek ${soort}"><span class="baan"><i style="width:${breed(v)}"></i></span><b>${nl(v)}</b><span>${naam}</span></div>`;
+  return html`<div class="netbalken">${NETTEN.map(([k, naam, uitleg]) => html`<div><p><b>${naam}</b> <span class="stil klein">${uitleg}</span></p><div class="baanvak" style="--start:${breed(w(k, 'net_piek', 2023))}">
+      ${nu ? balk(w(k, 'net_piek'), '', 'hoogste piek') : [balk(w(k, 'afname'), 'af', 'afname'), balk(w(k, 'terug'), 'te', 'teruglevering')]}</div></div>`)}
+    <p class="klein stil legregel">${nu ? 'In megawatt. Voor 2023 geeft het model één piek, zonder richting.' : html`In megawatt, in het drukste uur van ${j}. <span><em></em>hoogste piek in 2023</span>`}</p></div>`;
 }
 
 /** In de startcijfers van de provincies zitten zonneparken twee keer. */

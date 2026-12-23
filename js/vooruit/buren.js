@@ -3,6 +3,7 @@ import { html, zet, $, $$, nl, icoon, opsom } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { schaal, uitCss, NUL, css } from '../kern/kleur.js';
 import { saldi, dagnaam, JAREN, PJ_TWH } from '../kern/etm.js';
+import { NETTEN } from '../inhoud/etm.js';
 import { Provinciekaart } from './provinciekaart.js';
 import { adres, etmBron } from '../paginas/vooruit.js';
 
@@ -110,8 +111,9 @@ export async function maak(el, etm, s) {
       ['Woningen op een warmtenet', g => som(g, 'households_heater_district_heating_mt_steam_hot_water_share', 'households_heater_district_heating_lt_steam_hot_water_share'), '%', 0],
       ['Energie van buiten', g => w('dashboard.import', g) * 100, '%', 0, 'levert'],
       ['Uren met stroom te kort', g => etm.balans[g][inJ(st.j)][1], '', 0],
+      ...(i ? NETTEN.map(([k, naam]) => [`Hoogste piek op ${naam.toLowerCase()} per inwoner`, g => ['afname', 'terug'].map(r => w(`net.${k}_${r}`, g) * 1000 / inw(g)), 'kW', 1, 'net']) : []),
     ];
-    zet(V('scenario'), html`<table class="vergelijk"><thead><tr><th scope="col">${st.j}</th>${gb.map(([, n]) => html`<th scope="col" class="r">${n}</th>`)}</tr></thead><tbody>${rijen.map(([naam, f, e, d, bij]) => bij === 'huidig' && !i ? '' : html`<tr><th scope="row">${naam}${e && e !== '%' ? html` <span class="stiller">${e}</span>` : ''}</th>${gb.map(([g]) => { const x = f(g); return html`<td class="r ${g === DR ? 'nu' : ''}">${bij === 'huidig' && x > 0 ? '+' : ''}${bij === 'levert' && x < 0 ? 'levert ' + nl(-x) : getal(x, d)}${e === '%' ? '%' : ''}</td>`; })}</tr>`)}</tbody></table>`);
+    zet(V('scenario'), html`<table class="vergelijk"><thead><tr><th scope="col">${st.j}</th>${gb.map(([, n]) => html`<th scope="col" class="r">${n}</th>`)}</tr></thead><tbody>${rijen.map(([naam, f, e, d, bij]) => bij === 'huidig' && !i ? '' : html`<tr><th scope="row">${naam}${e && e !== '%' ? html` <span class="stiller">${e}</span>` : ''}</th>${gb.map(([g]) => { const x = f(g); if (bij === 'net') return html`<td class="r ${g === DR ? 'nu' : ''}">${tweepiek(x, d)}</td>`; return html`<td class="r ${g === DR ? 'nu' : ''}">${bij === 'huidig' && x > 0 ? '+' : ''}${bij === 'levert' && x < 0 ? 'levert ' + nl(-x) : getal(x, d)}${e === '%' ? '%' : ''}</td>`; })}</tr>`)}</tbody></table>${i ? html`<ul class="knopleg onderleg"><li><i class="af"></i>hoogste afname</li><li><i class="te"></i>hoogste teruglevering</li></ul>` : ''}`);
     zet(V('bron'), html`${st.j === 2023 ? html`<p class="bronregel">In de startcijfers van 2023 zitten zonneparken van de provincies dubbel. Daarom staat zon hier te hoog.</p>` : ''}${etmBron('De provincies komen uit de maandelijkse versie van het model, Nederland uit het vaste landelijke scenario.')}<p style="margin-top:14px"><a class="knop stil2 klein2" href="${adres('uitgangspunten')}">Bekijk alle uitgangspunten ${icoon('pijl')}</a></p>`);
   }
 
@@ -119,6 +121,9 @@ export async function maak(el, etm, s) {
   toonCijfer('gasw', 0); toonJaar();
   return { werkBij: n => { const anders = n.j !== st.j; st = n; if (anders) toonJaar(); if (n.naar) document.getElementById(n.naar)?.scrollIntoView(); }, weg: () => { stop(); removeEventListener('kleurstand', kleurstand); kc.weg(); ku.weg(); } };
 }
+
+/** Afname en teruglevering onder elkaar in één vakje. */
+const tweepiek = ([af, te], d) => html`<span class="piekpaar"><span class="af"><span class="vh">afname </span>${nl(af, d)}</span><span class="te"><span class="vh">teruglevering </span>${nl(te, d)}</span></span>`;
 
 /** De verschillen in woorden, met de getallen uit dezelfde bronnen als de stroken. */
 function verschillen(K, schuifjes) {

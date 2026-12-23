@@ -21,7 +21,7 @@ De bezoeker gaat van begrijpen naar verkennen, vooruitkijken en uitwerken. Bij h
 |---|---|---|
 | Begrijpen | `#start` | Het verhaal van een winterdag en een lentedag, waar het energiebeeld voor is en hoe ver we zijn |
 | Verkennen | `#thema/net`, `#gebied/emmen` | Acht thema's en 885 gebieden op één kaart, met cijfers, trends en knelpunten |
-| Vooruitkijken | `#vooruit/nu`, `#vooruit/uren?g=groningen` | Drenthe, de buurprovincies en Nederland in 2023, 2040 en 2050 volgens het Energietransitiemodel, met de uitgangspunten om na te lopen en zelf door te rekenen |
+| Vooruitkijken | `#vooruit/nu`, `#vooruit/uren?g=groningen` | Drenthe, de buurprovincies en Nederland in 2023, 2040 en 2050 volgens het Energietransitiemodel, wat afzonderlijke keuzes uitmaken, en de uitgangspunten om na te lopen en zelf door te rekenen |
 | Uitwerken | `#uitwerken/emmen` | Een dossier per gebied: wat speelt er, wat pakken we op, mee te nemen als Word-bestand |
 | Stand van zaken | `#stand` | Planning, stappen, rollen en ontbrekende gegevens |
 | Bronnen | `#bronnen` | Herkomst, voorwaarden en beperkingen per bron |
@@ -56,6 +56,8 @@ Alle bestanden gebruiken dezelfde sleutels. Een buurt is `gemeente|wijk|buurt`, 
 | Planning, rollen en ontbrekende gegevens | `js/inhoud/proces.js` |
 | Namen, kleuren en advies bij de cijfers uit het ETM | `js/inhoud/etm.js` |
 | Welke schuifjes van het ETM op de site staan | `scripts/etm_schuifjes.json` |
+| Welke keuzes bij Verschilmakers staan | `scripts/etm_knoppen.json`, daarna de ETM-cijfers ophalen met *alleen verschilmakers* |
+| Wat er bij Verschilmakers opvalt | `OPVALLEND` in `js/inhoud/etm.js`; elke zin heeft een voorwaarde en verdwijnt als de cijfers hem niet meer dragen |
 | Lokale cijfers naast een schuifje | `scripts/site/etm_lokaal.py` |
 | Namen en bronnen van de verdiepingspagina's | `js/inhoud/verdieping.js` |
 | Een bron toevoegen of wijzigen | `bronnen/register.json` |
@@ -80,6 +82,9 @@ python scripts/controle.py
 
 - `scripts/etm_scenarios.json`: welke gebieden en scenario's. Vul hier de scenarionummers in zodra de landelijke basisset voor de energiebeelden er is.
 - `scripts/etm_vragen.json`: welke uitkomsten. De namen komen uit [etsource](https://github.com/quintel/etsource/tree/production/gqueries).
+- `scripts/etm_knoppen.json`: de verschilmakers. Voor elke regel maakt het script een kopie van het scenario voor 2050, zet alleen die schuifjes anders en laat het model opnieuw rekenen. Kies bij *Run workflow* voor *alleen verschilmakers* als je hier iets verandert; dat duurt een paar minuten.
+- Verandert het aandeel warmtenetten, dan groeien of krimpen de warmtebronnen mee. Anders vult het ETM het verschil aan met gasketels. `scripts/etm_schuifjes.json` zegt welke schuifjes bij welk warmtenet horen; de site doet hetzelfde als een bezoeker zelf rekent.
+- De hoogste afname en teruglevering per netvlak rekent het script zelf uit, op dezelfde manier als het ETM zijn pieken bepaalt: per uur het verschil tussen vraag en aanbod, en op hoogspanning vraag en aanbod apart.
 - Er zijn twee versies van het model. De maandelijkse versie begint in 2023 en is de basis van de site. De vaste versie begint in 2019 en staat er bij 2050 naast waar die iets anders laat zien. Voor Nederland is er alleen een scenario in de vaste versie.
 
 Op het tabblad Uitgangspunten rekent de bezoeker eigen waarden door. Dat gaat rechtstreeks van de browser naar de server van Quintel, die er een openbare kopie van het scenario voor maakt. Alleen de waarden van de schuifjes gaan mee.
@@ -199,7 +204,7 @@ De voorwaarden zijn in december 2026 nagekeken op data.overheid.nl, PDOK en de s
 
 | Bron | Wat | Periode | Voorwaarden | Bestanden |
 |---|---|---|---|---|
-| [Koersvaste Middenweg (KM25)](https://docs.energytransitionmodel.com/main/intro), Netbeheer Nederland, uitgewerkt in het Energietransitiemodel | Landelijk scenario voor 2040 en 2050, verdeeld over de provincies. Landelijke versie, nog niet door Drenthe aangepast. In januari 2027 volgt de basisset voor de energiebeelden. Er zijn twee versies van het model: een die elke maand verandert en een vaste. Voor 2050 verschillen ze, vooral bij wind en warmtenetten. | Editie 2025; twaalf provincies en Nederland | Openbaar scenario; het model is open source (MIT) | [`bronnen/etm/`](bronnen/etm/)<br>`data/etm/kern.json`<br>`data/etm/stromen.json`<br>`data/etm/schuifjes.json`<br>`data/etm/groepen.json`<br>`data/etm/saldo.gz`<br>`data/etm/uren/` |
+| [Koersvaste Middenweg (KM25)](https://docs.energytransitionmodel.com/main/intro), Netbeheer Nederland, uitgewerkt in het Energietransitiemodel | Landelijk scenario voor 2040 en 2050, verdeeld over de provincies. Landelijke versie, nog niet door Drenthe aangepast. In januari 2027 volgt de basisset voor de energiebeelden. Er zijn twee versies van het model: een die elke maand verandert en een vaste. Voor 2050 verschillen ze, vooral bij wind en warmtenetten. | Editie 2025; twaalf provincies en Nederland | Openbaar scenario; het model is open source (MIT) | [`bronnen/etm/`](bronnen/etm/)<br>`data/etm/kern.json`<br>`data/etm/stromen.json`<br>`data/etm/schuifjes.json`<br>`data/etm/groepen.json`<br>`data/etm/warmtenetten.json`<br>`data/etm/knoppen.json`<br>`data/etm/knoppen.gz`<br>`data/etm/saldo.gz`<br>`data/etm/uren/` |
 | [Energietransitiemodel (ETM), startsituatie](https://github.com/quintel/etsource), Quintel | Vraag, opwek en import in 2023 per gemeente, provincie en voor Nederland. In de provinciale en gemeentelijke startcijfers zitten zonneparken twee keer: bij gebouwen en bij zon op land. In Drenthe is dat 2.268 tegen 1.342 GWh volgens het CBS. | dec 2026 | MIT (model en definities) | [`bronnen/etm/`](bronnen/etm/)<br>`data/etm/kern.json`<br>`data/etm/stromen.json`<br>`data/etm/schuifjes.json`<br>`data/etm/saldo.gz`<br>`data/etm/uren/`<br>`data/etm/start.json` |
 | [Regionale bevolkingsprognose](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85171NED/table), CBS | Inwoners tot en met 2050 voor Drenthe en de grotere gemeenten. | 2023 tot en met 2050 | CC BY 4.0 | [`bronnen/cbs/prognose-bevolking-gemeenten-2023-2050.csv`](bronnen/cbs/prognose-bevolking-gemeenten-2023-2050.csv)<br>`data/trends.json` |
 | [Regionale bevolkingsprognose per provincie](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85171NED/table), CBS en PBL | Inwoners tot en met 2050. | 2023 tot en met 2050 | CC BY 4.0 | [`bronnen/cbs/prognose-bevolking-provincies-2023-2050.csv`](bronnen/cbs/prognose-bevolking-provincies-2023-2050.csv)<br>`data/buren.json` |

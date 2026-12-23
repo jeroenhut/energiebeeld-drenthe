@@ -1,12 +1,13 @@
 """Haalt cijfers uit het Energietransitiemodel (ETM, Quintel) op en zet ze in bronnen/etm/.
 
 Draait zonder extra pakketten in GitHub Actions (.github/workflows/etm.yml, handmatig en elke
-eerste van de maand). Lokaal:  python scripts/bronnen/etm.py [gebied ...]
+eerste van de maand). Lokaal:  python scripts/bronnen/etm.py [knoppen | gebied ...]
 
-Wat er wordt opgehaald staat in drie bestanden:
+Wat er wordt opgehaald staat in vier bestanden:
 - scripts/etm_scenarios.json   welke gebieden en welke scenario's (met hun ETM-nummer);
 - scripts/etm_vragen.json      welke cijfers, met de Nederlandse naam en de plek in etsource;
-- scripts/etm_schuifjes.json   welke schuifjes op de site staan (opgehaald worden ze allemaal).
+- scripts/etm_schuifjes.json   welke schuifjes op de site staan (opgehaald worden ze allemaal);
+- scripts/etm_knoppen.json     de verschilmakers: hetzelfde scenario met steeds één knop anders.
 
 Per scenario vraagt het script een kopie op, zodat het gedeelde scenario niet verandert. Resultaat:
 - scenarios.csv          per scenario: nummer, modelversie, start- en eindjaar
@@ -15,6 +16,8 @@ Per scenario vraagt het script een kopie op, zodat het gedeelde scenario niet ve
 - schuifjes.csv.gz       alle schuifjes, per gebied en scenario een kolom
 - energiestromen.csv     energiestromen in petajoule (de gegevens achter het Sankey-diagram)
 - uren/<gebied>-<scenario>.csv.gz   elektriciteit per uur in megawatt, 8.760 uren, in groepen
+- knoppen.csv, knoppen_schuifjes.csv en uren/knoppen.csv.gz   cijfers, schuifjes en uursaldo per verschilmaker
+- knoppen_ruis.csv    dezelfde cijfers met een paar woningen meer of minder: hoe gevoelig is het model?
 
 API: https://docs.energytransitionmodel.com/api/intro
 """
@@ -38,6 +41,8 @@ UIT = ROOT / "bronnen" / "etm"
 CONFIG = json.loads((ROOT / "scripts/etm_scenarios.json").read_text(encoding="utf-8"))
 VRAGEN = json.loads((ROOT / "scripts/etm_vragen.json").read_text(encoding="utf-8"))["groepen"]
 GQ = [q for g in VRAGEN for _, q in g["vragen"].values()]
+SCHUIFJES = json.loads((ROOT / "scripts/etm_schuifjes.json").read_text(encoding="utf-8"))
+KNOPPEN = json.loads((ROOT / "scripts/etm_knoppen.json").read_text(encoding="utf-8"))
 TEGELIJK = int(os.environ.get("ETM_TEGELIJK", "6"))
 
 # Kenmerken uit /areas, met de naam die ze in gebieden.csv krijgen.
@@ -48,6 +53,9 @@ KENMERKEN = {
     "dak_woningen_km2": "residences_roof_surface_available_for_pv", "dak_gebouwen_km2": "buildings_roof_surface_available_for_pv"}
 PERIODEN = {"voor_1945": "before_1945", "1945_1964": "1945_1964", "1965_1984": "1965_1984", "1985_2004": "1985_2004", "na_2005": "2005_present"}
 SOORTEN = {"appartement": "apartments", "vrijstaand": "detached_houses", "hoekwoning": "semi_detached_houses", "rijtjeshuis": "terraced_houses"}
+
+# Belasting per uur en per netvlak, voor de hoogste afname en teruglevering.
+NETKROMMEN = {"lv": ["network_lv_load_curve"], "mv": ["network_mv_load_curve"], "hv": ["network_hv_demand_curve", "network_hv_supply_curve"]}
 
 # Kolommen van de uurgegevens samengevoegd tot groepen. De eerste regel die past telt.
 UURGROEPEN = [
@@ -158,7 +166,61 @@ def uren(tekst):
     return [namen[j] for j in houd], [[u[j] for j in houd] for u in uit]
 
 
-def haal(taak):
+def saldo(namen, w):
+    """Per uur over (+) of tekort (-): wat er naar buiten gaat min wat er van buiten komt."""
+    uit, invoer = [namen.index(n) if n in namen else None for n in ("uitvoer", "invoer")]
+    return [(u[uit] if uit is not None else 0) - (u[invoer] if invoer is not None else 0) for u in w]
+
+
+def netpieken(basis, sid, nu):
+    """Hoogste afname en hoogste teruglevering per netvlak in MW; de hoogste van die twee is de piek waar het ETM zelf mee rekent.
+
+    Op laag- en middenspanning is het per uur vraag min aanbod. Op hoogspanning telt het ETM alle vraag en alle aanbod apart, zonder
+    de verbinding naar buiten en zonder wat er wordt afgeregeld."""
+    r = roep(basis, f"/scenarios/{sid}", {"gqueries": [q for l in NETKROMMEN.values() for q in l]}, "PUT")
+    uit = {}
+    for vlak, vragen in NETKROMMEN.items():
+        k = [((r.get("gqueries") or {}).get(q) or {}).get("present" if nu else "future") for q in vragen]
+        if not all(isinstance(x, list) and x for x in k):
+            print(f"    geen uurverloop voor {vlak} in scenario {sid}: {str(r.get('errors') or k)[:120]}")
+            continue
+        uit[f"{vlak}_afname"], uit[f"{vlak}_terug"] = max(0, max(k[0])), max(0, max(k[1]) if len(k) > 1 else -min(k[0]))
+    return uit
+
+
+def vul_aan(waarden, nu):
+    """Schuifjes die samen 100% zijn: wat er overblijft wordt verdeeld zoals in het scenario zelf (net als in js/vooruit/aannames.js)."""
+    uit = dict(waarden)
+    for leden in SCHUIFJES["groepen"].values():
+        eigen, rest = [i for i in leden if i in waarden], [i for i in leden if i not in waarden and i in nu]
+        if not eigen:
+            continue
+        over, som = 100 - sum(waarden[i] for i in eigen), sum(nu[i] for i in rest)
+        for i in rest:
+            uit[i] = nu[i] / som * over if som else 0
+        samen = [*eigen, *rest]
+        grootste = max(samen, key=uit.get)                   # het ETM wil precies 100, ook na afronden
+        for _ in range(3):
+            uit[grootste] += 100 - sum(uit[i] for i in samen)
+    return uit
+
+
+def schaal_warmte(waarden, nu, q):
+    """Verandert het aandeel warmtenetten, dan groeien of krimpen de warmtebronnen mee (net als in js/vooruit/aannames.js). q: cijfers van het scenario zelf."""
+    uit = dict(waarden)
+    for net in SCHUIFJES["warmtenetten"].values():
+        if not any(i in waarden for i in net["aandeel"]):
+            continue
+        pj = {v: q.get(v, (None, None))[1] or 0 for v in [*net["aandeel"].values(), *net["vast"]]}
+        eerst = sum(pj.values())
+        straks = sum(pj[v] for v in net["vast"]) + sum(pj[v] * waarden.get(i, nu[i]) / nu[i] for i, v in net["aandeel"].items() if nu[i])
+        if eerst:
+            uit.update({b: nu[b] * straks / eerst for b in net["bronnen"] if nu.get(b)})
+    return uit
+
+
+def haal(taak, waarden=None, eerst=None):
+    """Een scenario ophalen. Met waarden: eerst die schuifjes verzetten; eerst is dan hetzelfde scenario zonder die waarden."""
     cbs, soort, basis, bron, gebied, omvang = taak
     t0 = time.time()
     r = roep(basis, "/scenarios", {"scenario": {"scenario_id": bron} if bron else {"area_code": gebied, "end_year": 2050}})
@@ -168,11 +230,19 @@ def haal(taak):
     d = {"cbs": cbs, "soort": soort, "bron": bron, "basis": basis, "gebied": r.get("area_code"), "start": r.get("start_year"), "eind": r.get("end_year")}
     d["schuif"] = {k: (v.get("user") if v.get("user") is not None else v.get("default"), v.get("unit"))
                    for k, v in roep(basis, f"/scenarios/{sid}/inputs").items() if not isinstance(v.get("default"), str)}
+    d["etm"], d["gezet"] = sid, {}
+    if waarden:
+        nu = {k: v[0] for k, v in d["schuif"].items()}
+        d["gezet"] = schaal_warmte(vul_aan(waarden, nu), nu, eerst["q"])
+        r = roep(basis, f"/scenarios/{sid}", {"scenario": {"user_values": d["gezet"]}}, "PUT")
+        if r.get("errors"):
+            raise Fout(f"schuifjes zetten: {str(r['errors'])[:300]}")
     d["q"] = beantwoord(basis, sid)
-    if omvang != "start":
+    if omvang not in ("start", "knop"):
         d["stroom"] = list(csv.reader(io.StringIO(roep(basis, f"/scenarios/{sid}/sankey", soort="text/csv"))))[1:]
     if omvang != "start":
         d["uren"] = uren(roep(basis, f"/scenarios/{sid}/curves/merit_order.csv", soort="text/csv"))
+        d["net"] = netpieken(basis, sid, soort == "nu")
         d["alle_uren"] = omvang == "vol"
     print(f"  {cbs} {soort}: {len(d['q'])} cijfers, {len(d['schuif'])} schuifjes, {len(d.get('stroom', []))} stromen, {time.time() - t0:.0f} s", flush=True)
     return d
@@ -201,8 +271,54 @@ def bewaar(pad, rijen, sep=","):
         p.write_bytes(b)
 
 
+def lokale_waarden():
+    """Alle lokale cijfers voor 2050 die op de site staan (scripts/site/etm_lokaal.py)."""
+    schuifjes = json.loads((ROOT / "data/etm/schuifjes.json").read_text(encoding="utf-8"))
+    return {s["id"]: s["lokaal"]["w"][KNOPPEN["scenario"]] for s in schuifjes
+            if s["soort"] != "landelijk" and KNOPPEN["scenario"] in s.get("lokaal", {}).get("w", {})}
+
+
+def knoppen():
+    """Verschilmakers: het scenario voor Drenthe met steeds één knop anders. Elke knop wordt een eigen, openbare kopie in het ETM.
+    Daarnaast een paar keer bijna hetzelfde scenario, met een enkele woning meer of minder. Wat dan toch verschuift, is ruis van het model."""
+    g, soort = KNOPPEN["gebied"], KNOPPEN["scenario"]
+    basis, bron = CONFIG["modellen"]["maandelijks"]["adres"], CONFIG["gebieden"][g]["scenarios"][soort]
+    lijst = [{"id": "basis", "waarden": {}}, *KNOPPEN["knoppen"]]
+    print(len(lijst), "keer hetzelfde scenario, met steeds een knop anders")
+
+    def reken(k, eerst=None):
+        try:
+            return haal((g, k["id"], basis, bron, None, "knop"), lokale_waarden() if k["waarden"] == "lokaal" else k["waarden"], eerst)
+        except Fout as e:
+            raise Fout(f"knop {k['id']}: {e}") from e
+
+    klaar = [reken(lijst[0])]                                      # eerst het scenario zelf, dan is bekend welke vragen het model niet kent
+    knop, stappen = KNOPPEN["ruis"]["schuifje"], KNOPPEN["ruis"]["stappen"]
+    ruis = [{"id": f"{n:+d}", "waarden": {knop: klaar[0]["schuif"][knop][0] + n}} for n in stappen]
+    with ThreadPoolExecutor(TEGELIJK) as ex:
+        alles = list(ex.map(lambda k: reken(k, klaar[0]), [*lijst[1:], *ruis]))
+    klaar, ruizig = [klaar[0], *alles[:len(lijst) - 1]], [klaar[0], *alles[len(lijst) - 1:]]
+    dag, namen, nul = datetime.now(timezone.utc).strftime("%Y-%m-%d"), [k["id"] for k in lijst], klaar[0]
+    for naam, kop, volg in (("knoppen.csv", namen, klaar), ("knoppen_ruis.csv", ["basis", *[k["id"] for k in ruis]], ruizig)):
+        bewaar(naam, [["groep", "cijfer", "gquery", "eenheid", *kop]] + [
+            [v["id"], k, q, nul["q"][q][2], *[getal(d["q"].get(q, (None, None))[1]) for d in volg]]
+            for v in VRAGEN for k, (_, q) in v["vragen"].items() if q in nul["q"]] + netrijen(volg))
+    bewaar("knoppen_schuifjes.csv", [["knop", "etm_scenario", "schuifje", "eenheid", "was", "wordt", "opgehaald"]] + [
+        [n, d["etm"], i, d["schuif"].get(i, (None, None))[1], getal(d["schuif"].get(i, (None,))[0]), getal(w), dag]
+        for n, d in zip(namen, klaar) for i, w in (d["gezet"] or {"": None}).items()])
+    bewaar("uren/knoppen.csv.gz", [["uur", *namen]] + [[i, *r] for i, r in enumerate(zip(*(saldo(*d["uren"]) for d in klaar)))])
+
+
+def netrijen(volg):
+    """Rijen voor de hoogste afname en teruglevering, in dezelfde vorm als de andere cijfers."""
+    return [["net", k, NETKROMMEN[k[:2]][-1 if k.endswith("terug") else 0], "MW", *[getal(d.get("net", {}).get(k), 4) for d in volg]] for k in sorted({k for d in volg for k in d.get("net", {})})]
+
+
 def main():
     alleen = set(sys.argv[1:])
+    if alleen == {"knoppen"}:
+        knoppen()
+        return
     modellen = CONFIG["modellen"]
     maand = modellen["maandelijks"]["adres"]
     gebieden = {a["area"]: a for a in roep(maand, "/areas")}
@@ -269,23 +385,26 @@ def main():
         for k, (_, q) in g["vragen"].items():
             if q in eenheid:
                 rijen.append([g["id"], k, q, eenheid[q], *[getal((d["q"].get(q) or (None, None))[0 if d["soort"] == "nu" else 1]) for d in volg]])
-    bewaar("kerncijfers.csv", rijen)
+    bewaar("kerncijfers.csv", rijen + netrijen(volg))
     alle = sorted({k for d in volg for k in d["schuif"]})
     eh = {k: v[1] for d in volg for k, v in d["schuif"].items()}
     bewaar("schuifjes.csv.gz", [["schuifje", "eenheid", *koppen]] + [[k, eh[k], *[getal((d["schuif"].get(k) or (None,))[0]) for d in volg]] for k in alle])
     bewaar("energiestromen.csv", [["gebied", "scenario", "groep", "drager", "categorie", "soort", "petajoule"]] + [
         [d["cbs"], d["soort"], r[0], r[1], r[2], r[3], getal(r[4 if d["soort"] == "nu" else 5], 5)]
         for d in volg for r in d.get("stroom", []) if float(r[4 if d["soort"] == "nu" else 5] or 0)])
-    saldo = {}
+    saldi = {}
     for d in volg:
         if "uren" in d:
             namen, w = d["uren"]
             if d["alle_uren"]:
                 bewaar(f"uren/{d['cbs']}-{d['soort']}.csv.gz", [["uur", *namen]] + [[i, *u] for i, u in enumerate(w)])
             if not d["soort"].endswith("v"):                          # over (+) of tekort (-) per uur, van elk gebied
-                uit, invoer = [namen.index(n) if n in namen else None for n in ("uitvoer", "invoer")]
-                saldo[f"{d['cbs']}-{d['soort']}"] = [(u[uit] if uit is not None else 0) - (u[invoer] if invoer is not None else 0) for u in w]
-    bewaar("uren/saldo.csv.gz", [["uur", *saldo]] + [[i, *r] for i, r in enumerate(zip(*saldo.values()))])
+                saldi[f"{d['cbs']}-{d['soort']}"] = saldo(namen, w)
+    bewaar("uren/saldo.csv.gz", [["uur", *saldi]] + [[i, *r] for i, r in enumerate(zip(*saldi.values()))])
+    try:
+        knoppen()
+    except Fout as e:                                              # de vorige verschilmakers blijven dan staan
+        print("  VERSCHILMAKERS MISLUKT:", e)
     print(f"Klaar: {len(volg)} scenario's, {sum(f.stat().st_size for f in UIT.rglob('*') if f.is_file()) / 1e6:.1f} MB in bronnen/etm")
 
 

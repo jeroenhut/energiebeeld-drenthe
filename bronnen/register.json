@@ -896,6 +896,9 @@
     "data/etm/stromen.json",
     "data/etm/schuifjes.json",
     "data/etm/groepen.json",
+    "data/etm/warmtenetten.json",
+    "data/etm/knoppen.json",
+    "data/etm/knoppen.gz",
     "data/etm/saldo.gz",
     "data/etm/uren/"
    ],

@@ -1,0 +1,116 @@
+{
+ "_uitleg": [
+  "Verschilmakers: per knop gaan een of meer schuifjes in het landelijke scenario voor Drenthe in 2050 op een andere stand, en rekent het ETM alles opnieuw door.",
+  "scripts/bronnen/etm.py haalt de uitkomsten op (alleen deze: python scripts/bronnen/etm.py knoppen), scripts/site/bouw_etm.py maakt er data/etm/knoppen.json van.",
+  "soort: keuze = waar gemeenten, provincie en bewoners op kunnen sturen; onzeker = wat vooral elders wordt bepaald of vanzelf gebeurt; samen = alle lokale cijfers tegelijk.",
+  "waarden: schuifje en nieuwe waarde. Schuifjes die samen 100% zijn, worden aangevuld zoals in het scenario zelf, en warmtebronnen groeien of krimpen mee met de warmtenetten. 'lokaal' = de lokale cijfers voor 2050 uit data/etm/schuifjes.json.",
+  "ruis: hetzelfde scenario met een paar woningen meer of minder. Wat er dan toch verschuift, zegt hoe klein een verschil mag zijn voordat het niets meer betekent."
+ ],
+ "gebied": "PV22",
+ "scenario": "km50",
+ "ruis": {"schuifje": "households_number_of_residences_new", "stappen": [1, -1, 2, -2, 3, -3]},
+ "knoppen": [
+  {
+   "id": "geen-warmtenet", "soort": "keuze", "thema": "warmte",
+   "naam": "Geen warmtenetten",
+   "wat": "Er komen in heel Drenthe geen warmtenetten. Die woningen en gebouwen verwarmen op de andere manieren uit het scenario, vooral met warmtepompen.",
+   "waarden": {
+    "households_heater_district_heating_mt_steam_hot_water_share": 0, "households_heater_district_heating_lt_steam_hot_water_share": 0,
+    "buildings_space_heater_district_heating_mt_steam_hot_water_share": 0, "buildings_space_heater_district_heating_lt_steam_hot_water_share": 0
+   }
+  },
+  {
+   "id": "startanalyse", "soort": "keuze", "thema": "warmte",
+   "naam": "Verwarmen zoals in de Startanalyse",
+   "wat": "Het Planbureau voor de Leefomgeving rekende per buurt uit welke manier van verwarmen het minste kost. Hier krijgen alle woningen de goedkoopste optie: veel meer warmtenetten op lage temperatuur en meer hybride warmtepompen.",
+   "waarden": {
+    "households_heater_district_heating_mt_steam_hot_water_share": 4.2, "households_heater_district_heating_lt_steam_hot_water_share": 39.5,
+    "households_heater_hybrid_heatpump_air_water_electricity_share": 36.7
+   }
+  },
+  {
+   "id": "hybride", "soort": "keuze", "thema": "warmte",
+   "naam": "Half Drenthe een hybride warmtepomp",
+   "wat": "De helft van de woningen verwarmt met een hybride warmtepomp, die op de koudste dagen bijspringt met groen gas. De rest wordt verdeeld zoals in het scenario.",
+   "waarden": { "households_heater_hybrid_heatpump_air_water_electricity_share": 50 }
+  },
+  {
+   "id": "isolatie", "soort": "keuze", "thema": "wonen",
+   "naam": "Bestaande woningen een kwart zuiniger",
+   "wat": "Alle bestaande woningen worden zo geïsoleerd dat ze een kwart minder warmte nodig hebben. Het scenario rekent zelf niet met extra isolatie van bestaande woningen.",
+   "waarden": {
+    "households_insulation_before_1945": 25, "households_insulation_1945_1964": 25, "households_insulation_1965_1984": 25,
+    "households_insulation_1985_2004": 25, "households_insulation_2005_present": 25
+   }
+  },
+  {
+   "id": "geen-zonneparken", "soort": "keuze", "thema": "opwek",
+   "naam": "Geen nieuwe zonneparken",
+   "wat": "Het blijft bij de zonneparken die er nu staan. Zon op daken groeit wel door zoals in het scenario.",
+   "waarden": { "capacity_of_energy_power_solar_pv_solar_radiation": 936, "capacity_of_energy_battery_solar_pv_solar_radiation": 0 }
+  },
+  {
+   "id": "wind-dubbel", "soort": "keuze", "thema": "opwek",
+   "naam": "Twee keer zoveel windvermogen als nu",
+   "wat": "Er staat in 2050 twee keer zoveel windvermogen als nu. In het scenario is dat juist iets minder dan nu.",
+   "waarden": { "capacity_of_energy_power_wind_turbine_inland": 494.5 }
+  },
+  {
+   "id": "niet-aftoppen", "soort": "keuze", "thema": "net",
+   "naam": "Zonnepanelen niet aftoppen",
+   "wat": "Zonnepanelen mogen altijd alles leveren. In het scenario is de aansluiting van zonneparken en grote daken half zo groot als hun vermogen, zodat ze de hoogste pieken niet op het net zetten.",
+   "waarden": { "curtailment_of_households_solar_pv_solar_radiation": 0, "curtailment_of_buildings_solar_pv_solar_radiation": 0, "curtailment_of_energy_power_solar_pv_solar_radiation": 0 }
+  },
+  {
+   "id": "geen-batterijen", "soort": "keuze", "thema": "flex",
+   "naam": "Geen losse batterijen op het net",
+   "wat": "De grote batterijen die los op het net staan, komen er niet. Batterijen bij zonneparken, bij windmolens en in huis blijven wel.",
+   "waarden": { "capacity_of_energy_flexibility_mv_batteries_electricity": 0, "capacity_of_energy_flexibility_flow_batteries_electricity": 0 }
+  },
+  {
+   "id": "thuisbatterijen", "soort": "keuze", "thema": "flex",
+   "naam": "Drie keer zoveel thuisbatterijen",
+   "wat": "Zes van de tien woningen hebben een thuisbatterij, tegen twee van de tien in het scenario.",
+   "waarden": { "households_flexibility_p2p_electricity_market_penetration": 60 }
+  },
+  {
+   "id": "thuis-laden", "soort": "keuze", "thema": "vervoer",
+   "naam": "Auto’s laden zoals nu, vooral thuis",
+   "wat": "Elektrische auto’s laden op dezelfde plekken als nu: ruim de helft thuis, vaak ’s avonds. In het scenario laden ze vooral aan openbare palen.",
+   "waarden": {
+    "transport_car_using_electricity_home_charging_share": 56, "transport_car_using_electricity_public_charging_share": 24,
+    "transport_car_using_electricity_work_charging_share": 12, "transport_car_using_electricity_fast_charging_share": 8
+   }
+  },
+  {
+   "id": "waterstof", "soort": "keuze", "thema": "flex",
+   "naam": "Waterstof maken in Drenthe",
+   "wat": "Er staat voor 500 MW aan elektrolysers: installaties die waterstof maken als stroom goedkoop is. In het scenario staan die niet in Drenthe, wel veel in Groningen.",
+   "waarden": { "capacity_of_energy_hydrogen_flexibility_p2g_electricity": 500 }
+  },
+  {
+   "id": "datacenters", "soort": "onzeker", "thema": "werken",
+   "naam": "Datacenters groeien niet",
+   "wat": "Datacenters en ICT gebruiken in 2050 net zoveel stroom als nu. Het scenario verdeelt de landelijke groei over alle provincies en komt voor Drenthe daardoor op bijna veertien keer zoveel.",
+   "waarden": { "industry_useful_demand_for_other_ict": 100 }
+  },
+  {
+   "id": "bevolking", "soort": "onzeker", "thema": "wonen",
+   "naam": "Inwoners en woningen volgens Drentse cijfers",
+   "wat": "Het aantal inwoners volgt de prognose voor Drenthe en er komen alleen de woningen die nu in de plannen staan. Het scenario gaat uit van dezelfde groei als in heel Nederland.",
+   "waarden": { "households_number_of_inhabitants": 0.4801, "households_number_of_residences_new": 14671 }
+  },
+  {
+   "id": "kouder", "soort": "onzeker", "thema": "warmte",
+   "naam": "Een kouder jaar",
+   "wat": "Het is het hele jaar gemiddeld één graad kouder dan in het jaar waarmee het scenario rekent.",
+   "waarden": { "flexibility_outdoor_temperature": -2.43925 }
+  },
+  {
+   "id": "lokaal", "soort": "samen", "thema": "ruimte",
+   "naam": "Alle lokale cijfers samen",
+   "wat": "Alle schuifjes waarvoor deze site een lokaal cijfer voor 2050 heeft, gaan tegelijk op dat cijfer: inwoners, woningen, warmte en wind.",
+   "waarden": "lokaal"
+  }
+ ]
+}

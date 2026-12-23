@@ -6,7 +6,7 @@ import { PJ_TWH } from '../kern/etm.js';
 import { THEMA } from '../inhoud/themas.js';
 import { tipVoor, BRONCODE } from '../inhoud/etm.js';
 import { bronregel } from '../paginas/bronnen.js';
-import { Aannames, SCENARIO, BASIS, VERDER, vulAan, GroepFout } from './aannames.js';
+import { Aannames, SCENARIO, BASIS, VERDER, vulAan, schaalWarmte, GroepFout } from './aannames.js';
 import { reken, RekenFout } from './rekenaar.js';
 
 const DR = 'PV22', BUREN = [['PV20', 'Groningen'], ['PV21', 'Friesland'], ['PV23', 'Overijssel']], INWONERS = 'households_number_of_inhabitants';
@@ -31,7 +31,7 @@ export const toonWaarde = (x, v) => v == null ? '–' : maal(x) > 1 || x.eenheid
 const metEenheid = (x, v) => toonWaarde(x, v) + (x.eenheid === '%' || !eenheid(x) ? '' : ' ' + eenheid(x));
 
 export async function maak(el, etm, s) {
-  const [schuifjes, groepen, start, gebied] = await Promise.all([json('etm/schuifjes'), json('etm/groepen'), json('etm/start'), json('gebied')]);
+  const [schuifjes, groepen, netten, start, gebied] = await Promise.all([json('etm/schuifjes'), json('etm/groepen'), json('etm/warmtenetten'), json('etm/start'), json('gebied')]);
   const bij = new Map(schuifjes.map(x => [x.id, x])), a = new Aannames(), st = { soort: 'ja', bezig: null, melding: '', jaar: 2050, meet: 'zon', open: new Set() };
   const naloop = schuifjes.filter(x => x.soort === 'ja'), lokaleCijfers = schuifjes.filter(x => x.soort !== 'landelijk' && VERDER.some(j => x.lokaal?.w?.['km' + (j - 2000)] != null));
   const namen = Object.fromEntries(gebied.gebieden.map(([id, naam]) => [id, naam]));
@@ -95,7 +95,7 @@ export async function maak(el, etm, s) {
       <div class="avoort"><p><b>${na}</b> van ${naloop.length} nagelopen${eigen ? html`. ${eigen === 1 ? 'Eén schuifje heeft' : html`<b>${eigen}</b> schuifjes hebben`} een eigen waarde.` : ''}</p><div class="baan" aria-hidden="true"><i style="width:${na / naloop.length * 100}%"></i></div></div>
       ${over.length ? html`<div><button type="button" class="knop ${eigen ? 'stil2 ' : ''}klein2" data-doe="lokaal">Vul ${eigen ? 'ook de overige' : 'alvast de'} lokale cijfers in</button><p class="klein stiller">${over.length} schuifjes waar deze site een lokaal cijfer voor heeft: ${opsom(over.map(x => x.toon.toLowerCase()).slice(0, 3))}${over.length > 3 ? ' en meer' : ''}.</p></div>` : ''}
       ${jaren().length ? html`<div><button type="button" class="knop klein2" data-doe="reken" ${st.bezig || !nieuw ? html`disabled` : ''}>${st.bezig ? html`${st.bezig} wordt doorgerekend` : nieuw ? 'Reken door in het ETM' : 'Doorgerekend in het ETM'}</button>
-        <p class="klein stiller">Dit duurt hooguit een halve minuut. De waarden gaan naar de server van Quintel, de maker van het model, en komen daar in een openbare kopie van het scenario. Je toelichting gaat niet mee.</p></div>` : ''}
+        <p class="klein stiller">Dit duurt hooguit een halve minuut. De waarden gaan naar de server van Quintel, de maker van het model, en komen daar in een openbare kopie van het scenario, die ongeveer twee weken blijft staan. Je toelichting gaat niet mee.</p></div>` : ''}
       <div aria-live="polite">${st.melding ? html`<p class="amelding">${st.melding}</p>` : ''}</div>${uitkomst()}
       <div class="knoppen"><button type="button" class="knop stil2 klein2" data-doe="csv">${icoon('laad')} Lijst voor Excel</button>${a.aantal() ? html`<button type="button" class="wis" data-doe="wis">Wis dit scenario</button>` : ''}</div>
       <p class="klein stiller">${a.kan ? 'Alles wat je invult, blijft in deze browser.' : 'Je browser staat opslaan niet toe. Download de lijst voordat je deze pagina sluit.'}</p>`);
@@ -116,8 +116,8 @@ export async function maak(el, etm, s) {
     st.melding = '';
     try {
       for (const j of jaren().filter(j => a.verouderd(j))) {
-        st.bezig = j; paneel();
-        a.zetUit(j, await reken({ motor: etm.motor, bron: etm.gebieden[DR].scenarios['km' + (j - 2000)], waarden: vulAan(a.waarden(j), groepen, VERDER.indexOf(j)), vragen })); st.jaar = j;
+        st.bezig = j; paneel(); const i = VERDER.indexOf(j);
+        a.zetUit(j, await reken({ motor: etm.motor, bron: etm.gebieden[DR].scenarios['km' + (j - 2000)], waarden: schaalWarmte(vulAan(a.waarden(j), groepen, i), netten, i), vragen })); st.jaar = j;
       }
       for (const j of VERDER) if (!jaren().includes(j)) a.zetUit(j, null);
     } catch (e) { st.melding = fout(e); }

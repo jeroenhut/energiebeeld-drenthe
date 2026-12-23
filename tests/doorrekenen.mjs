@@ -1,9 +1,10 @@
 /**
  * Controleert of 'Reken door in het ETM' werkt met het echte Energietransitiemodel. Vult de lokale cijfers in, laat ze doorrekenen
- * en vergelijkt de uitkomst met wat er te verwachten is. Maakt twee openbare scenario's aan bij Quintel, dus alleen met de hand starten:
+ * en vergelijkt de uitkomst voor 2050 met dezelfde berekening door scripts/bronnen/etm.py (verschilmaker 'lokaal'). Maakt twee openbare scenario's aan bij Quintel, dus alleen met de hand starten:
  * Actions > ETM-cijfers ophalen > Run workflow > doorrekenen testen.
  */
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { start } from './server.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -24,10 +25,15 @@ for (const jaar of [2040, 2050]) {
   console.log(await pagina.innerText('.auit').catch(() => ''));
 }
 console.log(await pagina.innerText('.amelding').catch(() => ''));
-/** In de lokale cijfers wonen er minder mensen dan in het landelijke scenario, dus de stroomvraag moet lager uitkomen. */
 const bewaard = await pagina.evaluate(() => JSON.parse(localStorage.getItem('uitgangspunten:drenthe')).uit.lokaal);
 console.log(JSON.stringify(bewaard, null, 1));
 for (const jaar of [2040, 2050]) for (const [k, v] of Object.entries(bewaard[jaar]?.q ?? { leeg: null })) if (!Number.isFinite(v)) fout.push(`${jaar} ${k}: geen getal`);
+/** Het script en de site vullen groepen aan en schalen warmtebronnen in hun eigen code. Dat moet op hetzelfde uitkomen. */
+const lees = pad => JSON.parse(readFileSync(new URL('../' + pad, import.meta.url))), kern = lees('data/etm/kern.json'), k = lees('data/etm/knoppen.json'), nr = k.knoppen.findIndex(x => x.id === 'lokaal') + 1;
+for (const [sleutel, rij] of Object.entries(k.q)) {
+  const v = bewaard[2050]?.q?.[kern.q[sleutel]?.q], w = rij[nr];
+  if (v != null && Math.abs(v - w) > Math.max(.02, (k.ruis[sleutel] ?? 0) * .015) * Math.abs(w)) fout.push(`${sleutel}: de site komt op ${v}, het script op ${w}`);
+}
 await browser.close(); stop();
 if (fout.length) { console.error('Mis:\n' + fout.join('\n')); process.exit(1); }
 console.log('Doorrekenen werkt.');

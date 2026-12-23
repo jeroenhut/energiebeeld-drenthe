@@ -182,6 +182,15 @@
    "thema": "warmte"
   },
   {
+   "id": "flexibility_outdoor_temperature",
+   "toon": "Buitentemperatuur ten opzichte van 2023",
+   "naam": "Buitentemperatuur",
+   "eenheid": "°C",
+   "onderdeel": "Temperatuur en vollasturen",
+   "soort": "landelijk",
+   "thema": "warmte"
+  },
+  {
    "id": "households_water_heater_solar_thermal_share",
    "toon": "Warm water uit zonnecollectoren",
    "naam": "Zonthermische collectoren",
@@ -815,5 +824,54 @@
    "households_share_of_semi_detached",
    "households_share_of_terraced"
   ]
+ },
+ "_warmtenetten": "Warmtenetten op midden- en lage temperatuur. Verandert het aandeel (schuifje: cijfer voor de warmtevraag die erbij hoort), dan groeien of krimpen de warmtebronnen in dezelfde verhouding mee, want anders vult het ETM het gat met gasketels. 'vast' is de vraag die niet meeverandert.",
+ "warmtenetten": {
+  "mt": {
+   "aandeel": {
+    "households_heater_district_heating_mt_steam_hot_water_share": "final_demand_of_mt_heat_in_households_for_heat_network_mt_mekko",
+    "buildings_space_heater_district_heating_mt_steam_hot_water_share": "final_demand_of_mt_heat_in_buildings_for_heat_network_mt_mekko"
+   },
+   "vast": ["final_demand_of_mt_heat_in_agriculture_for_heat_network_mt_mekko"],
+   "bronnen": [
+    "capacity_of_energy_heat_boiler_mt_electricity",
+    "capacity_of_energy_heat_burner_mt_coal",
+    "capacity_of_energy_heat_burner_mt_crude_oil",
+    "capacity_of_energy_heat_burner_mt_hydrogen",
+    "capacity_of_energy_heat_burner_mt_network_gas",
+    "capacity_of_energy_heat_burner_mt_waste_mix",
+    "capacity_of_energy_heat_burner_mt_wood_pellets",
+    "capacity_of_energy_heat_heatpump_drink_water_water_ts_mt_electricity",
+    "capacity_of_energy_heat_heatpump_surface_water_water_ts_mt_electricity",
+    "capacity_of_energy_heat_heatpump_waste_water_water_ts_mt_electricity",
+    "capacity_of_energy_heat_heatpump_water_water_mt_electricity",
+    "capacity_of_energy_heat_solar_mt_solar_thermal",
+    "capacity_of_energy_heat_well_deep_mt_geothermal",
+    "capacity_of_energy_heat_well_shallow_heatpump_mt_geothermal",
+    "volume_of_mt_imported_heat",
+    "volume_of_mt_residual_heat",
+    "capacity_of_energy_heat_flexibility_p2h_boiler_electricity",
+    "capacity_of_energy_heat_flexibility_p2h_heatpump_electricity"
+   ]
+  },
+  "lt": {
+   "aandeel": {
+    "households_heater_district_heating_lt_steam_hot_water_share": "final_demand_of_lt_heat_in_households_for_heat_network_lt_mekko",
+    "buildings_space_heater_district_heating_lt_steam_hot_water_share": "final_demand_of_lt_heat_in_buildings_for_heat_network_lt_mekko"
+   },
+   "vast": [],
+   "bronnen": [
+    "capacity_of_energy_heat_boiler_lt_electricity",
+    "capacity_of_energy_heat_burner_lt_hydrogen",
+    "capacity_of_energy_heat_heatpump_drink_water_water_ts_lt_electricity",
+    "capacity_of_energy_heat_heatpump_surface_water_water_ts_lt_electricity",
+    "capacity_of_energy_heat_heatpump_waste_water_water_ts_lt_electricity",
+    "capacity_of_energy_heat_heatpump_water_water_lt_electricity",
+    "capacity_of_energy_heat_solar_lt_solar_thermal",
+    "capacity_of_energy_heat_well_shallow_lt_geothermal",
+    "volume_of_lt_imported_heat",
+    "volume_of_lt_residual_heat"
+   ]
+  }
  }
 }
