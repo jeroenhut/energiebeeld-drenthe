@@ -546,19 +546,19 @@ $('s-play').onclick = () => {
   if (sPlay) {
     clearInterval(sPlay);
     sPlay = null;
-    $('s-play').textContent = '▶ Speel de dag af';
+    $('s-play').textContent = 'Speel de dag af';
     return;
   }
   const d = hT(sH);
   sH -= d.getUTCHours();
   renderFlow();
-  $('s-play').textContent = '❚❚ Pauze';
+  $('s-play').textContent = 'Pauze';
   sPlay = setInterval(() => {
     const d = hT(sH);
     if (d.getUTCHours() >= 23 || sH >= SR.h - 1) {
       clearInterval(sPlay);
       sPlay = null;
-      $('s-play').textContent = '▶ Speel de dag af';
+      $('s-play').textContent = 'Speel de dag af';
       return;
     }
     sH++;

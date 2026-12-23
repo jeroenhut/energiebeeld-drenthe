@@ -417,6 +417,63 @@ def _():
     return schrijf_geojson("osm/energie.geojson", vereenvoudig(in_drenthe(feats, 0.02), 4))
 
 
+REGIO_WGS = (5.82, 52.40, 7.34, 53.34)           # Drenthe met de koppelstations eromheen: Vierverlaten, Meeden, Zwolle
+
+
+@bron("osm-hoogspanning")
+def _():
+    """Lijnen, kabels en stations vanaf 110 kV in en rond Drenthe, uit de provincie-uittreksels van OpenStreetMap (ODbL)."""
+    import tempfile
+    import osmium
+    from osmium.geom import GeoJSONFactory
+    from shapely import clip_by_rect
+    from shapely.geometry import mapping, shape
+    from shapely.ops import linemerge
+
+    def kv(t):
+        """Alle spanningen vanaf 110 kV die bij een lijn of station staan, hoogste eerst."""
+        v = {int(x) // 1000 for x in re.findall(r"\d+", t.get("voltage") or "")}
+        v |= {int(x) for x in re.findall(r"\b(\d{3}) ?kV", t.get("name") or "")}
+        return sorted((x for x in v if x >= 110), reverse=True)
+
+    maak, lijnen, stations = GeoJSONFactory(), {}, {}
+    filt = osmium.filter.TagFilter(("power", "line"), ("power", "cable"), ("power", "substation"))
+    for provincie in ("drenthe", "groningen", "friesland", "overijssel"):
+        with tempfile.NamedTemporaryFile(suffix=".osm.pbf") as tmp:
+            tmp.write(haal(f"https://download.geofabrik.de/europe/netherlands/{provincie}-latest.osm.pbf", t=400))
+            tmp.flush()
+            for o in osmium.FileProcessor(tmp.name).with_areas(filt).with_filter(filt):
+                t = dict(o.tags)
+                soort, volt = t.get("power"), kv(t)
+                if not volt or t.get("location") == "indoor":
+                    continue
+                try:
+                    if o.is_way() and soort in ("line", "cable"):
+                        g = shape(json.loads(maak.create_linestring(o)))
+                        # een lijn over de provinciegrens staat in twee uittreksels: de langste versie is de volledige
+                        if o.id not in lijnen or g.length > lijnen[o.id][2].length:
+                            lijnen[o.id] = (tuple(volt), soort, g)
+                    elif o.is_area() and soort == "substation":
+                        p = shape(json.loads(maak.create_multipolygon(o))).representative_point()
+                        stations[o.orig_id()] = (volt, t.get("name"), t.get("substation"), p)
+                except (RuntimeError, osmium.InvalidLocationError):
+                    continue
+    per = defaultdict(list)
+    for volt, soort, g in lijnen.values():
+        g = clip_by_rect(g, *REGIO_WGS)
+        per[volt, soort] += [x for x in getattr(g, "geoms", [g]) if x.length]
+    feats = []
+    for (volt, soort), l in sorted(per.items(), reverse=True):
+        m = linemerge(l)
+        feats += [{"type": "Feature", "geometry": mapping(x), "properties": {"soort": soort, "kv": list(volt)}} for x in getattr(m, "geoms", [m])]
+    x0, y0, x1, y1 = REGIO_WGS
+    binnen = [(v, n, f, p) for v, n, f, p in stations.values() if x0 < p.x < x1 and y0 < p.y < y1]
+    for v, n, f, p in sorted(binnen, key=lambda x: (-x[0][0], x[1] or "")):
+        print("     ", v, n, f, round(p.x, 4), round(p.y, 4))
+        feats.append({"type": "Feature", "geometry": mapping(p), "properties": {"soort": "station", "kv": v, "naam": n, "functie": f}})
+    return schrijf_geojson("osm/hoogspanning.geojson", vereenvoudig(feats, 15))
+
+
 PROVINCIES = {"natuurnetwerk-nederland": "natuurnetwerk", "grondwaterbeschermingsgebieden": "grondwaterbescherming"}
 
 

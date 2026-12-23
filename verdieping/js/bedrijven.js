@@ -62,7 +62,7 @@ const IBW = [
   [
     'wachtrij in beide richtingen',
     30,
-    'Loopt zowel nieuwe afname als nieuwe teruglevering vast in de buurt van het terrein (Capaciteitskaart, kleur voor de meeste postcodes)? Telt de laagste van de twee: oranje of rood = vol, geel = 40%.'
+    'Loopt zowel nieuwe afname als nieuwe teruglevering vast in de buurt van het terrein (Capaciteitskaart, kleur voor de meeste postcodes)? De laagste van de twee telt: in onderzoek of tekort geeft alle punten, beperkt 40%.'
   ],
   ['opwek bij grote aansluitingen', 25, 'Zon en wind bij grootverbruik in de buurt(en) van het terrein, in bedrijf en in aanleg (Enexis). 10 MW of meer = vol.'],
   ['afname in de buurt', 20, 'Hoogste afname van de buurt(en) waarin het terrein ligt. 5 MW of meer = vol. Zonder verbruik is er niets om opwek mee te delen.'],
@@ -80,11 +80,6 @@ const bLev = s => (s >= 60 ? ['sterke kans', 'var(--goed)'] : s >= 35 ? ['kansri
 function ibOverlay(o = {}) {
   if (!IB) return '';
   return `<g pointer-events="none">${IB.t.map(t => `<path d="${t.p}" fill="${o.fill || 'var(--ink)'}" fill-opacity="${o.fo ?? 0.35}" stroke="var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`).join('')}</g>`;
-}
-function ibCirc(t) {
-  const r = Math.max(55, Math.sqrt(t.bruto || 1) * 14),
-    [x, y] = t.c;
-  return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 }
 function m9custom() {
   const C = CAPC,

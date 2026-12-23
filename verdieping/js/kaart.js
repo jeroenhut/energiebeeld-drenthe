@@ -114,7 +114,7 @@ function makeMap(id, o) {
   function setLock(it) {
     lockK = it ? it.k : null;
     pill.hidden = !it;
-    if (it) pill.innerHTML = `<span>📌 Vastgezet: <b>${esc(lname(it))}</b></span><button type="button" aria-label="Selectie opheffen">✕ Opheffen</button>`;
+    if (it) pill.innerHTML = `<span>Vastgezet: <b>${esc(lname(it))}</b></span><button type="button" aria-label="Selectie opheffen">Opheffen</button>`;
     hilite();
   }
   function unlock() {

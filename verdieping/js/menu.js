@@ -1,7 +1,8 @@
 /** Menu van de verdieping: alle pagina's naar de vijf elementen, met de kopjes van de open pagina eronder. Ook het overzicht en de bronregel. */
-import { $, $$, html, zet, begrippenAan } from '../../js/kern/basis.js';
+import { $, $$, html, zet, datum, hoofdletter, begrippenAan } from '../../js/kern/basis.js';
 import { schilAan, navigatie } from '../../js/kern/schil.js';
 import { VERDIEPING, DIEP } from '../../js/inhoud/verdieping.js';
+import { WIJZIGINGEN } from '../../js/inhoud/wijzigingen.js';
 import { haal } from '../../js/paginas/bronnen.js';
 
 const nu = () => { const id = location.hash.slice(1).split('?')[0]; return DIEP[id] ? id : null; };
@@ -17,6 +18,11 @@ function menu(id) {
 function overzicht() {
   zet($('#v-overzicht'), html`<header class="diepkop"><h1>Verdieping</h1><p class="lead">Alle kaarten, tabellen en rekenhulpen achter het energiebeeld, geordend naar de vijf elementen uit de landelijke handreiking.</p></header>
     ${VERDIEPING.map(g => html`<section class="diepgroep"><h2>${g.groep}</h2><ul>${g.paginas.map(p => html`<li><a href="#${p.id}"><b>${p.naam}</b><span>${p.kort}</span></a></li>`)}</ul></section>`)}`);
+}
+
+function wijzigingen() {
+  zet($('#v-wijzigingen'), html`<h1>Wijzigingen</h1><p class="lead">Wat er per datum aan de site is toegevoegd of veranderd. Pagina’s heten hier zoals ze op dat moment heetten.</p>
+    ${WIJZIGINGEN.map(d => html`<section class="log"><h2>${d.datum ? datum(d.datum) : d.naam}</h2><ul>${d.regels.map(([soort, tekst]) => html`<li><b>${hoofdletter(soort)}</b><span>${tekst}</span></li>`)}</ul></section>`)}`);
 }
 
 /* ---------- kopjes van de open pagina ---------- */
@@ -37,14 +43,14 @@ function plek() {
   const op = koppen.findLastIndex(h => h.getBoundingClientRect().top < innerHeight * .3);
   k.forEach((b, i) => b.classList.toggle('op', i === op));
 }
-/** Pagina's vullen zich pas als de gegevens binnen zijn: de kopjes lopen dan mee. */
+/** Een pagina wordt pas zichtbaar en gevuld als de gegevens binnen zijn: de kopjes lopen dan mee. */
 function volg(id) {
   kijker?.disconnect();
   const blad = $('#v-' + id);
   if (!blad) return;
   kopjes(id);
   kijker = new MutationObserver(() => { clearTimeout(wacht); wacht = setTimeout(() => kopjes(id), 300); });
-  kijker.observe(blad, { childList: true, subtree: true });
+  kijker.observe(blad, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 }
 
 /* ---------- bronnen onder de pagina ---------- */
@@ -64,7 +70,7 @@ function pagina() {
   bronnen(id).catch(e => console.error(e));
 }
 
-schilAan(); begrippenAan(); overzicht();
+schilAan(); begrippenAan(); overzicht(); wijzigingen();
 $('#zijknop').onclick = () => $('#zijknop').setAttribute('aria-expanded', $('.zij').classList.toggle('open'));
 $('#zijnav').addEventListener('click', e => {
   const b = e.target.closest('[data-kop]');

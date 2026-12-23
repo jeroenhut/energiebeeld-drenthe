@@ -131,7 +131,7 @@ function n4info(it) {
    <button class="pri" style="margin-top:12px" data-vg="${esc(n.vg)}">Voedingsgebied ${esc(vgN(n.vg))}</button> <button style="margin-top:12px" data-go="${esc(it.b ? it.k : g + '|' + w)}">${it.b ? 'Buurtprofiel' : 'Wijkprofiel'}</button>`;
 }
 const LAYX = {
-  x: 'Kruisverband: waar ligt de maatgevende piek van de buurt in dezelfde richting als de wachtrij op het net? Volle kleur (rood of paars) = ja. Daar helpt alles wat die piek verlaagt (lokaal gebruik, opslag, slim laden) het meest, en daar is nieuwe vraag of opwek in die richting het lastigst in te passen.',
+  x: 'Kruisverband: waar ligt de maatgevende piek van de buurt in dezelfde richting als de wachtrij op het net? Volle kleur betekent ja: paars bij afname, goud bij teruglevering. Daar helpt alles wat die piek verlaagt (lokaal gebruik, opslag, slim laden) het meest, en daar is nieuwe vraag of opwek in die richting het lastigst in te passen.',
   af: 'Kleur van de Capaciteitskaart voor afname: is er ruimte voor nieuwe of zwaardere grootverbruikaansluitingen (groter dan 3×80 A) die stroom afnemen?',
   op: 'Kleur van de Capaciteitskaart voor teruglevering: is er ruimte voor nieuwe grootschalige opwek, zoals zonneparken?',
   vg: 'Elk vlak is een voedingsgebied, in dezelfde kleur als het station dat het voedt. Ook de stations buiten Drenthe die Drentse gebieden voeden staan erop. Lijnen en stations komen van de netkaart van TenneT. Klik op een vlak voor capaciteit, wachtrij en uitbreidingen.'
@@ -156,7 +156,7 @@ function nKpi() {
       nf((tot.af / tot.w) * 100) + '%',
       'van de woningen ligt in een gebied met een wachtrij voor afname',
       'af',
-      'Capaciteitskaart: oranje of rood, gewogen naar woningen'
+      'Status in onderzoek of tekort, gewogen naar woningen'
     ),
     K(
       nf((tot.op / tot.w) * 100) + '%',

@@ -1,8 +1,7 @@
-/* ---------- ETM-startsituatie (#etm) ---------- */
+/* ---------- ETM-cijfers (#etm) ---------- */
 
-/* /PROCES */ /* ETM-JS */
-/* ---------- ETM-scenario's (#etm) ---------- */
-const etK = (v, l, c, sm) => `<div class="kpi"><b class="${c || ''}">${v}</b><span>${l}</span>${sm ? `<small>${sm}</small>` : ''}</div>`;
+const etK = (v, l, sm) => `<div class="kpi"><b>${v}</b><span>${l}</span>${sm ? `<small>${sm}</small>` : ''}</div>`;
+const etLeeg = t => `<div class="etempty">${t}</div>`;
 let ET = null,
   etInit = false,
   etG = 'PV22',
@@ -14,8 +13,8 @@ const ET_SEC = {
   industry: 'Industrie',
   agriculture: 'Landbouw',
   transport: 'Mobiliteit',
-  energy: 'Energiesector',
-  other: 'Overig',
+  energy_sector: 'Energiesector',
+  other_sector: 'Overig',
   bunkers: 'Bunkers (internationaal)'
 };
 const ET_DRA = {
@@ -52,7 +51,17 @@ const ET_BRON = {
   uranium: 'Kernenergie',
   torrefied_biomass_pellets: 'Getorreficeerde biomassa'
 };
-const ET_SOORT = { start: 'Startsituatie', basis: 'KM25-basis', verrijkt: 'Lokaal verrijkt', visie: 'Visie' };
+/* Volgorde van de knoppen; de eerste die voor een gebied is ingevuld wordt gekozen in de volgorde van ET_EERST. */
+const ET_SOORT = {
+  start: 'Nu',
+  km40: 'Koersvaste Middenweg 2040',
+  km50: 'Koersvaste Middenweg 2050',
+  basis: 'Basisscenario',
+  verrijkt: 'Lokaal verrijkt',
+  visie: 'Visie'
+};
+const ET_EERST = ['verrijkt', 'basis', 'visie', 'km50', 'km40', 'start'];
+
 async function loadET() {
   if (ET) return ET;
   try {
@@ -62,174 +71,152 @@ async function loadET() {
   }
   return ET;
 }
+/** Een ETM-cijfer als [startjaar, eindjaar] in PJ. */
 function etPJ(q) {
   if (!q) return [null, null];
   const f = { PJ: 1, TJ: 1e-3, GJ: 1e-6, MJ: 1e-9, J: 1e-15 }[q[2]] ?? 1;
   return [q[0] == null ? null : q[0] * f, q[1] == null ? null : q[1] * f];
 }
-function etBars(el, rows, unit) {
-  rows = rows.filter(r => (r.a || 0) > 0.005 || (r.b || 0) > 0.005);
+/** Balken per categorie: het startjaar en, als er een scenario gekozen is, het eindjaar eronder. */
+function etBars(el, rows, jaren) {
+  rows = rows.filter(r => (r.a || 0) > 0.005 || (jaren[1] && (r.b || 0) > 0.005));
   if (!rows.length) {
-    $(el).innerHTML = '<div class="etempty">Geen waarden in dit scenario.</div>';
+    $(el).innerHTML = etLeeg('Geen waarden in dit scenario.');
     return;
   }
-  const mx = Math.max(...rows.flatMap(r => [r.a || 0, r.b || 0])) || 1;
+  const mx = Math.max(...rows.flatMap(r => [r.a || 0, (jaren[1] && r.b) || 0])) || 1,
+    balk = (v, jaar, c) => `<div class="etb ${c}" title="${jaar}: ${nf(v, 1)} PJ"><i style="width:${((100 * (v || 0)) / mx).toFixed(1)}%"></i></div>`;
   $(el).innerHTML = rows
-    .map(
-      r =>
-        `<div class="etr"><div class="l">${esc(r.l)}</div><div class="etb p" title="Startjaar: ${nf(r.a, 1)} PJ"><i style="width:${((100 * (r.a || 0)) / mx).toFixed(1)}%"></i></div><div class="v">${nf(r.a, 1)} → <b>${nf(r.b, 1)}</b>${unit ? ' ' + unit : ''}${r.x ? ` <span>(${r.x})</span>` : ''}</div><div class="etb f" title="Eindjaar: ${nf(r.b, 1)} PJ"><i style="width:${((100 * (r.b || 0)) / mx).toFixed(1)}%"></i></div></div>`
+    .map(r =>
+      jaren[1]
+        ? `<div class="etr"><div class="l">${esc(r.l)}</div>${balk(r.a, jaren[0], 'p')}<div class="v">${nf(r.a, 1)} naar <b>${nf(r.b, 1)}</b></div>${balk(r.b, jaren[1], 'f')}</div>`
+        : `<div class="etr een"><div class="l">${esc(r.l)}</div>${balk(r.a, jaren[0], 'f')}<div class="v"><b>${nf(r.a, 1)}</b></div></div>`
     )
     .join('');
 }
-function etRL(s) {
-  const rl = s.rl;
+/** Uurprofiel: per dag het bereik tussen het laagste en het hoogste uur. Paars is een tekort, goud een overschot. */
+function etUren(rl) {
   if (!rl) {
     $('et-rlk').innerHTML = '';
-    $('et-rl').innerHTML = '<div class="etempty">Het uurprofiel is voor dit scenario niet opgehaald.</div>';
+    $('et-rl').innerHTML = etLeeg('Het uurprofiel is voor dit scenario niet opgehaald.');
     return;
   }
   $('et-rlk').innerHTML =
-    etK(nf(rl.uren_tekort), 'uren per jaar met een tekort (import nodig)') +
+    etK(nf(rl.uren_tekort), 'uren per jaar met een tekort') +
     etK(nf(rl.uren_overschot), 'uren per jaar met een overschot') +
     etK(nf(rl.max) + ' MW', 'grootste tekort in één uur') +
     etK(nf(-rl.min) + ' MW', 'grootste overschot in één uur');
-  const W = 900,
-    H = 260,
-    L = 48,
-    R = 10,
-    T = 12,
-    B = 26,
+  const W = 1000,
+    H = 280,
+    L = 56,
+    R = 8,
+    T = 22,
+    B = 28,
     n = rl.dag_max.length,
     hi = Math.max(1, ...rl.dag_max),
     lo = Math.min(-1, ...rl.dag_min),
     y = v => T + ((hi - v) / (hi - lo)) * (H - T - B),
-    x = i => L + (i * (W - L - R)) / (n - 1);
-  const up = rl.dag_max.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '),
-    dn = rl.dag_min
-      .map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`)
-      .reverse()
-      .join(' ');
+    b = (W - L - R) / n,
+    x = i => L + i * b;
+  const staaf = (van, tot, i, c) => (tot > van ? `<rect class="${c}" x="${x(i).toFixed(1)}" y="${y(tot).toFixed(1)}" width="${(b + 0.15).toFixed(2)}" height="${(y(van) - y(tot)).toFixed(1)}"/>` : '');
+  const dagen = rl.dag_max.map((h, i) => staaf(Math.max(0, rl.dag_min[i]), h, i, 'tek') + staaf(rl.dag_min[i], Math.min(0, h), i, 'ove')).join('');
   const mnd = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'],
-    dg = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-  const tick = nice((hi - lo) / 4),
+    dg = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334],
+    tick = nice((hi - lo) / 4),
     ys = [];
-  for (let v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) ys.push(v);
+  for (let v = Math.ceil(lo / tick) * tick; v <= hi; v += tick) ys.push(Math.round(v));
   $('et-rl').innerHTML =
-    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Residuele elektriciteitslast per dag, bereik tussen laagste en hoogste uur">${ys.map(v => `<text class="ax" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v)}</text>`).join('')}<polygon class="band-a" points="${up} ${dn}"/><line class="zero" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>${dg.map((d, i) => `<text class="ax" x="${x(d)}" y="${H - 8}">${mnd[i]}</text>`).join('')}<text class="ax" x="${L}" y="${T - 2}">MW, boven nul: tekort</text></svg>`;
+    `<div class="legend"><span><i style="background:var(--af)"></i>tekort: komt van buiten het gebied</span><span><i style="background:var(--inv)"></i>overschot: gaat het gebied uit</span></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tekort en overschot aan elektriciteit per dag van het jaar">${ys.map(v => `<line class="lijn" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${nf(Math.abs(v))}</text>`).join('')}${dagen}<line class="zero" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>${dg.map((d, i) => `<text class="ax" x="${x(d).toFixed(1)}" y="${H - 8}">${mnd[i]}</text>`).join('')}<text class="ax" x="${L}" y="12">MW</text></svg>`;
 }
-function etMeas(code) {
-  if (!D) return null;
-  const gs = D.areas.filter(a => a.n === 'gemeente');
-  const g = ET.gebieden[code];
-  if (!g) return null;
-  const sel = code === 'PV22' ? gs : gs.filter(a => a.g === g.naam);
-  if (!sel.length) return null;
-  return sel.reduce((t, a) => t + (a.s.afname_MWh || 0), 0) / 1000;
+/** Gemeten afname van het net in GWh per jaar, ter vergelijking. */
+function etGemeten(code) {
+  const l = D.areas.filter(a => a.n === 'gemeente' && (code === 'PV22' || a.g === ET.gebieden[code]?.naam));
+  return l.length ? l.reduce((t, a) => t + (a.s.afname_MWh || 0), 0) / 1000 : null;
 }
-function renderETM() {
-  (async () => {
-    await loadET();
-    const G = ET.gebieden || {},
-      codes = Object.keys(G);
-    if (!codes.length) {
-      $('et-kpi').innerHTML =
-        '<div class="etempty">De ETM-cijfers zijn nog niet opgehaald. Ze komen in <code>data/etm.json</code> zodra de workflow <i>ETM-cijfers ophalen</i> op GitHub heeft gedraaid (tabblad Actions).</div>';
-      ['et-sec', 'et-dra', 'et-aan', 'et-rl', 'et-rlk', 'et-bes'].forEach(i => ($(i).innerHTML = ''));
-      $('et-sc').innerHTML = '';
-      $('et-gem').innerHTML = '';
-      $('et-meta').textContent = '';
-      return;
-    }
-    if (!etInit) {
-      etInit = true;
-      codes.sort((a, b) => (a === 'PV22' ? -1 : b === 'PV22' ? 1 : G[a].naam.localeCompare(G[b].naam, 'nl')));
-      $('et-gem').innerHTML = codes.map(c => `<option value="${c}">${esc(c === 'PV22' ? 'Provincie Drenthe' : G[c].naam)}</option>`).join('');
-      $('et-gem').onchange = e => {
-        etG = e.target.value;
-        etS = null;
-        renderETM();
-      };
-      $('et-sc').onclick = e => {
-        const b = e.target.closest('button');
-        if (!b) return;
-        etS = b.dataset.s;
-        renderETM();
-      };
-      $('cp-et').onclick = e => copy(e.target, [['Gebied', 'Scenario', 'Onderdeel', 'Categorie', 'Startjaar', 'Eindjaar', 'Eenheid'], ...etRows]);
-      if (!G[etG]) etG = codes[0];
-    }
-    $('et-gem').value = etG;
-    const g = G[etG],
-      sc = g.scenarios || {},
-      ks = Object.keys(sc);
-    if (!ks.length) return;
-    if (!etS || !sc[etS]) etS = ['verrijkt', 'basis', 'visie', 'start'].find(k => sc[k]) || ks[0];
-    const s = sc[etS],
-      q = s.q || {},
-      M = ET.meta || {};
-    $('et-sc').innerHTML = ks.map(k => `<button data-s="${k}" aria-pressed="${k === etS}">${esc(ET_SOORT[k] || k)}</button>`).join('');
-    $('et-link').href = s.url || 'https://energytransitionmodel.com/';
-    const sy = s.startjaar || g.jaar,
-      ey = s.eindjaar || 2050,
-      P = k => etPJ(q[k]);
-    const sec = (M.sectoren || Object.keys(ET_SEC))
+function etStart() {
+  const G = ET.gebieden,
+    codes = Object.keys(G).sort((a, b) => (a === 'PV22' ? -1 : b === 'PV22' ? 1 : G[a].naam.localeCompare(G[b].naam, 'nl')));
+  $('et-gem').innerHTML = codes.map(c => `<option value="${c}">${esc(c === 'PV22' ? 'Heel Drenthe' : G[c].naam)}</option>`).join('');
+  $('et-gem').onchange = e => {
+    etG = e.target.value;
+    renderETM();
+  };
+  $('et-sc').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    etS = b.dataset.s;
+    renderETM();
+  };
+  $('cp-et').onclick = e => copy(e.target, [['Gebied', 'Scenario', 'Onderdeel', 'Categorie', 'Startjaar', 'Eindjaar', 'Eenheid'], ...etRows]);
+}
+async function renderETM() {
+  await loadET();
+  const g = ET.gebieden[etG],
+    sc = g?.scenarios || {},
+    ks = Object.keys(ET_SOORT).filter(k => sc[k]);
+  if (!ks.length) {
+    $('et-kpi').innerHTML = etLeeg('De ETM-cijfers konden niet worden geladen.');
+    return;
+  }
+  if (!etInit) {
+    etInit = true;
+    etStart();
+  }
+  $('et-gem').value = etG;
+  if (!sc[etS]) etS = ET_EERST.find(k => sc[k]);
+  const s = sc[etS],
+    q = s.q || {},
+    M = ET.meta,
+    sy = s.startjaar || g.jaar,
+    ey = etS === 'start' ? null : s.eindjaar,
+    nm = etG === 'PV22' ? 'Drenthe' : g.naam;
+  $('et-sc').innerHTML = ks.map(k => `<button data-s="${k}" aria-pressed="${k === etS}">${esc(k === 'start' ? `Nu (${sc[k].startjaar})` : ET_SOORT[k])}</button>`).join('');
+  $('et-alleen').hidden = ks.length > 1;
+  $('et-link').href = s.url;
+
+  const reeks = (sleutels, namen, sleutel) =>
+    sleutels
       .map(k => {
-        const [a, b] = P(`final_demand_from_${k}_energetic`);
-        return { k, l: ET_SEC[k] || k, a, b };
+        const [a, b] = etPJ(q[sleutel(k)]);
+        return { l: namen[k] || k, a, b };
       })
-      .sort((x, y) => (y.b || 0) - (x.b || 0));
-    const dra = (M.dragers || Object.keys(ET_DRA))
-      .map(k => {
-        const [a, b] = P(`final_demand_of_${k}_energetic`);
-        return { k, l: ET_DRA[k] || k, a, b };
-      })
-      .sort((x, y) => (y.b || 0) - (x.b || 0));
-    const aan = (M.bronnen || Object.keys(ET_BRON))
-      .map(k => {
-        const [a, b] = P(`electricity_produced_from_${k}`);
-        return { k, l: ET_BRON[k] || k, a, b, x: b != null ? nf(b / 3.6, 2) + ' TWh' : '' };
-      })
-      .sort((x, y) => (y.b || 0) - (x.b || 0));
-    const sum = r => r.reduce((t, x) => [t[0] + (x.a || 0), t[1] + (x.b || 0)], [0, 0]),
-      [fa, fb] = sum(dra),
-      [pa, pb] = sum(aan);
-    const pct = (a, b) => (a ? ((b - a) / a) * 100 : null),
-      sh = q.share_of_renewable_electricity,
-      imp = q.net_import_of_energy || [];
-    $('et-kpi').innerHTML =
-      etK(nf(fb, 1) + ' PJ', `finaal energiegebruik in ${ey}`, '', `${nf(fa, 1)} PJ in ${sy}${fa ? `, ${nf(pct(fa, fb))}%` : ''}`) +
-      etK(nf(pb / 3.6, 2) + ' TWh', `elektriciteit opgewekt in ${ey}`, '', `${nf(pa / 3.6, 2)} TWh in ${sy}`) +
-      (sh ? etK(nf((sh[1] ?? 0) * 100) + '%', `hernieuwbaar aandeel elektriciteit in ${ey}`, '', sh[0] != null ? `${nf(sh[0] * 100)}% in ${sy}` : '') : '') +
-      (imp[1] != null
-        ? etK(nf(imp[1] * 100) + '%', `van de energie komt in ${ey} van buiten het gebied (netto import)`, '', imp[0] != null ? `${nf(imp[0] * 100)}% in ${sy}` : '')
-        : '');
-    $('et-meta').innerHTML =
-      `ETM-gebied ${esc(g.area)}, dataset ${esc(g.jaar)}. Scenario: ${esc(ET_SOORT[etS] || etS)}${etS === 'start' ? ' (nog geen scenario van het energiebeeld ingevuld: dit is de startsituatie van het ETM met de standaardwaarden)' : ''}. Opgehaald ${esc((M.opgehaald || '').replace('T', ' ').replace('Z', ' UTC'))}. Definities van de cijfers: <a href="https://github.com/quintel/etsource/tree/master/gqueries" rel="noopener" target="_blank">ETSource op GitHub</a>.`;
-    etBars('et-sec', sec);
-    etBars('et-dra', dra);
-    etBars('et-aan', aan);
-    etRL(s);
-    const pr = P('primary_demand_caused_by_final_demand'),
-      me = etMeas(etG),
-      ee = P('final_demand_of_electricity_energetic');
-    $('et-bes').innerHTML =
-      (pr[0] != null
-        ? etK(
-            nf(pr[1], 1) + ' PJ',
-            `primair energiegebruik door de finale vraag in ${ey}`,
-            '',
-            `${nf(pr[0], 1)} PJ in ${sy}${pr[0] ? `, ${nf(pct(pr[0], pr[1]))}%` : ''}`
-          )
-        : '') +
-      (fa ? etK(nf(pct(fa, fb)) + '%', 'verandering finaal energiegebruik', '', `${sy} tot ${ey}`) : '') +
-      (ee[0] != null
-        ? etK(nf(ee[0] / 0.0036) + ' GWh', `elektriciteitsvraag in het ETM, ${sy}`, '', me != null ? `gemeten afname van het net 2025–2026: ${nf(me)} GWh` : '')
-        : '');
-    const nm = etG === 'PV22' ? 'Drenthe' : g.naam;
-    etRows = [
-      ...sec.map(r => [nm, etS, 'Vraag per sector', r.l, r.a, r.b, 'PJ']),
-      ...dra.map(r => [nm, etS, 'Vraag per drager', r.l, r.a, r.b, 'PJ']),
-      ...aan.map(r => [nm, etS, 'Elektriciteitsproductie', r.l, r.a, r.b, 'PJ'])
-    ].map(r => r.map(v => (typeof v === 'number' ? String(Math.round(v * 1000) / 1000).replace('.', ',') : v)));
-  })();
+      .sort((x, y) => (ey ? (y.b || 0) - (x.b || 0) : (y.a || 0) - (x.a || 0)));
+  const sec = reeks(M.sectoren, ET_SEC, k => `final_demand_from_${k}_energetic`),
+    dra = reeks(M.dragers, ET_DRA, k => `final_demand_of_${k}_energetic`),
+    aan = reeks(M.bronnen, ET_BRON, k => `electricity_produced_from_${k}`),
+    som = r => [r.reduce((t, x) => t + (x.a || 0), 0), r.reduce((t, x) => t + (x.b || 0), 0)],
+    vraag = som(dra),
+    opwek = som(aan).map(v => v / 3.6),
+    hern = (q.share_of_renewable_electricity || []).slice(0, 2).map(v => v * 100),
+    imp = (q.net_import_of_energy || []).slice(0, 2).map(v => v * 100);
+  /** Tegel met de waarde van nu, of met die van het eindjaar en nu eronder. */
+  const tegel = ([a, b], d, e, wat) => etK(nf(ey ? b : a, d) + e, `${wat} in ${ey || sy}`, ey ? `${nf(a, d)}${e} in ${sy}` : '');
+  $('et-kpi').innerHTML =
+    tegel(vraag, 1, ' PJ', 'finaal energiegebruik') +
+    tegel(opwek, 2, ' TWh', 'elektriciteit opgewekt') +
+    (hern.length ? tegel(hern, 0, '%', 'hernieuwbare opwek ten opzichte van het elektriciteitsgebruik,') : '') +
+    (imp.length ? tegel(imp, 0, '%', 'van de energie komt van buiten het gebied,') : '');
+  etBars('et-sec', sec, [sy, ey]);
+  etBars('et-dra', dra, [sy, ey]);
+  etBars('et-aan', aan, [sy, ey]);
+  $('et-uitleg').textContent = ey ? `De lichte balk is ${sy}, de donkere ${ey}.` : `Alle balken gaan over ${sy}.`;
+  $('et-uurjaar').textContent = ey ? `in ${ey}` : `bij de vraag en opwek van ${sy}`;
+  etUren(s.rl);
+
+  const pr = etPJ(q.primary_demand_caused_by_final_demand),
+    el = etPJ(q.final_demand_of_electricity_energetic).map(v => (v == null ? null : v / 0.0036)),
+    gem = etGemeten(etG);
+  $('et-bes').innerHTML =
+    tegel(pr, 1, ' PJ', 'primaire energie voor het finale gebruik') +
+    (ey && vraag[0] ? etK(nf(((vraag[1] - vraag[0]) / vraag[0]) * 100) + '%', 'verandering van het finale energiegebruik', `${sy} tot ${ey}`) : '') +
+    (el[0] != null ? etK(nf(el[0]) + ' GWh', `elektriciteitsvraag in het ETM in ${sy}`) : '') +
+    (gem != null ? etK(nf(gem) + ' GWh', 'gemeten afname van het net', 'okt 2025 – sep 2026') : '');
+  $('et-meta').innerHTML =
+    `ETM-gebied ${esc(g.area)}, opgehaald op ${esc(datumNL(M.opgehaald))}. Definities: <a href="https://github.com/quintel/etsource/tree/master/gqueries" rel="noopener">ETSource</a>. Regionale invoer: <a href="https://github.com/quintel/etlocal" rel="noopener">ETLocal</a>. Allebei staan ze bij Quintel op GitHub.`;
+  etRows = [
+    ...sec.map(r => ['Vraag per sector', r]),
+    ...dra.map(r => ['Vraag per drager', r]),
+    ...aan.map(r => ['Elektriciteitsproductie', r])
+  ].map(([deel, r]) => [nm, ET_SOORT[etS], deel, r.l, ...[r.a, ey ? r.b : null].map(v => (v == null ? '' : String(Math.round(v * 1000) / 1000).replace('.', ','))), 'PJ']);
 }

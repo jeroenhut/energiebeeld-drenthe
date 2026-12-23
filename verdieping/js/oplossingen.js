@@ -59,7 +59,7 @@ const OW = {
   verzw: { wachtrij: 0.2, 'lange piek teruglevering': 0.4, 'lange piek afname': 0.4 }
 };
 const OQ =
-  'Volle punten bij rood (tekort) op de Capaciteitskaart, 85% bij oranje, 40% bij geel. Staat er veel in de wachtrij terwijl de kaart groener is, dan telt de wachtrij: 20 MW of meer geeft 70%.';
+  'Alle punten bij een tekort op de Capaciteitskaart, 85% bij de status in onderzoek, 40% bij beperkt. Staat er veel in de wachtrij terwijl de kaart nog ruimte toont, dan telt de wachtrij: 20 MW of meer geeft 70%.';
 const OX = {
   opslag: {
     'wachtrij teruglevering': 'Loopt nieuwe teruglevering vast? ' + OQ,

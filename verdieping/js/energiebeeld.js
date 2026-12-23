@@ -5,12 +5,10 @@ let EB = null,
   M14 = null,
   ebInit = false,
   ebBg = 'kk',
-  ebCl = 'all',
   ebIt = null,
   ebLock = null,
   ebGroups = [],
-  ebRG = [],
-  ebDy = 'pmiek';
+  ebRG = [];
 const EBD = { e: ['Elektriciteit', '#e8590c'], h: ['Waterstof', '#1c7ed6'], w: ['Warmte', '#e0a800'], g: ['Groen gas', '#5c940d'] };
 const EBF = { k: ['aangelegd / gereed', ''], u: ['in uitvoering / in investeringsplan', ''], p: ['in procedure', ''], v: ['in verkenning', ''] };
 const EBC = { A: 'Energiecluster A (Noord)', B: 'Energiecluster B (Noordoost)', C: 'Energiecluster C (Zuidoost)', D: 'Energiecluster D (Zuidwest)' };
@@ -80,7 +78,7 @@ const bioPct = g => {
 };
 const DNC = ['#4c6ef5', '#f76707', '#12b886', '#ae3ec9', '#fab005', '#e64980', '#15aabf', '#82c91e', '#868e96', '#5c7cfa'];
 function dnCol(n) {
-  const L = (OP?.dn?.[ebDy] || []).map(x => x[0]);
+  const L = (OP?.dn?.pmiek || []).map(x => x[0]);
   const i = L.indexOf(n);
   return i < 0 ? 'var(--nodata)' : DNC[i % DNC.length];
 }
@@ -200,8 +198,7 @@ function m14custom() {
     col = it => dnCol(OP.dnb[it.k.split('|').slice(0, 3).join('|')]?.[yi]);
     legend =
       `<div style="color:var(--ink);font-weight:600;width:100%">Pocket uit het pMIEK 2.0 (schematisch, per gemeente)</div>` +
-      (OP.dn[ebDy] || []).map(([n, , , a]) => `<div><i style="background:${dnCol(n)}"></i>${esc(n)} (${nf(a * 100)}% van Drenthe)</div>`).join('') +
-      (OP.nd?.[ebDy] ? '<div><i style="background:repeating-linear-gradient(45deg,#555 0 2px,transparent 2px 5px)"></i>geen data (geaggregeerde PC6)</div>' : '');
+      OP.dn.pmiek.map(([n, , , a]) => `<div><i style="background:${dnCol(n)}"></i>${esc(n)} (${nf(a * 100)}% van Drenthe)</div>`).join('');
   } else {
     const [b, schaal, t, f] = EBRB[ebBg],
       R = ramp(schaal),
@@ -220,52 +217,6 @@ function m14custom() {
     col = it => (it.k.split('|')[0] !== ebGem ? fade : c0(it));
   }
   return { items, color: col, legend: legend + ebLegend() };
-}
-function ebCalc(gs) {
-  const A = D.areas.filter(a => a.n === 'gemeente' && gs.includes(a.g)),
-    sum = f => A.reduce((t, a) => t + (f(a) || 0), 0),
-    V = gs.map(g => VR?.g?.[g]).filter(Boolean),
-    sv = f => V.reduce((t, r) => t + (f(r) || 0), 0);
-  let np = 0,
-    nk = 0,
-    no = 0;
-  gs.forEach(g => {
-    const n = N.g[g];
-    if (!n) return;
-    np += n.npc;
-    nk += n.npc * ((n.afd?.[2] || 0) + (n.afd?.[3] || 0));
-    no += n.npc * ((n.opd?.[2] || 0) + (n.opd?.[3] || 0));
-  });
-  const wb = WB.t.filter(t => gs.includes(t.gem)),
-    ib = IB.t.filter(t => gs.includes(t.gem)),
-    lg = gs
-      .map(g => LG.g[g])
-      .filter(Boolean)
-      .map(laCalc);
-  const wbK = wb.filter(t => (t.b || []).some(([k]) => (N.b[k]?.af ?? -1) >= 2)).reduce((s, t) => s + (t.netto || 0), 0);
-  const R = bkAllRows().filter(r => gs.includes(r.g)),
-    ow = Object.entries(WA.b).filter(([k, v]) => gs.includes(k.split('|')[0]) && v[0] >= 2500).length;
-  return {
-    hh: sum(a => a.r?.hh),
-    af: sum(a => a.s.afname_MWh) / 1000,
-    op: sum(a => a.s.invoeding_MWh) / 1000,
-    pa: sum(a => a.s.piek_afname_MW),
-    pi: sum(a => a.s.piek_invoeding_MW),
-    gas: sv(r => r.gas) / 1e6,
-    zon: sv(r => r.kwp / 1000 + (r.zb || 0)),
-    wind: sv(r => r.wb || 0),
-    kr: np ? (nk / np) * 100 : null,
-    kro: np ? (no / np) * 100 : null,
-    wbn: wb.length,
-    wbw: wb.reduce((s, t) => s + (t.netto || 0), 0),
-    wbK,
-    ibn: ib.length,
-    ibha: ib.reduce((s, t) => s + (t.netto || 0), 0),
-    lpk: lg.reduce((s, c) => s + (c?.pk || 0), 0),
-    R,
-    ow,
-    nb: R.length
-  };
 }
 const EBOPG = {
   A: [
@@ -317,122 +268,14 @@ const EBOPG = {
     ['Warmte', 'Verkenning naar restwarmte van Attero voor Hoogeveen.', 'pmiek']
   ]
 };
-function ebGU() {
-  const gs = ebCl === 'all' ? Object.values(EB.cl).flat() : EB.cl[ebCl],
-    c = ebCalc(gs),
-    K = (v, l, sm) => `<div class="kpi"><b>${v}</b><span>${l}</span>${sm ? `<small>${sm}</small>` : ''}</div>`;
-  const pj = EB.pj.map((p, i) => [p, i]).filter(([p]) => (ebCl === 'all' ? false : p[4] === ebCl));
-  let h = `<p class="lead" style="margin-top:6px">${ebCl === 'all' ? 'Heel Drenthe, ' + gs.length + ' gemeenten.' : esc(EBC[ebCl]) + ': ' + gs.map(g => `<a href="#gebied" data-go="${esc(g)}|Hele gemeente|">${esc(g)}</a>`).join(', ') + '.'}</p>
-  <h3 style="margin-top:18px">Energie nu</h3><div class="kpis">${K(nf(c.hh), 'huishoudens')}${K(nf(c.af) + ' GWh', 'elektriciteit afgenomen per jaar', 'okt 2025 – sep 2026')}${K(nf(c.op) + ' GWh', 'teruggeleverd per jaar', nf((c.op / c.af) * 100) + '% van de afname')}${K(nf(c.gas) + ' mln m³', 'aardgas kleinverbruik per jaar', 'Enexis')}${K(nf(c.zon + c.wind) + ' MW', 'opgesteld zon en wind', nf(c.zon) + ' MW zon')}${K(nf(gs.reduce((s, g) => s + opSum(OP.gm[g]?.h), 0)) + ' GWh', 'opwek RES in bedrijf per jaar', nf(gs.reduce((s, g) => s + opSum(OP.gm[g]?.p), 0)) + ' GWh pijplijn, ' + nf(gs.reduce((s, g) => s + opSum(OP.gm[g]?.m), 0)) + ' GWh ambitie')}${K(nf(gs.reduce((s, g) => s + (bioTJ(g) || 0), 0)) + ' TJ', 'biogaspotentie per jaar', 'theoretisch, WarmteAtlas 2014')}</div>
-  <h3 style="margin-top:18px">Net</h3><p class="sm">Pocket (pMIEK 2.0): ${esc(
-    [
-      ...new Set(
-        Object.entries(OP.dnb)
-          .filter(([k]) => gs.includes(k.split('|')[0]))
-          .map(([, v]) => v[0])
-          .filter(Boolean)
-      )
-    ].join(', ')
-  )}.</p><div class="kpis">${K(nf(c.kr) + '%', 'van de aansluitingen in een gebied met wachtrij voor afname', 'in onderzoek of tekort')}${K(nf(c.kro) + '%', 'idem voor teruglevering')}${K(nf(c.pa) + ' MW', 'som van de gemeentelijke afnamepieken', 'pieken vallen niet tegelijk')}</div>
-  <h3 style="margin-top:18px">Ontwikkelingen die energie vragen</h3><div class="kpis">${K(nf(c.wbw), 'woningen netto in plannen', nf(c.wbn) + ' plannen; ' + nf(c.wbK) + ' in buurten met wachtrij afname')}${K(nf(c.ibn), 'bedrijventerreinen', nf(c.ibha) + ' ha netto')}${K(nf(c.lpk, 1) + ' MW', 'extra piek laden logistiek in 2030', 'ongestuurd, middenscenario')}${K(nf(c.ow), 'buurten met open WKO vanaf 2.500 GJ/ha', 'van ' + nf(c.nb) + ' buurten')}</div>`;
-  const tops = BKO.map(o => {
-    const b = c.R.slice()
-        .sort((x, y) => y.sc[o.id].s - x.sc[o.id].s)
-        .filter(x => x.sc[o.id].s >= 40),
-      st = b.filter(x => x.sc[o.id].s >= 67).length;
-    return `<div class="card" style="border-top:4px solid ${o.c}"><h3>${esc(o.n)}</h3><p class="sm mute">${nf(st)} buurten sterke kans, ${nf(b.length - st)} kansrijk</p>${
-      b.length
-        ? `<p class="sm" style="margin-top:6px">${b
-            .slice(0, 4)
-            .map(x => `<a href="#gebied" data-go="${esc(x.g + '|' + x.w + '|' + x.b)}">${esc(x.b)}</a> <span class="mute">(${esc(x.g)}, ${x.sc[o.id].s})</span>`)
-            .join('<br>')}</p>`
-        : ''
-    }</div>`;
-  }).join('');
-  h += `<h3 style="margin-top:22px">Kansrijke buurten per oplossing</h3><div class="grid4" style="margin-top:8px">${tops}</div><p class="note">Score 0–100 per buurt, zie <a href="#oplossingen">Oplossingen per gebied</a>.</p>`;
-  const op =
-    ebCl === 'all' ? Object.entries(EBOPG).flatMap(([k, v]) => v.map(x => [EBC[k].replace('Energiecluster ', 'Cluster ') + ' · ' + x[0], x[1], x[2]])) : EBOPG[ebCl];
-  h += `<h3 style="margin-top:22px">Energie-opgaven uit de plannen</h3><div class="grid4" style="margin-top:8px">${op.map(([t, x, b]) => `<div class="card"><b>${esc(t)}</b><p class="sm" style="margin-top:6px">${esc(x)}</p><p class="sm mute" style="margin-top:6px">${esc(SRC[b]?.[0] || '')}</p></div>`).join('')}</div>`;
-  if (pj.length)
-    h += `<h3 style="margin-top:22px">Projecten in dit cluster</h3><div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th class="l">Project</th><th class="l">Drager en fase</th><th class="l">Gemeente</th><th class="l">Planning</th><th class="l">Status</th></tr></thead><tbody>${pj.map(([p]) => `<tr><td class="l">${esc(p[0])}</td><td class="l">${ebChip(p[1], p[2])}</td><td class="l">${esc(p[3] || '')}</td><td class="l sm">${esc(p[6])}</td><td class="l sm">${esc(p[8])}</td></tr>`).join('')}</tbody></table></div>`;
-  $('eb-gu').innerHTML = h;
-}
-const EBBS = [
-  [
-    '1. Cijfers',
-    'Vraag, aanbod en flexibiliteit per energiedrager en sector, nu en in twee ETM-scenario’s voor 2050 (Koersvaste Middenweg, basisjaar 2023).',
-    [
-      [
-        'deels',
-        'Elektriciteit per kwartier per buurt (afname, teruglevering, pieken), gas kleinverbruik, opgesteld zon en wind, RES-opwek huidig, pijplijn en ambitie',
-        ['kaart', 'Kaart'],
-        ['pieken', 'Pieken']
-      ]
-    ],
-    'ETM-scenario’s (komen met het Energiebeeld); warmte- en gasvraag van bedrijven en industrie (CBS-maatwerk, aan te vragen); waterstofvraag; personenmobiliteit.'
-  ],
-  [
-    '2. Ruimte',
-    'Kaart met de relevante thema’s van de fysieke leefomgeving en ruimtelijke ontwikkelingen, inclusief brede energie-infrastructuur (waterstof, CO₂, warmtenetten, biogas, elektriciteit).',
-    [
-      [
-        'deels',
-        'Woningbouwplannen, bedrijventerreinen, laden logistiek, warmtebronnen, biogaspotentie, RES-projecten (op dorp of buurt), waterstoftracé en pMIEK-projecten',
-        ['woningbouw', 'Woningbouw'],
-        ['bedrijven', 'Bedrijventerreinen'],
-        ['laden', 'Laden logistiek'],
-        ['warmte', 'Warmtebronnen']
-      ]
-    ],
-    'Exacte locaties (geodata) van de RES-projecten (opgevraagd), bestaande warmtenetten, invoedpunten groen gas, glastuinbouw en landbouw, natuur- en waterbeperkingen, zon op bedrijfsdaken (script klaar).'
-  ],
-  [
-    '3. Energie-infrastructuur',
-    'Nettopologie (voedingsgebieden), capaciteit en belasting, nu en in de toekomst.',
-    [
-      [
-        'ja',
-        'Voedingsgebieden, TenneT-deelnetten, pMIEK-pockets, capaciteitskaart afname en teruglevering, congestieonderzoek TenneT, projecten Enexis, RENDO en TenneT',
-        ['netwerk', 'Opbouw van het net'],
-        ['net', 'Netcapaciteit']
-      ]
-    ],
-    'Toekomstige belasting per station (netvisie 2050, Target Grid); prioritering op MS-T-niveau.'
-  ],
-  [
-    '4. Energie-opgaven',
-    'Visualisatie en beschrijving van de grote en de vele kleine verschilmakers, op provinciaal, bovenlokaal en lokaal niveau.',
-    [
-      [
-        'deels',
-        'Kansen per buurt voor WKO, laadplein, energiehub en buurtbatterij; gebiedsuitwerking per energiecluster',
-        ['oplossingen', 'Oplossingen per gebied'],
-        ['energiebeeld', 'Energiebeeld-kaart']
-      ]
-    ],
-    'Weging met de ETM-scenario’s en gezamenlijke bestuurlijke duiding.'
-  ],
-  [
-    '5. Onderbouwing',
-    'Bijlage met uitgangspunten en gebruikte data (gemeentelijk en provinciaal) en bijlage met het doorlopen proces.',
-    [['ja', 'Bronnen, peildata, bewerkingen en voorwaarden per dataset; bouwscripts per onderdeel', ['over', 'Over de data']]],
-    'Procesbijlage (betrokken partijen, werksessies) hoort bij het projectteam.'
-  ]
-];
-function ebBS() {
-  const ch = { ja: ['beschikbaar', 'st-ok'], deels: ['deels', 'st-deels'], nee: ['ontbreekt', 'st-open'] };
-  $('eb-bs').innerHTML =
-    '<thead><tr><th class="l">Element</th><th class="l">Wat de handreiking vraagt</th><th class="l">Op deze site</th><th class="l">Nog niet beschikbaar</th></tr></thead><tbody>' +
-    EBBS.map(
-      ([e, v, [[s, t, ...ls]], m], i) =>
-        `<tr><td class="l" style="min-width:190px"><b><span class="eln">${i + 1}</span>${esc(e.replace(/^\d\.\s*/, ''))}</b></td><td class="l sm">${esc(v)}</td><td class="l sm"><span class="st ${ch[s][1]}">${ch[s][0]}</span> ${esc(t)}. ${ls.map(([h, l]) => `<a href="#${h}">${esc(l)}</a>`).join(' · ')}</td><td class="l sm">${esc(m)}</td></tr>`
-    ).join('') +
-    '</tbody>';
-}
-function ebTL() {
-  const C = { d: ['Drenthe', '#7048e8'], n: ['Rijk', '#495057'], h: ['Waterstof', EBD.h[1]], e: ['Elektriciteit', EBD.e[1]] };
-  $('eb-tl').innerHTML =
-    `<div class="ebtl">${EB.mijl.map(([j, t, k, cc]) => `<div class="ebm" style="border-left:4px solid ${C[k][1]}"><b>${esc(j)}</b><span class="sm">${esc(t)}</span><small class="mute">${C[k][0]}${cc ? ' · concept' : ''}</small></div>`).join('')}</div>`;
+/** Opgaven die al in vastgestelde plannen staan, per energiecluster. */
+function ebOpg() {
+  $('eb-opg').innerHTML = Object.entries(EBOPG)
+    .map(
+      ([k, l]) =>
+        `<section><div class="sec-h"><div><h3>${esc(EBC[k])}</h3><p class="sm mute">${esc(EB.cl[k].join(', '))}</p></div><a href="../#uitwerken/cluster-${k.toLowerCase()}">Open het dossier van dit cluster</a></div><div class="grid4">${l.map(([t, x, b]) => `<div class="card"><b>${esc(t)}</b><p class="sm" style="margin-top:6px">${esc(x)}</p><p class="sm mute" style="margin-top:6px">${esc(KDL[b])}</p></div>`).join('')}</div></section>`
+    )
+    .join('');
 }
 const EBKD = [
   [
@@ -486,7 +329,7 @@ const EBKD = [
   ],
   [
     'hreb',
-    'Handreiking Energiebeelden (concept) en plan van aanpak Drenthe (concept)',
+    'Handreiking energiebeelden (december 2026) en plan van aanpak Drenthe (concept)',
     [
       'Vijf elementen: cijfers, ruimte, energie-infrastructuur, energie-opgaven en onderbouwing; ETM met Koersvaste Middenweg en basisjaar 2023.',
       'Vraag en aanbod zo dicht mogelijk bij elkaar laten aansluiten, om transportcapaciteit te beperken.',
@@ -600,9 +443,8 @@ async function renderEB() {
       }
       goC(e);
     });
-    ['eb-gu', 'op-tab', 'kk-body'].forEach(id => $(id).addEventListener('click', goC));
+    ['op-tab', 'kk-body'].forEach(id => $(id).addEventListener('click', goC));
     const dyShow = () => {
-      $('eb-dyw').hidden = true;
       $('eb-ktw').hidden = ebBg !== 'kk' && !$('eb-kp').checked;
     };
     $('eb-bg').onclick = e => {
@@ -612,20 +454,6 @@ async function renderEB() {
       $$('#eb-bg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       dyShow();
       M14.render();
-    };
-    $('eb-dy').onclick = e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      ebDy = b.dataset.v;
-      $$('#eb-dy button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      M14.render();
-    };
-    $('eb-cl').onclick = e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      ebCl = b.dataset.v;
-      $$('#eb-cl button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      ebGU();
     };
     ['e', 'h', 'w', 'z', 'wi', 'wb', 'ib', 'lg', 'st', 'dg', 'fl', 'kp', 'tp'].forEach(
       d =>
@@ -655,12 +483,6 @@ async function renderEB() {
       ebLock = null;
       if (ebGem) {
         M14.zoomTo(G.g[ebGem]);
-        const c = ebGemCl(ebGem);
-        if (c && EB.cl[c]) {
-          ebCl = c;
-          $$('#eb-cl button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === c)));
-          ebGU();
-        }
       } else M14.reset();
       M14.render();
       $('m14info').innerHTML = ebGem ? ebInfo({ k: ebGem }) : ebInfo(null);
@@ -685,20 +507,17 @@ async function renderEB() {
       const fb = document.createElement('button');
       fb.type = 'button';
       fb.className = 'fsb';
-      fb.innerHTML = '⛶ Volledig scherm';
+      fb.innerHTML = 'Volledig scherm';
       fb.onclick = () => ebFS(!$('eb-mapwrap').classList.contains('ebfs'));
       $('m14').append(fb);
     }
-    $('eb-miss').innerHTML = missHTML();
     $('cp-pm3').onclick = () => copy($('cp-pm3'), pm3Rows());
     $('m14info').innerHTML = ebInfo(null);
-    ebGU();
     ebKK();
     ebMJ();
     ebRES();
-    ebBS();
+    ebOpg();
     ebPM3();
-    ebTL();
     ebKD();
     ebTab();
   }
@@ -732,13 +551,13 @@ async function ebGP() {
       )
       .join('')}</tbody></table></div>${op.length > 12 ? `<p class="sm mute">… en ${op.length - 12} kleinere projecten.</p>` : ''}`;
   else if (lvl !== 'g') h += '<p class="sm mute">Geen RES-project op naam aan dit gebied gekoppeld. De koppeling is indicatief; exacte locaties worden opgevraagd.</p>';
-  h += `<p class="note">RES Drenthe, projectenlijst (31 december 2025); projecten op naam aan dorp of buurt gekoppeld. Biogas: RVO WarmteAtlas (2014). <a href="#energiebeeld">Naar Energiebeeld</a> · <a href="#warmte">Naar Warmtebronnen</a></p>`;
+  h += `<p class="note">RES Drenthe, projectenlijst (31 december 2025); projecten op naam aan dorp of buurt gekoppeld. Biogas: RVO WarmteAtlas (2014). <a href="#energiebeeld">Energiebeeld-kaart</a> · <a href="#warmte">Warmtebronnen</a></p>`;
   h +=
     `<h3 style="margin-top:28px">Energie-infrastructuur en energiebeeld</h3><p class="sm">${esc(g)} hoort bij <b>${esc(EBC[c] || '–')}</b> (${esc((EB.cl[c] || []).join(', '))}). Pocket (pMIEK 2.0): <b>${esc(dns[0].join(', ') || '–')}</b>.</p>` +
     (pj.length
       ? `<div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th class="l">Project in ${esc(g)}</th><th class="l">Drager en fase</th><th class="l">Planning</th><th class="l">Status</th></tr></thead><tbody>${pj.map(([p]) => `<tr><td class="l">${esc(p[0])}</td><td class="l">${ebChip(p[1], p[2])}</td><td class="l sm">${esc(p[6])}</td><td class="l sm">${esc(p[8])}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="sm mute">Geen projecten uit het pMIEK of het waterstofnetwerk met een locatie in deze gemeente.</p>') +
-    `<p class="note">Bronnen: pMIEK 2.0, uitvoeringsagenda pMIEK, voorkeursalternatief Waterstofnetwerk Drenthe Overijssel, pockets (pMIEK 2.0). <a href="#energiebeeld">Naar Energiebeeld en gebiedsuitwerking</a></p>`;
+    `<p class="note">Bronnen: pMIEK 2.0, uitvoeringsagenda pMIEK, voorkeursalternatief Waterstofnetwerk Drenthe Overijssel, pockets (pMIEK 2.0). <a href="#energiebeeld">Energiebeeld-kaart</a></p>`;
   return h;
 }
 /* ---------- opwek (RES), pMIEK 3.0-uitvraag, biogas, beleidskaders ---------- */
@@ -989,7 +808,7 @@ const KDR = {
     ['npe', 'Vanaf 2029 slimme laadpalen als norm en tijdsafhankelijke nettarieven.']
   ]
 };
-const KDL = { npe: 'NPE 2026', nota: 'Nota Ruimte', ncg: 'Kamerbrief netcongestie', pmiek: 'pMIEK 2.0' };
+const KDL = { npe: 'NPE 2026', nota: 'Nota Ruimte', ncg: 'Kamerbrief netcongestie', pmiek: 'pMIEK 2.0', wndo: 'Waterstofnetwerk Drenthe Overijssel' };
 function fillKaders() {
   $$('[data-kader]').forEach(el => {
     const L = KDR[el.dataset.kader];
@@ -998,7 +817,7 @@ function fillKaders() {
     el.className = 'callout';
     el.style.borderColor = 'var(--lilac)';
     el.style.marginTop = '16px';
-    el.innerHTML = `<b>Beleid dat hier meeweegt.</b><ul class="sm" style="margin:6px 0 0 18px;padding:0">${L.map(([k, t]) => `<li style="margin-bottom:3px">${esc(t)} <span class="mute">(${KDL[k] || k})</span></li>`).join('')}</ul><p class="sm" style="margin-top:6px"><a href="#energiebeeld">Meer in Energiebeeld en gebiedsuitwerking</a></p>`;
+    el.innerHTML = `<b>Beleid dat hier meeweegt.</b><ul class="sm" style="margin:6px 0 0 18px;padding:0">${L.map(([k, t]) => `<li style="margin-bottom:3px">${esc(t)} <span class="mute">(${KDL[k] || k})</span></li>`).join('')}</ul><p class="sm" style="margin-top:6px"><a href="#energiebeeld">Alle kaders staan bij de Energiebeeld-kaart</a></p>`;
   });
 }
 setTimeout(fillKaders, 0);

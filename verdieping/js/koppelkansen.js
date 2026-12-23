@@ -22,11 +22,6 @@ const KKT = {
   h2: ['Waterstof voor bedrijven', '#1971c2', 'Zwaardere bedrijventerreinen dicht bij het waterstoftracé.'],
   pv: ['Zon in de pijplijn: afzet dichtbij', '#f08c00', 'Zonneparken in de pijplijn in volle gebieden, met grote afnemers in de buurt.']
 };
-const kkMax = k => {
-  const L = KP?.kk?.[k];
-  return L && L.length ? L[0][1] : null;
-};
-const kkIn = k => !ebGem || k.startsWith(ebGem + '|');
 function kkInfo(k) {
   const L = KP?.kk?.[k];
   if (!L || !L.length) return '';
@@ -403,8 +398,6 @@ function vgInfo(id) {
 function ebExtra() {
   let s = ICODEFS;
   const on = d => $('eb-' + d)?.checked;
-  if (ebBg === 'dn' && OP.nd?.[ebDy])
-    s += `<defs><pattern id="ebhatch" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="60" fill="#555" fill-opacity=".55"/></pattern></defs><path d="${OP.nd[ebDy]}" fill="url(#ebhatch)" stroke="none" pointer-events="none"/>`;
   if (on('tp') && TP?.t?.length)
     s += `<g pointer-events="none">${TP.t
       .filter(t => t[0] !== 't')
@@ -426,7 +419,7 @@ function ebExtra() {
       .join('')}</g>`;
   }
   if (on('dg'))
-    s += `<g pointer-events="none">${(OP.dn[ebDy] || []).map(([n, p, c]) => `<path d="${p}" fill="none" stroke="#212529" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/><text x="${c[0]}" y="${c[1]}" data-s="12" text-anchor="middle" font-weight="700" fill="#212529" stroke="#fff" paint-order="stroke">${esc(n)}</text>`).join('')}</g>`;
+    s += `<g pointer-events="none">${OP.dn.pmiek.map(([n, p, c]) => `<path d="${p}" fill="none" stroke="#212529" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/><text x="${c[0]}" y="${c[1]}" data-s="12" text-anchor="middle" font-weight="700" fill="#212529" stroke="#fff" paint-order="stroke">${esc(n)}</text>`).join('')}</g>`;
   if (on('h'))
     s += `<g>${EB.lijn
       .map(([k, p]) => {
@@ -557,7 +550,7 @@ function ebFS(on) {
   if (!w) return;
   w.classList.toggle('ebfs', on);
   document.body.classList.toggle('noscroll', on);
-  if (b) b.innerHTML = on ? '✕ Sluiten' : '⛶ Volledig scherm';
+  if (b) b.innerHTML = on ? 'Sluiten' : 'Volledig scherm';
   if (on && w.requestFullscreen && !document.fullscreenElement) w.requestFullscreen().catch(() => {});
   if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
   setTimeout(() => M14?.render(), 80);

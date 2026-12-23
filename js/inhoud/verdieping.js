@@ -8,7 +8,7 @@ export const VERDIEPING = [
     { id: 'gebied', naam: 'Gebiedsprofiel', kort: 'Dagprofiel, maandverloop, belastingduurkromme en buurttabel van één gebied.', bronnen: [PROFIEL, NET, ENEXIS, GRENS] },
     { id: 'pieken', naam: 'Pieken', kort: 'Welke piek is in elke wijk het hoogst: afname of teruglevering?', bronnen: [PROFIEL, GRENS] },
     { id: 'vergelijken', naam: 'Vergelijken', kort: 'Gemeenten, wijken of buurten naast elkaar in een grafiek en een tabel.', bronnen: [PROFIEL, GRENS] },
-    { id: 'etm', naam: 'ETM-startsituatie', kort: 'Vraag, aanbod en uurprofiel per gemeente volgens het Energietransitiemodel.', bronnen: ['etm', PROFIEL, 'handreiking'] },
+    { id: 'etm', naam: 'ETM-cijfers', kort: 'Vraag, aanbod en uurprofiel per gemeente volgens het Energietransitiemodel.', bronnen: ['etm', 'etm-km', PROFIEL, 'handreiking'] },
   ] },
   { groep: 'Ruimte', paginas: [
     { id: 'woningbouw', naam: 'Woningbouw', kort: 'Alle openbare plannen op de kaart, met een schatting van wat ze van het net vragen.', bronnen: ['woningbouwkaart', PROFIEL, NET, GRENS] },
