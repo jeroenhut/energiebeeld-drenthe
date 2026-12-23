@@ -50,7 +50,8 @@
     "data/kwartier/",
     "data/buurt/",
     "data/stroom.json",
-    "data/koppel.json"
+    "data/koppel.json",
+    "data/kansen.json"
    ],
    "letop": "Zonder schriftelijke toestemming mag er geen link staan naar het portaal of naar netbeheerders. Kleine buurten zijn afgeschermd. Aansluitingen direct op het net van TenneT en een deel van de grote parken ontbreken."
   },
@@ -81,7 +82,8 @@
    "data": [
     "data/gebied.json",
     "data/verrijking.json",
-    "data/net.json"
+    "data/net.json",
+    "data/kansen.json"
    ]
   },
   {
@@ -97,7 +99,8 @@
    "data": [
     "data/net.json",
     "data/lagen/net.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/kansen.json"
    ],
    "letop": "Indicatief en een momentopname. De netbeheerder beslist per aanvraag."
   },
@@ -229,6 +232,21 @@
     "data/trends.json",
     "data/gebied.json"
    ]
+  },
+  {
+   "id": "cbs-zonnestroom-buurten",
+   "naam": "Zonnestroom van woningen per buurt",
+   "houder": "CBS",
+   "groep": "energie",
+   "wat": "Aantal installaties met zonnepanelen op woningen en hun vermogen",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86044NED/table",
+   "peil": "2022",
+   "ruw": [
+    "bronnen/cbs/zonnestroom-woningen-buurten-2022.csv"
+   ],
+   "data": [],
+   "letop": "Nog niet op de site. De cijfers van Enexis zijn nieuwer (1 juli 2026), maar gelden alleen waar Enexis de netbeheerder is."
   },
   {
    "id": "cbs-wind",
