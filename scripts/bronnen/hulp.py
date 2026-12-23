@@ -168,8 +168,7 @@ def cbs_regio(tabel, pad, codes=None, extra=None):
     dims = cbs_dims(tabel, kol)
     regio = next((k for k, v in dims.items() if any(c in v for c in REGIOS)), None)
     if not regio:
-        raise RuntimeError(f"geen regio in {tabel}: " + str([(k.get("Key"), k.get("Type")) for k in kol][:12])
-                           + str({k: list(v.items())[:3] for k, v in dims.items()}))
+        raise RuntimeError(f"tabel {tabel} heeft geen indeling naar gemeente of provincie, alleen {list(dims)}")
     codes = [c for c in (codes or REGIOS) if c in dims[regio]]
     filt = [extra] if extra else []
     for k, v in dims.items():
@@ -222,75 +221,6 @@ def wfs(basis, laag, bbox=BBOX_WGS, srs="EPSG:4326", blad=1000, maximum=60000):
             break
         start += blad
     return uit
-
-
-def arcgis(basis, blad=1000):
-    """Alle objecten uit een ArcGIS-laag (…/MapServer/0 of …/FeatureServer/0) als GeoJSON in WGS84."""
-    uit = []
-    while True:
-        d = js(basis + "/query?" + q({"where": "1=1", "outFields": "*", "outSR": 4326, "f": "geojson",
-                                      "resultOffset": len(uit), "resultRecordCount": blad}), t=180)
-        if "features" not in d:
-            raise RuntimeError(json.dumps(d)[:300])
-        uit += d["features"]
-        if len(d["features"]) < blad and not d.get("exceededTransferLimit"):
-            return uit
-
-
-def gml_vlakken(b):
-    """Leest vlakken en punten uit GML 3 in Rijksdriehoek of WGS84 en geeft GeoJSON-objecten in WGS84 terug."""
-    import xml.etree.ElementTree as ET
-    from pyproj import Transformer
-    terug = Transformer.from_crs(28992, 4326, always_xy=True).transform
-    def kaal(e):
-        return e.tag.rsplit("}", 1)[-1]
-
-    def punten(t):
-        w = [float(x) for x in t.replace(",", " ").split()]
-        r = []
-        for i in range(0, len(w) - 1, 2):
-            x, y = w[i], w[i + 1]
-            if x > 1000:
-                x, y = terug(x, y)
-            elif x > y:                                  # breedte, lengte
-                x, y = y, x
-            r.append([x, y])
-        return r
-    uit = []
-    for lid in ET.fromstring(b).iter():
-        if kaal(lid) not in ("member", "featureMember"):
-            continue
-        for obj in lid:
-            eig, vlakken, losse = {}, [], []
-            for veld in obj:
-                if len(veld) == 0:
-                    eig[kaal(veld)] = veld.text
-            for pol in (e for e in obj.iter() if kaal(e) in ("Polygon", "PolygonPatch")):
-                ringen = [punten(e.text) for rol in ("exterior", "interior") for r in pol if kaal(r) == rol
-                          for e in r.iter() if kaal(e) == "posList" and e.text]
-                if ringen:
-                    vlakken.append(ringen)
-            if not vlakken:
-                losse = [punten(e.text)[0] for e in obj.iter() if kaal(e) == "pos" and e.text]
-            if vlakken:
-                uit.append({"type": "Feature", "properties": eig, "geometry": {"type": "MultiPolygon", "coordinates": vlakken}})
-            elif losse:
-                uit.append({"type": "Feature", "properties": eig, "geometry": {"type": "Point", "coordinates": losse[0]}})
-    return uit
-
-
-def arcgis_wfs(basis):
-    """Alle objecten uit een ArcGIS-WFS (…/MapServer/WFSServer). Probeert GeoJSON en leest anders GML."""
-    b = basis.split("?")[0]
-    cap = haal(b + "?" + q({"service": "WFS", "version": "2.0.0", "request": "GetCapabilities"})).decode("utf-8", "replace")
-    lagen = re.findall(r"<(?:\w+:)?FeatureType\b[^>]*>.*?<(?:\w+:)?Name>([^<]+)<", cap, re.S)
-    if not lagen:
-        raise RuntimeError("geen lagen: " + re.sub(r"\s+", " ", cap)[:200])
-    p = {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": lagen[0]}
-    try:
-        return js(b + "?" + q({**p, "outputFormat": "GEOJSON", "srsName": "EPSG:4326"}), t=180)["features"]
-    except (ValueError, KeyError, RuntimeError):
-        return gml_vlakken(haal(b + "?" + q(p), t=180))
 
 
 def grens():

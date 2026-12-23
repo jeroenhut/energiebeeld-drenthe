@@ -9,7 +9,7 @@ Draait in GitHub Actions (.github/workflows/bronnen.yml). Lokaal kan ook:
 Per bron staat in bronnen/register.json wat het is, van wie, met welke licentie en waar hij op
 de site wordt gebruikt. Dit script vult daar alleen de datum en het aantal regels aan.
 Lukt een bron niet, dan blijft het vorige bestand staan en gaat het script door.
-Daarna maakt scripts/bouw_gebied.py er data voor de site van.
+Daarna maakt scripts/site/bouw_gebied.py er data voor de site van.
 """
 import csv
 import gzip
@@ -26,9 +26,9 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-from hulp import (BBOX_RD, BBOX_WGS, GEM, UIT, arcgis, arcgis_wfs, behoud, cbs_buurten, cbs_dims, cbs_kolommen,
+from hulp import (BBOX_RD, BBOX_WGS, GEM, UIT, behoud, cbs_buurten, cbs_dims, cbs_kolommen,
                   cbs_opslaan, cbs_regio, cbs_rijen, getal, haal, in_drenthe, js, kop_en_rijen, q,
-                  schrijf_csv, schrijf_geojson, toon, vereenvoudig, wfs, xlsx)
+                  schrijf_csv, schrijf_geojson, toon, vereenvoudig, wfs, wfs_lagen, xlsx)
 
 REG = UIT / "register.json"
 MAX_SECONDEN = 480          # per bron; daarna door met de volgende
@@ -107,14 +107,10 @@ def _():
     return cbs_regio("81528NED", "cbs/energieverbruik-woningen-gemeenten-2010-2025.csv")
 
 
-@bron("cbs-autos")
+@bron("cbs-autokilometers")
 def _():
-    return cbs_regio("85237NED", "cbs/personenautos-gemeenten-2019-2026.csv")
-
-
-@bron("cbs-batterijen")
-def _():
-    return cbs_regio("85929NED", "cbs/grote-batterijen-provincie.csv")
+    """Personenauto's en gereden kilometers per gemeente, naar brandstof."""
+    return cbs_regio("86409NED", "cbs/personenautos-gemeenten-2025.csv")
 
 
 @bron("cbs-landbouw")
@@ -156,8 +152,8 @@ def _():
 
 @bron("cbs-prognose")
 def _():
-    return (cbs_regio("85171NED", "cbs/prognose-bevolking-gemeenten-2023-2050.csv")
-            + cbs_regio("85172NED", "cbs/prognose-huishoudens-gemeenten-2023-2050.csv"))
+    # De tabel met huishoudens (85172NED) is bij het CBS tijdelijk niet beschikbaar.
+    return cbs_regio("85171NED", "cbs/prognose-bevolking-gemeenten-2023-2050.csv")
 
 
 # ---------------------------------------------------------------- CBS: maatwerktabellen
@@ -298,47 +294,47 @@ def _():
 
 
 # ---------------------------------------------------------------- NEa: uitstoot per installatie
+# De lijst van de NEa heeft geen plaatsnamen. Dit zijn de installaties in Drenthe, op naam uitgezocht:
+# begin van de naam in de lijst, plaats, gemeente.
+NEA_DRENTHE = {"Attero B.V., locatie Wijster": ("Wijster", "Midden-Drenthe"),
+               "AVEBE U.A. locatie Gasselternijveen": ("Gasselternijveen", "Aa en Hunze"),
+               "Cabot Norit Activated Carbon, Klazienaveen": ("Klazienaveen", "Emmen"),
+               "Coöperatieve Grasdrogerij Ruinerwold": ("Ruinerwold", "De Wolden"),
+               "DOC Kaas BV, vestiging Zuivelpark": ("Hoogeveen", "Hoogeveen"),
+               "FrieslandCampina Beilen": ("Beilen", "Midden-Drenthe"),
+               "GETEC PARK.EMMEN": ("Emmen", "Emmen"),
+               "NAM B.V. Norg UGS": ("Langelo", "Noordenveld"),
+               "NAM B.V. Warmtekrachtcentrale en Oliebehandeling": ("Schoonebeek", "Emmen"),
+               "Solidus Solutions Board B.V. locatie Coevorden": ("Coevorden", "Coevorden"),
+               "United Petfood Nederland Coevorden": ("Coevorden", "Coevorden")}
+
+
 @bron("nea-uitstoot")
 def _():
-    """Uitstoot van bedrijven in het Europese emissiehandelssysteem (EU ETS), per installatie in Drenthe."""
+    """Uitstoot van bedrijven in het Europese emissiehandelssysteem (EU ETS), per installatie in Drenthe, in ton CO2."""
     z = zipfile.ZipFile(io.BytesIO(haal(
         "https://www.emissieautoriteit.nl/site/binaries/site-content/collections/documents/2024/04/24/"
         "industriele-emissies-per-installatie-2021-2023/industri-le-emissies-per-installatie-2021-2025.zip")))
-    plaatsen = {t.strip().lower() for t in DRENTSE_PLAATSEN.split(",")}
-    uit, kop = [], None
-    for n in z.namelist():
-        print("   >>", n, len(z.read(n)))
-        if n.lower().endswith(".xlsx"):
-            bladen = [(ws.title, list(ws.iter_rows(values_only=True))) for ws in xlsx(z.read(n))]
-        elif n.lower().endswith(".csv"):
-            t = z.read(n).decode("utf-8-sig", "replace")
-            bladen = [(n, list(csv.reader(io.StringIO(t), delimiter=";" if t.count(";") > t.count(",") else ",")))]
-        else:
-            continue
-        for titel, rijen in bladen:
-            print("     blad", titel, len(rijen))
-            print("     ", " ; ".join(f"{str(r[1])[:46]}={r[7] if len(r) > 7 else ''}" for r in rijen[1:]))
-            i = next((i for i, r in enumerate(rijen) if sum(isinstance(x, str) and len(x) > 2 for x in r) >= 4), None)
-            if i is None:
-                continue
-            kop = kop or ["blad", *(str(x or "").strip() for x in rijen[i])]
-            uit += [[titel, *r] for r in rijen[i + 1:] if any(isinstance(x, str) and x.strip().lower() in plaatsen for x in r)]
-    for r in uit[:40]:
-        print("     ", [str(x)[:30] for x in r if x not in (None, "")])
-    return schrijf_csv("nea/uitstoot-installaties-2021-2025.csv", kop or [], uit)
+    boek = xlsx(z.read(next(n for n in z.namelist() if n.lower().endswith(".xlsx"))))
+    rijen = list(boek.worksheets[0].iter_rows(values_only=True))
+    print("   kop", rijen[0])
+    kop = [str(x or "").strip() for x in rijen[0]]
+    jaren = [i for i, k in enumerate(kop) if re.search(r"20\d\d", k)]
+    uit = []
+    for r in rijen[1:]:
+        naam = str(r[1] or "").strip()
+        waar = next((v for k, v in NEA_DRENTHE.items() if naam.lower().startswith(k.lower())), None)
+        if waar:
+            uit.append([naam, *waar, *(getal(r[i]) for i in jaren)])
+    for r in uit:
+        print("     ", r)
+    if len(uit) != len(NEA_DRENTHE):
+        print("   let op:", len(NEA_DRENTHE) - len(uit), "installaties niet gevonden")
+    return schrijf_csv("nea/uitstoot-installaties-2021-2025.csv",
+                       ["installatie", "plaats", "gemeente", *(re.search(r"20\d\d", kop[i]).group(0) for i in jaren)], uit)
 
 
-DRENTSE_PLAATSEN = """Annen, Assen, Balinge, Beilen, Borger, Bovensmilde, Buinen, Coevorden, Dalen, Diever, Dwingeloo, Eelde,
-Eelderwolde, Emmen, Emmer-Compascuum, Erica, Exloo, Gasselte, Gasselternijveen, Gasselternijveenschemond, Gieten, Gieterveen,
-Havelte, Hollandscheveld, Hoogersmilde, Hoogeveen, Klazienaveen, Koekange, Langelo, Meppel, Nieuw-Amsterdam, Nieuw-Buinen,
-Nieuw-Schoonebeek, Nijeveen, Noordscheschut, Norg, Odoorn, Oosterhesselen, Oude Pekela Drenthe, Paterswolde, Peize, Roden,
-Rolde, Ruinen, Ruinerwold, Schoonebeek, Schoonoord, Sleen, Smilde, Stuifzand, Tynaarlo, Valthermond, Veenhuizen, Vledder,
-Vries, Wapse, Westerbork, Wijster, Zuidlaren, Zuidwolde, Zweeloo, Zwartemeer, Zwinderen, Roderwolde, Steenbergen, Nieuw-Roden,
-Barger-Compascuum, Weiteveen, Veenoord, Nieuw-Weerdinge, Roswinkel, 2e Exloërmond, Tweede Exloërmond, Eext, Donderen,
-Grolloo, Hooghalen, Tiendeveen, Nieuwlande, Dalerpeel, Wachtum, Holsloot, Uffelte, Wapserveen, Frederiksoord"""
-
-
-# ---------------------------------------------------------------- natuur, net en provincie
+# ---------------------------------------------------------------- natuur, water en net
 @bron("pdok-natura2000")
 def _():
     f = in_drenthe(wfs("https://service.pdok.nl/rvo/natura2000/wfs/v1_0", "natura2000:natura2000", bbox=None))
@@ -421,59 +417,29 @@ def _():
     return schrijf_geojson("osm/energie.geojson", vereenvoudig(in_drenthe(feats, 0.02), 4))
 
 
-PROV = {"grondwaterbescherming": "86102-omgevingsverordening-drenthe---grondwaterbeschermingsgebied",
-        "waterwingebied": "86098-omgevingsverordening-drenthe---waterwingebied",
-        "natuurnetwerk": "86099-natuurnetwerk-nederland-2027",
-        "restrictie-bodemenergie": "86101-omgevingsverordening-drenthe---restrictiegebieden-bodemenergie---oranje-gebieden",
-        "verbod-diepe-boringen": "86105-omgevingsverordening-drenthe---verbodszone-diepe-boringen",
-        "wind-zoekgebied": "81937-omgevingsvisie-2018---windenergie-zoekgebied",
-        "radiotelescoop": "14964-omgevingsvisie-2018---zonering-radiotelescoop",
-        "glastuinbouw": "82334-omgevingsvisie-2018---glastuinbouw",
-        "geothermie-kansen": "83284-gebied-met-kansen-voor-toepassing-geothermie",
-        "energietransitiepark": "81933-omgevingsvisie-2018---energie-transitie-park",
-        "zonneparken-2021": "29193-zonneparken",
-        "rwzi": "8244-rioolwaterzuiveringsinstallatie"}
-
-
-def shapezip(url):
-    """Leest een shapefile in een zip en geeft de objecten terug in WGS84."""
-    import shapefile
-    from pyproj import Transformer
-    from shapely.geometry import mapping, shape
-    from shapely.ops import transform
-    z = zipfile.ZipFile(io.BytesIO(haal(url.replace(" ", "%20"))))
-    n = next(x for x in z.namelist() if x.lower().endswith(".shp"))[:-4]
-    delen = {e: io.BytesIO(z.read(x)) for x in z.namelist() for e in ("shp", "dbf", "shx") if x.lower() == (n + "." + e).lower()}
-    terug = Transformer.from_crs(28992, 4326, always_xy=True).transform
-    r = shapefile.Reader(encoding="latin-1", **delen)
-    return [{"type": "Feature", "properties": dict(s.record.as_dict()), "geometry": mapping(transform(terug, shape(s.shape.__geo_interface__)))}
-            for s in r.iterShapeRecords() if s.shape.shapeType]
-
-
-@bron("provincie-drenthe")
+@bron("ipo-gebieden")
 def _():
-    n = 0
-    for naam, pid in PROV.items():
-        try:
-            d = js("https://data.overheid.nl/data/api/3/action/package_show?" + q({"id": pid}))["result"]
-            links = [r.get("url") or "" for r in d["resources"]]
-            f, fouten = [], []
-            for u in links:
-                try:
-                    if "/server/services/" in u and "WFSServer" in u:
-                        f = arcgis_wfs(u)
-                    elif u.lower().endswith(".zip"):
-                        f = shapezip(u)
-                    if f:
-                        break
-                except Exception as e:
-                    fouten.append(f"{type(e).__name__} {str(e)[:260]}")
-            print("  ", naam, len(f), "|", str(d.get("modified"))[:10], "|", d.get("license_id"), "" if f else fouten)
-            toon(f, 1)
-            if f:
-                n += schrijf_geojson(f"provincie/{naam}.geojson", vereenvoudig(f, 25, 0.5))
-        except Exception as e:
-            print("   !", naam, type(e).__name__, str(e)[:200])
+    """Natuurnetwerk en grondwaterbescherming. Het kaartportaal van de provincie vraagt om aanmelden; dit zoekt de landelijke versie."""
+    gezien, n = set(), 0
+    for term in ("natuurnetwerk nederland provincies", "grondwaterbeschermingsgebieden provincies", "waterwingebieden",
+                 "INSPIRE beschermde gebieden provincies", "drinkwater grondwaterbescherming IPO"):
+        d = js("https://data.overheid.nl/data/api/3/action/package_search?" + q({"q": term, "rows": 40}))["result"]
+        for p in d["results"]:
+            for r in p.get("resources", []):
+                u = (r.get("url") or "").split("?")[0]
+                if u in gezien or not re.search(r"pdok|gisservices|nationaalgeoregister", u):
+                    continue
+                gezien.add(u)
+                print("  ", p["title"][:60], "|", (p.get("organization") or {}).get("title"), "|", str(p.get("license_id"))[-24:], "|", u)
+    for u in sorted(gezien):
+        if "/wfs/" in u and re.search(r"natuur|grondwater|waterwin|bescherm|nnn", u, re.I):
+            try:
+                for laag in wfs_lagen(u)[:6]:
+                    f = in_drenthe(wfs(u, laag))
+                    print("     laag", u, laag, len(f))
+                    toon(f, 1)
+            except Exception as e:
+                print("     !", u, type(e).__name__, str(e)[:160])
     return n
 
 
