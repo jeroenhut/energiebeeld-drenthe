@@ -279,7 +279,7 @@ function m7extra() {
       .map(i => {
         const [x, y] = naamplek(i),
           [o, v] = oBest(i);
-        return `<text x="${x}" y="${y}" data-s="11.5" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(vgN(i))}<tspan x="${x}" dy="1.15em" font-weight="400">${OPC[o].mini}, ${v.s}</tspan></text>`;
+        return `<text x="${x}" y="${y}" data-s="11.5" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(vgN(i))}<tspan x="${x}" dy="1.15em" font-weight="400"><tspan class="ruim">${OPC[o].mini}, </tspan>${v.s}</tspan></text>`;
       })
       .join('') +
     '</g>'
@@ -307,7 +307,7 @@ function m8extra() {
   );
 }
 function oInfo(it) {
-  if (!it || !OSC[it.vg]) return '<p class="mute">Wijs een voedingsgebied aan. Klik om het vast te zetten.</p>';
+  if (!it || !OSC[it.vg]) return '<p class="mute">Klik of tik op een voedingsgebied voor de cijfers.</p>';
   const s = OSC[it.vg];
   const best = oBest(it.vg)[0],
     ord = [...OPL].sort((a, b) => s[b.id].s - s[a.id].s);
@@ -419,7 +419,7 @@ fig('o-rank', (s, W, H) => {
   if (!OSC) return;
   const ids = Object.keys(OSC).sort((a, b) => OSC[b][oSel].s - OSC[a][oSel].s),
     rh = 30,
-    L = W < 560 ? 110 : 170,
+    L = W < 560 ? 134 : 170,
     R = 40,
     T = 22,
     X = v => L + ((W - L - R) * v) / 100,

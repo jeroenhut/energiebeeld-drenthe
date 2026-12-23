@@ -10,10 +10,10 @@ Gebruik:
 - Biogas: RVO Potentiekaarten (WarmteAtlas) laag reststromen, per gemeente (2014), GJ/ha * landoppervlak.
 - Pockets: de pocketindeling van het pMIEK 2.0 per gemeente (pmiek_pockets.py).
 """
-import json, re, sys, glob, math
+import json, re, sys
 from pathlib import Path
-import pandas as pd, pyogrio, geopandas as gpd
-from shapely.geometry import Polygon, MultiPolygon, Point
+import pandas as pd, pyogrio
+from shapely.geometry import Polygon, Point
 from shapely.ops import unary_union
 
 XLS, REST = sys.argv[1], sys.argv[2]
@@ -146,7 +146,7 @@ def base(n, so):
     if re.match(r"^Defensie\d", n): return "Windturbines Defensie, Coevorden"
     if re.match(r"^Windturbine Yard \d", n): return "Windturbines Yard, Coevorden"
     n = re.sub(r"\s*\(M\d+\)$", "", n)
-    return n
+    return n.replace("Kerkweg pesse", "Kerkweg Pesse")
 
 # Begrippenkader RES: realisatiegraden (zon in vergunningverlening hangt af van de Capaciteitskaart)
 RG = {"w": {"o": .10, "a": .60, "l": .90, "b": .95, "h": 1}, "z": {"o": .10, "a": .40, "l": None, "b": .90, "h": 1},

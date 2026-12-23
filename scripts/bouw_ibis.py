@@ -9,10 +9,10 @@ Gebruik:
 Benodigd: pip install shapely
 """
 import os
-import sqlite3, json, math, sys
+import sqlite3, json, sys
 from shapely import wkb
 from shapely.geometry import shape
-from shapely.ops import transform, unary_union
+from shapely.ops import transform
 from shapely.strtree import STRtree
 from tekst import terreinnaam
 GP=sys.argv[1]; OUT=sys.argv[2]

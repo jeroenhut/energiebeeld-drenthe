@@ -63,7 +63,7 @@ function ptIn(x, y, p) {
   return inside;
 }
 function laInfo(it) {
-  if (!it) return '<p class="mute">Wijs een buurt aan. Klik om hem vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een buurt voor de cijfers.</p>';
   const r = laBuurt(it.k),
     c = r.c,
     dcs = laDCin(it.k),

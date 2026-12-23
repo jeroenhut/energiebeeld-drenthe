@@ -136,7 +136,9 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 .view .zb button{width:40px;padding:0;font-size:1.125rem;box-shadow:var(--schaduw)}
 .view .fsb{position:absolute;right:10px;bottom:10px;z-index:3;box-shadow:var(--schaduw);font-size:.875rem}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8125rem;color:var(--mute)}
-.mleg div{display:flex;align-items:center;gap:8px}.mleg i{width:20px;height:14px;border-radius:3px;display:inline-block;flex:none}
+.mleg div{display:flex;align-items:center;gap:8px}.mleg i{width:20px;height:14px;border-radius:3px;display:inline-block;flex:none}.mleg i[style^="background:"]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
+.krap .buiten,.krap .ruim{display:none}
+.map .weg{visibility:hidden}
 /* tekens van het hoogspanningsnet in de legenda, zoals ze op de kaart staan */
 .mleg .kv380{height:5px;border-radius:0;background:none;border-block:1.5px solid var(--ink)}
 .mleg .kv220{height:3px;background:var(--ink)}.mleg .kv110{height:1.5px;background:var(--ink)}.mleg .knel{height:4px;background:var(--stop)}
@@ -161,7 +163,7 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 @media (prefers-reduced-motion:reduce){.flow,.ebflow{animation:none}}
 
 /* ---------- 5. Tabellen ---------- */
-.scroll{position:relative;overflow-x:auto}.more{margin-top:12px}
+.scroll{position:relative;overflow-x:auto}.more{margin-top:12px}.rijen{display:none}
 .view table{font-size:.875rem}
 .view th,.view td{padding:9px 10px;border-top:0;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;vertical-align:middle}
 .view th:first-child,.view td:first-child,.view th.l,.view td.l{text-align:left;white-space:normal}
@@ -259,15 +261,30 @@ body.noscroll{overflow:hidden}
   .ebfs>div:first-child{height:auto}.ebfs .side{max-height:none}
 }
 @media (max-width:640px){.oex{grid-template-columns:1fr;gap:6px}}
+.mjg{margin-top:18px}.mjg summary h3{display:inline}.mjr{display:grid;grid-template-columns:minmax(160px,34%) minmax(0,1fr);gap:4px 12px;margin-top:8px;align-items:center}
 @media (max-width:600px){
   .view table{font-size:.8125rem}
-  .stack thead{display:none}
+  .stack thead:not(:has([data-k])),.stack th:not([data-k]){display:none}
+  .stack thead,.stack tbody{display:block}.stack thead::before{content:"Sorteer op";display:block;color:var(--mute);margin-bottom:6px}
+  .stack thead tr{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;border:0}
+  .view .stack th[data-k]{flex:none;padding:7px 11px;border:1px solid var(--rand2);border-radius:var(--r1);background:var(--card);color:var(--ink);font-weight:500}
+  .view .stack th[aria-sort]{background:var(--accent-zacht);border-color:var(--accent)}
   .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
   .view .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9.5em;text-align:start;white-space:normal}
   .stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--mute)}
   .stack td:empty{display:none}
+  .view .stack td.naam{order:-1;padding-inline-start:0;font-size:.9375rem;font-weight:600}.stack td.naam::before{content:none}
+  .stack.kort:not(.alles) tbody tr:nth-child(n+6),.stack.kort:not(.alles) tbody+tbody{display:none}
+  .view .rijen:not([hidden]){display:block;width:100%;margin-top:12px}
+  .rijen:not([hidden])~.more{display:none}
+  .view .scroll:has(>.stack){max-height:none!important}
   .view select,.view input:not([type=range],[type=checkbox]){min-width:0;width:100%;max-width:none}
   .ctl label{flex:1 1 100%}
   .step{grid-template-columns:minmax(0,1fr)}
+  .view .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.view .kpi{padding:12px 14px}.view .kpi :is(span,small){hyphens:auto;overflow-wrap:anywhere}
+  .view .fsb{inset:10px auto auto 10px}
+  .mjr{grid-template-columns:minmax(0,1fr);gap:2px}.mjr>.leeg{display:none}.mjr>.sm{margin-top:7px}
+  .view .veeg{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:2px 20px 12px}
+  .veeg>*{flex:0 0 86%;scroll-snap-align:center}
 }
 @media print{.zij,.ctl,.seg,.view button{display:none!important}.diep{display:block}}

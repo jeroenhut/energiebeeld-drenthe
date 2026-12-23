@@ -116,7 +116,7 @@ function vgShares(n) {
     .join(' · ');
 }
 function n4info(it) {
-  if (!it) return '<p class="mute">Wijs een gebied aan op de kaart. Klik om het vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een gebied voor de cijfers.</p>';
   const n = it.n;
   const [g, w, bn] = it.k.split('|');
   const title = it.b ? bn : wn(w),
@@ -354,11 +354,16 @@ fig('nd-mm', (s, W, H) => {
   });
   s.innerHTML = o;
 });
+/** Een naam in twee regels, na het eerste woord afgebroken, voor een smalle kantlijn. */
+const inTwee = (naam, x) => {
+  const i = naam.indexOf(' ');
+  return `<tspan x="${x}" dy="-.5em">${esc(naam.slice(0, i))}</tspan><tspan x="${x}" dy="1.05em">${esc(naam.slice(i + 1))}</tspan>`;
+};
 fig('n-gantt', (s, W, H) => {
   if (!N) return;
   const y0 = 2026,
     y1 = 2037,
-    L = W < 600 ? 118 : 200,
+    L = W < 600 ? 126 : 200,
     R = 10,
     T = 26,
     rows = [];
@@ -394,7 +399,7 @@ fig('n-gantt', (s, W, H) => {
     const yy = T + j * rh,
       bh = rh * 0.26;
     if (j && !rows[j - 1].vg && r.vg) o += `<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--ink)" stroke-opacity=".3"/>`;
-    o += `<text x="${L - 8}" y="${yy + rh / 2 + 4}" text-anchor="end" font-size="12.5" font-weight="${r.vg ? 400 : 600}" fill="var(--ink)" ${r.vg ? `data-vg="${esc(r.vg)}" style="cursor:pointer;text-decoration:underline"` : ''}>${esc(W < 600 ? r.n.replace('TenneT ', 'TenneT ').slice(0, 16) : r.n)}</text>`;
+    o += `<text x="${L - 8}" y="${yy + rh / 2 + 4}" text-anchor="end" font-size="12.5" font-weight="${r.vg ? 400 : 600}" fill="var(--ink)" ${r.vg ? `data-vg="${esc(r.vg)}" style="cursor:pointer;text-decoration:underline"` : ''}>${W < 600 && r.n.length > 17 ? inTwee(r.n, L - 8) : esc(r.n)}</text>`;
     const bar = (sp, off, col, lab) => {
       if (!sp) return;
       if (sp === '?') {

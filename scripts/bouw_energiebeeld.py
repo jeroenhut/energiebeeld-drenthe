@@ -97,7 +97,7 @@ MIJL = [  # [jaar of periode, tekst, soort: d=Drenthe, n=nationaal, h=waterstof,
  ['eind 2029', 'Waterstofnetwerk in Drenthe operationeel (planning met 90% waarschijnlijkheid, pMIEK 2.0)', 'h'],
  ['2029', 'Nieuw NPE; slimme warmtepompen en laadpalen als norm; tijdsafhankelijke transporttarieven kleinverbruik', 'n'],
  ['2029–2030', 'Koppelstation Wijster 220/110 kV', 'e'],
- ['2030', 'Aftakking waterstofbackbone Emmen; landelijk 500 energiehubs en 200.000 nieuwe warmtenetaansluitingen', 'h'],
+ ['2030', 'Landelijk 500 energiehubs en 200.000 nieuwe warmtenetaansluitingen (NPE)', 'n'],
  ['2031–2034', 'Veenoord Boerdijk 380/110 kV en deelnet Emmen (TenneT)', 'e'],
  ['2035', 'Enexis: Emmen Noord en Zeijerveen 2 (verkenning, mogelijk later)', 'e'],
 ]

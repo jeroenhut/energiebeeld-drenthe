@@ -53,7 +53,7 @@ function btInfo(i) {
   return `<h3>${esc(b.n)}</h3><p class="mute sm">Bedrijventerrein, ${esc(b.gem)} · ${nf(b.ha, 1)} ha netto · milieucategorie ${b.mc || '–'}</p>
   <p class="sm" style="margin-top:6px">Afname buurt ${nf(b.af)} MWh per jaar (piek ${nf(b.paf, 1)} MW), teruglevering ${nf(b.inv)} MWh. Afname ${capChip(b.saf)} · teruglevering ${capChip(b.sop)}</p>
   <p class="sm" style="margin-top:6px"><b>Opwek in de buurt:</b> ${nf(b.z, 1)} MW zon op veld en ${nf(b.w, 1)} MW wind binnen 3 km; ${nf(b.sn)} MWh overschot in buurten binnen 3 km.${b.h2 < 5 ? ` Waterstoftracé op ${nf(b.h2, 1)} km.` : ''}</p>${btProf(b)}
-  <p class="sm" style="margin-top:6px"><b>Energiehub-score ${b.hub}</b>${b.why.length ? ': ' + esc(b.why.join('; ')) + '.' : ''}</p><button style="margin-top:10px" data-ebx="1">Sluiten</button>`;
+  <p class="sm" style="margin-top:6px"><b>Energiehubscore ${b.hub}</b>${b.why.length ? ': ' + esc(b.why.join('; ')) + '.' : ''}</p><button style="margin-top:10px" data-ebx="1">Sluiten</button>`;
 }
 function ebKK() {
   const el = $('kk-body');
@@ -70,7 +70,7 @@ function ebKK() {
   const K = (v, l, sm) => `<div class="kpi"><b>${v}</b><span>${l}</span>${sm ? `<small>${sm}</small>` : ''}</div>`,
     bts = KP.bt.filter(b => !g || b.gem === g).sort((a, b) => b.hub - a.hub);
   let h = `<div class="kpis">${K(nf(S / 1000, 1) + ' GWh', 'overschot overdag per jaar', g ? esc(g) : 'Drenthe, alle buurten')}${K(nf(M / 1000, 1) + ' GWh', 'daarvan lokaal te delen', nf(S ? (M / S) * 100 : 0) + '% via ' + nf(F.length) + ' energiestromen')}${K(nf(all.length), 'koppelkansen', nf(new Set(all.map(x => x[0])).size) + ' buurten')}${K(nf(bts.filter(b => b.hub >= 60).length), 'bedrijventerreinen met sterke hubkans', 'score 60 of hoger, van ' + bts.length)}</div>`;
-  h += `<div class="grid3" style="margin-top:16px">${Object.entries(KKT)
+  h += `<div class="grid3 veeg" style="margin-top:16px">${Object.entries(KKT)
     .map(([c, [n, col, u]]) => {
       const L = all.filter(x => x[1] === c).sort((a, b) => b[2] - a[2]);
       if (!L.length) return '';
@@ -187,7 +187,7 @@ function ebMJ() {
       { length: Y1 - Y0 + 1 },
       (_, i) => `<div style="position:absolute;left:${px(Y0 + i)}%;top:0;bottom:0;border-left:1px solid var(--rule);opacity:${(Y0 + i) % 5 === 0 ? 1 : 0.45}"></div>`
     ).join(''),
-    axis = `<div></div><div style="position:relative;height:16px">${[2025, 2030, 2035, 2040].map(y => `<small class="mute" style="position:absolute;left:${px(y)}%;top:0;transform:translateX(${y === Y1 ? '-100%' : '2px'})">${y}</small>`).join('')}</div>`;
+    axis = `<div class="leeg"></div><div style="position:relative;height:16px">${[2025, 2030, 2035, 2040].map(y => `<small class="mute" style="position:absolute;left:${px(y)}%;top:0;transform:translateX(${y === Y1 ? '-100%' : '2px'})">${y}</small>`).join('')}</div>`;
   const now = `<div style="position:absolute;left:${px(2026.95)}%;top:0;bottom:0;border-left:2px solid var(--stop)" title="nu (december 2026)"></div>`;
   // Een moment is een rondje, een periode een balk; wat na 2040 begint staat als jaartal aan de rechterkant.
   const balk = (t, a, b, s, m, kleur) => {
@@ -202,7 +202,7 @@ function ebMJ() {
       .map(([c, [n, col]]) => {
         const L = I.filter(x => x[0] === c).sort((a, b) => a[2] - b[2] || a[3] - b[3]);
         if (!L.length) return '';
-        return `<h3 style="margin-top:18px">${esc(n)} <span class="tel">${L.length}</span></h3><div style="display:grid;grid-template-columns:minmax(160px,34%) 1fr;gap:4px 12px;margin-top:8px;align-items:center">${axis}${L.map(([, t, a, b, s, m]) => `<div class="sm" style="line-height:1.25">${esc(t)}</div><div style="position:relative;height:22px">${yrsH}${now}${balk(t, a, b, s, m, col)}</div>`).join('')}</div>`;
+        return `<details class="mjg"${innerWidth >= 600 || c === 'tn' ? ' open' : ''}><summary><h3>${esc(n)} <span class="tel">${L.length}</span></h3></summary><div class="mjr">${axis}${L.map(([, t, a, b, s, m]) => `<div class="sm" style="line-height:1.25">${esc(t)}</div><div style="position:relative;height:22px">${yrsH}${now}${balk(t, a, b, s, m, col)}</div>`).join('')}</div></details>`;
       })
       .join('') +
     `<p class="note">Balk: van start tot oplevering, voor zover bekend; een rondje is een moment. Rode lijn: nu. TenneT-projecten voor heel Drenthe; regionale netprojecten, netruimte en woningbouw ${ebGem ? 'voor ' + esc(ebGem) : 'voor alle gemeenten'}. Bronnen: TenneT, Enexis, RENDO en Liander (Capaciteitskaart), pMIEK 2.0, waterstofnetwerk, Nationale Woningbouwkaart, NPE.</p>`;
@@ -257,24 +257,35 @@ const ICODEFS = `<defs>
 function ico(n, x, y, px, c, o = {}) {
   const solid = o.solid !== false,
     act = o.data || o.title;
-  return `<g class="eic" data-x="${Math.round(x)}" data-y="${Math.round(y)}" data-r="${px}" data-z="${o.z ?? 1}" ${o.data || ''}${act ? ` style="cursor:${o.data ? 'pointer' : 'default'}"` : ' pointer-events="none"'}><circle r="11.5" fill="${solid ? c : '#fff'}" stroke="${o.sel ? '#111' : solid ? '#fff' : c}" stroke-width="${o.sel ? 3.2 : 1.6}" ${o.dash ? 'stroke-dasharray="3.5 2.2"' : ''}/><use href="#ic-${n}" x="-7.5" y="-7.5" width="15" height="15" style="color:${solid ? '#fff' : c}"/>${o.badge ? `<circle cx="9.5" cy="-9.5" r="6.3" fill="#212529" stroke="#fff" stroke-width="1"/><text x="9.5" y="-9.5" dy=".36em" text-anchor="middle" style="font-size:8.5px;font-weight:700" fill="#fff">${o.badge}</text>` : ''}${o.title ? `<title>${esc(o.title)}</title>` : ''}</g>`;
+  return `<g class="eic" data-x="${Math.round(x)}" data-y="${Math.round(y)}" data-r="${px}" data-z="${o.z ?? 1}"${o.sel ? ' data-voor="-1"' : o.voor != null ? ` data-voor="${o.voor}"` : ''} ${o.data || ''}${act ? ` style="cursor:${o.data ? 'pointer' : 'default'}"` : ' pointer-events="none"'}><circle r="11.5" fill="${solid ? c : '#fff'}" stroke="${o.sel ? '#111' : solid ? '#fff' : c}" stroke-width="${o.sel ? 3.2 : 1.6}" ${o.dash ? 'stroke-dasharray="3.5 2.2"' : ''}/><use href="#ic-${n}" x="-7.5" y="-7.5" width="15" height="15" style="color:${solid ? '#fff' : c}"/>${o.badge ? `<circle cx="9.5" cy="-9.5" r="6.3" fill="#212529" stroke="#fff" stroke-width="1"/><text x="9.5" y="-9.5" dy=".36em" text-anchor="middle" style="font-size:8.5px;font-weight:700" fill="#fff">${o.badge}</text>` : ''}${o.title ? `<title>${esc(o.title)}</title>` : ''}</g>`;
 }
 const legI = (n, c, solid = true, dash = false) =>
   `<svg width="20" height="20" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><circle r="11" fill="${solid ? c : '#fff'}" stroke="${solid ? c : c}" stroke-width="1.6" ${dash ? 'stroke-dasharray="3.5 2.2"' : ''}/><use href="#ic-${n}" x="-7.5" y="-7.5" width="15" height="15" style="color:${solid ? '#fff' : c}"/></svg>`;
 function ebZoom(vb, k0, svg) {
   const k = Math.max(vb[2] / Math.max(1, svg.clientWidth), vb[3] / Math.max(1, svg.clientHeight)),
-    z = G.w / vb[2] + 1e-6;
+    // Op een kleine kaart telt de zoom minder: dan staan er bij heel Drenthe alleen de sterkste kansen.
+    z = (G.w / vb[2]) * Math.min(1, svg.clientWidth / 560) + 1e-6;
   svg.querySelectorAll('[data-z]').forEach(e => {
     e.style.display = +e.dataset.z <= z ? '' : 'none';
   });
-  svg
-    .querySelectorAll('.eic')
-    .forEach(e =>
-      e.setAttribute(
-        'transform',
-        `translate(${e.dataset.x} ${e.dataset.y}) scale(${((k * +e.dataset.r) / 24).toFixed(3)})${e.dataset.rot ? ` rotate(${e.dataset.rot})` : ''}`
-      )
-    );
+  const iconen = [...svg.querySelectorAll('.eic')];
+  iconen.forEach(e =>
+    e.setAttribute(
+      'transform',
+      `translate(${e.dataset.x} ${e.dataset.y}) scale(${((k * +e.dataset.r) / 24).toFixed(3)})${e.dataset.rot ? ` rotate(${e.dataset.rot})` : ''}`
+    )
+  );
+  // Iconen die grotendeels over een belangrijker icoon vallen, komen pas bij inzoomen tevoorschijn.
+  const gezet = [];
+  iconen
+    .filter(e => e.style.display !== 'none' && !e.closest('[data-z][style*="none"]'))
+    .map(e => ({ e, x: +e.dataset.x / k, y: +e.dataset.y / k, r: +e.dataset.r / 2, eerst: +(e.dataset.voor ?? e.dataset.z ?? 0) }))
+    .sort((a, b) => a.eerst - b.eerst || b.r - a.r)
+    .forEach(a => {
+      const weg = gezet.some(q => Math.hypot(a.x - q.x, a.y - q.y) < (a.r + q.r) * 0.62);
+      a.e.classList.toggle('weg', weg);
+      if (!weg) gezet.push(a);
+    });
   const zl = $('eb-zl');
   if (zl)
     zl.textContent =
@@ -324,10 +335,11 @@ function kkPins() {
       f = KK2F[c],
       r = (rk[f] = (rk[f] ?? -1) + 1),
       top = ebKT ? r < 10 : ebGem ? r < 4 : r < 3,
-      z = top ? 1 : ebGem ? (x[1] >= 80 ? 6 : 12) : x[1] >= 80 ? 2.5 : 6,
+      z = r === 0 ? 0.5 : top ? 1 : ebGem ? (x[1] >= 80 ? 6 : 12) : x[1] >= 80 ? 2.5 : 6,
       [cx, cy] = bCen(k);
     return ico(KKI[c], cx, cy, top ? 28 : 20, KFAM[f][1], {
       z,
+      voor: top ? r / 10 : null,
       data: `data-ebk="${esc(k)}"`,
       sel: k === sel,
       title: `${KKT[c][0]}: ${k.split('|')[2]} (${k.split('|')[0]}), score ${x[1]}`
@@ -368,7 +380,7 @@ function donut(a, px, sel) {
     r = 10,
     C = 2 * Math.PI * r,
     on = f * C;
-  return `<g class="eic" data-x="${Math.round(a.cx)}" data-y="${Math.round(a.cy)}" data-r="${px}" data-z="1" data-ebv="${esc(a.id)}" style="cursor:pointer"><circle r="11.6" fill="#fff" stroke="${sel ? '#111' : '#fff'}" stroke-width="${sel ? 2 : 1}"/><circle r="${r}" fill="none" stroke="#f08c00" stroke-width="3.4"/><circle r="${r}" fill="none" stroke="#2b8a3e" stroke-width="3.4" stroke-dasharray="${on.toFixed(2)} ${(C - on).toFixed(2)}" transform="rotate(-90)"/><text dy=".36em" text-anchor="middle" style="font-size:6.5px;font-weight:800" fill="#2b8a3e">${nf(f * 100)}%</text><title>${esc(N.vg[a.id].n)}: ${nf(a.S)} MWh zonne-overschot per jaar, waarvan ${nf(a.M)} MWh (${nf(f * 100)}%) tegelijk valt met vraag in een andere buurt onder dit station</title></g>`;
+  return `<g class="eic" data-x="${Math.round(a.cx)}" data-y="${Math.round(a.cy)}" data-r="${px}" data-z="0.5" data-ebv="${esc(a.id)}" style="cursor:pointer"><circle r="11.6" fill="#fff" stroke="${sel ? '#111' : '#fff'}" stroke-width="${sel ? 2 : 1}"/><circle r="${r}" fill="none" stroke="#f08c00" stroke-width="3.4"/><circle r="${r}" fill="none" stroke="#2b8a3e" stroke-width="3.4" stroke-dasharray="${on.toFixed(2)} ${(C - on).toFixed(2)}" transform="rotate(-90)"/><text dy=".36em" text-anchor="middle" style="font-size:6.5px;font-weight:800" fill="#2b8a3e">${nf(f * 100)}%</text><title>${esc(N.vg[a.id].n)}: ${nf(a.S)} MWh zonne-overschot per jaar, waarvan ${nf(a.M)} MWh (${nf(f * 100)}%) tegelijk valt met vraag in een andere buurt onder dit station</title></g>`;
 }
 function ebFlows(all) {
   let s = '';
@@ -428,7 +440,7 @@ function ebExtra() {
         if (!t.p) return '';
         const i = BT[t.id],
           b = i != null ? KP.bt[i] : null;
-        return `<path d="${t.p}" ${b ? `data-ebt="${i}" style="cursor:pointer"` : 'pointer-events="none"'} fill="#7048e8" fill-opacity="${b ? (0.15 + (0.7 * b.hub) / 100).toFixed(2) : 0.12}" stroke="#5f3dc4" stroke-width="${i === sel ? 3 : 0.8}" vector-effect="non-scaling-stroke"><title>${esc(t.n)}${b ? ' · energiehub-score ' + b.hub : ''}</title></path>`;
+        return `<path d="${t.p}" ${b ? `data-ebt="${i}" style="cursor:pointer"` : 'pointer-events="none"'} fill="#7048e8" fill-opacity="${b ? (0.15 + (0.7 * b.hub) / 100).toFixed(2) : 0.12}" stroke="#5f3dc4" stroke-width="${i === sel ? 3 : 0.8}" vector-effect="non-scaling-stroke"><title>${esc(t.n)}${b ? ' · energiehubscore ' + b.hub : ''}</title></path>`;
       })
       .join('')}</g>`;
   }
@@ -546,7 +558,7 @@ function ebLegend() {
   if (on('w')) L.push(D_(legI('flame', EBD.w[1]), 'warmte') + D_(legI('leaf', EBD.g[1]), 'groen gas'));
   const ru = [];
   if (on('wb')) ru.push(D_(legI('house', '#c2255c'), 'woningbouwplan'));
-  if (on('ib')) ru.push(`<div><i style="background:#7048e8;opacity:.7"></i>bedrijventerrein (voller = hogere energiehub-score)</div>`);
+  if (on('ib')) ru.push(`<div><i style="background:#7048e8;opacity:.7"></i>bedrijventerrein (voller = hogere energiehubscore)</div>`);
   if (on('lg')) ru.push(D_(legI('warehouse', '#343a40'), 'distributiecentrum') + D_(legI('plug', '#3b5bdb'), 'snellader'));
   if (on('st')) ru.push(D_(legI('station', '#212529'), 'hoogspanningsstation'));
   if (on('tp'))

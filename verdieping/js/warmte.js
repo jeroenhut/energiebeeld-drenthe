@@ -38,7 +38,7 @@ function waCol(x, b) {
   return R[i];
 }
 function waInfo(it) {
-  if (!it) return '<p class="mute">Wijs een buurt aan. Klik om hem vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een buurt voor de cijfers.</p>';
   const [g, w, bn] = it.k.split('|'),
     v = WA.b[it.k] || [],
     vw = WA.w[g + '|' + w] || [],

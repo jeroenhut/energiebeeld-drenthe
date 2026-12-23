@@ -106,8 +106,8 @@ function etUren(rl) {
     etK(nf(rl.uren_overschot), 'uren per jaar met een overschot') +
     etK(nf(rl.max) + ' MW', 'grootste tekort in één uur') +
     etK(nf(-rl.min) + ' MW', 'grootste overschot in één uur');
-  const W = 1000,
-    H = 280,
+  const W = Math.max(320, $('et-rl').clientWidth || 1000),
+    H = W < 600 ? 230 : 280,
     L = 56,
     R = 8,
     T = 22,

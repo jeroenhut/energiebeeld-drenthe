@@ -25,7 +25,7 @@ function startKaart() {
   mvarOpts();
 }
 function infoHTML(it) {
-  if (!it) return '<p class="mute">Wijs een gebied aan op de kaart. Klik om het vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een gebied voor de cijfers.</p>';
   if (it.b) {
     const [g, w, bn] = it.k.split('|'),
       b = it.d;

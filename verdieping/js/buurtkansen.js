@@ -131,7 +131,7 @@ function bkAllRows() {
 }
 const bkLev = v => (v >= 67 ? ['sterke kans', 'var(--goed)'] : v >= 40 ? ['kansrijk', 'var(--let)'] : ['beperkt', 'var(--mute)']);
 function bkInfo(it) {
-  if (!it) return '<p class="mute">Wijs een buurt aan. Klik om hem vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een buurt voor de cijfers.</p>';
   const r = bkAllRows().find(x => x.k === it.k);
   if (!r) return '';
   const ord = BKO.slice().sort((a, b) => r.sc[b.id].s - r.sc[a.id].s);

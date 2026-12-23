@@ -9,7 +9,7 @@
 import json, math, re, sys
 from pathlib import Path
 import openpyxl
-from shapely.geometry import shape, Polygon, MultiPolygon
+from shapely.geometry import shape, Polygon
 from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
 

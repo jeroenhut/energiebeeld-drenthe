@@ -126,7 +126,7 @@ function m10custom() {
   };
 }
 function wbInfo(it) {
-  if (!it) return '<p class="mute">Wijs een woningbouwplan aan. Klik om het vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een woningbouwplan voor de cijfers.</p>';
   const t = it.t || it,
     S = t.s,
     row = (a, b) => `<tr><td class="l">${a}</td><td>${b}</td></tr>`;

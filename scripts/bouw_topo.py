@@ -10,7 +10,7 @@ Let op: TOP10NL-objecten hebben een bronactualiteit van 2016-2022; nieuwere park
 import json, re, sys, math
 from pathlib import Path
 from pyproj import Transformer
-from shapely.geometry import shape, Polygon, MultiPolygon, Point
+from shapely.geometry import shape, Polygon
 from shapely.ops import unary_union, transform as shp_transform
 
 SRC = Path(sys.argv[1])

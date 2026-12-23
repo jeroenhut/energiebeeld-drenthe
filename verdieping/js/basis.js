@@ -151,12 +151,53 @@ async function copy(btn, rows) {
 }
 
 /* ---------- tabellen op een telefoon ---------- */
+const RIJEN_SMAL = 5; // zoveel rijen toont een smal scherm eerst; stijl.css verbergt bij .stack.kort de rest
+
+/** Zet onder een lange tabel de knop die op een smal scherm de rest van de rijen toont. */
+function rijenKnop(tabel) {
+  const aantal = tabel.tBodies[0]?.rows.length || 0,
+    lang = aantal > RIJEN_SMAL + 1,
+    vak = tabel.closest('.scroll') || tabel;
+  let knop = vak.nextElementSibling?.matches('.rijen') ? vak.nextElementSibling : null;
+  tabel.classList.toggle('kort', lang);
+  if (!knop) {
+    if (!lang) return;
+    knop = document.createElement('button');
+    knop.className = 'rijen';
+    knop.onclick = () => {
+      tabel.classList.add('alles');
+      knop.hidden = true;
+    };
+    vak.after(knop);
+  }
+  const tekst = `Toon alle ${aantal} rijen`;
+  if (knop.textContent !== tekst) knop.textContent = tekst;
+  knop.hidden = !lang || tabel.classList.contains('alles');
+}
+
 /** Op een smal scherm staat elke rij als blokje onder elkaar; elke cel krijgt dan de kop van zijn kolom ervoor. */
 new MutationObserver(() => {
+  $$('table.stack').forEach(rijenKnop);
   for (const cel of $$('.stack td:not([data-l])')) {
     let i = 0;
     for (let c = cel.previousElementSibling; c; c = c.previousElementSibling) i += c.colSpan;
     const kop = cel.closest('table').rows[0].cells[i];
     cel.dataset.l = kop?.textContent.replace(/[↓↑]/g, '').trim() || '';
+    if (!cel.parentNode.querySelector('.naam') && /[a-z]{2}/i.test(cel.textContent)) cel.classList.add('naam');
   }
+  $$('th[data-k]:not([tabindex]),tr.click:not([tabindex])').forEach(e => (e.tabIndex = 0));
 }).observe($('inhoud'), { childList: true, subtree: true });
+
+/** Enter of spatie op een kolomkop sorteert, op een rij opent die. De tabel wordt daarna opnieuw getekend: zet de focus terug op dezelfde kop. */
+$('inhoud').addEventListener('keydown', e => {
+  if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches('th[data-k],tr.click')) return;
+  e.preventDefault();
+  const { k } = e.target.dataset,
+    tabel = e.target.closest('table'),
+    kop = e.target.matches('th');
+  e.target.click();
+  const nieuw = kop && tabel.querySelector(`th[data-k="${CSS.escape(k)}"]`);
+  if (!nieuw) return;
+  nieuw.tabIndex = 0;
+  nieuw.focus({ preventScroll: true });
+});

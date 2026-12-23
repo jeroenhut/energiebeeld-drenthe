@@ -88,7 +88,7 @@ function m9custom() {
           };
   const legend =
     bLay === 'hub'
-      ? '<div style="color:var(--ink);font-weight:600;width:100%">Energiehub-kans (score 0–100)</div>' +
+      ? '<div style="color:var(--ink);font-weight:600;width:100%">Energiehubkans (score 0–100)</div>' +
         [10, 40, 70]
           .map(v => `<div><i style="background:${hubC(v)}"></i>${v < 35 ? 'beperkt (0–34)' : v < 60 ? 'kansrijk (35–59)' : 'sterke kans (60–100)'}</div>`)
           .join('')
@@ -103,7 +103,7 @@ function m9custom() {
   };
 }
 function ibInfo(it) {
-  if (!it) return '<p class="mute">Wijs een bedrijventerrein aan. Klik om het vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een bedrijventerrein voor de cijfers.</p>';
   const t = it.t || it,
     S = t.s,
     x = S.x,
@@ -111,7 +111,7 @@ function ibInfo(it) {
     big = x.m.sh >= 0.5;
   const row = (a, b) => `<tr><td class="l">${a}</td><td>${b}</td></tr>`;
   return `<h3>${esc(t.n)}</h3><p class="mute sm">${t.kern && t.kern.toLowerCase() !== t.gem.toLowerCase() ? esc(t.kern) + ', ' : ''}${esc(t.gem)}${t.start ? ' · sinds ' + esc(t.start) : ''}</p>
-   <p style="margin-top:8px"><b>Energiehub-kans: ${S.s}</b> <span style="color:${lc};font-weight:600">${lv}</span></p>
+   <p style="margin-top:8px"><b>Energiehubkans: ${S.s}</b> <span style="color:${lc};font-weight:600">${lv}</span></p>
    <div class="obar2" style="margin-top:6px">${S.p.map((v, i) => `<span style="flex:${IBW[i][1]}" title="${esc(IBW[i][0])}: ${Math.round(v * IBW[i][1])} van ${IBW[i][1]}"><i style="width:${Math.round(v * 100)}%;background:var(--goed)"></i></span>`).join('')}</div>
    <table style="margin-top:10px"><tbody>
    ${row('Bruto / netto', `${nf(t.bruto, 1)} / ${nf(t.netto, 1)} ha`)}${row('Nog uitgeefbaar', `${nf(t.nog, 1)} ha${t.uit ? ` (${nf(t.uit, 1)} ha direct)` : ''}`)}
@@ -147,7 +147,7 @@ function renderIbTable() {
   const C = [
     ['naam', 'Terrein'],
     ['gem', 'Gemeente'],
-    ['hub', 'Hub-kans'],
+    ['hub', 'Hubkans'],
     ['bruto', 'Bruto ha'],
     ['nog', 'Nog uitgeefbaar ha'],
     ['af', 'Wachtrij afname'],
@@ -177,7 +177,7 @@ function renderIbSum() {
     K(nf(ha) + ' ha', 'bruto oppervlakte') +
     K(nf(nog) + ' ha', 'nog uitgeefbaar') +
     K(nf(both), 'met een wachtrij voor afname én teruglevering') +
-    K(nf(st), 'met een sterke hub-kans (60+)');
+    K(nf(st), 'met een sterke hubkans (60+)');
   $('ib-exp').innerHTML = IBW.map(
     ([l, w, u]) =>
       `<div class="oex"><div><b>${esc(l.charAt(0).toUpperCase() + l.slice(1))}</b><span class="sm mute"> · max ${w} punten</span><p class="sm mute">${esc(u)}</p></div><div class="oexb"><span style="flex:1;min-width:0"><span class="ost" style="width:${(w / 30) * 100}%"><i style="width:100%;background:var(--goed);opacity:.35"></i></span></span><b>${w}</b></div></div>`
@@ -245,7 +245,7 @@ async function renderBedrijven() {
           'Terrein',
           'Kern',
           'Gemeente',
-          'Hub-kans',
+          'Hubkans',
           'Bruto ha',
           'Netto ha',
           'Nog uitgeefbaar ha',

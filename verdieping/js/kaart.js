@@ -138,7 +138,58 @@ function makeMap(id, o) {
     const zoomed = vb[2] < G.w * 0.4;
     $$('.wl', svg).forEach(t => (t.style.display = zoomed ? '' : 'none'));
     $$('.gl', svg).forEach(t => (t.style.display = zoomed && o.lvl() !== 'gemeente' ? 'none' : ''));
+    // Niet ingezoomd scrolt een veeg omhoog of omlaag de pagina; ingezoomd verschuift hij de kaart.
+    host.style.touchAction = vb[2] > G.w * 0.98 ? 'pan-y' : 'none';
+    host.classList.toggle('krap', svg.clientWidth < 500 && vb[2] > G.w * 0.6);
     o.onzoom?.(vb, k, svg);
+    ruimNamen();
+  }
+  /**
+   * Houdt de namen op de kaart leesbaar. Een naam die rechts buiten beeld valt, komt links van zijn punt
+   * (alleen namen met data-dx, de afstand tot dat punt). De naam van een vlak schuift een of twee regels op
+   * als hij over een andere naam of een icoon valt. Wat dan nog over een belangrijkere naam valt, verdwijnt.
+   */
+  function ruimNamen() {
+    const rand = svg.getBoundingClientRect(),
+      namen = $$('text[data-s]', svg);
+    if (!rand.width) return;
+    const klap = t => {
+      const links = t.dataset.klap !== '1';
+      t.setAttribute('x', +t.getAttribute('x') + (links ? -2 : 2) * +t.dataset.dx);
+      t.setAttribute('text-anchor', links ? 'end' : 'start');
+      t.dataset.klap = links ? '1' : '';
+    };
+    for (const t of namen) {
+      t.classList.remove('weg');
+      t.removeAttribute('dy');
+      if (t.dataset.klap === '1') klap(t);
+    }
+    namen.filter(t => t.dataset.dx && t.getBoundingClientRect().right > rand.right - 2).forEach(klap);
+    const gewicht = t => (+t.getAttribute('font-weight') || 400) * +t.dataset.s,
+      vak = e => e.getBoundingClientRect(),
+      iconen = $$('.eic:not(.weg)', svg)
+        .map(vak)
+        .filter(r => r.width),
+      schaal = vb[2] / rand.width,
+      gezet = [],
+      plek = [];
+    for (const [t, r] of namen
+      .map(t => [t, vak(t)])
+      .filter(([, r]) => r.width)
+      .sort((a, b) => gewicht(b[0]) - gewicht(a[0]))) {
+      const speling = r.height * 0.22,
+        vrij = (lijst, dy) =>
+          !lijst.some(q => r.left < q.right && r.right > q.left && r.top + dy + speling < q.bottom && r.bottom + dy - speling > q.top),
+        stappen = (t.getAttribute('text-anchor') === 'middle' ? [0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8] : [0]).map(f => f * r.height),
+        dy = stappen.find(d => vrij(gezet, d) && vrij(iconen, d)) ?? stappen.find(d => vrij(gezet, d));
+      plek.push([t, dy]);
+      if (dy !== undefined) gezet.push({ left: r.left, right: r.right, top: r.top + dy, bottom: r.bottom + dy });
+    }
+    // De naam van een punt dat net buiten beeld ligt, zou half zichtbaar zijn.
+    const half = t => t.getAttribute('text-anchor') !== 'middle' && (vak(t).left < rand.left - 2 || vak(t).right > rand.right + 2);
+    for (const [t, dy] of plek)
+      if (dy === undefined || half(t)) t.classList.add('weg');
+      else if (dy) t.setAttribute('dy', dy * schaal);
   }
   function zoomBy(f, cx, cy) {
     cx ??= vb[0] + vb[2] / 2;

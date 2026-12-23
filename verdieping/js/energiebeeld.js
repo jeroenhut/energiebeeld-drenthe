@@ -100,7 +100,7 @@ function ebGemInfo(g) {
 }
 function ebInfo(it) {
   if (ebLock != null) return ebGroupInfo(ebLock);
-  if (!it) return '<p class="mute">Wijs een gemeente of buurt aan, of klik op een project, een opwekpunt of een lijn.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een buurt, een project, een opwekpunt of een lijn.</p>';
   const g = it.b ? it.k.split('|')[0] : it.k,
     c = ebGemCl(g),
     pj = EB.pj.map((p, i) => [p, i]).filter(([p]) => p[3] === g);

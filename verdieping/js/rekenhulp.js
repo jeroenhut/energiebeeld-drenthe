@@ -365,7 +365,7 @@ fig('k-dk', (s, W, H) => {
   for (let v = Math.ceil(mn / st2) * st2; v <= mx; v += st2)
     o += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? 'var(--ink)' : 'var(--rule)'}" ${Math.abs(v) < 1e-9 ? 'stroke-width="1.2"' : ''}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${nf(v)}</text>`;
   o += `<text x="4" y="${T + 10}" font-size="11" fill="var(--mute)">MW</text>`;
-  [0, 0.25, 0.5, 0.75, 1].forEach(
+  (W < 520 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).forEach(
     f =>
       (o += `<text x="${X(f * (N2 - 1))}" y="${H - 6}" text-anchor="${f === 0 ? 'start' : f === 1 ? 'end' : 'middle'}" font-size="11" fill="var(--mute)">${f === 0 ? 'drukste uur' : f === 1 ? '8.760 u' : nf(f * N2) + ' u'}</text>`)
   );

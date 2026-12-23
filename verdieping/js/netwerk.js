@@ -63,7 +63,7 @@ function netOpKaart(vul, { hs = true, t110 = true, ms = false, flauw = false } =
     `<path d="${l.map(ringPad).join('')}" fill="none" stroke="${kleur}" stroke-width="${dik}" stroke-opacity="${dicht}" stroke-linecap="round" stroke-linejoin="round"${streep ? ' stroke-dasharray="5 4"' : ''} vector-effect="non-scaling-stroke"/>`;
   const naam = (id, x, y, tekst, { maat = 11, dik = 600, kleur = 'var(--ink)', klas = '' } = {}) => {
     const [dx, dy, kant] = NAAMPLEK[id] || [150, 45, 'start'];
-    return `<text${klas ? ` class="${klas}"` : ''} x="${x + dx}" y="${y + dy}" text-anchor="${kant}" data-s="${maat}" font-weight="${dik}" fill="${kleur}" stroke="var(--bg)" paint-order="stroke">${esc(tekst)}</text>`;
+    return `<text${klas ? ` class="${klas}"` : ''} x="${x + dx}" y="${y + dy}" text-anchor="${kant}"${kant === 'start' ? ` data-dx="${dx}"` : ''} data-s="${maat}" font-weight="${dik}" fill="${kleur}" stroke="var(--bg)" paint-order="stroke">${esc(tekst)}</text>`;
   };
   const bol = (x, y, r, kleur, rand) =>
     `<circle cx="${x}" cy="${y}" r="${r}" fill="${kleur}" stroke="var(--ink)" stroke-opacity="${dicht}" stroke-width="${rand}" vector-effect="non-scaling-stroke"/>`;
@@ -86,7 +86,11 @@ function netOpKaart(vul, { hs = true, t110 = true, ms = false, flauw = false } =
         ? bol(x, y, 130, 'var(--bg)', 4)
         : `<rect x="${x - 60}" y="${y - 60}" width="120" height="120" fill="var(--bg)" stroke="var(--ink)" stroke-opacity="${dicht}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
   if (!flauw) {
-    s += tonen.map(([n, kv, x, y, id]) => naam(n, x, y, n, id || kv >= 220 ? { dik: kv >= 220 ? 700 : 560 } : { maat: 9.5, dik: 400, kleur: 'var(--mute)', klas: 'wl' })).join('');
+    s += tonen
+      .map(([n, kv, x, y, id]) =>
+        naam(n, x, y, n, id || kv >= 220 ? { dik: kv >= 220 ? 700 : 560, klas: !id || REG[id] ? 'buiten' : '' } : { maat: 9.5, dik: 400, kleur: 'var(--mute)', klas: 'wl' })
+      )
+      .join('');
     if (hs)
       s += N.nieuw
         .map(
@@ -140,7 +144,7 @@ function m5extra() {
   return netOpKaart(wLay === 'tn' ? deelnetKleur : vgCol, wNets);
 }
 function m5info(it) {
-  if (!it) return '<p class="mute">Wijs een voedingsgebied aan op de kaart. Klik om het vast te zetten.</p>';
+  if (!it) return '<p class="mute">Klik of tik op een voedingsgebied voor de cijfers.</p>';
   const v = N.vg[it.vg];
   if (!v) return '';
   const c = v.cap || {},
