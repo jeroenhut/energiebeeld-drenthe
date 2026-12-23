@@ -1,0 +1,84 @@
+/** Grafieken als SVG of HTML-tekst. Elke grafiek krijgt een tekstalternatief en waarden bij aanwijzen. */
+import { html, ruw, esc, nl, nlv } from './basis.js';
+
+const netjes = max => { const p = 10 ** Math.floor(Math.log10(max || 1)), m = max / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+const pad = p => p.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+
+/**
+ * Lijngrafiek. reeksen: [{naam, kleur, punten:[[x,y|null]], dik?}]; de eerste reeks is de hoofdreeks.
+ * De namen staan rechts naast de lijn, zodat een aparte legenda niet nodig is.
+ */
+export function lijnen({ reeksen, eenheid = '', titel, van0 = true, b = 560, h = 220, dec = 0 }) {
+  const lijst = reeksen.map(r => ({ ...r, punten: r.punten.filter(p => p[1] != null) })).filter(r => r.punten.length > 1);
+  if (!lijst.length) return html`<p class="stil klein">Voor dit gebied is geen reeks beschikbaar.</p>`;
+  const xs = lijst.flatMap(r => r.punten.map(p => p[0])), ys = lijst.flatMap(r => r.punten.map(p => p[1]));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), top = netjes(Math.max(...ys) * 1.02), bod = van0 ? 0 : Math.floor(Math.min(...ys) / (top / 4)) * (top / 4);
+  const L = 44, R = 112, T = 12, B = 26, X = x => L + (x - x0) / (x1 - x0 || 1) * (b - L - R), Y = y => h - B - (y - bod) / (top - bod) * (h - T - B);
+  const stap = (top - bod) / 4, jaren = x1 - x0, js = jaren > 12 ? 5 : jaren > 7 ? 2 : 1;
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = bod + stap * i; g += `<line class="as${i ? '' : ' nul'}" x1="${L}" x2="${b - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${nl(v, stap < 1 ? 1 : 0)}</text>`; }
+  for (let x = x0; x <= x1; x++) if ((x1 - x) % js === 0) g += `<text x="${X(x)}" y="${h - 6}" text-anchor="middle">${x}</text>`;
+  // eindlabels uit elkaar schuiven
+  const eind = lijst.map((r, i) => ({ i, y: Y(r.punten.at(-1)[1]) })).sort((a, c) => a.y - c.y);
+  eind.forEach((e, i) => { if (i) e.y = Math.max(e.y, eind[i - 1].y + 15); });
+  lijst.slice().reverse().forEach(r => { g += `<path class="lijn" d="${pad(r.punten.map(p => [X(p[0]), Y(p[1])]))}" style="stroke:${r.kleur}${r.dik ? ';stroke-width:3' : ''}"/>`; });
+  lijst.forEach((r, i) => { const p = r.punten.at(-1), e = eind.find(x => x.i === i); g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" style="fill:${r.kleur};stroke:var(--op);stroke-width:2"/><text class="${i ? '' : 'sterk'}" x="${X(p[0]) + 10}" y="${e.y + 4}">${esc(r.naam)}</text>`; });
+  const data = JSON.stringify({ x0, x1, L, R, b, reeksen: lijst.map(r => ({ n: r.naam, k: r.kleur, p: Object.fromEntries(r.punten) })), e: eenheid, d: dec });
+  const alt = lijst.map(r => `${r.naam}: ${nl(r.punten[0][1], dec)} in ${r.punten[0][0]}, ${nl(r.punten.at(-1)[1], dec)} in ${r.punten.at(-1)[0]}`).join('. ');
+  return ruw(`<svg class="graf" viewBox="0 0 ${b} ${h}" role="img" aria-label="${esc((titel ? titel + '. ' : '') + alt + (eenheid ? ' (' + eenheid + ')' : ''))}" data-lijn='${esc(data)}'>${g}<g class="wijzer" hidden></g></svg>`);
+}
+
+/** Liggende balken: [{naam, v, link?, nu?, uit?, kleur?}] */
+export function balken(rijen, { eenheid = '', dec, max, kleur } = {}) {
+  const top = max ?? Math.max(...rijen.map(r => Math.abs(r.v ?? 0)), 1e-9);
+  return html`<ol class="balken">${rijen.map(r => html`<li class="${r.nu ? 'nu' : r.uit ? 'uit' : ''}"><span>${r.link ? html`<a href="${r.link}">${r.naam}</a>` : r.naam}</span><span><span class="b" style="display:block;width:${(Math.abs(r.v ?? 0) / top * 100).toFixed(1)}%;${r.kleur || kleur ? `--k:${r.kleur || kleur}` : ''}"></span></span><span class="w">${r.v == null ? 'onbekend' : (dec == null ? nlv(r.v) : nl(r.v, dec)) + (eenheid ? ' ' + eenheid : '')}</span></li>`)}</ol>`;
+}
+
+/** Plek van één gebied tussen de andere: streepjes voor de anderen, stip voor het gebied, dikke streep voor Drenthe. */
+export function strook(anderen, eigen, drenthe, { kleur = 'var(--accent)', eenheid = '', dec, naam = 'Dit gebied' } = {}) {
+  const w = [...anderen, eigen, drenthe].filter(v => v != null);
+  if (w.length < 3 || eigen == null) return '';
+  const a = Math.min(...w), b = Math.max(...w), p = v => ((v - a) / (b - a || 1) * 100).toFixed(1) + '%', f = v => (dec == null ? nlv(v) : nl(v, dec));
+  return html`<div class="strookje" role="img" aria-label="${naam}: ${f(eigen)} ${eenheid}. Drenthe: ${f(drenthe)}. Laagste ${f(a)}, hoogste ${f(b)}."><div class="baan">${anderen.filter(v => v != null).map(v => html`<i style="left:${p(v)}"></i>`)}${drenthe == null ? '' : html`<em style="left:${p(drenthe)}"></em>`}<b style="left:${p(eigen)};--k:${kleur}"></b></div></div>`;
+}
+
+/** Eén gestapelde balk: [{naam, v, kleur}] met legenda eronder. */
+export function stapel(delen, { eenheid = '%', dec = 0 } = {}) {
+  const l = delen.filter(d => d.v > 0), som = l.reduce((s, d) => s + d.v, 0);
+  if (!som) return html`<p class="stil klein">Geen gegevens voor dit gebied.</p>`;
+  return html`<div class="stapel" role="img" aria-label="${l.map(d => `${d.naam} ${nl(d.v / som * 100)}%`).join(', ')}">${l.map(d => html`<i style="flex:${d.v} 1 0;background:${d.kleur}"></i>`)}</div>
+  <ul class="stapelleg">${l.map(d => html`<li><i style="background:${d.kleur}"></i>${d.naam} <b>${eenheid === '%' ? nl(d.v / som * 100) + '%' : nl(d.v, dec) + ' ' + eenheid}</b></li>`)}</ul>`;
+}
+
+/** Gemiddelde dag per seizoen: afname naar boven, teruglevering naar beneden. p = {Winter:[[af,inv]×24], Zomer:…} in MW */
+export function dagprofiel(p, seizoenen = ['Winter', 'Zomer'], b = 560, h = 200) {
+  const alle = seizoenen.flatMap(s => p[s] || []), mA = Math.max(...alle.map(u => u[0]), .001), mI = Math.max(...alle.map(u => u[1]), .001);
+  const T = 24, B = 22, g = 14, br = (b - g * (seizoenen.length - 1)) / seizoenen.length, Y0 = T + (h - T - B) * mA / (mA + mI), sch = (h - T - B) / (mA + mI);
+  let s = '';
+  seizoenen.forEach((naam, k) => {
+    const x0 = k * (br + g), X = i => x0 + i / 24 * br, r = p[naam]; if (!r) return;
+    const vlak = (j, teken) => `M${X(0)} ${Y0}` + r.map((u, i) => `L${X(i).toFixed(1)} ${(Y0 - teken * u[j] * sch).toFixed(1)}L${X(i + 1).toFixed(1)} ${(Y0 - teken * u[j] * sch).toFixed(1)}`).join('') + `L${X(24)} ${Y0}Z`;
+    s += `<path d="${vlak(0, 1)}" fill="var(--vraag)"/><path d="${vlak(1, -1)}" fill="var(--opwek-vlak)"/><line class="as nul" x1="${x0}" x2="${x0 + br}" y1="${Y0}" y2="${Y0}"/><text class="sterk" x="${x0}" y="14">${naam}</text>`;
+    for (const u of [0, 6, 12, 18]) s += `<text x="${X(u)}" y="${h - 6}">${u}u</text>`;
+  });
+  const top = s2 => { const r = p[s2]; if (!r) return ''; const a = r.reduce((m, u, i) => u[0] > r[m][0] ? i : m, 0), i = r.reduce((m, u, j) => u[1] > r[m][1] ? j : m, 0); return `${s2}: hoogste afname rond ${a} uur (${nlv(r[a][0])} MW), hoogste teruglevering rond ${i} uur (${nlv(r[i][1])} MW)`; };
+  return ruw(`<svg class="graf" viewBox="0 0 ${b} ${h}" role="img" aria-label="Gemiddelde dag. ${esc(seizoenen.map(top).join('. '))}">${s}</svg>`);
+}
+
+/** Aanwijzer voor lijngrafieken: toont alle waarden van het jaar onder de muis of vinger. */
+export function grafiekenAan(el = document) {
+  let tip;
+  const weg = () => { tip?.remove(); tip = null; el.querySelectorAll('.graf .wijzer').forEach(w => { w.innerHTML = ''; }); };
+  el.addEventListener('pointermove', e => {
+    const s = e.target.closest?.('svg[data-lijn]');
+    if (!s) { if (tip) weg(); return; }
+    const d = s._d || (s._d = JSON.parse(s.dataset.lijn)), r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * d.b;
+    const jaar = Math.round(d.x0 + (Math.max(d.L, Math.min(d.b - d.R, x)) - d.L) / (d.b - d.L - d.R) * (d.x1 - d.x0)), px = d.L + (jaar - d.x0) / (d.x1 - d.x0 || 1) * (d.b - d.L - d.R);
+    s.querySelector('.wijzer').removeAttribute('hidden');
+    s.querySelector('.wijzer').innerHTML = `<line x1="${px}" x2="${px}" y1="8" y2="${s.viewBox.baseVal.height - 26}" style="stroke:var(--inkt3);stroke-width:1"/>`;
+    if (!tip) { tip = document.body.appendChild(document.createElement('div')); tip.className = 'zweefvak'; }
+    tip.innerHTML = `<b>${jaar}</b>` + d.reeksen.filter(q => q.p[jaar] != null).map(q => `<div style="display:flex;gap:8px;align-items:center"><i style="width:9px;height:9px;border-radius:2px;background:${q.k}"></i>${esc(q.n)} <b style="margin-left:auto">${nl(q.p[jaar], d.d)} ${esc(d.e)}</b></div>`).join('');
+    const t = tip.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - t.width - 12, e.clientX + 14) + 'px'; tip.style.top = Math.max(8, e.clientY - t.height - 14) + 'px';
+  });
+  el.addEventListener('pointerleave', weg); addEventListener('scroll', () => tip && weg(), { passive: true });
+}
