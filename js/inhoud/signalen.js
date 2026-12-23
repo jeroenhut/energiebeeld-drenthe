@@ -4,7 +4,7 @@
  *
  * Elk punt: { groep, soort: feit | signaal | mist, thema, titel, tekst, bron }.
  */
-import { nl, nlv, energie, opsom, hoofdletter } from '../kern/basis.js';
+import { nl, nlv, energie, opsom } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { voedingsgebieden } from './themas.js';
 
@@ -28,6 +28,26 @@ export function aandeelStatus(m, i, kolom, status) {
   let t = 0, som = 0;
   for (const b of m.gebieden[i].leden) { const j = m.eerste + b, h = m.waarde('hh', j) || 0; som += h; if (m.waarde(kolom, j) === status) t += h; }
   return som ? t / som * 100 : 0;
+}
+
+/**
+ * Per thema één voorwaarde waaraan een buurt wel of niet voldoet. Komen er meer samen, dan is het zinvol die plek
+ * in één keer te bekijken. De grenzen zijn door ons gekozen en gelden voor heel Drenthe.
+ */
+export const SAMENLOOP = {
+  wonen: ['Minstens 10 extra woningen gepland', W => W('wbn') >= 10],
+  werken: ['Uitgeefbaar bedrijventerrein', W => W('uitg') > 0],
+  vervoer: ["Minstens 100 vracht- en bestelauto's die hier overnachten", W => W('rust') >= 100],
+  opwek: ['Meer teruglevering dan afname op 1.500 uur per jaar of vaker', W => W('nuren') >= 1500],
+  warmte: ['Warmtenet heeft de laagste nationale kosten', W => W('pbl') === 1 || W('pbl') === 2],
+  net: ['Wachtrij voor extra afname', W => W('naf') >= 2],
+  flex: ['Minstens 2 koppelkansen gevonden', W => W('kk') >= 2],
+  ruimte: ['Ruim een derde is natuur of beschermt drinkwater', W => Math.max(W('nnn') || 0, W('n2k') || 0, W('gwb') || 0) > 33],
+};
+/** Buurten waar de meeste thema's samenkomen: [{ gebied, themas }], meeste eerst. */
+export function samenloop(m, i, hoeveel = 12) {
+  return m.gebieden[i].leden.map(b => { const g = m.buurt(b); return { gebied: g, themas: Object.keys(SAMENLOOP).filter(t => SAMENLOOP[t][1](k => m.waarde(k, g.i))) }; })
+    .filter(x => x.themas.length > 1).sort((a, b) => b.themas.length - a.themas.length || a.gebied.naam.localeCompare(b.gebied.naam, 'nl')).slice(0, hoeveel);
 }
 
 /** Koppelkansen in een gebied, per soort opgeteld. */
@@ -84,7 +104,7 @@ export async function signalen(m, i) {
     voeg('kansen', 'signaal', k.thema, k.titel, g.soort === 'buurt' ? k.lijst[0].tekst : `${plekken.length === 1 ? 'Eén plek' : `${plekken.length} plekken`}: ${opsom(plekken.slice(0, 4))}${plekken.length > 4 ? ' en andere' : ''}.`, 'eigen-koppelkansen');
   }
   const rwzi = warmte.rwzi.filter(x => inVak(x[0], x[1]));
-  if (rwzi.length) voeg('kansen', 'signaal', 'warmte', 'Warmte uit gezuiverd rioolwater', `${opsom(rwzi.map(x => `${hoofdletter(x[2].replace(/^RWZI /, '').toLowerCase())} (theoretisch ${nl(x[5] / 1000)} TJ per jaar)`))}.`, 'rvo-aquathermie');
+  if (rwzi.length) voeg('kansen', 'signaal', 'warmte', 'Warmte uit gezuiverd rioolwater', `${opsom(rwzi.map(x => `${x[2]} (theoretisch ${nl(x[5] / 1000)} TJ per jaar)`))}.`, 'rvo-aquathermie');
 
   /* ---------- blinde vlekken ---------- */
   if (W('dek') != null && W('dek') < 95) voeg('blind', 'mist', 'net', 'Niet alle buurten zijn gemeten', `Voor ${nl(100 - W('dek'))}% van de huishoudens zijn de meetgegevens afgeschermd of niet geleverd.`, 'netbeheerders-kwartierdata');

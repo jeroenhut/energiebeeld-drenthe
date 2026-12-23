@@ -12,7 +12,7 @@ import { lijnen, balken, stapel, dagprofiel } from '../kern/grafiek.js';
 
 const GRIJS = 'var(--inkt3)';
 export const PBL_KLEUR = ['var(--k1)', 'var(--k2)', 'var(--k3)', 'var(--k4)'];
-export const PBL_KORT = ['elektrische warmtepomp', 'warmtenet op midden- of hoge temperatuur', 'warmtenet op lage temperatuur', 'hybride op klimaatneutraal gas'];
+export const PBL_KORT = ['een elektrische warmtepomp', 'een warmtenet op midden- of hoge temperatuur', 'een warmtenet op lage temperatuur', 'een hybride ketel op klimaatneutraal gas'];
 export const STATUS_KORT = ['ruimte', 'beperkte ruimte', 'in onderzoek, met wachtrij', 'tekort, met wachtrij'];
 
 /** Het gebied waarvoor een gemeentereeks bestaat: de gemeente zelf, of Drenthe voor de provincie en de clusters. */
@@ -158,13 +158,14 @@ export const THEMAS = [
       <p>${w(m, 'paf', i) == null ? 'De belasting is hier niet gemeten of afgeschermd.' : html`De hoogste ${begrip('afname', 'afname')} was ${nlv(w(m, 'paf', i))} MW${w(m, 'ptl', i) == null ? '' : html`, de hoogste ${begrip('teruglevering', 'teruglevering')} ${nlv(w(m, 'ptl', i))} MW`}. Dat is wat aansluitingen samen vroegen, niet hoe vol een kabel of station was.`}</p>`;
     },
     async grafiek(m, i) {
-      const n = await json('lagen/net'), l = voedingsgebieden(m, i).filter(v => n.vg[v.id] && (v.deel > .02 || i === 0)).slice(0, i ? 8 : 23), jr = v => v ? `${v}` : 'nog niet bekend';
+      const n = await json('lagen/net'), l = voedingsgebieden(m, i).filter(v => n.vg[v.id] && (v.deel > .02 || i === 0)).slice(0, i ? 8 : 23);
+      const cel = (status, mw, jaar) => html`<td><span class="stip s${status}"></span>${STATUS_KORT[status].split(',')[0]}<br><span class="klein stil">${mw ? `${nl(mw)} MW in de rij` : 'geen wachtrij'}${status > 1 && jaar ? `, opgelost in ${jaar}` : ''}</span></td>`;
       return { titel: i ? 'Wachtrij per voedingsgebied' : 'Wachtrij per voedingsgebied dat Drenthe raakt', bron: 'capaciteitskaart',
-        beeld: html`<div class="schuif"><table><thead><tr><th>Voedingsgebied</th><th>Ruimte voor afname</th><th class="r">Wachtrij</th><th class="r">Verwacht opgelost</th><th>Ruimte voor opwek</th><th class="r">Wachtrij</th></tr></thead><tbody>${l.map(({ id }) => { const v = n.vg[id]; return html`<tr><td>${v.naam}</td><td><span class="stip s${v.af}"></span>${STATUS_KORT[v.af]}</td><td class="r">${nl(v.waf)} MW</td><td class="r">${v.af > 1 ? jr(v.oaf) : '–'}</td><td><span class="stip s${v.op}"></span>${STATUS_KORT[v.op]}</td><td class="r">${nl(v.win)} MW</td></tr>`; })}</tbody></table></div>`,
-        uitleg: 'Een voedingsgebied krijgt zijn stroom via één hoogspanningsstation en kan over de provinciegrens lopen. De wachtrij telt aanvragen; niet elke aanvraag wordt een project.' };
+        beeld: html`<table><thead><tr><th scope="col">Voedingsgebied</th><th scope="col">Extra afname</th><th scope="col">Extra opwek</th></tr></thead><tbody>${l.map(({ id }) => { const v = n.vg[id]; return html`<tr><th scope="row">${v.naam}</th>${cel(v.af, v.waf, v.oaf)}${cel(v.op, v.win, v.oin)}</tr>`; })}</tbody></table>`,
+        uitleg: 'Een voedingsgebied krijgt zijn stroom via één hoogspanningsstation en kan over de provinciegrens lopen. De wachtrij telt aanvragen, ook van wie wacht op ruimte in het landelijke net; daarom kan er een rij zijn waar de kaart ruimte laat zien. Het jaar is de verwachting van de netbeheerder.' };
     },
     uitwerking: ['Welke ontwikkelingen passen binnen de ruimte die er nu is, en welke moeten wachten op verzwaring?', 'Waar valt extra vraag samen met opwek achter hetzelfde station?', 'Welke stations en tracés vragen ruimte, en is die gereserveerd?'],
-    onbekend: ['De belasting per station en het deel dat bedrijven gecontracteerd hebben, staan niet in openbare data.', 'De status per buurt is afgeleid van het voedingsgebied; de netbeheerder bepaalt per aanvraag.'],
+    onbekend: ['De belasting per station en het deel dat bedrijven gecontracteerd hebben, staan niet in openbare data.', 'De status geldt voor grote aansluitingen (boven 3 × 80 ampère) en is afgeleid van het voedingsgebied. De netbeheerder bepaalt per aanvraag.'],
     verdiep: [['net', 'Netcapaciteit en planning tot 2031'], ['netwerk', 'Hoe het net is opgebouwd'], ['pieken', 'Alle pieken op een rij']],
   },
   {

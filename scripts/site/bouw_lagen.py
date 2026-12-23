@@ -5,6 +5,7 @@ genoeg om te zien waar iets ligt en te weinig om er een perceel mee te toetsen.
 OpenStreetMap staat in een eigen bestand, omdat daar een andere licentie (ODbL) op zit.
 """
 import json
+import re
 from collections import defaultdict
 
 import shapely
@@ -73,6 +74,16 @@ def laden():
     bewaar("laden", {"punten": [punt(g) + [p["n"], round(p["kw"]), int(p["dc"])] for p, g in feats("ndw/laadpunten.geojson")]})
 
 
+def zuiveringen():
+    """Rioolwaterzuiveringen met hun theoretische warmte. Staat dezelfde twee keer in de bron, dan houden we er één."""
+    uit = {}
+    for p, g in feats("rvo/aquathermie-rwzi.geojson"):
+        naam = re.sub(r"^RWZI ", "", tekst(p["naamgeving"]))
+        naam = naam.title() if naam.isupper() else naam
+        uit.setdefault((naam, p["effluent_w"]), punt(g) + [naam, round(p["effluent_w"] or 0), p["temp_w"], p.get("tp_w_jaar") or 0])
+    return list(uit.values())
+
+
 def warmte():
     kas = shapely.union_all([op_kaart(g).buffer(60 / METER) for _, g in feats("rvo/glastuinbouw.geojson")])
     clusters = [[*map(round, d.centroid.coords[0]), 0.0] for d in getattr(kas, "geoms", [kas])]
@@ -80,7 +91,7 @@ def warmte():
     for p, g in feats("rvo/glastuinbouw.geojson"):
         clusters[int(boom.nearest(op_kaart(g).centroid))][2] += p["opp_ha"] or 0
     bewaar("warmte", {
-        "rwzi": [punt(g) + [tekst(p["naamgeving"]), round(p["effluent_w"] or 0), p["temp_w"], p.get("tp_w_jaar") or 0] for p, g in feats("rvo/aquathermie-rwzi.geojson")],
+        "rwzi": zuiveringen(),
         "effluent": [l for _, g in feats("rvo/aquathermie-effluentleidingen.geojson") for l in lijnstukken(op_kaart(g))],
         "gemalen": [punt(g) + [tekst(p["naamgeving"]), round(p["tp_w_jaar"])] for p, g in feats("rvo/aquathermie-rioolgemalen.geojson") if (p.get("tp_w_jaar") or 0) > 0],
         "netten": [[p["BU_NAAM"], p["GM_NAAM"], p["WONINGEN"], p["P_STADVERW"], vlakken(op_kaart(g))] for p, g in feats("rvo/warmtenetten.geojson")],

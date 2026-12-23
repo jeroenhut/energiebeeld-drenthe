@@ -117,6 +117,22 @@
    "letop": "Alleen op de verdiepingspagina's. De lijnen zijn overgetrokken uit de netkaart."
   },
   {
+   "id": "netschema-110kv",
+   "naam": "Netschema 110 kV Groningen en Drenthe",
+   "houder": "Herkomst wordt nagevraagd",
+   "groep": "energie",
+   "wat": "Schematisch 110 kV-net met stations",
+   "licentie": "Niet openbaar",
+   "link": null,
+   "peil": "14 okt 2024",
+   "ruw": [],
+   "data": [
+    "data/net.json",
+    "scripts/net110.py"
+   ],
+   "letop": "Aangeleverd voor intern gebruik. Staat alleen nog in de verdieping; of dat mag, wordt nagevraagd. De nieuwe kaarten gebruiken openbare lijnen van het Kadaster en OpenStreetMap."
+  },
+  {
    "id": "osm",
    "naam": "OpenStreetMap",
    "houder": "OpenStreetMap-bijdragers",
@@ -196,6 +212,20 @@
     "data/gebied.json"
    ],
    "letop": "Projecten in het voortraject of met een lopende vergunningaanvraag zijn niet openbaar; die staan er alleen opgeteld in."
+  },
+  {
+   "id": "res-begrippen",
+   "naam": "Begrippenkader RES",
+   "houder": "Nationaal Programma RES",
+   "groep": "energie",
+   "wat": "Definities van projectfasen en wat openbaar mag",
+   "licentie": "Geen licentie vermeld",
+   "link": null,
+   "peil": "jan 2026",
+   "ruw": [],
+   "data": [
+    "data/opwek.json"
+   ]
   },
   {
    "id": "cbs-zonnestroom",
@@ -563,6 +593,20 @@
    ]
   },
   {
+   "id": "ndw-truckparkings",
+   "naam": "Truckparkings",
+   "houder": "Nationaal Dataportaal Wegverkeer",
+   "groep": "vervoer",
+   "wat": "Parkeerplaatsen voor vrachtauto's",
+   "licentie": "CC0 1.0",
+   "link": "https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden",
+   "peil": "dec 2026",
+   "ruw": [],
+   "data": [
+    "data/logistiek.json"
+   ]
+  },
+  {
    "id": "cbs-rustplaatsen",
    "naam": "Rustplaatsen van bedrijfsvoertuigen",
    "houder": "CBS, in opdracht van IenW",
@@ -638,13 +682,28 @@
    ]
   },
   {
+   "id": "cbs-pc6",
+   "naam": "Postcodes, middelpunten 2024",
+   "houder": "CBS",
+   "groep": "ruimte",
+   "wat": "Koppelt postcodes aan buurten",
+   "licentie": "CC BY 4.0",
+   "link": null,
+   "peil": "2024",
+   "ruw": [],
+   "data": [
+    "data/net.json",
+    "data/verrijking.json"
+   ]
+  },
+  {
    "id": "woningbouwkaart",
    "naam": "Nationale Woningbouwkaart",
-   "houder": "ABF Research voor het ministerie van VRO",
+   "houder": "ABF Research in opdracht van het ministerie van BZK",
    "groep": "ruimte",
    "wat": "Woningbouwplannen met aantallen en planfase",
    "licentie": "Geen licentie vermeld; alleen openbare plannen",
-   "link": null,
+   "link": "https://nationalewoningbouwkaart.nl/toelichting",
    "peil": "voorjaar 2026",
    "ruw": [],
    "data": [
@@ -786,6 +845,20 @@
    ]
   },
   {
+   "id": "rijksbeleid",
+   "naam": "Nationaal Plan Energiesysteem, Nota Ruimte en Kamerbrief netcongestie",
+   "houder": "Rijksoverheid",
+   "groep": "beleid",
+   "wat": "Landelijke kaders voor energie en ruimte",
+   "licentie": "Openbare stukken",
+   "link": null,
+   "peil": "2026",
+   "ruw": [],
+   "data": [
+    "verdieping/index.html"
+   ]
+  },
+  {
    "id": "waterstof",
    "naam": "Waterstofnetwerk Drenthe Overijssel",
    "houder": "Ministerie van KGG",
@@ -829,6 +902,20 @@
     "js/inhoud/proces.js"
    ],
    "letop": "Zonder namen, uren en bedragen."
+  },
+  {
+   "id": "programmakader",
+   "naam": "Programmakader Drentse Energieaanpak 2027–2030",
+   "houder": "Drentse Energieaanpak",
+   "groep": "beleid",
+   "wat": "Samenhang met het programma",
+   "licentie": "Concept, niet vastgesteld",
+   "link": null,
+   "peil": "2026",
+   "ruw": [],
+   "data": [
+    "verdieping/index.html"
+   ]
   },
   {
    "id": "eigen-koppelkansen",

@@ -1,6 +1,7 @@
 /* Pagina's: 1 verhaal op de startpagina, 2 overige delen van de startpagina, 3 verkennen, 4 uitwerken, 5 stand en bronnen. */
 :root{--k1:#6d43dc;--k2:#c2472d;--k3:#00909e;--k4:#c98a08;--s0:#2f8f6b;--s1:#c9a20c;--s2:#cf5a1e;--s3:#9e1a35}
-:root[data-kleur=donker]{--k1:#9b7bf5;--k2:#e2674a;--k3:#0fa3b1;--k4:#c98f10;--s0:#3aa37c;--s1:#e6c44e;--s2:#dd6a2c;--s3:#c93a58}
+/* Alle paren hieronder zijn ook met kleurenblindheid uit elkaar te houden (kleurafstand minstens 8, zonder 15). */
+:root[data-kleur=donker]{--k1:#9367e9;--k2:#b93f31;--k3:#2cb3b3;--k4:#f2b036;--s0:#0baa92;--s1:#ebd14d;--s2:#d4771a;--s3:#be1253}
 
 /* ---------- 1. Verhaal ---------- */
 .verhaal{position:relative;--licht:#170b1e;--tekst:#f6f1f8;--tekst2:#cfc3d8;--plaat:#24132e;color:var(--tekst);background:var(--licht);transition:background-color .9s var(--veer),color .6s}
@@ -115,6 +116,7 @@
 .kaartvak{position:sticky;top:var(--kop);height:calc(100dvh - var(--kop));background:var(--kaart);transition:background-color .4s}
 :root{--kaart:#eceaf1}:root[data-kleur=donker]{--kaart:#170b1e}
 .kaartvak .ls{position:absolute;inset:0}
+.kaartvak:not(.vol) .legenda{bottom:52px}
 .kaartvak.vol{position:fixed;inset:0;height:100dvh;z-index:50}
 body.kaartvol{overflow:hidden}
 .kaarttip{position:absolute;left:0;top:0;z-index:4;background:var(--op);border:1px solid var(--rand2);border-radius:var(--r1);box-shadow:var(--schaduw);padding:9px 13px;font-size:.875rem;line-height:1.4;pointer-events:none;max-width:260px}
@@ -221,12 +223,14 @@ select{appearance:none;min-height:42px;max-width:220px;padding:0 38px 0 14px;bor
 @media (max-width:1180px){.verken{grid-template-columns:minmax(360px,420px) minmax(0,1fr)}.paneel{padding-inline:20px}.feiten{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
   .verken{grid-template-columns:1fr}
-  .kaartvak{grid-row:1;position:relative;top:0;height:min(56svh,460px)}.kaartvak.vol{position:fixed}
+  .kaartvak{grid-row:1;position:relative;top:0;height:auto}.kaartvak.vol{position:fixed;height:100dvh}
+  .kaartvak:not(.vol) .ls{position:relative;height:min(48svh,400px)}
+  .kaartvak:not(.vol) .legenda{position:static;max-width:none;border-radius:0;border-width:1px 0;box-shadow:none;padding:12px 16px 14px}
+  .kaartvak:not(.vol) .legenda>ul:not(.lagenleg,.naast){grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
   .paneel{padding-inline:16px}
-  .legenda{left:10px;bottom:10px;padding:9px 12px;max-width:calc(100% - 20px)}.legenda b{margin-bottom:6px}
-  .trap,.trapmaat{width:220px}.trap i{height:9px}
+  .vol .legenda{left:10px;bottom:10px;max-width:calc(100% - 20px)}
   .kaartknoppen{right:10px;top:10px}.kaartknoppen button{width:40px;height:40px}
-  .niveaus{margin-top:8px}.themakeuze a{min-height:58px;font-size:.75rem}
+  .niveaus{margin-top:8px}.themakeuze a{min-height:62px;padding:0 5px;font-size:.75rem}
   .signalen summary{grid-template-columns:84px 1fr}.signalen details>div{padding-left:92px}
 }
 

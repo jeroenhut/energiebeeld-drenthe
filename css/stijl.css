@@ -164,8 +164,8 @@ dialog::backdrop{background:#170b1e99;backdrop-filter:blur(3px)}
 .strookje .baan i{position:absolute;top:5px;width:2px;height:8px;background:var(--inkt3);opacity:.4;margin-left:-1px}
 .strookje .baan b{position:absolute;top:1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--k,var(--accent));border:2.5px solid var(--op)}
 .strookje .baan em{position:absolute;top:0;width:3px;height:18px;margin-left:-1.5px;background:var(--inkt);border-radius:1px}
-.balken{display:grid;gap:9px}
-.balken li{display:grid;grid-template-columns:minmax(96px,38%) 1fr auto;gap:12px;align-items:center;font-size:.875rem}
+.balken{display:grid;grid-template-columns:minmax(96px,38%) 1fr auto;gap:9px 12px}
+.balken li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:.875rem}
 .balken .b{height:14px;border-radius:0 3px 3px 0;background:var(--k,var(--accent));min-width:2px}
 .balken .uit .b{background:var(--op3)}
 .balken a{color:inherit;text-decoration-color:var(--rand2)}
@@ -193,7 +193,7 @@ dialog::backdrop{background:#170b1e99;backdrop-filter:blur(3px)}
   .sectie{padding-top:56px}
   .kaartje{padding:18px}
   .voet .wikkel{grid-template-columns:1fr}
-  .proef summary{justify-content:flex-start}
+  .proef summary{justify-content:flex-start;padding-inline:16px}
 }
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 

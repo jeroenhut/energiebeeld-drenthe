@@ -86,7 +86,7 @@ export const LAGEN = [
   ['Aanbod', 'Wind', 'site', '122 windmolens met vermogen en ashoogte', 'opwek'],
   ['Aanbod', 'Zon op veld en op dak', 'deels', 'Vermogen per gemeente, parken uit OpenStreetMap; exacte ligging en vermogen per park opgevraagd', 'opwek'],
   ['Aanbod', 'Bodemenergie en geothermie', 'site', 'Potentie, geen vergunde systemen', 'warmte'],
-  ['Aanbod', 'Rioolwaterzuiveringen en warmte uit water', 'deels', '13 zuiveringen en 168 gemalen; oppervlaktewater ontbreekt', 'warmte'],
+  ['Aanbod', 'Rioolwaterzuiveringen en warmte uit water', 'deels', '12 zuiveringen en 168 gemalen; oppervlaktewater ontbreekt', 'warmte'],
   ['Aanbod', 'Restwarmte van bedrijven', 'mist', '', 'warmte'],
   ['Aanbod', 'Warmtenetten', 'deels', 'Vier buurten met stadswarmte en een initiatief; de tracés ontbreken', 'warmte'],
   ['Aanbod', 'Groen gas en waterstofproductie', 'deels', 'Potentie uit reststromen; invoedpunten ontbreken', 'warmte'],

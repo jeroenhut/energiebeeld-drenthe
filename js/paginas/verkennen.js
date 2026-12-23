@@ -2,14 +2,15 @@
  * Verkennen: één kaart en één keuze, die je op twee manieren bekijkt. Per thema zie je alle gebieden naast elkaar,
  * per gebied alle thema's onder elkaar. Alles wat je kiest staat in het adres, zodat een link altijd hetzelfde laat zien.
  */
-import { html, zet, $, $$, nl, nlv, energie, icoon, soort, opsom } from '../kern/basis.js';
+import { html, zet, $, $$, nl, icoon, soort, opsom } from '../kern/basis.js';
 import { profiel } from '../kern/data.js';
 import { laadModel } from '../kern/model.js';
 import { balken, strook, stapel, dagprofiel } from '../kern/grafiek.js';
 import { Kaart } from '../kaart/kaart.js';
 import { LAAG } from '../kaart/lagen.js';
 import { THEMAS, THEMA, STATUS_KORT, hoofdcijfer } from '../inhoud/themas.js';
-import { signalen, aandeelStatus, GROEPEN } from '../inhoud/signalen.js';
+import { signalen, GROEPEN } from '../inhoud/signalen.js';
+import { soortnaam, samenvatting, naast, kernfeiten } from '../inhoud/gebied.js';
 import { bronregel } from './bronnen.js';
 
 const MEERVOUD = { gemeente: 'Gemeenten', wijk: 'Wijken', buurt: 'Buurten', cluster: 'Energieclusters' };
@@ -92,14 +93,6 @@ function opDeKaart(c) {
       ${bronregel(k.bron, k.jaar)}</div>
     <div class="lagenkeuze" role="group" aria-label="Extra lagen op de kaart"><span>Ook tonen</span>${t.lagen.map(knop)}<details><summary>Andere lagen</summary><div>${ander.map(knop)}</div></details></div></section>`;
 }
-/** Korte vergelijking met Drenthe: aandeel bij hoeveelheden, verschil bij gemiddelden. */
-function naast(m, k, i) {
-  const v = m.waarde(k, i), d = m.waarde(k, 0);
-  if (!i || !d || v == null) return '';
-  if (m.isSom(k)) return `${nl(v / d * 100, v / d < .1 ? 1 : 0)}% van Drenthe`;
-  if (!m.alsHoogte(k) && !m.kolommen[k].eenheid.startsWith('%')) { const p = Math.round((v / d - 1) * 100); return Math.abs(p) < 2 ? 'gelijk aan Drenthe' : `${Math.abs(p)}% ${p > 0 ? 'meer' : 'minder'} dan in Drenthe (${m.tekst(k, d, true)})`; }
-  return `Drenthe: ${m.tekst(k, d, true)}`;
-}
 function tel(m, i, k) {
   const t = [0, 0, 0, 0], w = k.startsWith('pbl') ? 'won' : 'hh';
   for (const b of m.gebieden[i].leden) { const j = m.eerste + b, v = m.waarde(k, j); if (v != null) t[v] += m.waarde(w, j) || 0; }
@@ -129,23 +122,15 @@ function vervolg({ m, s, t }) {
 
 /* ---------- per gebied ---------- */
 function gebiedsblad(c) {
-  const { m, s } = c, g = m.gebieden[s.i], W = k => m.waarde(k, s.i), gem = m.gemeenteVan(s.i), kind = m.onder(s.i);
-  const soortnaam = g.soort === 'provincie' ? 'Provincie' : g.soort === 'cluster' ? `Energiecluster met ${opsom(g.kinderen.map(j => m.gebieden[j].naam))}` : g.soort === 'gemeente' ? `Gemeente in ${m.gebieden[g.ouder].naam.toLowerCase().replace(/ (.)$/, x => x.toUpperCase())}` : `${g.soort === 'wijk' ? 'Wijk' : 'Buurt'} in de gemeente ${m.gebieden[gem].naam}`;
-  return html`<header class="bladkop"><p class="stil middel">${soortnaam}</p><h1>${g.naam}</h1></header>
-    <dl class="feiten">${[['Inwoners', nl(W('inw'))], ['Woningen', nl(W('won'))], ['Land', nl(W('land') ?? g.ha) + ' ha'], ['Hoogste afname', W('paf') == null ? 'niet bekend' : nlv(W('paf')) + ' MW']].map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl>
+  const { m, s } = c, g = m.gebieden[s.i], kind = m.onder(s.i);
+  return html`<header class="bladkop"><p class="stil middel">${soortnaam(m, s.i)}</p><h1>${g.naam}</h1></header>
+    <dl class="feiten">${kernfeiten(m, s.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl>
     <div class="antwoord">${samenvatting(m, s.i)}</div>
     <section data-laat="dag"></section>
     <section><h2 class="tussenkop">Acht thema's</h2><ul class="themarijen">${THEMAS.map(t => themarij(c, t))}</ul></section>
     ${kind.length ? html`<section><h2 class="tussenkop">${MEERVOUD[m.gebieden[kind[0]].soort]} naast elkaar</h2>${matrix(c, kind)}</section>` : ''}
     <section data-laat="signalen"><h2 class="tussenkop">Wat valt op</h2><p class="stil">Even geduld</p></section>
     <a class="stap" href="#uitwerken/${s.gebied}"><span><b>Bereid de gebiedsuitwerking voor</b><span>Alle cijfers, knelpunten, kansen en open vragen van ${g.naam} in één dossier, met ruimte voor eigen notities.</span></span>${icoon('pijl')}</a>`;
-}
-
-function samenvatting(m, i) {
-  const g = m.gebieden[i], W = k => m.waarde(k, i), tekort = aandeelStatus(m, i, 'naf', 3), deel = i ? W('af') / m.waarde('af', 0) * 100 : null, plannen = [W('wbn') ? `${nl(W('wbn'))} extra woningen` : '', W('uitg') ? `${nl(W('uitg'), W('uitg') < 10 ? 1 : 0)} hectare uitgeefbaar bedrijventerrein` : ''].filter(Boolean);
-  return html`<p>${W('af') == null ? `Voor ${g.naam} zijn de meetgegevens afgeschermd, omdat er te weinig aansluitingen zijn.` : html`${g.naam} haalde in een jaar ${energie(W('af'))} stroom van het net${deel ? ` (${nl(deel, deel < 10 ? 1 : 0)}% van Drenthe)` : ''} en leverde ${energie(W('tl'))} terug.`}
-    ${tekort > 99 ? 'Voor extra afname is er in het hele gebied een tekort op het net.' : tekort >= 1 ? `${nl(tekort)}% van de huishoudens woont waar een tekort is voor extra afname.` : W('naf') === 2 ? 'Of er ruimte is voor extra afname, wordt nog onderzocht.' : 'Voor extra afname is hier nog geen tekort gemeld.'}</p>
-    ${plannen.length || W('kk') ? html`<p>${plannen.length ? `In openbare plannen staan ${opsom(plannen)}. ` : ''}${W('kk') ? `We vonden ${W('kk') === 1 ? 'één plek' : nl(W('kk')) + ' signalen'} waar vraag, opwek, warmte of ruimte te combineren ${W('kk') === 1 ? 'is' : 'zijn'}.` : ''}</p>` : ''}`;
 }
 
 /** Eén thema als rij met kerncijfer; open toont hij hetzelfde als de themapagina, maar dan voor dit gebied. */
@@ -160,8 +145,8 @@ function themarij(c, t) {
 function matrix({ m, s }, lijst) {
   const kol = THEMAS.map(t => ({ t, k: hoofdcijfer(m, t, lijst) }));
   const rang = new Map(kol.map(({ t, k }) => { const w = lijst.map(j => m.waarde(k, j)).filter(v => v != null).sort((a, b) => a - b); return [t.id, v => w.length < 2 ? 0 : w.filter(x => x < v).length / (w.length - 1)]; }));
-  const kortgetal = v => v >= 10000 ? nl(v / 1000) + 'k' : v < 10 && !Number.isInteger(v) ? nl(v, 1) : nl(v);
-  const cel = ({ t, k }, j) => { const v = m.waarde(k, j), kl = m.kolommen[k].klassen; return html`<td style="${v == null || kl ? '' : `background:color-mix(in srgb,${t.kleur} ${(5 + rang.get(t.id)(v) * 42).toFixed(0)}%,transparent)`}"><a tabindex="-1" href="${adres({ ingang: 'gebied', gebied: m.gebieden[j].id, thema: t.id })}" title="${m.gebieden[j].naam}, ${m.kolommen[k].naam}: ${m.tekst(k, v)}">${v == null ? '–' : kl ? html`<span class="stip s${v}"></span><span class="vh">${kl[v]}</span>` : kortgetal(v)}</a></td>`; };
+  const kortgetal = (v, k) => v >= 10000 ? nl(v / 1000) + 'k' : nl(v, v && v < 10 && m.kolommen[k].d ? 1 : 0);
+  const cel = ({ t, k }, j) => { const v = m.waarde(k, j), kl = m.kolommen[k].klassen; return html`<td style="${v == null || kl ? '' : `background:color-mix(in srgb,${t.kleur} ${(5 + rang.get(t.id)(v) * 42).toFixed(0)}%,transparent)`}"><a tabindex="-1" href="${adres({ ingang: 'gebied', gebied: m.gebieden[j].id, thema: t.id })}" title="${m.gebieden[j].naam}, ${m.kolommen[k].naam}: ${m.tekst(k, v)}">${v == null ? '–' : kl ? html`<span class="stip s${v}"></span><span class="vh">${kl[v]}</span>` : kortgetal(v, k)}</a></td>`; };
   return html`<div class="schuif"><table class="matrix"><thead><tr><td></td>${kol.map(({ t, k }) => html`<th scope="col"><a href="${adres({ ingang: 'thema', thema: t.id, gebied: s.gebied })}" title="${t.naam}: ${m.kolommen[k].naam}" aria-label="${t.naam}: ${m.kolommen[k].naam}">${icoon(t.icoon)}</a></th>`)}</tr></thead>
     <tbody>${[...lijst].sort((a, b) => m.gebieden[a].naam.localeCompare(m.gebieden[b].naam, 'nl')).map(j => html`<tr><th scope="row"><a href="${adres({ ingang: 'gebied', gebied: m.gebieden[j].id })}">${m.gebieden[j].naam}</a></th>${kol.map(x => cel(x, j))}</tr>`)}</tbody></table></div>
     <ul class="matrixleg">${kol.map(({ t, k }) => html`<li>${icoon(t.icoon)}${m.kolommen[k].naam}${m.kolommen[k].eenheid ? `, ${m.kolommen[k].eenheid}` : ''}</li>`)}</ul><p class="klein stiller">Hoe voller de kleur, hoe hoger het cijfer binnen deze lijst. Dat is geen oordeel.</p>`;

@@ -20,7 +20,7 @@ export class Kaart {
     this.tip = $('.kaarttip', el);
     this.L.tekenLagen = c => this.teken(c);
     this.L.op('klik', (b, p) => this.klik(b, p)).op('zweef', (b, p) => this.wijs(b, p));
-    this.L.herpas = () => { if (this.s.gebied != null && Math.abs(this.L.b - (this.breed || 0)) > 60) { this.breed = this.L.b; this.kijk(0); } };
+    this.L.herpas = () => { if (this.s.gebied != null && Math.hypot(this.L.b - (this.breed || 0), this.L.h - (this.hoog || 0)) > 60) this.kijk(0); };
     $('.kaartknoppen', el).addEventListener('click', e => { const d = e.target.closest('[data-doe]')?.dataset.doe; if (d === 'in' || d === 'uit') this.L.zoom(d === 'in' ? 1.5 : 1 / 1.5); else if (d === 'vol') this.vol(); else if (d) { this.eigenRelief = !this.s.relief; this.zet({ relief: this.eigenRelief }); } });
     $('.legenda', el).addEventListener('click', e => { const n = e.target.closest('[data-niveau]')?.dataset.niveau; if (n) { this.eigenNiveau = n; this.zet({ niveau: n }); } });
     this.herkleur = () => this.kleur(0); addEventListener('kleurstand', this.herkleur);
@@ -81,8 +81,10 @@ export class Kaart {
   }
 
   kijk(duur) {
-    const smal = this.L.b < 640;
-    this.L.uitsnede = { l: 20, r: smal ? 20 : 64, o: smal ? 78 : 130, b: smal ? 12 : 40 };
+    const { b, h } = this.L, smal = b < 640;
+    this.breed = b; this.hoog = h;
+    // Op een telefoon staat de legenda onder de kaart, behalve op volledig scherm.
+    this.L.uitsnede = { l: 20, r: smal ? 20 : 64, o: !smal ? 130 : this.el.classList.contains('vol') ? 190 : 16, b: smal ? 16 : 40 };
     this.L.naarVak(this.m.vak(this.s.gebied), duur, this.s.relief ? { kantel: .82, draai: -.16 } : { kantel: 0, draai: 0 });
   }
 

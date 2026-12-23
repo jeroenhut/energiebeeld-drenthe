@@ -304,6 +304,16 @@ export class Landschap {
     if (this.tekenLagen) this.tekenLagen(c, this);
   }
 
+  /** Het beeld van nu als één canvas, voor een document of afdruk. */
+  foto(achtergrond = '#fff') {
+    this.teken();                         // direct ervoor tekenen: daarna wist de browser het WebGL-beeld
+    const d = document.createElement('canvas'), c = d.getContext('2d');
+    d.width = this.doek.width; d.height = this.doek.height;
+    c.fillStyle = achtergrond; c.fillRect(0, 0, d.width, d.height);
+    c.drawImage(this.doek, 0, 0); c.drawImage(this.lagen, 0, 0);
+    return d;
+  }
+
   tekenPlat() {
     const c = this.ctx2, k = v => Math.round(Math.max(0, Math.min(1, v)) * 255);
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, this.b, this.h);
