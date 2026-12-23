@@ -14,17 +14,43 @@ export const naarKaart = (X, Y) => [X / S + MX, MY - Y / S];
 const VS = `#version 300 es
 precision highp float;
 in vec2 p; in float h; in vec2 n; in float id;
-uniform sampler2D uB; uniform mat4 uM;
-out vec3 k;
+uniform sampler2D uB; uniform mat4 uM, uZ;
+out vec3 k; out vec3 s; out vec2 m; out float hoog;
 void main(){
   vec4 b = texelFetch(uB, ivec2(int(id), 0), 0);
-  gl_Position = uM * vec4(p, b.a * h, 1.);
-  float wand = 1. - step(dot(n, n), .1);
-  float licht = mix(1., .66 + .2 * dot(n, normalize(vec2(-.55, .83))), wand);
-  licht *= mix(1., mix(.72, 1., h), wand);
-  k = b.rgb * licht;
+  vec4 w = vec4(p, b.a * h, 1.);
+  gl_Position = uM * w; s = (uZ * w).xyz * .5 + .5;
+  k = b.rgb; m = n; hoog = h;
 }`;
+/* Zonder zon krijgen de wanden vast licht uit het noordwesten. Met zon (uZon.w > 0) telt de stand van de zon en valt er schaduw. */
 const FS = `#version 300 es
+precision highp float;
+in vec3 k; in vec3 s; in vec2 m; in float hoog;
+uniform highp sampler2DShadow uS; uniform vec4 uZon; uniform float uKorrel;
+out vec4 o;
+void main(){
+  float wand = step(.1, dot(m, m)), licht = mix(1., .66 + .2 * dot(m, normalize(vec2(-.55, .83))), wand);
+  vec3 tint = vec3(1.);
+  if (uZon.w > 0.) {
+    float vrij = 0.;
+    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) vrij += texture(uS, vec3(s.xy + vec2(i, j) * uKorrel, s.z - .0025));
+    vrij /= 9.;
+    float raak = mix(1., max(0., dot(m, uZon.xy)), wand), zon = mix(mix(.74, 1.02, vrij), .5 + .5 * raak * vrij, wand);
+    licht = mix(licht, zon, uZon.w);
+    tint = mix(vec3(1.), mix(vec3(1., .86, .74), vec3(1.), smoothstep(.1, .6, uZon.z)), vrij * raak * uZon.w);
+  }
+  licht *= mix(1., mix(.72, 1., hoog), wand);
+  o = vec4(k * licht * tint, 1.);
+}`;
+const VZ = `#version 300 es
+precision highp float;
+in vec2 p; in float h; in float id;
+uniform sampler2D uB; uniform mat4 uZ;
+void main(){ gl_Position = uZ * vec4(p, texelFetch(uB, ivec2(int(id), 0), 0).a * h, 1.); }`;
+const FZ = `#version 300 es
+precision mediump float;
+void main(){}`;
+const FL = `#version 300 es
 precision mediump float;
 in vec3 k; out vec4 o;
 void main(){ o = vec4(k, 1.); }`;
@@ -39,7 +65,7 @@ void main(){
   k = mix(b.rgb, uLijn, uSterk);
 }`;
 
-function programma(gl, vs, fs) {
+export function programma(gl, vs, fs, vast = []) {
   const p = gl.createProgram();
   for (const [t, bron] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
     const s = gl.createShader(t);
@@ -48,6 +74,7 @@ function programma(gl, vs, fs) {
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     gl.attachShader(p, s);
   }
+  vast.forEach((naam, i) => gl.bindAttribLocation(p, i, naam));
   gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   return p;
@@ -103,6 +130,8 @@ export class Landschap {
     this.lijnKleur = [1, 1, 1]; this.lijnSterk = .28;
     this.tekenLagen = null; this.luister = { klik: [], zweef: [], camera: [] };
     this.vuil = true; this.loopt = false; this.zichtbaar = true;
+    this.decor = [];                      // tekent mee in hetzelfde beeld, zie wind.js
+    this.zon = null;                      // stand van de zon: [oost, noord, omhoog, sterkte], voor licht en schaduw
     this.grenzen();
     try { this.start(); } catch (e) { console.warn('WebGL2 niet beschikbaar, platte kaart:', e.message); this.gl = null; }
     if (!this.gl) { const c = document.createElement('canvas'); c.className = 'ls-doek'; this.doek.replaceWith(c); this.doek = c; this.ctx2 = c.getContext('2d'); }
@@ -151,7 +180,8 @@ export class Landschap {
       }
     });
     this.aantal = idx.length; this.lijnen = lid.length;
-    this.pv = programma(gl, VS, FS); this.pl = programma(gl, VL, FS);
+    const plek = ['p', 'h', 'n', 'id'];
+    this.pv = programma(gl, VS, FS, plek); this.pz = programma(gl, VZ, FZ, plek); this.pl = programma(gl, VL, FL); this.schaduw = null;
     const buf = (doel, data) => { const x = gl.createBuffer(); gl.bindBuffer(doel, x); gl.bufferData(doel, data, gl.STATIC_DRAW); return x; };
     const attr = (p, naam, b, g) => { const l = gl.getAttribLocation(p, naam); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, g, gl.FLOAT, false, 0, 0); };
     this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
@@ -164,10 +194,11 @@ export class Landschap {
     this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, this.n, 1, 0, gl.RGBA, gl.FLOAT, this.nu);
     for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
-    this.u = { M: gl.getUniformLocation(this.pv, 'uM'), lM: gl.getUniformLocation(this.pl, 'uM'), lk: gl.getUniformLocation(this.pl, 'uLijn'), ls: gl.getUniformLocation(this.pl, 'uSterk') };
+    const w = (p, n) => gl.getUniformLocation(p, n);
+    this.u = { M: w(this.pv, 'uM'), Z: w(this.pv, 'uZ'), S: w(this.pv, 'uS'), zon: w(this.pv, 'uZon'), korrel: w(this.pv, 'uKorrel'), zZ: w(this.pz, 'uZ'), lM: gl.getUniformLocation(this.pl, 'uM'), lk: gl.getUniformLocation(this.pl, 'uLijn'), ls: gl.getUniformLocation(this.pl, 'uSterk') };
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
     this.doek.addEventListener('webglcontextlost', e => { e.preventDefault(); this.kwijt = true; });
-    this.doek.addEventListener('webglcontextrestored', () => { this.kwijt = false; this.start(); this.vraag(); });
+    this.doek.addEventListener('webglcontextrestored', () => { this.kwijt = false; this.start(); for (const d of this.decor) d.start(this.gl); this.vraag(); });
   }
 
   /* ---------- toestand ---------- */
@@ -270,6 +301,27 @@ export class Landschap {
   }
 
   /* ---------- tekenen ---------- */
+  /** Kijkt vanuit de zon en legt vast wat het eerst geraakt wordt; de rest ligt in de schaduw. */
+  tekenSchaduw(gl) {
+    const maat = this.schaduw?.maat || Math.min(this.b < 820 ? 1024 : 2048, gl.getParameter(gl.MAX_TEXTURE_SIZE)), [x, y, z] = this.zon, straal = 1.5;
+    if (!this.schaduw) {
+      const tex = gl.createTexture(), fbo = gl.createFramebuffer();
+      gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, maat, maat);
+      for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0);
+      gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+      this.schaduw = { maat, tex, fbo };
+    }
+    // Assen van het zonbeeld: rechts, omhoog en de richting naar de zon.
+    const p = Math.hypot(x, y) || 1, r = [-y / p, x / p, 0], o = [-z * x / p, -z * y / p, p], k = 1 / straal;
+    const Z = new Float32Array([r[0] * k, o[0] * k, -x * k / 1.4, 0, r[1] * k, o[1] * k, -y * k / 1.4, 0, 0, o[2] * k, -z * k / 1.4, 0, 0, 0, 0, 1]);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.schaduw.fbo); gl.viewport(0, 0, maat, maat); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.useProgram(this.pz); gl.uniformMatrix4fv(this.u.zZ, false, Z);
+    gl.bindVertexArray(this.vao); gl.drawElements(gl.TRIANGLES, this.aantal, gl.UNSIGNED_INT, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return Z;
+  }
+
   vraag() { this.vuil = true; if (!this.loopt && !this.gestopt) { this.loopt = true; requestAnimationFrame(t => this.beeld(t)); } }
 
   beeld(t) {
@@ -283,7 +335,10 @@ export class Landschap {
       door = true;
       for (const f of this.luister.camera) f(this.cam);
     }
-    if (this.perBeeld && this.perBeeld(t)) door = true;
+    const verder = this.perBeeld?.(t);
+    // Alleen draaiende molens of bewegende lijnen: 30 beelden per seconde is genoeg en spaart de batterij.
+    if (verder === 'rustig' && !door && !this.vuil && t - (this.laatst || 0) < 30) { requestAnimationFrame(q => this.beeld(q)); return; }
+    this.laatst = t; if (verder) door = true;
     this.teken();
     this.vuil = false;
     if (door || this.vuil) requestAnimationFrame(q => this.beeld(q)); else this.loopt = false;
@@ -293,11 +348,15 @@ export class Landschap {
     this.matrix();
     const gl = this.gl;
     if (gl && !this.kwijt) {
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, this.n, 1, gl.RGBA, gl.FLOAT, this.nu);
+      const Z = this.zon && this.zon[3] > 0 ? this.tekenSchaduw(gl) : null;
       gl.viewport(0, 0, this.doek.width, this.doek.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, this.n, 1, gl.RGBA, gl.FLOAT, this.nu);
-      gl.useProgram(this.pv); gl.uniformMatrix4fv(this.u.M, false, this.M); gl.bindVertexArray(this.vao); gl.drawElements(gl.TRIANGLES, this.aantal, gl.UNSIGNED_INT, 0);
+      gl.useProgram(this.pv); gl.uniformMatrix4fv(this.u.M, false, this.M); gl.uniform1i(this.u.S, 1); gl.uniform4f(this.u.zon, ...(Z ? this.zon : [0, 0, 0, 0]));
+      if (Z) { gl.uniformMatrix4fv(this.u.Z, false, Z); gl.uniform1f(this.u.korrel, 1 / this.schaduw.maat); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.schaduw.tex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); }
+      gl.bindVertexArray(this.vao); gl.drawElements(gl.TRIANGLES, this.aantal, gl.UNSIGNED_INT, 0);
       gl.useProgram(this.pl); gl.uniformMatrix4fv(this.u.lM, false, this.M); gl.uniform3fv(this.u.lk, this.lijnKleur); gl.uniform1f(this.u.ls, this.lijnSterk);
       gl.bindVertexArray(this.vaoL); gl.drawArrays(gl.LINES, 0, this.lijnen);
+      for (const d of this.decor) d.teken(gl);
     } else if (this.ctx2) this.tekenPlat();
     const c = this.ctx;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, this.b, this.h);

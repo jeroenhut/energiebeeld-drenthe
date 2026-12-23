@@ -184,7 +184,8 @@
    ],
    "data": [
     "data/lagen/opwek.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/wind.json"
    ]
   },
   {
@@ -263,7 +264,8 @@
     "bronnen/cbs/wind-op-land-provincies-1990-2025.csv"
    ],
    "data": [
-    "data/trends.json"
+    "data/trends.json",
+    "data/wind.json"
    ]
   },
   {
@@ -301,7 +303,7 @@
    "naam": "Uurgegevens Eelde en Hoogeveen",
    "houder": "KNMI",
    "groep": "energie",
-   "wat": "Temperatuur, zon en wind per uur",
+   "wat": "Temperatuur, zon, windsnelheid en windrichting per uur",
    "licentie": "CC BY 4.0",
    "link": "https://www.knmi.nl/nederland-nu/klimatologie/uurgegevens",
    "peil": "okt 2025 tot en met sep 2026",
@@ -309,7 +311,8 @@
     "bronnen/knmi/uurgegevens-hoogeveen-eelde-okt2025-sep2026.csv"
    ],
    "data": [
-    "data/dagen.json"
+    "data/dagen.json",
+    "data/wind.json"
    ]
   },
   {

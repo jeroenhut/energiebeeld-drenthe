@@ -7,7 +7,8 @@
 .verhaal{position:relative;--licht:#170b1e;--tekst:#f6f1f8;--tekst2:#cfc3d8;--plaat:#24132e;color:var(--tekst);background:var(--licht);transition:background-color .9s var(--veer),color .6s}
 .verhaal[data-licht=dag]{--licht:#e6e9f2;--tekst:#21142a;--tekst2:#55485f;--plaat:#ffffff}
 .toneel{position:sticky;top:var(--kop);height:calc(100svh - var(--kop));overflow:hidden}
-.toneel .ls{position:absolute;inset:0;cursor:default;touch-action:auto}
+.toneel .ls{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.toneel .ls.sleept{cursor:grabbing}
 .hoofdstukken{position:relative;margin-top:calc(-100svh + var(--kop));z-index:2;pointer-events:none}
 .hs{min-height:115svh;display:flex;align-items:center;width:min(100% - 64px,1560px);margin-inline:auto}
 .hs>div{width:min(440px,100%);pointer-events:auto;transition:opacity .5s}
@@ -36,7 +37,11 @@
 .klok-voet b{color:var(--tekst);font-size:1rem}
 .klok-voet button{width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r1);background:color-mix(in srgb,var(--tekst) 12%,transparent)}
 .klok-voet button .icoon{width:17px;height:17px;fill:currentColor}
-.klok-voet span{margin-left:auto}
+.klok-voet .weer{display:flex;align-items:center;gap:8px;margin-left:auto}
+.klok-voet .weer svg{display:none;width:18px;height:18px;fill:none;stroke:var(--tekst);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.klok[data-bron=wind] .weer svg{display:block}
+.klok[data-bron=wind] .lijn{stroke:#e9b13d}.klok[data-bron=wind] .vlak{fill:#e9b13d}
+.hs p.hint{margin-top:18px;font-size:.875rem}
 .toelegenda{width:auto;max-width:320px;font-size:.875rem}
 .toelegenda b{display:block;margin-bottom:9px;font-weight:600}
 .toelegenda ul{display:grid;gap:6px}.toelegenda li{display:flex;gap:9px;align-items:center;color:var(--tekst2)}

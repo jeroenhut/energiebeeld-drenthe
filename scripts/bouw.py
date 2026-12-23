@@ -23,6 +23,7 @@ STAPPEN = [
     ["site/bouw_trends.py"],             # 2010 tot nu, en het scenario voor 2040 en 2050
     ["site/bouw_gebied.py"],             # alle cijfers per gebied
     ["site/bouw_lagen.py"],              # kaartlagen
+    ["site/bouw_wind.py"],               # wind op drie dagen, en wat de windmolens leveren
     ["bronnenlijst.py"],                 # de bronnentabel in README.md
     ["versie.py"],                       # kenmerken achter de bestandsnamen, altijd als laatste
 ]
