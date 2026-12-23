@@ -66,7 +66,7 @@ python scripts/bouw.py
 python scripts/controle.py
 ```
 
-`bouw.py` maakt alle data die uit deze repository te maken is opnieuw, werkt de bronnentabel hieronder bij en zet achter elk bestand een kenmerk van de inhoud. Daardoor haalt een browser na een wijziging alleen op wat er anders is.
+`bouw.py` maakt alle data die uit deze repository te maken is opnieuw, werkt de bronnentabel hieronder bij en zet achter elk bestand een kenmerk van de inhoud. Daardoor haalt een browser na een wijziging alleen op wat er anders is. De twee workflows hieronder doen dit zelf.
 
 ## Nieuwe data
 

@@ -128,7 +128,7 @@ function mjItems() {
       seen.add(t[0]);
       const e = +t[2],
         s = t[4] ? +t[4] : e - 1;
-      I.push(['tn', t[0], s, e, { inProgress: 'in uitvoering', scheduled: 'gepland', approved: 'goedgekeurd' }[t[3]] || t[3] || '']);
+      I.push(['tn', t[0], s, e, FASE[t[3]] || t[3] || '']);
     });
   Object.entries(N.vg).forEach(([id, v]) => {
     if (g && !(v.gem || []).includes(g)) return;
@@ -143,7 +143,7 @@ function mjItems() {
           .replace(/\b[A-Z]{4,}\b/g, w => w[0] + w.slice(1).toLowerCase()) + ` (${p[3]})`,
         y[0] - 1,
         y[1],
-        p[2] === 'inProgress' ? 'in uitvoering' : p[2] === 'scheduled' ? 'gepland' : p[2] || ''
+        FASE[p[2]] || p[2] || ''
       ]);
     });
     const c = v.cap || {};
@@ -151,6 +151,7 @@ function mjItems() {
     if (c.oin && c.oin > 2026) I.push(['cap', 'Ruimte voor teruglevering: ' + v.n, c.oin, c.oin, 'volgens de Capaciteitskaart']);
   });
   EB.pj.forEach(p => {
+    if (p[0].startsWith('Uitbreiden station')) return; // staat al bij het regionale net
     if (g && p[3] && p[3] !== g) return;
     if (g && !p[3] && !(EB.cl[ebGemCl(g)] || []).includes(g)) return;
     const y = yrs(p[6]);
@@ -188,7 +189,8 @@ function ebMJ() {
       (_, i) => `<div style="position:absolute;left:${px(Y0 + i)}%;top:0;bottom:0;border-left:1px solid var(--rule);opacity:${(Y0 + i) % 5 === 0 ? 1 : 0.45}"></div>`
     ).join(''),
     axis = `<div class="leeg"></div><div style="position:relative;height:16px">${[2025, 2030, 2035, 2040].map(y => `<small class="mute" style="position:absolute;left:${px(y)}%;top:0;transform:translateX(${y === Y1 ? '-100%' : '2px'})">${y}</small>`).join('')}</div>`;
-  const now = `<div style="position:absolute;left:${px(2026.95)}%;top:0;bottom:0;border-left:2px solid var(--stop)" title="nu (december 2026)"></div>`;
+  const vandaag = new Date();
+  const now = `<div style="position:absolute;left:${px(vandaag.getFullYear() + vandaag.getMonth() / 12 + vandaag.getDate() / 366)}%;top:0;bottom:0;border-left:2px solid var(--stop)" title="nu"></div>`;
   // Een moment is een rondje, een periode een balk; wat na 2040 begint staat als jaartal aan de rechterkant.
   const balk = (t, a, b, s, m, kleur) => {
     const titel = `title="${esc(t + ' · ' + s)}"`;

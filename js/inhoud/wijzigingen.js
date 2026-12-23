@@ -1,5 +1,16 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
+  { datum: '2026-12-23', regels: [
+    ['gewijzigd', 'De site is opnieuw opgebouwd in drie stappen: begrijpen (waar is het energiebeeld voor en hoe ver zijn we), verkennen (per thema of per gebied) en uitwerken (een gebied voorbereiden). Je kunt steeds wisselen tussen thema en gebied, en elk gebied heeft een eigen link.'],
+    ['nieuw', 'Eén kaart in 3D voor acht thema’s en 885 gebieden: van de provincie en de energieclusters tot elke wijk en buurt, met cijfers, trends, knelpunten en kansen.'],
+    ['nieuw', 'Gebiedsuitwerking: een dossier per cluster, gemeente, wijk of buurt. Je eigen keuzes en notities blijven in je browser en gaan mee in een Word-bestand of een afdruk.'],
+    ['nieuw', 'Open bronnen toegevoegd, onder andere energiearmoede en kerncijfers (CBS), kosten van warmte per buurt (PBL), warmtenetten en rioolwaterzuiveringen (RVO), windmolens (RIVM), laadpunten (NDW), uitstoot van de industrie (NEa), natuur en grondwater (provincies) en cijfers vanaf 2010 (Klimaatmonitor). De pagina Bronnen noemt bij alle 56 bronnen de herkomst, de voorwaarden en wat er niet in zit.'],
+    ['gewijzigd', 'De eerdere pagina’s staan nu als verdieping achter de thema’s. Oude links komen op de goede plek uit.'],
+    ['gewijzigd', 'Het hoogspanningsnet op de kaart komt uit OpenStreetMap, met de echte lijnen en stations. Het schematische 110 kV-net is vervallen.'],
+    ['nieuw', 'ETM-scenario’s: het landelijke scenario Koersvaste Middenweg voor Drenthe in 2040 en 2050. Twee kleine posten in de energievraag (samen 0,1 PJ) telden eerder niet mee en zijn hersteld.'],
+    ['verbeterd', 'Koppelkansen opnieuw berekend met de juiste plek van de zonneparken. Vijf bedrijventerreinen krijgen een lagere energiehubscore: Peelerpark gaat van 88 naar 63 en Messchenveld van 86 naar 61, omdat het zonnepark bij Ubbena verder weg ligt dan gedacht.'],
+    ['verbeterd', 'Beter te gebruiken op de telefoon en met het toetsenbord, en overal een lichte en een donkere weergave.'],
+  ] },
   { datum: '2026-12-17', regels: [
     ['gewijzigd', 'Kaartlaag Deelnet vervangen door de pocketindeling van het pMIEK 2.0 per gemeente (Pocket A tot en met D). De aangeleverde netgrenzen per jaar zijn niet openbaar en staan niet meer op de site.'],
     ['nieuw', 'Pagina ETM-scenario’s (onder 1 Cijfers): vraag per sector en energiedrager, elektriciteitsproductie per bron, residuele last per dag en besparing uit het Energie Transitie Model, per gebied en scenario, naast de gemeten afname. De cijfers worden opgehaald met een GitHub-workflow; tot de ETM-basisset van het LOE er is, toont de pagina de startsituatie van het ETM.'],

@@ -74,7 +74,6 @@ def _():
     import shapely
     from pyproj import Transformer
     from shapely.geometry import mapping, shape
-    from shapely.ops import transform
     f = wfs("https://service.pdok.nl/cbs/wijkenbuurten/2025/wfs/v1_0", "wijkenbuurten:buurten", bbox=BBOX_RD, srs="EPSG:28992")
     f = [x for x in f if str(x["properties"]["gemeentecode"])[2:] in GEM]
     print("   velden", list(f[0]["properties"])[:14])
@@ -82,7 +81,7 @@ def _():
     print("   buurten", len(f), "sluitend:", bool(shapely.coverage_is_valid(g)))
     s = shapely.coverage_simplify(g, 12)
     terug = Transformer.from_crs(28992, 4326, always_xy=True).transform
-    uit = [{"type": "Feature", "geometry": mapping(transform(terug, v)),
+    uit = [{"type": "Feature", "geometry": mapping(shapely.transform(v, terug, interleaved=False)),
             "properties": {"code": x["properties"]["buurtcode"], "naam": x["properties"]["buurtnaam"],
                            "wijk": x["properties"]["wijkcode"], "gem": x["properties"]["gemeentenaam"],
                            "water": x["properties"].get("water") == "JA", "ha": round(o.area / 1e4, 1)}}
@@ -506,7 +505,7 @@ def _():
                 van = Transformer.from_crs(meta["crs"] or "EPSG:28992", 4326, always_xy=True)
                 x0, y0, x1, y1 = van.transform_bounds(*BBOX_WGS, direction="INVERSE")
                 raak = shapely.intersects(g, shapely.box(x0, y0, x1, y1))
-                g = shapely.transform(g, lambda p: list(zip(*van.transform(p[:, 0], p[:, 1]))))
+                g = shapely.transform(g, van.transform, interleaved=False)
                 for k in raak.nonzero()[0]:
                     eig = {v: str(w[k])[:80] for v, w in zip(meta["fields"], velden) if w[k] is not None}
                     feats.append({"type": "Feature", "properties": eig, "geometry": mapping(g[k])})

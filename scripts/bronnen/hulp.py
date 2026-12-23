@@ -255,21 +255,21 @@ def in_drenthe(feats, marge=0.0):
 
 def vereenvoudig(feats, meter=20, min_ha=0.0):
     """Vereenvoudigt vlakken en lijnen in RD-meters en geeft ze terug in WGS84."""
+    import shapely
     from pyproj import Transformer
     from shapely.geometry import mapping, shape
-    from shapely.ops import transform
     heen = Transformer.from_crs(4326, 28992, always_xy=True).transform
     terug = Transformer.from_crs(28992, 4326, always_xy=True).transform
     uit = []
     for f in feats:
-        g = transform(heen, shape(f["geometry"])).simplify(meter, preserve_topology=True)
+        g = shapely.transform(shape(f["geometry"]), heen, interleaved=False).simplify(meter, preserve_topology=True)
         if min_ha and g.geom_type.endswith("Polygon"):
             delen = [d for d in getattr(g, "geoms", [g]) if d.area >= min_ha * 1e4]
             if not delen:
                 continue
             g = delen[0] if len(delen) == 1 else type(g)(delen) if g.geom_type == "MultiPolygon" else g
         if not g.is_empty:
-            uit.append({"type": "Feature", "properties": f["properties"], "geometry": mapping(transform(terug, g))})
+            uit.append({"type": "Feature", "properties": f["properties"], "geometry": mapping(shapely.transform(g, terug, interleaved=False))})
     return uit
 
 

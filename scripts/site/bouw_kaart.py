@@ -6,7 +6,6 @@ eerst x en y, daarna de stappen naar het volgende punt.
 """
 import shapely
 from shapely.geometry import shape
-from shapely.ops import transform
 
 from gemeen import METER, indeling, naar_kaart, schrijf
 
@@ -31,7 +30,7 @@ def ring(coords):
 
 def main():
     buurten = [x for x in indeling() if x["soort"] == "buurt"]
-    vormen = [transform(lambda x, y, z=None: naar_kaart(x, y), shape(b["vorm"])).buffer(0) for b in buurten]
+    vormen = [shapely.transform(shape(b["vorm"]), naar_kaart, interleaved=False).buffer(0) for b in buurten]
     vormen = shapely.coverage_simplify(vormen, TOLERANTIE)
     ringen = []
     for b, v in zip(buurten, vormen):

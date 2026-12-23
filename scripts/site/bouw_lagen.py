@@ -27,7 +27,7 @@ def feats(pad):
 
 def op_kaart(geom):
     g = shapely.make_valid(shape(geom) if isinstance(geom, dict) else geom)
-    return shapely.transform(g, lambda c: shapely.get_coordinates(shapely.points(*naar_kaart(c[:, 0], c[:, 1]))))
+    return shapely.transform(g, naar_kaart, interleaved=False)
 
 
 def plat(ring):
