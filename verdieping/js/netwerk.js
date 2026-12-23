@@ -24,130 +24,102 @@ const REG = {
   'OS OOSTERWOLDE 10-1i': 'Friesland',
   'OS WOLVEGA 10-2i': 'Friesland'
 };
-const TNC = {
-  Wijster: '#3b7dd8',
-  Zeyerveen: '#e0b100',
-  'Veenoord Boerdijk': '#8a4fc7',
-  'Musselkanaal (Groningen)': '#6b8f3a',
-  Groningen: '#7fb07a',
-  Overijssel: '#d39a6a',
-  Friesland: '#7fb6d9'
+/** Deelnetten na de opsplitsing van het Drentse 110 kV-net, en de buurprovincies die een deel van Drenthe voeden. */
+const DEELNET = {
+  Wijster: 'var(--dn1)',
+  Zeyerveen: 'var(--dn2)',
+  'Veenoord Boerdijk': 'var(--dn3)',
+  'Musselkanaal (Groningen)': 'var(--dn4)',
+  Groningen: 'var(--bu1)',
+  Overijssel: 'var(--bu2)',
+  Friesland: 'var(--bu3)'
 };
-const tnKey = id => N.vg[id]?.dn || REG[id] || null;
-const VC = { 380: '#c8333d', 220: '#46ad3f', 150: '#00a9b5', 110: 'var(--ink)' };
-function tkOverlay(fill, o = { hs: true, t110: true, ms: false, faint: false }) {
-  const T = N.tk,
-    S1 = T.s110,
-    op = o.faint ? 0.35 : 1,
-    P = Object.fromEntries(S1.st.map(x => [x.n, x.c]));
-  let s = T.l
-    .filter(([v]) => v >= 220 && o.hs)
-    .map(
-      ([v, d]) => `<path d="${d}" fill="none" stroke="${VC[v]}" stroke-opacity="${op}" stroke-width="3.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
-    )
-    .join('');
-  if (o.t110) {
-    s += T.l
-      .filter(([v]) => v < 220)
-      .map(
-        ([v, d]) =>
-          `<path d="${d}" fill="none" stroke="var(--ink)" stroke-opacity="${o.faint ? 0.1 : 0.18}" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`
-      )
-      .join('');
-    S1.e.forEach(([a, b, nc, cap, src, kn]) => {
-      const A = P[a],
-        B = P[b];
-      if (!A || !B) return;
-      const dx = B[0] - A[0],
-        dy = B[1] - A[1],
-        L = Math.hypot(dx, dy) || 1,
-        nx = (-dy / L) * 38,
-        ny = (dx / L) * 38;
-      const ln = k =>
-        `<line x1="${A[0] + nx * k}" y1="${A[1] + ny * k}" x2="${B[0] + nx * k}" y2="${B[1] + ny * k}" stroke="${kn && !o.faint ? 'var(--af)' : 'var(--ink)'}" stroke-opacity="${op}" stroke-width="${kn && !o.faint ? 3.2 : 1.7}" ${src === 'kaart' ? 'stroke-dasharray="6 4"' : ''} vector-effect="non-scaling-stroke"/>`;
-      s += nc > 1 ? ln(-0.5) + ln(0.5) : ln(0);
-      if (!o.faint && (cap || nc > 1) && L > 500) {
-        const mx = (A[0] + B[0]) / 2 + nx * 3,
-          my = (A[1] + B[1]) / 2 + ny * 3;
-        s += `<text x="${mx}" y="${my}" data-s="9.5" text-anchor="middle" fill="var(--mute)" stroke="var(--bg)" paint-order="stroke">${nc > 1 ? nc + '×' : ''}${cap ? cap + ' MVA' : ''}</text>`;
-      }
-    });
+const deelnetVan = id => N.vg[id]?.dn || REG[id] || null;
+const deelnetKleur = id => DEELNET[deelnetVan(id)] || 'var(--nodata)';
+/** Lichtere tint voor het vlak zelf, zodat de lijnen en namen eroverheen leesbaar blijven. */
+const tint = kleur => `color-mix(in srgb,${kleur} 42%,var(--bg))`;
+const ringPad = r => {
+  let d = '';
+  for (let i = 0; i < r.length; i += 2) d += (i ? 'L' : 'M') + r[i] + ' ' + r[i + 1];
+  return d;
+};
+/** Verschuiving van een stationsnaam, waar hij anders over een andere naam of lijn valt: [dx, dy, uitlijning]. */
+const NAAMPLEK = {
+  Zeijerveen: [-190, 45, 'end'],
+  Vierverlaten: [-190, 45, 'end'],
+  'Gasselte Kraanlanden': [-150, 45, 'end'],
+  Bargermeer: [130, 130, 'start'],
+  'Wijster nieuw': [160, 150, 'start']
+};
+/**
+ * Het hoogspanningsnet over een kaart: lijnen per spanning, stations, knelpunten en geplande koppelstations.
+ * De ligging komt uit OpenStreetMap (HS), de knelpunten en nieuwe stations uit het congestieonderzoek van TenneT.
+ * vul(id) geeft de kleur van een station: die van het gebied dat het voedt.
+ */
+function netOpKaart(vul, { hs = true, t110 = true, ms = false, flauw = false } = {}) {
+  const dicht = flauw ? 0.35 : 1,
+    aan = kv => (kv >= 220 ? hs : t110);
+  const lijn = (l, kleur, dik, streep) =>
+    `<path d="${l.map(ringPad).join('')}" fill="none" stroke="${kleur}" stroke-width="${dik}" stroke-opacity="${dicht}" stroke-linecap="round" stroke-linejoin="round"${streep ? ' stroke-dasharray="5 4"' : ''} vector-effect="non-scaling-stroke"/>`;
+  const naam = (id, x, y, tekst, { maat = 11, dik = 600, kleur = 'var(--ink)', klas = '' } = {}) => {
+    const [dx, dy, kant] = NAAMPLEK[id] || [150, 45, 'start'];
+    return `<text${klas ? ` class="${klas}"` : ''} x="${x + dx}" y="${y + dy}" text-anchor="${kant}" data-s="${maat}" font-weight="${dik}" fill="${kleur}" stroke="var(--bg)" paint-order="stroke">${esc(tekst)}</text>`;
+  };
+  const bol = (x, y, r, kleur, rand) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${kleur}" stroke="var(--ink)" stroke-opacity="${dicht}" stroke-width="${rand}" vector-effect="non-scaling-stroke"/>`;
+  let s = '';
+  for (const [kv, soort, l] of HS.lijnen) {
+    if (!aan(kv)) continue;
+    s += lijn(l, 'var(--ink)', kv >= 380 ? 5 : kv >= 220 ? 3 : 1.5, soort === 'cable');
+    if (kv >= 380) s += lijn(l, 'var(--bg)', 2);
   }
-  if (o.ms)
+  if (t110 && !flauw) for (const [, , l] of HS.knel) s += lijn(l, 'var(--bg)', 7) + lijn(l, 'var(--stop)', 3.6);
+  if (ms)
     s += N.ms
-      .map(
-        ([x, y, t]) =>
-          `<rect x="${x - 38}" y="${y - 38}" width="76" height="76" fill="${t === 'T' ? 'var(--goed)' : 'var(--goed2)'}" stroke="var(--bg)" stroke-width="1" vector-effect="non-scaling-stroke"/>`
-      )
+      .map(([x, y, t]) => `<rect x="${x - 38}" y="${y - 38}" width="76" height="76" fill="${t === 'T' ? 'var(--goed)' : 'var(--goed2)'}" stroke="var(--bg)" vector-effect="non-scaling-stroke"/>`)
       .join('');
-  if (o.hs)
-    s += T.st
-      .filter(st => st.g)
-      .map(st => {
-        const [x, y] = st.c;
-        return `<circle cx="${x}" cy="${y}" r="135" fill="${st.n && st.vg ? fill(st.vg) : 'var(--bg)'}" fill-opacity="${op}" stroke="var(--ink)" stroke-opacity="${op}" stroke-width="2.6" vector-effect="non-scaling-stroke"/>`;
-      })
-      .join('');
-  if (o.t110)
-    s += S1.st
-      .filter(st => st.t !== 'g')
-      .map(st => {
-        const [x, y] = st.c;
-        if (st.t === 'k')
-          return `<rect x="${x - 60}" y="${y - 60}" width="120" height="120" fill="var(--bg)" fill-opacity="${op}" stroke="var(--ink)" stroke-opacity="${op}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
-        return `<circle cx="${x}" cy="${y}" r="120" fill="${st.vg ? fill(st.vg) : 'var(--bg)'}" fill-opacity="${op}" stroke="var(--ink)" stroke-opacity="${op}" stroke-width="2.6" ${st.ben ? 'stroke-dasharray="3 2"' : ''} vector-effect="non-scaling-stroke"/>`;
-      })
-      .join('');
-  if (!o.faint) {
-    if (o.hs)
-      s += T.nieuw
-        .map(st => {
-          const [x, y] = st.c;
-          return `<path d="M${x} ${y - 120}l120 120-120 120-120-120z" fill="var(--bg)" stroke="var(--lilac)" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="${x + 150}" y="${y + 50}" data-s="11" font-weight="700" fill="var(--lilac)" stroke="var(--bg)" paint-order="stroke">${esc(st.n.replace(/ \(nieuw (.*)\)/, ' (nieuw)'))}</text>`;
-        })
-        .join('');
-    if (o.hs)
-      s += T.st
-        .filter(st => st.g && st.n)
+  const tonen = HS.stations.filter(t => aan(t[1]) || (t[4] && t110));
+  for (const [, kv, x, y, id] of tonen)
+    s += id
+      ? bol(x, y, kv >= 220 ? 150 : 120, flauw ? 'var(--bg)' : vul(id), kv >= 220 ? 4 : 2.4)
+      : kv >= 220
+        ? bol(x, y, 130, 'var(--bg)', 4)
+        : `<rect x="${x - 60}" y="${y - 60}" width="120" height="120" fill="var(--bg)" stroke="var(--ink)" stroke-opacity="${dicht}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+  if (!flauw) {
+    s += tonen.map(([n, kv, x, y, id]) => naam(n, x, y, n, id || kv >= 220 ? { dik: kv >= 220 ? 700 : 560 } : { maat: 9.5, dik: 400, kleur: 'var(--mute)', klas: 'wl' })).join('');
+    if (hs)
+      s += N.nieuw
         .map(
-          st =>
-            `<text x="${st.c[0] + 150}" y="${st.c[1] + 45}" data-s="12.5" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(st.n)}</text>`
-        )
-        .join('');
-    if (o.t110)
-      s += S1.st
-        .filter(st => st.t !== 'g')
-        .map(
-          st =>
-            `<text x="${st.c[0] + (st.lx < 0 ? -1 : 1) * (st.t === 'k' ? 90 : 110)}" y="${st.c[1] + 45 + (st.ly || 0)}" ${st.lx < 0 ? 'text-anchor="end"' : ''} data-s="${st.t === 'k' ? 9.5 : 11}" font-weight="${st.t === 'k' ? 400 : 500}" fill="${st.t === 'k' ? 'var(--mute)' : 'var(--ink)'}" stroke="var(--bg)" paint-order="stroke">${esc(st.n)}${st.ben ? ' *' : ''}</text>`
+          ([plek, , x, y]) =>
+            `<path d="M${x} ${y - 120}l120 120-120 120-120-120z" fill="var(--bg)" stroke="var(--accent)" stroke-width="3" vector-effect="non-scaling-stroke"/>${naam(plek + ' nieuw', x, y, plek + ' (nieuw)', { dik: 700, kleur: 'var(--accent)' })}`
         )
         .join('');
   }
   return `<g pointer-events="none">${s}</g>`;
 }
-const tkLeg = (o = { hs: true, t110: true, ms: false }) =>
+const netLegenda = ({ hs = true, t110 = true, ms = false } = {}) =>
   '<div style="width:100%;height:0"></div>' +
-  (o.hs
-    ? `<div><i style="background:#c8333d;height:4px"></i>380 kV</div><div><i style="background:#46ad3f;height:4px"></i>220 kV</div><div><i style="width:14px;height:14px;border-radius:50%;background:var(--bg);outline:2.5px solid var(--ink)"></i>koppelstation 380/220 kV</div><div><i style="width:12px;height:12px;background:var(--bg);outline:2px solid var(--lilac);transform:rotate(45deg)"></i>nieuw station</div>`
+  (hs
+    ? '<div><i class="kv380"></i>380 kV</div><div><i class="kv220"></i>220 kV</div><div><i class="koppel"></i>koppelstation (380 of 220 kV)</div><div><i class="nieuw"></i>nieuw koppelstation</div>'
     : '') +
-  (o.t110
-    ? `<div><i style="background:var(--ink);height:2px"></i>110 kV-verbinding (schematisch, rechte lijn; dubbel = twee circuits; getal = capaciteit per circuit)</div><div><i style="height:0;background:transparent;border-top:1.5px dashed var(--mute)"></i>tracé volgens netkaart TenneT</div><div><i style="width:11px;height:11px;border-radius:50%;background:var(--bg);outline:2px solid var(--ink)"></i>110 kV-onderstation (gekleurd = voedt een Drents gebied; * = ligging bij benadering)</div><div><i style="width:9px;height:9px;background:var(--bg);outline:1.5px solid var(--ink)"></i>klant- of productiestation</div><div><i style="background:var(--af);height:4px"></i>knelpunt volgens TenneT</div>`
+  (t110
+    ? '<div><i class="kv110"></i>110 kV, gestreept is ondergronds</div><div><i class="onder"></i>station, in de kleur van het gebied dat het voedt</div><div><i class="klant"></i>ander station</div><div><i class="knel"></i>knelpunt volgens TenneT</div>'
     : '') +
-  (o.ms
-    ? '<div><i style="width:10px;height:10px;background:var(--goed)"></i>transportverdeelstation MS (Enexis)</div><div><i style="width:10px;height:10px;background:var(--goed2)"></i>distributieverdeelstation MS (Enexis)</div>'
+  (ms
+    ? '<div><i style="background:var(--goed)"></i>transportverdeelstation (Enexis)</div><div><i style="background:var(--goed2)"></i>distributieverdeelstation (Enexis)</div>'
     : '');
 function m5custom() {
   const items = Object.entries(N.net2.vga).map(([k, p]) => ({ k, p, vg: k, isvg: 1 })),
     C = CAPC;
   let color, legend;
   if (wLay === 'tn') {
-    color = it => TNC[tnKey(it.vg)] || 'var(--nodata)';
+    color = it => tint(deelnetKleur(it.vg));
     legend =
       '<div style="color:var(--ink);font-weight:600;width:100%">Gevoed vanuit (na de opsplitsing van het Drentse 110 kV-net)</div>' +
-      Object.entries(TNC)
+      Object.entries(DEELNET)
         .map(
           ([k, c]) =>
-            `<div><i style="background:${c}"></i>${k.startsWith('Musselkanaal') ? 'Deelnet Musselkanaal (Groningen)' : ['Groningen', 'Overijssel', 'Friesland'].includes(k) ? 'Station in ' + k : 'Deelnet ' + k}</div>`
+            `<div><i style="background:${tint(c)}"></i>${k.startsWith('Musselkanaal') ? 'Deelnet Musselkanaal (Groningen)' : ['Groningen', 'Overijssel', 'Friesland'].includes(k) ? 'Station in ' + k : 'Deelnet ' + k}</div>`
         )
         .join('');
   } else if (wLay === 'vg') {
@@ -162,17 +134,17 @@ function m5custom() {
       `<div style="color:var(--ink);font-weight:600;width:100%">Capaciteitskaart, ${wLay === 'af' ? 'afname' : 'teruglevering'}</div>` +
       C.map((c, i) => `<div><i style="background:${c};outline:1px solid var(--rule)"></i>${CAPL[i]}</div>`).join('');
   }
-  return { items, color, legend: legend + tkLeg(wNets) };
+  return { items, color, legend: legend + netLegenda(wNets) };
 }
 function m5extra() {
-  return tkOverlay(id => (wLay === 'tn' ? TNC[tnKey(id)] || 'var(--bg)' : vgCol(id)), wNets);
+  return netOpKaart(wLay === 'tn' ? deelnetKleur : vgCol, wNets);
 }
 function m5info(it) {
   if (!it) return '<p class="mute">Wijs een voedingsgebied aan op de kaart. Klik om het vast te zetten.</p>';
   const v = N.vg[it.vg];
   if (!v) return '';
   const c = v.cap || {},
-    tk = tnKey(it.vg),
+    tk = deelnetVan(it.vg),
     r = VR?.vg?.[it.vg];
   return `<h3>Voedingsgebied ${esc(v.n)}</h3><p class="mute sm">${esc(v.st.replace(/^Station\s+/, ''))} · ${esc(v.rnb.join(', '))}</p>
    <table style="margin-top:10px"><tbody><tr><td class="l">Gevoed vanuit</td><td>${esc(tk ? (REG[it.vg] ? 'station in ' + REG[it.vg] : 'deelnet ' + tk) : '–')}</td></tr>
@@ -187,7 +159,7 @@ const STEPS = [
     '380/220 kV',
     'Landelijk hoogspanningsnet',
     'TenneT',
-    'Verbindt Drenthe met de rest van Nederland en het buitenland. In en rond Drenthe: Meeden (380 kV), Vierverlaten (380/220 kV), Zeyerveen (220 kV) en Zwolle.',
+    'Verbindt Drenthe met de rest van Nederland en het buitenland. In en rond Drenthe: Meeden (380 kV), Vierverlaten (380/220 kV), Zeijerveen (220 kV) en Zwolle (380/220 kV).',
     'Hier zit Drenthe zelden vol. De nieuwe koppelstations (Musselkanaal 2026, Wijster 2029–2030, Veenoord Boerdijk 2031–2034) zijn juist de oplossing voor de laag eronder.',
     'TenneT-deelnetten op <a href="#net">Netcapaciteit</a>'
   ],
@@ -224,8 +196,8 @@ function renderSteps() {
       }, {})
     : {};
   const X = [
-    'Stations: Meeden, Vierverlaten, Zeyerveen en Zwolle; nieuw: Musselkanaal, Wijster, Veenoord Boerdijk.',
-    `Circa ${N.tk.s110.st.filter(s => s.t === 'o').length} onderstations in en rond Drenthe.`,
+    'Stations: Meeden, Vierverlaten, Zeijerveen en Zwolle. Nieuw: Musselkanaal, Wijster en Veenoord Boerdijk.',
+    `${HS.stations.filter(t => t[4]).length} stations in en rond Drenthe voeden elk een deel van Drenthe.`,
     VR ? `${nf(K.zb)} MW zon en ${nf(K.wb)} MW wind op grootverbruik (Enexis), ${nf(K.za)} MW zon in aanleg.` : '',
     VR ? `${nf(K.en)} aansluitingen, ${nf(K.kvpv)} met zonnepanelen (${nf(K.kwp / 1000)} MWp) (Enexis).` : ''
   ];
@@ -261,17 +233,17 @@ function renderBuren() {
   $('w-buren').innerHTML = [
     C(
       'Groningen',
-      TNC.Groningen,
+      DEELNET.Groningen,
       `<p class="sm" style="margin-top:8px">Noord-Drenthe (Tynaarlo, Noordenveld, Aa en Hunze) en een deel van Borger-Odoorn hangen aan Vierverlaten, Groningen, Kropswolde, Veendam, Stadskanaal en Gasselte Kraanlanden. Gasselte ligt in Drenthe maar valt bij TenneT onder Groningen. Meeden (380 kV) is het koppelpunt voor Oost-Drenthe; de verbinding Bargermeer–Meeden wordt verzwaard (2031–2034). Musselkanaal Zandberg gaat na Veenoord Boerdijk naar het deelnet Musselkanaal.</p><p class="sm" style="margin-top:8px">TenneT-gebied Groningen West, teruglevering: ${nf(t['Groningen West']?.ain)} MW aanwezig, ${nf(t['Groningen West']?.bin)} MW benodigd, verwacht opgelost ${t['Groningen West']?.oin || '–'}.</p><p class="sm" style="margin-top:8px">Voedingsgebieden (Drentse postcodes): ${vl('Groningen')}</p>`
     ),
     C(
       'Overijssel',
-      TNC.Overijssel,
+      DEELNET.Overijssel,
       `<p class="sm" style="margin-top:8px">Zuidwest-Drenthe (Meppel, De Wolden, delen van Westerveld) hangt aan Meppel, Steenwijk, Zwartsluis, Dedemsvaart en Ommen Dante. Meppel ligt in Drenthe maar valt bij TenneT onder Overijssel. De overbelaste verbinding Hardenberg–Ommen Dante beperkt ook het Drentse net. De Drents Overijsselse Netversterking (2033–2036) moet beide regio's ontlasten.</p><p class="sm" style="margin-top:8px">TenneT Zwolle West, afname: verwacht opgelost ${t['Zwolle West']?.oaf || '–'}. Zwolle Hessenweg, teruglevering: verwacht opgelost ${t['Zwolle Hessenweg']?.oin || '–'}.</p><p class="sm" style="margin-top:8px">Voedingsgebieden: ${vl('Overijssel')}</p>`
     ),
     C(
       'Friesland',
-      TNC.Friesland,
+      DEELNET.Friesland,
       `<p class="sm" style="margin-top:8px">Alleen een handvol postcodes aan de westrand (Westerveld, Noordenveld, Midden-Drenthe) wordt door Liander gevoed vanuit Oosterwolde en Wolvega. Voor die adressen geldt het Friese net.</p><p class="sm" style="margin-top:8px">TenneT Friesland, teruglevering: verwacht opgelost ${t.Friesland?.oin || '–'}.</p><p class="sm" style="margin-top:8px">Voedingsgebieden: ${vl('Friesland')}</p>`
     )
   ].join('');
@@ -304,17 +276,10 @@ function hFromDate(ds, hr) {
   }
   return null;
 }
-const stPos = id => (N.tk.s110.st.find(s => s.vg === id) || N.tk.st.find(s => s.vg === id) || {}).c || N.vg[id]?.c;
-const HUB = { Drenthe: ['Zeyerveen', 'Meeden', 'Zwolle'], Groningen: ['Vierverlaten', 'Meeden'], Overijssel: ['Zwolle'] };
-function flowState(h) {
-  const rows = SR.vg.map((id, j) => ({ id, af: sv(j, 0, h), inv: sv(j, 1, h) })).map(r => ({ ...r, net: r.af - r.inv }));
-  const reg = {};
-  rows.forEach(r => {
-    const R = REG[r.id] === 'Groningen' ? 'Groningen' : REG[r.id] === 'Overijssel' ? 'Overijssel' : REG[r.id] === 'Friesland' ? null : 'Drenthe';
-    if (R) reg[R] = (reg[R] || 0) + r.net;
-  });
-  return { rows, reg };
-}
+/** Plek van het station dat een voedingsgebied voedt, of van een koppelstation bij zijn naam. */
+const plekVan = zoek => HS.stations.find(zoek)?.slice(2, 4);
+/** Saldo per voedingsgebied op uur h: afname, teruglevering en het verschil, in MW. */
+const flowState = h => ({ rows: SR.vg.map((id, j) => ({ id, af: sv(j, 0, h), inv: sv(j, 1, h) })).map(r => ({ ...r, net: r.af - r.inv })) });
 function m6custom() {
   const F = flowState(sH),
     by = Object.fromEntries(F.rows.map(r => [r.id, r])),
@@ -327,52 +292,25 @@ function m6custom() {
       const r = by[it.vg];
       if (!r) return 'var(--nodata)';
       const t = Math.min(1, Math.abs(r.net) / 25) ** 0.7;
-      return mix(bg, r.net >= 0 ? af : iv, 0.12 + 0.88 * t);
+      return mix(bg, r.net >= 0 ? af : iv, 0.06 + 0.4 * t);
     },
-    legend: `<div style="color:var(--ink);font-weight:600;width:100%">Netto belasting per voedingsgebied op dit moment</div><div><i style="background:var(--af)"></i>netto afname: stroom komt van het station naar het gebied</div><div><i style="background:var(--inv)"></i>netto teruglevering: overschot gaat naar het station</div><div>volle kleur = 25 MW of meer</div><div><i style="background:var(--ink);height:4px"></i>pijl: dikte = vermogen, bewegende streepjes = richting, getal = MW</div><div><i style="border-top:3px dashed var(--mute);height:0;background:transparent"></i>saldo per regio met het landelijke net (verdeling over de koppelstations niet bekend)</div>`
+    legend: '<div style="color:var(--ink);font-weight:600;width:100%">Saldo per station op dit moment, in MW</div><div><i class="bol" style="background:var(--af)"></i>meer afname dan opwek: het station levert aan het gebied</div><div><i class="bol" style="background:var(--inv)"></i>overschot: het gebied levert aan het station</div><div>De kleur van het gebied is sterker bij een groter saldo.</div>'
   };
 }
-function arrow(a, b, mw, col, cls, dash) {
-  const w = dash ? 3 : Math.max(1.5, Math.min(14, 2 + Math.sqrt(mw) * 2)),
-    dx = b[0] - a[0],
-    dy = b[1] - a[1],
-    L = Math.hypot(dx, dy) || 1,
-    ux = dx / L,
-    uy = dy / L,
-    hl = Math.min(260, L * 0.35),
-    ex = b[0] - ux * 170,
-    ey = b[1] - uy * 170;
-  return `<line x1="${a[0]}" y1="${a[1]}" x2="${ex}" y2="${ey}" stroke="var(--bg)" stroke-width="${w + 4}" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/><line x1="${a[0]}" y1="${a[1]}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" vector-effect="non-scaling-stroke" class="${cls}"/><path d="M${ex + ux * hl * 0.2} ${ey + uy * hl * 0.2}l${-ux * hl - uy * hl * 0.55} ${-uy * hl + ux * hl * 0.55}l${uy * hl * 1.1} ${-ux * hl * 1.1}z" fill="${col}"/>`;
-}
+/** Een bol op elk station: groter bij meer vermogen, paars bij afname en goud bij overschot. */
 function m6extra() {
-  const F = flowState(sH);
-  let o = tkOverlay(() => 'var(--bg)', { hs: true, t110: true, ms: false, faint: true });
-  F.rows.forEach(r => {
-    if (Math.abs(r.net) < 0.3 || !N.vg[r.id]) return;
-    const c = N.vg[r.id].c,
-      s = stPos(r.id);
-    if (!s) return;
-    o += r.net < 0 ? arrow(c, s, -r.net, ramp('tl')[4], 'flow') : arrow(s, c, r.net, ramp('af')[4], 'flow');
-    o += `<text x="${c[0] * 0.55 + s[0] * 0.45}" y="${c[1] * 0.55 + s[1] * 0.45 - 90}" data-s="11" text-anchor="middle" font-weight="700" fill="${ramp(r.net < 0 ? 'tl' : 'af')[4]}" stroke="var(--bg)" paint-order="stroke">${nf(Math.abs(r.net), Math.abs(r.net) < 10 ? 1 : 0)}</text>`;
-  });
-  const cen = { Drenthe: [5200, 6200], Groningen: [5600, 700], Overijssel: [2600, 10200] },
-    hub = n => (N.tk.st.find(s => s.n === n) || {}).c;
-  Object.entries(F.reg).forEach(([R, v]) => {
-    if (Math.abs(v) < 0.5) return;
-    HUB[R].forEach(hn => {
-      const h = hub(hn);
-      if (!h) return;
-      o += v < 0 ? arrow(cen[R], h, 0, 'var(--mute)', 'flow', 1) : arrow(h, cen[R], 0, 'var(--mute)', 'flow', 1);
+  const bollen = flowState(sH)
+    .rows.map(r => ({ net: r.net, plek: plekVan(t => t[4] === r.id) }))
+    .filter(b => b.plek && Math.abs(b.net) >= 0.3)
+    .sort((a, b) => Math.abs(b.net) - Math.abs(a.net))
+    .map(({ net, plek: [x, y] }) => {
+      const mw = Math.abs(net),
+        r = 70 + Math.sqrt(mw) * 64,
+        past = r > 260,
+        kleur = !past ? 'var(--ink)' : net < 0 ? '#21142a' : 'var(--accent-op)';
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--${net < 0 ? 'inv' : 'af'})" stroke="var(--bg)" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="${past ? x : x + r + 50}" y="${y + 75}" data-s="${past ? 11.5 : 10.5}" text-anchor="${past ? 'middle' : 'start'}" font-weight="700" fill="${kleur}"${past ? '' : ' stroke="var(--bg)" paint-order="stroke"'}>${nf(mw, mw < 10 ? 1 : 0)}</text>`;
     });
-    o += `<text x="${cen[R][0]}" y="${cen[R][1]}" data-s="12.5" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${R}: ${v < 0 ? 'overschot' : 'tekort'} ${nf(Math.abs(v))} MW</text>`;
-  });
-  o += N.tk.st
-    .filter(s => s.g && s.n)
-    .map(
-      st => `<text x="${st.c[0] + 150}" y="${st.c[1] + 45}" data-s="11.5" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(st.n)}</text>`
-    )
-    .join('');
-  return `<g pointer-events="none">${o}</g>`;
+  return `<g pointer-events="none">${netOpKaart(null, { flauw: true })}${bollen.join('')}</g>`;
 }
 function renderFlow() {
   if (!SR || !M6) return;
@@ -393,7 +331,7 @@ function renderFlow() {
     K(nf(af) + ' MW', 'afname, alle Drentse buurten', 'af') +
     K(nf(iv) + ' MW', 'teruglevering', 'inv') +
     K((net < 0 ? '−' : '+') + nf(Math.abs(net)) + ' MW', 'saldo (+ = afname)') +
-    K(nOv + ' van ' + vgMain().length, 'voedingsgebieden met overschot');
+    K(nOv + ' van ' + vgMain().length, 'Drentse voedingsgebieden met overschot');
   {
     const ga = SG ? SG[sH] : 65535,
       gi = SG ? SG[SR.h + sH] : 65535;
@@ -410,7 +348,7 @@ function renderFlow() {
       .slice(0, 7)
       .map(
         r =>
-          `<tr class="click" data-vg="${esc(r.id)}"><td>${esc(vgN(r.id))}</td><td class="${r.net < 0 ? 'inv' : 'af'}" style="color:var(--${r.net < 0 ? 'inv' : 'af'})">${r.net < 0 ? '↑ ' : '↓ '}${nf(Math.abs(r.net), 1)} MW</td><td class="l sm mute">${r.net < 0 ? 'overschot naar station' : 'van station naar gebied'}</td></tr>`
+          `<tr class="click" data-vg="${esc(r.id)}"><td>${esc(vgN(r.id))}</td><td><i class="vlakje" style="background:var(--${r.net < 0 ? 'inv' : 'af'})"></i>${nf(Math.abs(r.net), 1)} MW</td></tr>`
       )
       .join('') +
     '</tbody>';

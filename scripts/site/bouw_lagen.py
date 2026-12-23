@@ -4,7 +4,9 @@ Alle coördinaten zijn kaarteenheden (zie gemeen.py). Vlakken zijn vereenvoudigd
 genoeg om te zien waar iets ligt en te weinig om er een perceel mee te toetsen.
 OpenStreetMap staat in een eigen bestand, omdat daar een andere licentie (ODbL) op zit.
 """
+import heapq
 import json
+import math
 import re
 from collections import defaultdict
 
@@ -126,24 +128,112 @@ def ruimte():
 
 def net():
     bron = lees("data/net.json")
-    st = [[s["n"], *s["c"]] for s in bron["st"]]
     velden = ["aaf", "baf", "ain", "bin", "waf", "win", "vaf", "vin", "oaf", "oin"]
     vg = {k: {"naam": v["n"].title() if v["n"].isupper() else v["n"], "af": v["af"], "op": v["op"], "gem": v["gem"], **{x: v["cap"].get(x) for x in velden}} for k, v in bron["vg"].items()}
-    bewaar("net", {"stations": st, "vg": vg, "lijnen": [l for _, g in feats("kadaster/hoogspanningslijnen.geojson") for l in lijnstukken(op_kaart(g))]})
+    bewaar("net", {"nieuw": [s[:4] for s in bron["nieuw"]], "vg": vg})
+
+
+# Stations heten bij de netbeheerder soms anders dan op OpenStreetMap; de andere hebben dezelfde naam.
+OSM_NAAM = {"BGMR": "Emmen Bargermeer", "EMW": "Weerdinge", "MAK": "Assen Marsdijk"}
+# Verbindingen die volgens TenneT te zwaar belast zijn (congestieonderzoek Drenthe, december 2025).
+KNELPUNTEN = [("Bargermeer", "Musselkanaal Zandberg"), ("Hardenberg", "Ommen Dante")]
+DICHTBIJ = 400 / METER                         # stationsdelen en lijnen binnen 400 meter horen bij elkaar
+
+
+def stations(features):
+    """Stations vanaf 110 kV: [naam, hoogste spanning, x, y, voedingsgebied of None].
+
+    Een station met drie spanningen staat drie keer op de kaart van OpenStreetMap. Hier wordt dat één punt."""
+    gebied = {OSM_NAAM.get(k, v["n"]): (k, v["n"]) for k, v in lees("data/net.json")["vg"].items()}
+    los = []
+    for p, g in features:
+        if p["soort"] == "station" and p["naam"] and p["functie"] != "transition":
+            naam = re.sub(r"^\d+ kV ", "", p["naam"])
+            vg, naam = gebied.pop(naam, (None, naam)) if p["kv"][-1] == 110 else (None, naam)
+            los.append([naam, p["kv"][0], *punt(g), vg])
+    if gebied:
+        raise SystemExit(f"geen station gevonden voor {sorted(gebied)}")
+    uit = []
+    for s in sorted(los, key=lambda s: (-s[1], s[4] is None)):
+        ander = next((u for u in uit if math.dist(u[2:4], s[2:4]) < DICHTBIJ and not (u[4] and s[4])), None)
+        if ander is None:
+            uit.append(s)
+        elif s[4]:
+            ander[0], ander[4] = s[0], s[4]
+    return uit
+
+
+def netwerk(lijnen, punten):
+    """Knopen en afstanden van het lijnennet: {punt: {buurpunt: afstand}}.
+
+    Een lijn sluit aan op een station binnen 400 meter, op een lijn waar hij binnen 50 meter van eindigt, en op een
+    lijn die hij kruist: daar hangen beide aan dezelfde mast. Of ze echt verbonden zijn, staat niet in de bron."""
+    buren = defaultdict(dict)
+
+    def verbind(p, q):
+        if p != q:
+            buren[p][q] = buren[q][p] = math.dist(p, q)
+    knopen = [list(zip(l[::2], l[1::2])) for l in lijnen]
+    stukken = [(p, q) for k in knopen for p, q in zip(k, k[1:])]
+    for p, q in stukken:
+        verbind(p, q)
+    lijntjes = [shapely.LineString(s) for s in stukken]
+    boom = shapely.STRtree(lijntjes)
+    for i, j in boom.query(lijntjes, predicate="crosses").T:
+        kruising = shapely.intersection(lijntjes[i], lijntjes[j]).coords[0]
+        for p in (*stukken[i], *stukken[j]):
+            verbind(kruising, p)
+    for eind in {e for k in knopen for e in (k[0], k[-1])}:
+        for i in boom.query(shapely.Point(eind), predicate="dwithin", distance=50 / METER):
+            for p in stukken[i]:
+                verbind(eind, p)
+        for s in punten:
+            if math.dist(eind, s) < DICHTBIJ:
+                verbind(eind, s)
+    return buren
+
+
+def route(buren, a, b):
+    """Kortste weg over het net van a naar b (Dijkstra): de punten achter elkaar, en de lengte."""
+    rij, klaar = [(0, a, None)], {}
+    while rij:
+        d, p, vorige = heapq.heappop(rij)
+        if p in klaar:
+            continue
+        klaar[p] = vorige
+        if p == b:
+            weg = [p]
+            while klaar[weg[-1]]:
+                weg.append(klaar[weg[-1]])
+            return [v for p in reversed(weg) for v in p], d
+        for q, stuk in buren[p].items():
+            heapq.heappush(rij, (d + stuk, q, p))
+    raise SystemExit(f"geen verbinding tussen {a} en {b}")
 
 
 def osm():
-    """Hoogspanningslijnen met hun spanning, en zonneparken. © OpenStreetMap-bijdragers, ODbL."""
+    """Hoogspanningsnet in en rond Drenthe en zonneparken. © OpenStreetMap-bijdragers, ODbL: blijft daarom in een eigen bestand."""
+    net_ = list(feats("osm/hoogspanning.geojson"))
     lijn, zon = defaultdict(list), []
-    for p, g in feats("osm/energie.geojson"):
-        if p["soort"] in ("line", "cable") and p["spanning"]:
-            kv = max(int(v) for v in str(p["spanning"]).split(";") if v.isdigit()) // 1000
-            if kv >= 110:
+    for p, g in net_:
+        if p["soort"] != "station":
+            for kv in {110, 220, 380}.intersection(p["kv"]):
                 lijn[kv, p["soort"]] += lijnstukken(op_kaart(g))
-        elif p["soort"] == "plant" and p["bron"] == "solar" and "Polygon" in g["type"]:
+    st = stations(net_)
+    plek = {s[0]: tuple(s[2:4]) for s in st}
+    buren = netwerk([l for (kv, _), v in lijn.items() if kv == 110 for l in v], plek.values())
+    knel = []
+    for a, b in KNELPUNTEN:
+        weg, lang = route(buren, plek[a], plek[b])
+        print(f"  knelpunt {a} - {b}: {lang * METER / 1000:.1f} km over de lijn, {math.dist(plek[a], plek[b]) * METER / 1000:.1f} km hemelsbreed")
+        knel.append([a, b, [[round(v) for v in weg]]])
+    for p, g in feats("osm/energie.geojson"):
+        if p["soort"] == "plant" and p["bron"] == "solar" and "Polygon" in g["type"]:
             v = op_kaart(g)
             zon.append([p["naam"] or "", round(v.area * (METER / 100) ** 2, 1), vlakken(v, 15 / METER)])
-    bewaar("osm", {"bron": "© OpenStreetMap-bijdragers, Open Database License (ODbL)", "lijnen": [[kv, s, v] for (kv, s), v in sorted(lijn.items())], "zonneparken": [z for z in zon if z[2]]})
+    bewaar("osm", {"bron": "© OpenStreetMap-bijdragers, Open Database License (ODbL)",
+                   "lijnen": [[kv, s, v] for (kv, s), v in sorted(lijn.items(), reverse=True)], "stations": st, "knel": knel,
+                   "zonneparken": [z for z in zon if z[2]]})
 
 
 def uitstoot():

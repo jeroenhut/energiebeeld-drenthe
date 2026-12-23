@@ -2,7 +2,7 @@
 """Bouwt data/energiebeeld.json: projecten energie-infrastructuur, tracé
 Waterstofnetwerk Drenthe Overijssel, energieclusters en mijlpalen voor de pagina Energiebeeld.
 
-Gebruik:  py bouw_energiebeeld.py <wndo_trace_wgs84.json> [data]
+Gebruik:  python scripts/bouw_energiebeeld.py   (na scripts/site/bouw_lagen.py)
 
 Bronnen (handmatig overgenomen, zie de lijst PROJ en MIJL hieronder):
   - pMIEK 2.0 Drenthe (provincie, jan 2025) en Uitvoeringsagenda pMIEK (6 mei 2025)
@@ -10,12 +10,12 @@ Bronnen (handmatig overgenomen, zie de lijst PROJ en MIJL hieronder):
     Integrale Effectenanalyse (13 feb 2025), Staatscourant 2026-37731 (ontwerp-projectbesluit)
   - NPE Actualisatie 2026 (EZK, sep 2026), Nota Ruimte (nov 2026), Concept-handreiking
     Energiebeelden (nov 2026), Plan van aanpak Energiebeeld Drenthe (concept)
-Het tracé (wndo_trace_wgs84.json) is gedigitaliseerd uit de overzichtskaart van het
+Het tracé (bronnen/eigen/waterstofnetwerk-trace.json) is gedigitaliseerd uit de overzichtskaart van het
 voorkeursalternatief (figuur 1): de gele (hergebruik), roze (nieuw) en blauwe lijn
 (H2-leiding Emmen) zijn uit de kaart gelezen en gegeorefereerd op 7 plaatsen
 (afwijking circa 0,2 km). Indicatief, niet voor gebruik op perceelniveau.
 """
-import json, sys, os
+import json, os
 
 minx, maxy, cx, K = 6.11982, 53.20382, 0.6030964789214034, 17042.608828571065
 def xy(lon, lat): return [round((lon - minx) * cx * K), round((maxy - lat) * K)]
@@ -35,7 +35,7 @@ CLUSTER = {'A': ['Assen', 'Midden-Drenthe', 'Noordenveld', 'Tynaarlo'], 'B': ['A
 
 # drager: e=elektriciteit, h=waterstof, w=warmte, g=groen gas
 # fase: v=verkenning, p=in procedure / planuitwerking, u=in uitvoering, k=gereed (aangelegd)
-# loc: ['st', stationsnaam uit net.json] of [lon, lat] of None (geen locatie in de bron)
+# loc: ['st', naam van het station op OpenStreetMap, of van een nieuw station uit net.json] of [lon, lat] of None (geen locatie in de bron)
 PROJ = [
  # pMIEK 2.0 concrete projecten (pMIEK-status)
  dict(n='Deelnet Emmen: nieuw station Emmen Noord 110/20 kV', d='e', f='v', gem='Emmen', loc=['st', 'Emmen Weerdinge'], pl='TenneT 2031–2033, Enexis 2035', wie='Enexis, TenneT', pm='pMIEK 2.0 concreet',
@@ -102,10 +102,15 @@ MIJL = [  # [jaar of periode, tekst, soort: d=Drenthe, n=nationaal, h=waterstof,
  ['2035', 'Enexis: Emmen Noord en Zeijerveen 2 (verkenning, mogelijk later)', 'e'],
 ]
 
-def main(trace, out):
-    N = json.load(open(os.path.join(out, 'net.json'), encoding='utf-8'))
-    st = {s['n']: s['c'] for s in N['st']}
-    T = json.load(open(trace, encoding='utf-8'))
+HIER = os.path.dirname(os.path.abspath(__file__))
+
+def lees(*pad):
+    with open(os.path.join(HIER, '..', *pad), encoding='utf-8') as f: return json.load(f)
+
+def main():
+    st = {s[0]: s[2:4] for s in lees('data', 'lagen', 'osm.json')['stations']}
+    st.update({f'{naam} ({wanneer})': [x, y] for naam, wanneer, x, y, _ in lees('data', 'net.json')['nieuw']})
+    T = lees('bronnen', 'eigen', 'waterstofnetwerk-trace.json')
     lijnen = []
     for L in LIJN:
         for seg in T[L['k']]:
@@ -118,11 +123,12 @@ def main(trace, out):
     for p in PROJ:
         loc = p['loc']
         c = st.get(loc[1]) if isinstance(loc, list) and loc[0] == 'st' else hds if loc == 'hds' else xy(*loc) if isinstance(loc, list) else None
-        if isinstance(loc, list) and loc[0] == 'st' and c is None: print('station onbekend:', loc[1])
+        if isinstance(loc, list) and loc[0] == 'st' and c is None: raise SystemExit(f'station onbekend: {loc[1]}')
         pj.append([p['n'], p['d'], p['f'], p['gem'], gc.get(p['gem']), c, p['pl'], p['wie'], p['pm'], p['t']])
     res = dict(pj=pj, lijn=lijnen, ln={L['k']: [L['n'], L['d'], L['f'], L['t']] for L in LIJN}, cl=CLUSTER, mijl=MIJL)
-    json.dump(res, open(os.path.join(out, 'energiebeeld.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(len(pj), 'projecten,', len(lijnen), 'lijnstukken ->', os.path.join(out, 'energiebeeld.json'))
+    uit = os.path.join(HIER, '..', 'data', 'energiebeeld.json')
+    with open(uit, 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, separators=(',', ':'))
+    print(len(pj), 'projecten,', len(lijnen), 'lijnstukken in data/energiebeeld.json')
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data'))
+    main()

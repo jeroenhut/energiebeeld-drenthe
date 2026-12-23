@@ -46,7 +46,7 @@ function route() {
 }
 
 async function laad() {
-  [D, G, N, VR] = await Promise.all([haalJson('data'), haalJson('geo'), haalJson('net').catch(() => null), haalJson('verrijking').catch(() => null)]);
+  [D, G, N, VR, HS] = await Promise.all([haalJson('data'), haalJson('geo'), haalJson('net').catch(() => null), haalJson('verrijking').catch(() => null), haalJson('lagen/osm').catch(() => HS)]);
   D.areas.forEach(a => (a.r.klasse = PK(a.r.omk)));
   for (const n of ['wijk', 'gemeente']) {
     const l = D.areas.filter(a => a.n === n && a.r.typ === 'wonen/gemengd');

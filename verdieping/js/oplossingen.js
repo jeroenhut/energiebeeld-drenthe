@@ -459,7 +459,7 @@ fig('o-rank', (s, W, H) => {
 function renderORegio() {
   const G = {};
   Object.keys(OSC).forEach(i => {
-    const R = tnKey(i) || 'Overig';
+    const R = deelnetVan(i) || 'Overig';
     (G[R] = G[R] || []).push(i);
   });
   $('o-reg').innerHTML = Object.entries(G)
@@ -474,7 +474,7 @@ function renderORegio() {
       const arr = OPL.map(o => [o, tot[o.id] / wsum]).sort((a, b) => b[1] - a[1]),
         sum = arr.reduce((a, x) => a + x[1], 0),
         top = arr[0][0];
-      return `<div class="card" style="border-top:5px solid ${TNC[R] || 'var(--mute)'}"><div class="sm mute">${['Groningen', 'Overijssel', 'Friesland'].includes(R) ? 'Gevoed vanuit ' + R : 'TenneT-deelnet'}</div><h3>${esc(R)}</h3>
+      return `<div class="card"><div class="sm mute"><i class="vlakje" style="background:${DEELNET[R] || 'var(--mute)'}"></i>${['Groningen', 'Overijssel', 'Friesland'].includes(R) ? 'Gevoed vanuit ' + R : 'TenneT-deelnet'}</div><h3>${esc(R)}</h3>
      <div class="stackbar">${arr.map(([o, v]) => `<i style="width:${((v / sum) * 100).toFixed(1)}%;background:${o.c}" title="${esc(o.n)}: ${nf(v)}"></i>`).join('')}</div>
      <p class="sm" style="margin-top:10px"><span class="chip" style="--c:${top.c}">${top.n}</span> heeft hier het meeste nut: ${top.nut.charAt(0).toLowerCase() + top.nut.slice(1)}</p>
      <p class="sm mute" style="margin-top:6px">Voedingsgebieden: ${ids.map(i => `<button class="lnk" data-oz="${esc(i)}">${esc(vgN(i))}</button>`).join(', ')}</p></div>`;

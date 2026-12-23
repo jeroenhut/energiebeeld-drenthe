@@ -20,10 +20,12 @@ const antwoord = async pad => {
 const haalJson = async naam => (await antwoord(naam + '.json')).json();
 const haalTekst = async pad => (await antwoord(pad)).text();
 
-/** D = data.json (cijfers per gebied), G = geo.json (grenzen), N = net.json (netcapaciteit), VR = verrijking.json (aansluitingen en opwek). */
+/** D = data.json (cijfers per gebied), G = geo.json (grenzen), N = net.json (netcapaciteit), VR = verrijking.json (aansluitingen en opwek),
+    HS = lagen/osm.json (hoogspanningslijnen en stations). */
 let D = null,
   G = null,
   N = null,
+  HS = { lijnen: [], stations: [], knel: [] },
   VR = null;
 /** Het gekozen gebied: gemeente, wijk ('Hele gemeente' = geen wijk) en buurt. Blijft bewaard tussen bezoeken. */
 let sel = { g: null, w: 'Hele gemeente', b: null };

@@ -71,7 +71,7 @@ function n4custom() {
     return {
       items: Object.entries(N.net2.vga).map(([k, p]) => ({ k, p, vg: k, isvg: 1 })),
       color: it => vgCol(it.vg),
-      legend: '<div style="color:var(--ink);font-weight:600;width:100%">Voedingsgebieden: elk vlak heeft de kleur van het station dat het voedt</div>' + tkLeg()
+      legend: '<div style="color:var(--ink);font-weight:600;width:100%">Voedingsgebieden: elk vlak heeft de kleur van het station dat het voedt</div>' + netLegenda()
     };
   const items = n4items(),
     C = CAPC,
@@ -100,7 +100,7 @@ function n4custom() {
 function n4extra() {
   $('m4').classList.toggle('vgmode', nLay === 'vg');
   if (nLay !== 'vg') return '';
-  return tkOverlay(vgCol);
+  return netOpKaart(vgCol);
 }
 function n4hi() {
   if (!selVG) return null;
@@ -134,7 +134,7 @@ const LAYX = {
   x: 'Kruisverband: waar ligt de maatgevende piek van de buurt in dezelfde richting als de wachtrij op het net? Volle kleur betekent ja: paars bij afname, goud bij teruglevering. Daar helpt alles wat die piek verlaagt (lokaal gebruik, opslag, slim laden) het meest, en daar is nieuwe vraag of opwek in die richting het lastigst in te passen.',
   af: 'Kleur van de Capaciteitskaart voor afname: is er ruimte voor nieuwe of zwaardere grootverbruikaansluitingen (groter dan 3×80 A) die stroom afnemen?',
   op: 'Kleur van de Capaciteitskaart voor teruglevering: is er ruimte voor nieuwe grootschalige opwek, zoals zonneparken?',
-  vg: 'Elk vlak is een voedingsgebied, in dezelfde kleur als het station dat het voedt. Ook de stations buiten Drenthe die Drentse gebieden voeden staan erop. Lijnen en stations komen van de netkaart van TenneT. Klik op een vlak voor capaciteit, wachtrij en uitbreidingen.'
+  vg: 'Elk vlak is een voedingsgebied, in dezelfde kleur als het station dat het voedt. Ook de stations buiten Drenthe die Drentse gebieden voeden staan erop. De ligging van lijnen en stations komt uit OpenStreetMap. Klik op een vlak voor capaciteit, wachtrij en uitbreidingen.'
 };
 function nKpi() {
   const tot = { w: 0, af: 0, op: 0 };
@@ -427,48 +427,24 @@ fig('n-gantt', (s, W, H) => {
     if (v) pickVG(v, true);
   };
 });
-function renderSchema() {
-  const host = $('n-schema'),
-    dn = {};
-  N.rap.deelnet.forEach(d => (dn[d.n] = d.kleur));
-  dn['Musselkanaal (Groningen)'] = '#6b8f3a';
-  let o = Object.values(G.g)
-    .map(p => `<path d="${p}" fill="var(--panel)" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/>`)
-    .join('');
-  o += Object.entries(N.hull)
-    .map(([n, p]) => `<path d="${p}" fill="${dn[n]}" fill-opacity=".16" stroke="${dn[n]}" stroke-width="2" vector-effect="non-scaling-stroke"/>`)
-    .join('');
-  o += N.knel
-    .map(
-      ([a, b]) =>
-        `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--af)" stroke-width="4" stroke-dasharray="10 6" vector-effect="non-scaling-stroke"/>`
-    )
-    .join('');
-  o += N.st
-    .map(s => {
-      const [x, y] = s.c,
-        c = s.dn && dn[s.dn] ? dn[s.dn] : 'var(--mute)';
-      const lab =
-        `<text x="${x}" y="${y + (s.nieuw ? -190 : -120)}" text-anchor="middle" font-size="${s.nieuw ? 150 : 140}" font-weight="${s.nieuw ? 700 : 500}" fill="var(--ink)" stroke="var(--bg)" stroke-width="40" paint-order="stroke">${esc(s.nieuw ? s.n.replace(/ \(.*/, '') : s.n)}</text>` +
-        (s.nieuw
-          ? `<text x="${x}" y="${y - 40 + 260}" text-anchor="middle" font-size="120" fill="var(--mute)" stroke="var(--bg)" stroke-width="30" paint-order="stroke">${esc(s.n.match(/\((.*)\)/)[1])}</text>`
-          : '');
-      return (
-        (s.nieuw
-          ? `<path d="M${x} ${y - 110}l110 110-110 110-110-110z" fill="var(--bg)" stroke="${c}" stroke-width="3" vector-effect="non-scaling-stroke"/>`
-          : `<circle cx="${x}" cy="${y}" r="75" fill="${c}" stroke="var(--bg)" stroke-width="1.5" vector-effect="non-scaling-stroke" ${s.id ? `data-vg="${esc(s.id)}" style="cursor:pointer"` : ''}><title>${esc(s.n + ' (' + s.bron + ')')}</title></circle>`) +
-        lab
-      );
-    })
-    .join('');
-  host.innerHTML = `<svg viewBox="-700 -700 11400 13000" preserveAspectRatio="xMidYMid meet" style="cursor:default">${o}</svg>`;
-  host.onclick = e => {
-    const v = e.target.dataset?.vg;
-    if (v) pickVG(v, true);
-  };
-  $('n-schemaleg').innerHTML =
-    N.rap.deelnet.map(d => `<div><i style="background:${d.kleur}"></i>Deelnet ${esc(d.n)} (vanaf ${d.vanaf})</div>`).join('') +
-    `<div><i style="background:#6b8f3a"></i>Deelnet Musselkanaal (Groningen)</div><div><i style="background:var(--mute)"></i>Gevoed vanuit Groningen, Overijssel of Friesland</div><div><i style="background:var(--af);height:4px"></i>Knelpunt volgens TenneT</div><div><i style="background:transparent;outline:2px solid var(--ink);transform:rotate(45deg);width:12px;height:12px"></i>Nieuw station</div>`;
+/** De drie deelnetten op de kaart, met de stations, de knelpunten en de nieuwe koppelstations. */
+function tekenDeelnetten() {
+  const klein = id => (REG[id] ? 'var(--nodata)' : deelnetKleur(id));
+  makeMap('n-schema', {
+    lvl: () => 'vg',
+    custom: () => ({
+      items: Object.entries(N.net2.vga).map(([k, p]) => ({ k, p, vg: k, isvg: 1 })),
+      color: it => tint(klein(it.vg)),
+      legend:
+        N.rap.deelnet.map(d => `<div><i style="background:${tint(DEELNET[d.n])}"></i>Deelnet ${esc(d.n)} (vanaf ${d.vanaf})</div>`).join('') +
+        `<div><i style="background:${tint(DEELNET['Musselkanaal (Groningen)'])}"></i>Deelnet Musselkanaal (Groningen)</div><div><i style="background:${tint('var(--nodata)')}"></i>gevoed vanuit een buurprovincie</div>` +
+        netLegenda()
+    }),
+    extra: () => netOpKaart(klein),
+    leg: 'n-schemaleg',
+    full: () => [-900, -700, 13200, 12600],
+    click: it => pickVG(it.vg, true)
+  }).render();
 }
 function renderTenneT() {
   const R = N.rap,
@@ -479,13 +455,13 @@ function renderTenneT() {
     R.deelnet
       .map(d => {
         const L = d.j.length - 1;
-        return `<div class="card" style="border-left:5px solid ${d.kleur}"><h3>Deelnet ${esc(d.n)}</h3><p class="mute sm" style="margin-top:4px">Ontstaat ${d.vanaf} met ${esc(d.project)}</p>
+        return `<div class="card"><h3><i class="vlakje" style="background:${DEELNET[d.n]}"></i>Deelnet ${esc(d.n)}</h3><p class="mute sm" style="margin-top:4px">Ontstaat ${d.vanaf} met ${esc(d.project)}</p>
     <table style="margin-top:8px"><tbody><tr><td class="l">Aanwezig</td><td>${nf(d.aanwezig)} MW</td></tr><tr><td class="l">Benodigd ${d.j[L]}</td><td>${nf(d.benodigd[L])} MW <span class="mute">(waarvan autonome groei ${nf(d.ag[L])})</span></td></tr>
     <tr><td class="l">Gevraagd ${d.j[L]}</td><td>${nf(d.gevraagd[L])} MW <span class="mute">(wachtlijst batterijen ${nf(d.bess[L])}, overig ${nf(d.wl[L])})</span></td></tr></tbody></table>
     <p class="sm" style="margin-top:8px">Stations: ${esc(d.st.join(', '))}. Verwacht einde congestie: <b>${d.eind}</b>.</p></div>`;
       })
-      .join('') +
-    `<div class="card"><h3>Tot die tijd</h3><ul class="sm" style="padding-left:18px;margin:8px 0 0"><li>${esc(R.deelname)}</li><li>TenneT zoekt ${nf(R.regelbaar.mw[0])}–${nf(Math.max(...R.regelbaar.mw))} MW regelbaar vermogen (2025–2030) om de benodigde capaciteit te kunnen faciliteren, vooral van maart tot en met oktober tussen 8 en 17 uur. Dat zijn ook de uren waarin veel buurten netto terugleveren (zie de Tijdlijn en de heatmap in het gebiedsprofiel).</li><li>Na het nieuwe station Musselkanaal (2026) daalt de aanwezige capaciteit in het Drentse net tijdelijk naar 361 MW, door een andere stroomverdeling over de verbinding Bargermeer–Musselkanaal.</li></ul></div>`;
+      .join('');
+  $('n-tot').innerHTML = `<h3>Tot die tijd</h3><ul class="ps sm" style="margin-top:8px"><li>${esc(R.deelname)}</li><li>TenneT zoekt ${nf(R.regelbaar.mw[0])}–${nf(Math.max(...R.regelbaar.mw))} MW regelbaar vermogen (2025–2030) om de benodigde capaciteit te kunnen faciliteren, vooral van maart tot en met oktober tussen 8 en 17 uur. Dat zijn ook de uren waarin veel buurten netto terugleveren (zie de Tijdlijn en de heatmap in het gebiedsprofiel).</li><li>Na het nieuwe station Musselkanaal (2026) daalt de aanwezige capaciteit in het Drentse net tijdelijk naar 361 MW, door een andere stroomverdeling over de verbinding Bargermeer–Musselkanaal.</li></ul>`;
   $('n-tnt').innerHTML =
     '<thead><tr><th class="l">Jaar</th><th>Aanwezig</th><th>Benodigd</th><th>w.v. groei</th><th>Gevraagd</th><th>Wachtlijst batterijen</th><th>Overig</th></tr></thead><tbody>' +
     R.net.j
@@ -509,7 +485,7 @@ fig('n-tn', (s, W, H) => {
       { c: css('--ink'), v: r.aanwezig },
       { c: css('--mute'), v: r.grens },
       { c: css('--inv'), v: r.benodigd },
-      { c: css('--af'), v: r.gevraagd }
+      { c: css('--inv'), v: r.gevraagd, s: '3 5' }
     ],
     r.j.length,
     { xt: r.j.map((_, i) => i), xl: i => r.j[i] }
@@ -587,7 +563,7 @@ function renderNet() {
     });
     if (!selVG) selVG = 'ZYV';
     renderTenneT();
-    renderSchema();
+    tekenDeelnetten();
   }
   $('n-layexp').textContent = LAYX[nLay];
   nKpi();

@@ -441,7 +441,7 @@ function ebExtra() {
   if (on('lg'))
     s += `<g>${LG.dc.map(d => ico('warehouse', d[0], d[1], 18, '#343a40', { z: 4, title: `Distributiecentrum${d[5] ? ' ' + d[5] : ''} (${nf(d[2])} m²)` })).join('')}${LG.cp.map(c => ico('plug', c[0], c[1], 15, '#3b5bdb', { z: 6, title: `Snellader ${c[4] || ''}, ${nf(c[2])} kW` })).join('')}</g>`;
   if (on('st'))
-    s += `<g>${N.st.map(t => ico('station', t.c[0], t.c[1], 22, '#212529', { z: 1, title: 'Hoogspanningsstation ' + t.n }) + `<text x="${t.c[0]}" y="${t.c[1] - 110}" data-s="10" data-z="2" text-anchor="middle" fill="#212529" stroke="#fff" paint-order="stroke" pointer-events="none">${esc(t.n)}</text>`).join('')}${
+    s += `<g>${HS.stations.filter(t => t[4] || t[1] >= 220).map(([n, , x, y]) => ico('station', x, y, 22, '#212529', { z: 1, title: 'Hoogspanningsstation ' + n }) + `<text x="${x}" y="${y - 110}" data-s="10" data-z="2" text-anchor="middle" fill="#212529" stroke="#fff" paint-order="stroke" pointer-events="none">${esc(n)}</text>`).join('')}${
       on('tp') && TP?.t
         ? TP.t
             .filter(t => t[0] === 't')

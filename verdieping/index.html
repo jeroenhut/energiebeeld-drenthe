@@ -349,7 +349,7 @@
 
   <div class="band"><div class="wrap">
     <div class="sec-h"><div><h2>Kaart: welk station voedt welk gebied</h2>
-      <p class="lead">Elk vlak is een voedingsgebied: het deel van Drenthe dat vooral vanuit één 110 kV-station wordt gevoed. De 380/220 kV-lijnen komen van de netkaart van TenneT, de 110 kV-verbindingen uit een netschema (stand oktober 2024), de middenspanningsverdeelstations van Enexis. Eigen bewerking, niet gecontroleerd door de netbeheerders.</p></div></div>
+      <p class="lead">Elk vlak is een voedingsgebied: het deel van Drenthe dat vooral vanuit één 110 kV-station wordt gevoed. De lijnen en stations liggen waar ze echt liggen, volgens OpenStreetMap. Zoom in voor de namen van de andere stations.</p></div></div>
     <div class="grid2">
       <div><div class="map" id="m5" style="aspect-ratio:1/1.08"></div><div class="mleg" id="m5leg" style="margin-top:10px"></div></div>
       <div class="side">
@@ -360,7 +360,7 @@
         <div class="card info" id="m5info"><p class="mute">Wijs een voedingsgebied aan op de kaart. Klik om het vast te zetten.</p></div>
       </div>
     </div>
-    <p class="note">380 en 220 kV: netkaart van TenneT (Onshore Nederland, 30 juni 2026), door de Drentse Energieaanpak op de kaart gelegd; die netkaart is schematisch, de ligging wijkt tot enkele kilometers af. 110 kV: welke stations met elkaar verbonden zijn, het aantal circuits en de capaciteit komen uit een netschema 110 kV Groningen–Drenthe (stand 14-10-2024), getekend als rechte lijnen; het tracé van de TenneT-kaart staat gestippeld onder. Knelpunten: TenneT, congestieonderzoek Drenthe (dec 2025). Stations met * zijn bij benadering geplaatst (plaatsniveau). Dit is een eigen bewerking, niet gecontroleerd door TenneT of Enexis. Middenspanningsverdeelstations: open data Enexis (alleen het Enexis-gebied). Voedingsgebieden: Capaciteitskaart (export 30-11-2026).</p>
+    <p class="note">Lijnen, kabels en stations: © OpenStreetMap-bijdragers (ODbL). Vrijwilligers houden die kaart bij, hij kan onvolledig zijn. Hoe zwaar een verbinding is en hoe het net geschakeld staat, is niet openbaar en staat hier niet op. Knelpunten en nieuwe koppelstations: TenneT, congestieonderzoek Drenthe (december 2025). De plek van de nieuwe stations is bij benadering. Middenspanningsverdeelstations: open data van Enexis, alleen het gebied van Enexis. Voedingsgebieden: Capaciteitskaart (export 30 november 2026).</p>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -368,7 +368,7 @@
       <p class="lead" style="max-width:80ch">Op elk moment telt het net in een voedingsgebied verbruik en opwek bij elkaar op. Wat overblijft gaat naar het station: als er meer wordt opgewekt dan verbruikt, stroomt het overschot via het 110 kV-net naar elders; als er meer wordt verbruikt, komt het van boven. Kies een moment.</p></div></div>
     <div class="seg" id="s-pre" style="margin-top:6px"></div>
     <div class="tlbar"><div class="tlhead"><b id="s-when">–</b><span class="mute sm" id="s-sum"></span></div>
-      <div class="ctl" style="margin-top:8px"><label for="s-date">Datum<input type="date" id="s-date" style="min-width:0"></label><label for="s-hour" style="flex:1;min-width:200px">Uur: <span id="s-hl">12:00</span><input type="range" id="s-hour" min="0" max="23" value="12"></label><button id="s-play" style="min-width:150px">▶ Speel de dag af</button></div></div>
+      <div class="ctl" style="margin-top:8px"><label for="s-date">Datum<input type="date" id="s-date" style="min-width:0"></label><label for="s-hour" style="flex:1;min-width:200px"><span>Uur: <span id="s-hl">12:00</span></span><input type="range" id="s-hour" min="0" max="23" value="12"></label><button id="s-play" style="min-width:150px">Speel de dag af</button></div></div>
     <div class="grid2" style="margin-top:16px">
       <div><div class="map" id="m6" style="aspect-ratio:1/1.08"></div><div class="mleg" id="m6leg" style="margin-top:10px"></div></div>
       <div class="side">
@@ -378,7 +378,7 @@
         <div><h3>Drenthe over deze dag</h3><div class="legend"><span><i class="sw" style="background:var(--af)"></i>netto afname (omhoog)</span><span><i class="sw" style="background:var(--inv)"></i>netto teruglevering (omlaag)</span><span>MW · klik op een uur</span></div><div class="fig small" id="s-day" style="min-height:180px"></div></div>
       </div>
     </div>
-    <div class="callout" style="border-color:var(--lilac);margin-top:18px"><b>Wat dit wel en niet laat zien.</b> Per voedingsgebied tellen we de netto belasting van de Drentse buurten op (afname min teruglevering, uurgemiddelde uit de energieprofielen). De pijl tussen gebied en station is dat saldo. Hoe het saldo zich daarna over de 110 kV-lijnen verdeelt, hangt af van de netconfiguratie en is hier niet berekend: de pijlen naar de koppelstations tonen alleen het saldo per regio en de richting. Grote wind- en zonneparken zitten vaak niet in de buurtdata: ze zijn afgeschermd (één grote aansluiting in een buurt) of rechtstreeks op het TenneT-net aangesloten. Volgens de profielen van grootverbruik leverden de gemeenten Aa en Hunze, Borger-Odoorn, Hoogeveen en Midden-Drenthe in okt 2025 – apr 2026 2 tot 21 keer zoveel terug als in de buurtdata staat. Het werkelijke overschot op zonnige of winderige momenten is dus groter dan deze kaart toont. Kleinverbruik is in de bron berekend met standaardprofielen.</div>
+    <div class="callout" style="border-color:var(--lilac);margin-top:18px"><b>Wat dit wel en niet laat zien.</b> Per voedingsgebied tellen we de netto belasting van de Drentse buurten op (afname min teruglevering, uurgemiddelde uit de energieprofielen). De bol op het station is dat saldo. Hoe het zich daarna over de 110 kV-lijnen verdeelt, hangt af van hoe het net geschakeld staat en is hier niet berekend. Grote wind- en zonneparken zitten vaak niet in de buurtdata: ze zijn afgeschermd (één grote aansluiting in een buurt) of rechtstreeks op het TenneT-net aangesloten. Volgens de profielen van grootverbruik leverden de gemeenten Aa en Hunze, Borger-Odoorn, Hoogeveen en Midden-Drenthe in okt 2025 – apr 2026 2 tot 21 keer zoveel terug als in de buurtdata staat. Het werkelijke overschot op zonnige of winderige momenten is dus groter dan deze kaart toont. Kleinverbruik is in de bron berekend met standaardprofielen.</div>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -449,13 +449,14 @@
     <h2>TenneT: het 110 kV-net van Drenthe en de drie deelnetten</h2>
     <p class="lead" id="n-tlead"></p>
     <div class="grid2" style="margin-top:20px">
-      <div><div class="map" id="n-schema" style="aspect-ratio:1/1.05"></div>
+      <div><div class="map" id="n-schema" style="aspect-ratio:1/.96"></div>
         <div class="mleg" id="n-schemaleg" style="margin-top:10px"></div>
-        <p class="note">Eigen vereenvoudigd schema, geen netkaart. Punten van bestaande stations staan in het midden van hun voedingsgebied (Drentse postcodes) of bij de plaatsnaam; nieuwe stations bij benadering. Verbindingen zijn niet getekend, behalve de twee knelpunten die TenneT noemt. Zie <a href="#netwerk">Opbouw van het net</a> voor stations, verbindingen en de buurprovincies.</p></div>
-      <div class="side" id="n-deel"></div>
+        <p class="note">De vlakken zijn de voedingsgebieden van de Capaciteitskaart, in de kleur van het deelnet waar het station straks bij hoort. Lijnen en stations: © OpenStreetMap-bijdragers. De plek van de nieuwe stations is bij benadering. Meer over de stations en de buurprovincies staat bij <a href="#netwerk">Opbouw van het net</a>.</p></div>
+      <div class="side"><div class="card" id="n-tot"></div></div>
     </div>
+    <div class="grid3" id="n-deel" style="margin-top:18px"></div>
     <div class="charts" style="margin-top:28px">
-      <div><h3>110 kV-net Drenthe, teruglevering, tot de opsplitsing</h3><div class="legend"><span><i style="background:var(--ink)"></i>aanwezig</span><span><i style="background:var(--mute)"></i>technische grens (met congestiemanagement)</span><span><i style="background:var(--inv)"></i>benodigd</span><span><i style="background:var(--af)"></i>gevraagd (incl. wachtlijst)</span><span>MW</span></div><div class="fig small" id="n-tn"></div></div>
+      <div><h3>110 kV-net Drenthe, teruglevering, tot de opsplitsing</h3><div class="legend"><span><i style="background:var(--ink)"></i>aanwezig</span><span><i style="background:var(--mute)"></i>technische grens (met congestiemanagement)</span><span><i style="background:var(--inv)"></i>benodigd</span><span><i class="stip2" style="color:var(--inv)"></i>gevraagd, met wachtlijst</span><span>MW</span></div><div class="fig small" id="n-tn"></div></div>
       <div><h3>Waar de vraag vandaan komt</h3><div class="scroll"><table id="n-tnt"></table></div><p class="note" id="n-tnote"></p></div>
     </div>
   </div></div>

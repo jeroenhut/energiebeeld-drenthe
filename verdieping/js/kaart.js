@@ -345,7 +345,7 @@ function makeMap(id, o) {
     if (!g) return;
     let hp;
     if (o.hi) hp = o.hi();
-    else {
+    else if (o.lvl() !== 'vg') {
       const cur = area();
       hp = cur ? (cur.n === 'buurt' ? G.b[cur.g + '|' + cur.w + '|' + cur.b] : cur.n === 'wijk' ? G.w_[cur.g + '|' + cur.w] : G.g[cur.g]) : null;
     }

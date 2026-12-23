@@ -11,6 +11,9 @@
   --s0:#2f8f6b;--s1:#c9a20c;--s2:#cf5a1e;--s3:#9e1a35;
   /* oplossingen: batterij, aftoppen, flexibele afname, hub, collectieve warmte, netverzwaring */
   --k-bat:light-dark(#67aaed,#71c1f7);--k-top:light-dark(#d5a13c,#fcc364);--k-flex:light-dark(#6d43dc,#8868e6);--k-hub:light-dark(#2c8766,#56ae6c);--k-wko:light-dark(#972815,#ab4043);--k-net:var(--inkt3);
+  /* deelnetten van TenneT na de opsplitsing, stations in een buurprovincie */
+  --dn1:light-dark(#2a6cc9,#288dd4);--dn2:light-dark(#31c3b5,#63ccc0);--dn3:light-dark(#8e2152,#b03068);--dn4:light-dark(#ba6826,#c77a41);
+  --bu1:light-dark(#c3bacb,#4d4057);--bu2:light-dark(#aaa0b4,#625470);--bu3:light-dark(#dad2e0,#3a2f42);
   /* kaartlagen: woningbouwplannen en snelladers */
   --plan:light-dark(#0a8f5b,#45d597);--laad1:light-dark(#6fb4bd,#2d939d);--laad2:light-dark(#0c5a63,#a5e6ee);
 }
@@ -65,7 +68,7 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 .drv{font-size:.9375rem;max-width:85ch!important;margin-top:14px}
 .note{font-size:.8125rem;line-height:1.5;color:var(--mute);margin-top:8px}
 .read{font-size:.875rem;min-height:22px;margin-top:8px}
-.prose{max-width:80ch}.prose h2{margin:40px 0 10px}.prose h3{margin:24px 0 6px}.prose p+p,.prose ul+p{margin-top:10px}.prose ul,.view ul.ps{padding-left:20px;list-style:disc}.prose li+li{margin-top:6px}
+.prose{max-width:80ch}.prose h2{margin:40px 0 10px}.prose h3{margin:24px 0 6px}.prose p+p,.prose ul+p{margin-top:10px}.prose ul,.view ul.ps,.callout ul,.card ul:not([class]){padding-left:20px;list-style:disc}.ps li+li,.callout li+li{margin-top:5px}.prose li+li{margin-top:6px}
 .callout{background:var(--panel);padding:16px 20px;border-radius:var(--r2);margin:16px 0}
 .sec-h{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin-bottom:16px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
@@ -126,6 +129,16 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 .view .fsb{position:absolute;right:10px;bottom:10px;z-index:3;box-shadow:var(--schaduw);font-size:.875rem}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8125rem;color:var(--mute)}
 .mleg div{display:flex;align-items:center;gap:8px}.mleg i{width:20px;height:14px;border-radius:3px;display:inline-block;flex:none}
+/* tekens van het hoogspanningsnet in de legenda, zoals ze op de kaart staan */
+.mleg .kv380{height:5px;border-radius:0;background:none;border-block:1.5px solid var(--ink)}
+.mleg .kv220{height:3px;background:var(--ink)}.mleg .kv110{height:1.5px;background:var(--ink)}.mleg .knel{height:4px;background:var(--stop)}
+.mleg .koppel,.mleg .onder{width:13px;height:13px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--ink)}
+.mleg .onder{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mleg .klant{width:10px;height:10px;border-radius:0;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mleg .nieuw{width:10px;height:10px;border-radius:0;background:var(--bg);box-shadow:inset 0 0 0 2px var(--accent);transform:rotate(45deg)}
+.mleg .koppel,.mleg .onder,.mleg .bol{corner-shape:round}.mleg .bol{width:13px;height:13px;border-radius:50%}
+.vlakje{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;flex:none}
+.legend i.stip2{height:0;border-radius:0;background:none;border-top:2.5px dotted currentColor}
 .side{display:grid;gap:18px}.info{min-height:150px}
 .hatch{background:repeating-linear-gradient(45deg,var(--nodata) 0 4px,transparent 4px 8px)}.hatchs{fill:url(#hp)}
 .stackbar{display:flex;height:16px;border-radius:5px;overflow:hidden;margin-top:10px;background:var(--rule)}.stackbar i{display:block;height:100%}
@@ -138,7 +151,7 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 .view table{font-size:.875rem}
 .view th,.view td{padding:9px 10px;border-top:0;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;vertical-align:middle}
 .view th:first-child,.view td:first-child,.view th.l,.view td.l{text-align:left;white-space:normal}
-.view th{font-weight:560;font-size:.8125rem;color:var(--mute);vertical-align:bottom;user-select:none}
+.view th{white-space:normal;font-weight:560;font-size:.8125rem;color:var(--mute);vertical-align:bottom;user-select:none}
 .view th[data-k]{cursor:pointer}.view th[data-k]:hover,.view th[aria-sort]{color:var(--ink)}
 tbody tr.click{cursor:pointer}tbody tr.click:hover,tr.sel{background:var(--panel)}tr.sel{font-weight:600}
 #n-deel td,#m4info td,#m5info td{white-space:normal}
@@ -167,7 +180,7 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover,tr.sel{background:var(--panel
 .stepc{display:flex;align-items:center;gap:8px;font-size:.8125rem;padding:7px 0 7px 18px;border-left:2px solid var(--ink);margin-left:60px}
 .stepi{width:24px;height:14px;background:radial-gradient(circle at 7px 7px,transparent 5px,var(--ink) 5px 7px,transparent 7px),radial-gradient(circle at 17px 7px,transparent 5px,var(--ink) 5px 7px,transparent 7px)}
 /* netcapaciteit */
-#m4.vgmode .gl,#m5 .gl,#m6 .gl,#m7 .gl,#m8 .gl{display:none!important}
+#m4.vgmode .gl,#n-schema .gl,#m5 .gl,#m6 .gl,#m7 .gl,#m8 .gl{display:none!important}
 .vgl{display:grid;gap:6px;margin-top:10px}
 .view .vgr{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) minmax(170px,250px);gap:6px 16px;align-items:center;width:100%;min-height:0;padding:11px 14px;border-radius:var(--r1);background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);font-weight:400;text-align:left}
 .view .vgr:hover{box-shadow:inset 0 0 0 1px var(--mute)}.view .vgr.on{box-shadow:inset 0 0 0 2px var(--lilac)}
