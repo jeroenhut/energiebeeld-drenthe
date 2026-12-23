@@ -3,7 +3,7 @@ name: Live site nakijken
 # Opent na elke publicatie alle pagina's op de site die online staat. Zie "Controles" in README.md.
 on:
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows: [pages-build-deployment]
     types: [completed]
   workflow_dispatch:
 

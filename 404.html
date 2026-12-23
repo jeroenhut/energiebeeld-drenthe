@@ -6,16 +6,18 @@
 <title>Pagina niet gevonden – Energiebeeld Drenthe</title>
 <meta name="robots" content="noindex">
 <script>
-/* GitHub Pages toont deze pagina op elk onbekend adres, ook dieper in de site. Links en stijl horen bij de hoofdmap. */
+/* GitHub Pages toont deze pagina op elk onbekend adres, ook dieper in de site. Links, stijl en logo horen bij de hoofdmap.
+   Stijl en logo staan daarom hier: een browser haalt ze anders al op voordat de hoofdmap bekend is. */
 (() => {
   const map = location.hostname.endsWith('.github.io') ? `/${location.pathname.split('/')[1]}/` : '/';
-  document.head.append(Object.assign(document.createElement('base'), { href: map }));
+  const zet = (soort, wat) => document.head.append(Object.assign(document.createElement(soort), wat));
+  zet('base', { href: map });
+  zet('link', { rel: 'icon', type: 'image/png', href: 'logo.png' });
+  zet('link', { rel: 'stylesheet', href: 'css/stijl.css', blocking: 'render' });
   let k; try { k = localStorage.getItem('kleur'); } catch { /* opslag staat uit */ }
   if (k ? k === 'donker' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.kleur = 'donker';
 })();
 </script>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="stylesheet" href="css/stijl.css">
 <style>
 main{padding-block:clamp(48px,12vh,140px)}
 main p{margin-top:16px}
@@ -23,7 +25,8 @@ main ul{margin-top:28px;display:grid;gap:10px;font-size:1.0625rem}
 </style>
 </head>
 <body>
-<header class="kop"><div class="wikkel"><a class="merk" href="./"><img src="logo.png" alt="Drentse Energieaanpak" height="36"><span>Energiebeeld Drenthe</span></a></div></header>
+<header class="kop"><div class="wikkel"><a class="merk" href="./"><img id="logo" alt="Drentse Energieaanpak" height="36"><span>Energiebeeld Drenthe</span></a></div></header>
+<script>document.getElementById('logo').src = 'logo.png';</script>
 <main class="wikkel">
   <h1>Deze pagina bestaat niet</h1>
   <p>Misschien is de link niet compleet, of is de pagina verplaatst.</p>
