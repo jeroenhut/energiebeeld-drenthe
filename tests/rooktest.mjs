@@ -5,6 +5,7 @@
  *
  *   node tests/rooktest.mjs                 alle pagina's
  *   node tests/rooktest.mjs net emmen       alleen adressen waar een van deze woorden in staat
+ *   node tests/rooktest.mjs --site <url>    de site die online staat, in plaats van deze map
  *
  * Nodig: npm install playwright && npx playwright install chromium
  */
@@ -23,6 +24,8 @@ const RONDES = [
   { naam: 'telefoon, donker', viewport: { width: 390, height: 844 }, colorScheme: 'dark', hasTouch: true, isMobile: true },
 ];
 
+const woorden = process.argv.slice(2), plek = woorden.indexOf('--site'), site = plek < 0 ? null : woorden.splice(plek, 2)[1];
+
 const server = createServer(async (vraag, antwoord) => {
   const pad = normalize(decodeURIComponent(new URL(vraag.url, 'http://x').pathname)), bestand = join(ROOT, pad.endsWith('/') ? pad + 'index.html' : pad);
   try {
@@ -30,8 +33,20 @@ const server = createServer(async (vraag, antwoord) => {
     antwoord.writeHead(200, { 'content-type': SOORT[extname(bestand)] || 'application/octet-stream' }).end(inhoud);
   } catch { antwoord.writeHead(404).end(); }
 });
-await new Promise(klaar => server.listen(0, '127.0.0.1', klaar));
-const BASIS = `http://127.0.0.1:${server.address().port}/`;
+if (!site) await new Promise(klaar => server.listen(0, '127.0.0.1', klaar));
+const BASIS = site || `http://127.0.0.1:${server.address().port}/`;
+
+/** Na een publicatie duurt het even voordat de nieuwe versie online staat. index.html noemt van elk bestand het kenmerk, dus die ene vergelijking is genoeg. */
+async function wachtOpPublicatie() {
+  const hier = await readFile(join(ROOT, 'index.html'), 'utf8');
+  for (let poging = 0; poging < 20; poging++) {
+    const antwoord = await fetch(BASIS + 'index.html', { cache: 'no-store' }).catch(() => null);
+    if (antwoord?.ok && await antwoord.text() === hier) return;
+    await new Promise(klaar => setTimeout(klaar, 15000));
+  }
+  throw new Error(`${BASIS} toont na vijf minuten nog een andere versie dan deze map.`);
+}
+if (site) await wachtOpPublicatie();
 
 const lees = async pad => JSON.parse(await readFile(join(ROOT, pad), 'utf8'));
 const [gebied, register] = await Promise.all([lees('data/gebied.json'), lees('bronnen/register.json')]);
@@ -46,7 +61,7 @@ const ADRESSEN = [
   '#uitwerken', '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#bronnen', '#bronnen?b=osm',
   'verdieping/', ...diep.map(d => `verdieping/#${d}`), `verdieping/#gebied?g=${laatste}`, 'verdieping/#energiebeeld?g=Emmen', '404.html',
 ];
-const woorden = process.argv.slice(2), adressen = ADRESSEN.filter(a => !woorden.length || woorden.some(w => a.includes(w)));
+const adressen = ADRESSEN.filter(a => !woorden.length || woorden.some(w => a.includes(w)));
 
 /** Draait in de browser. */
 function meet() {
@@ -122,6 +137,14 @@ if (!woorden.length) {
     await pagina.goto(BASIS + oud, { waitUntil: 'networkidle' });
     if (!pagina.url().endsWith(nieuw)) fouten.push(`oude link ${oud} komt uit op ${pagina.url().replace(BASIS, '')}`);
   }
+}
+
+// Een onbekend adres geeft online de eigen 404-pagina, met opmaak en met links die terug naar de site gaan.
+if (site && !woorden.length) {
+  const pagina = await browser.newPage(), adres = BASIS + 'bestaat/niet';
+  pagina.on('response', r => r.status() >= 400 && r.url() !== adres && fouten.push(`404-pagina: ${r.status()} bij ${r.url()}`));
+  const antwoord = await pagina.goto(adres, { waitUntil: 'networkidle' }), links = await pagina.$$eval('a[href]', l => l.map(a => a.href));
+  if (antwoord.status() !== 404 || !links.length || links.some(l => !l.startsWith(BASIS))) fouten.push(`404-pagina: code ${antwoord.status()}, links ${links.join(' ')}`);
 }
 await browser.close();
 server.close();

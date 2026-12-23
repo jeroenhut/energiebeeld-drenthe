@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KOP = {"User-Agent": "Mozilla/5.0 (linkcontrole)", "Accept": "text/html,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "nl,en;q=0.5"}
 GEEN_LINK = re.compile(r"^http://(localhost|schemas\.|purl\.org|www\.w3\.org)")     # namen van bestandsformaten, geen pagina's
+EIGEN = "https://jeroenhut.github.io/energiebeeld-drenthe/"     # staat pas even na een push online, dus daarvoor geldt wat er in deze map staat
 STATLINE = re.compile(r"^https://opendata\.cbs\.nl/statline/#/CBS/nl/dataset/(\w+)")
 
 
@@ -43,6 +44,8 @@ def adres(link):
 
 def probeer(link):
     """Geeft (soort, uitleg); soort is goed, kapot of onbekend."""
+    if link.startswith(EIGEN):
+        return ("goed", "") if (ROOT / link.removeprefix(EIGEN).split("#")[0]).exists() else ("kapot", "bestaat niet in deze map")
     uitleg = ""
     for poging in range(2):
         try:

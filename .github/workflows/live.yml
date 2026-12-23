@@ -1,0 +1,30 @@
+name: Live site nakijken
+
+# Opent na elke publicatie alle pagina's op de site die online staat. Zie "Controles" in README.md.
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live
+  cancel-in-progress: true
+
+jobs:
+  live:
+    name: Elke pagina op de live site openen
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node tests/rooktest.mjs --site "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"

@@ -99,7 +99,7 @@ Bij elke push draait GitHub drie controles (`.github/workflows/controle.yml`):
 2. `python scripts/controle.py`: kloppen de sleutels, heeft elk bestand een bron, staan er geen links die niet mogen en geen persoonsgegevens of niet-openbare gegevens in?
 3. `node tests/rooktest.mjs`: opent elke pagina op een groot scherm en op telefoonformaat, in de lichte en de donkere stand, en let op fouten, lege grafieken en tekst die buiten beeld valt.
 
-Een keer per maand kijkt `scripts/links.py` of de links naar de bronnen nog werken.
+Na elke publicatie opent `.github/workflows/live.yml` dezelfde pagina's nog een keer, maar dan op de site die online staat. Een keer per maand kijkt `scripts/links.py` of de links naar de bronnen nog werken.
 
 ## Bronnen en voorwaarden
 
