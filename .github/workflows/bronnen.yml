@@ -33,7 +33,11 @@ jobs:
       - name: Bronnen ophalen
         env:
           WELKE: ${{ inputs.welke }}
-        run: python scripts/bronnen/ophalen.py $WELKE
+          BERICHT: ${{ github.event.head_commit.message }}
+        # Bij een push kan een regel "Bronnen: cbs-autos pbl" in het commitbericht de keuze beperken.
+        run: |
+          WELKE="${WELKE:-$(printf '%s\n' "$BERICHT" | sed -n 's/^Bronnen: *//p' | tr -cd 'a-z0-9 -')}"
+          python scripts/bronnen/ophalen.py $WELKE
       - name: Wijziging vastleggen
         run: |
           if [ -z "$(git status --porcelain -- bronnen data)" ]; then echo "Geen wijzigingen"; exit 0; fi

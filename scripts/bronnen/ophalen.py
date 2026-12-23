@@ -190,25 +190,6 @@ def _():
     return schrijf_csv("cbs/levering-bedrijventerreinen-2020-2021.csv", ["jaar", *kop], uit)
 
 
-@bron("cbs-bedrijven-wijken")
-def _():
-    basis = "https://www.cbs.nl/-/media/_excel/2025/45/"
-    for naam in ("energielevering-aan-bedrijven-per-wijk-2023-2024", "energielevering-bedrijven-per-wijk-2023-2024",
-                 "energielevering-aan-bedrijven-per-wijk--2023-2024", "energielevering_aan_bedrijven_per_wijk_2023-2024"):
-        try:
-            wb = xlsx(haal(basis + naam + ".xlsx", pogingen=1))
-        except Exception as e:
-            print("   niet:", naam, str(e)[:60])
-            continue
-        for ws in wb:
-            print("   blad", ws.title, ws.max_row, ws.max_column)
-            for i, r in enumerate(ws.iter_rows(values_only=True)):
-                if i < 14 and any(x is not None for x in r):
-                    print("     ", [str(x)[:40] for x in r if x is not None][:14])
-        return 0
-    raise RuntimeError("bestand niet gevonden")
-
-
 # ---------------------------------------------------------------- KNMI
 @bron("knmi-uur")
 def _():
@@ -233,7 +214,7 @@ def _():
 WARMTE = {"WarmteNetten": "warmtenetten", "WarmtenettenInOntwikkeling": "warmtenetten-in-ontwikkeling",
           "AquathermieRWZI": "aquathermie-rwzi", "AquathermieRioolGemalen": "aquathermie-rioolgemalen",
           "AquathermieEffluent": "aquathermie-effluentleidingen", "CO2emissieGroteIndustrie": "industrie-co2",
-          "Kassen": "glastuinbouw", "TEO_potentie": "aquathermie-oppervlaktewater"}
+          "Kassen": "glastuinbouw"}
 
 
 @bron("rvo-warmteatlas")
@@ -253,28 +234,18 @@ def _():
 
 @bron("rvo-sde")
 def _():
-    """SDE-projecten opgeteld per gemeente, techniek en status. Namen van aanvragers gaan er niet uit."""
+    """SDE-projecten geteld per gemeente, techniek en status. Namen en adressen van aanvragers gaan er niet uit."""
     wb = xlsx(haal("https://www.rvo.nl/sites/default/files/2026-11/SDE-projecten-in-beheer-okt-2026.xlsx", t=300))
     kop, rijen = kop_en_rijen(wb.worksheets[0], ["gemeente", "provincie"], 40)
-    print("   kolommen", kop)
-
-    def kolom(*woorden):
-        return next((i for i, k in enumerate(kop) if any(w in k.lower() for w in woorden)), None)
-    k = {"gem": kolom("gemeente"), "prov": kolom("provincie"), "thema": kolom("thema"), "tech": kolom("categorie", "techniek"),
-         "mw": kolom("vermogen"), "mwh": kolom("productie"), "real": kolom("realisatie", "in bedrijf", "status"), "ronde": kolom("ronde", "regeling")}
-    print("   gevonden", k)
-    som = defaultdict(lambda: [0, 0.0, 0.0])
+    k = {x: kop.index(x) for x in ("Gemeente", "Provincie", "Categorie", "Opstelling zon-pv", "Gerealiseerd")}
+    som = defaultdict(int)
     for r in rijen:
-        if r[k["prov"]] != "Drenthe":
-            continue
-        s = som[tuple(str(r[k[x]] or "") if k[x] is not None else "" for x in ("gem", "thema", "tech", "real"))]
-        s[0] += 1
-        s[1] += (getal(r[k["mw"]]) or 0) if k["mw"] is not None else 0
-        s[2] += (getal(r[k["mwh"]]) or 0) if k["mwh"] is not None else 0
-    uit = [[*a, b[0], round(b[1], 3), round(b[2])] for a, b in sorted(som.items())]
-    for r in uit[:12]:
+        if r[k["Provincie"]] == "Drenthe":
+            som[tuple(re.sub(r"\s+", " ", str(r[k[x]] or "")).strip() for x in ("Gemeente", "Categorie", "Opstelling zon-pv", "Gerealiseerd"))] += 1
+    uit = [[*a, n] for a, n in sorted(som.items())]
+    for r in uit[:8]:
         print("     ", r)
-    return schrijf_csv("rvo/sde-projecten-okt2026.csv", ["gemeente", "thema", "techniek", "gerealiseerd", "aantal", "vermogen", "productie"], uit)
+    return schrijf_csv("rvo/sde-projecten-okt2026.csv", ["gemeente", "techniek", "opstelling", "gerealiseerd", "projecten"], uit)
 
 
 # ---------------------------------------------------------------- NDW laadpunten
@@ -297,23 +268,75 @@ def _():
 
 
 # ---------------------------------------------------------------- PBL Startanalyse
+PBL_KOLOMMEN = ["Laagste_Nationale_Kosten", "Referentie_2030", "Strategie_1", "Strategie_2", "Strategie_3", "Strategie_4"]
+
+
 @bron("pbl-startanalyse")
 def _():
+    """Startanalyse aardgasvrije buurten 2026: per buurt de strategieën en de gebouwen."""
     basis = "https://dataportaal.pbl.nl/data/Startanalyse_aardgasvrije_buurten/2026/Gemeentedata_op_buurtniveau/"
-    for i, g in enumerate(sorted(GEM.values())):
+    strategie, gebouwen, kopg, codes = [], [], None, {}
+    for g in sorted(GEM.values()):
         z = zipfile.ZipFile(io.BytesIO(haal(basis + urllib.parse.quote(g) + ".zip", t=300)))
-        if i:
-            continue
         for n in z.namelist():
+            if not n.endswith(("_strategie.csv", "_totaalbebouwing.csv")):
+                continue
+            r = list(csv.DictReader(io.StringIO(z.read(n).decode("utf-8-sig", "replace")), delimiter=";"))
+            if n.endswith("_strategie.csv"):
+                for x in r:
+                    c = x["Code_Indicator"]
+                    codes[c] = x["Eenheid"]
+                    if c[0] in "VAH":
+                        strategie.append([x["I01_buurtcode"], c, x["Eenheid"], *(x[k].replace(",", ".") for k in PBL_KOLOMMEN)])
+            else:
+                # Tussenkoppen staan als kolom in het bestand, met overal dezelfde tekst. Die vervallen.
+                kopg = kopg or ["I01_buurtcode", "I02_buurtnaam", *(k for k in r[0] if k and re.fullmatch(r"-?[\d.,]*", r[0][k] or ""))]
+                gebouwen += [[(x[k] or "").replace(",", ".") if k != "I02_buurtnaam" else x[k] for k in kopg] for x in r]
+    print("   indicatoren", codes)
+    return (schrijf_csv("pbl/startanalyse-2026-strategie-buurten.csv", ["buurtcode", "indicator", "eenheid", *PBL_KOLOMMEN], strategie)
+            + schrijf_csv("pbl/startanalyse-2026-gebouwen-buurten.csv", kopg, gebouwen))
+
+
+# ---------------------------------------------------------------- NEa: uitstoot per installatie
+@bron("nea-uitstoot")
+def _():
+    """Uitstoot van bedrijven in het Europese emissiehandelssysteem (EU ETS), per installatie in Drenthe."""
+    z = zipfile.ZipFile(io.BytesIO(haal(
+        "https://www.emissieautoriteit.nl/site/binaries/site-content/collections/documents/2024/04/24/"
+        "industriele-emissies-per-installatie-2021-2023/industri-le-emissies-per-installatie-2021-2025.zip")))
+    plaatsen = {t.strip().lower() for t in DRENTSE_PLAATSEN.split(",")}
+    uit, kop = [], None
+    for n in z.namelist():
+        print("   >>", n, len(z.read(n)))
+        if n.lower().endswith(".xlsx"):
+            bladen = [(ws.title, list(ws.iter_rows(values_only=True))) for ws in xlsx(z.read(n))]
+        elif n.lower().endswith(".csv"):
             t = z.read(n).decode("utf-8-sig", "replace")
-            if n.endswith(".txt"):
-                print(t[:1500])
-            elif "bebouwing" not in n or "totaal" in n:
-                r = list(csv.reader(io.StringIO(t), delimiter=";"))
-                print("   >>", n, len(r), "rijen")
-                for a in range(len(r[0])):
-                    print("     ", a, r[0][a], "|", [x[a] if a < len(x) else "" for x in r[1:16]])
-    return 0
+            bladen = [(n, list(csv.reader(io.StringIO(t), delimiter=";" if t.count(";") > t.count(",") else ",")))]
+        else:
+            continue
+        for titel, rijen in bladen:
+            print("     blad", titel, len(rijen))
+            for r in rijen[:6]:
+                print("       ", [str(x)[:40] for x in r if x not in (None, "")][:16])
+            i = next((i for i, r in enumerate(rijen) if sum(isinstance(x, str) and len(x) > 2 for x in r) >= 4), None)
+            if i is None:
+                continue
+            kop = kop or ["blad", *(str(x or "").strip() for x in rijen[i])]
+            uit += [[titel, *r] for r in rijen[i + 1:] if any(isinstance(x, str) and x.strip().lower() in plaatsen for x in r)]
+    for r in uit[:40]:
+        print("     ", [str(x)[:30] for x in r if x not in (None, "")])
+    return schrijf_csv("nea/uitstoot-installaties-2021-2025.csv", kop or [], uit)
+
+
+DRENTSE_PLAATSEN = """Annen, Assen, Balinge, Beilen, Borger, Bovensmilde, Buinen, Coevorden, Dalen, Diever, Dwingeloo, Eelde,
+Eelderwolde, Emmen, Emmer-Compascuum, Erica, Exloo, Gasselte, Gasselternijveen, Gasselternijveenschemond, Gieten, Gieterveen,
+Havelte, Hollandscheveld, Hoogersmilde, Hoogeveen, Klazienaveen, Koekange, Langelo, Meppel, Nieuw-Amsterdam, Nieuw-Buinen,
+Nieuw-Schoonebeek, Nijeveen, Noordscheschut, Norg, Odoorn, Oosterhesselen, Oude Pekela Drenthe, Paterswolde, Peize, Roden,
+Rolde, Ruinen, Ruinerwold, Schoonebeek, Schoonoord, Sleen, Smilde, Stuifzand, Tynaarlo, Valthermond, Veenhuizen, Vledder,
+Vries, Wapse, Westerbork, Wijster, Zuidlaren, Zuidwolde, Zweeloo, Zwartemeer, Zwinderen, Roderwolde, Steenbergen, Nieuw-Roden,
+Barger-Compascuum, Weiteveen, Veenoord, Nieuw-Weerdinge, Roswinkel, 2e Exloërmond, Tweede Exloërmond, Eext, Donderen,
+Grolloo, Hooghalen, Tiendeveen, Nieuwlande, Dalerpeel, Wachtum, Holsloot, Uffelte, Wapserveen, Frederiksoord"""
 
 
 # ---------------------------------------------------------------- natuur, net en provincie
@@ -358,42 +381,45 @@ def _():
 
 @bron("osm-energie")
 def _():
-    """Hoogspanning, stations en grotere zon- en windparken uit OpenStreetMap (ODbL)."""
-    vraag = """[out:json][timeout:170];area["ISO3166-2"="NL-DR"]->.a;(
-way["power"~"^(line|cable)$"](area.a);nwr["power"="substation"](area.a);nwr["power"="plant"](area.a););out tags geom;"""
-    for host in ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
-                 "https://overpass.osm.ch/api/interpreter"):
-        try:
-            d = js(host, data=q({"data": vraag}).encode(), t=200, pogingen=2)["elements"]
-            break
-        except Exception as e:
-            print("   ", host, type(e).__name__, str(e)[:150])
-    else:
-        raise RuntimeError("geen Overpass-server bereikbaar")
-    print("   objecten", len(d))
-    teller, feats = defaultdict(int), []
-    for e in d:
-        t = e.get("tags", {})
-        soort = t.get("power")
-        teller[(soort, t.get("voltage", "")[:20] if soort != "plant" else t.get("plant:source", ""))] += 1
-        if e["type"] == "node":
-            g = {"type": "Point", "coordinates": [e["lon"], e["lat"]]}
-        elif e["type"] == "way":
-            c = [[p["lon"], p["lat"]] for p in e["geometry"]]
-            g = {"type": "LineString", "coordinates": c} if soort in ("line", "cable") or c[0] != c[-1] else {"type": "Polygon", "coordinates": [c]}
-        else:
-            ringen = [[[p["lon"], p["lat"]] for p in m["geometry"]] for m in e.get("members", [])
-                      if m.get("geometry") and m.get("role") != "inner" and len(m["geometry"]) > 3]
-            ringen = [r if r[0] == r[-1] else [*r, r[0]] for r in ringen]
-            if not ringen:
+    """Hoogspanning, stations, zon- en windparken en gasleidingen uit OpenStreetMap (ODbL), via het Drenthe-uittreksel van Geofabrik."""
+    import tempfile
+    import osmium
+    from osmium.geom import GeoJSONFactory
+    maak = GeoJSONFactory()
+    with tempfile.NamedTemporaryFile(suffix=".osm.pbf") as tmp:
+        tmp.write(haal("https://download.geofabrik.de/europe/netherlands/drenthe-latest.osm.pbf", t=400))
+        tmp.flush()
+        feats, teller, gezien = [], defaultdict(int), set()
+        filt = osmium.filter.TagFilter(("power", "line"), ("power", "cable"), ("power", "substation"), ("power", "plant"),
+                                       ("man_made", "pipeline"))
+        for o in osmium.FileProcessor(tmp.name).with_areas(filt).with_filter(filt):
+            t = dict(o.tags)
+            soort = t.get("power") or t.get("man_made")
+            if soort == "pipeline" and t.get("substance") not in ("gas", "natural_gas", "hydrogen", "cng", "biogas"):
                 continue
-            g = {"type": "MultiPolygon", "coordinates": [[r] for r in ringen]}
-        feats.append({"geometry": g, "properties": {"soort": soort, "naam": t.get("name"), "spanning": t.get("voltage"),
-                      "bron": t.get("plant:source"), "vermogen": t.get("plant:output:electricity"), "functie": t.get("substation"),
-                      "id": f"{e['type']}/{e['id']}"}})
+            lijn = soort in ("line", "cable", "pipeline")
+            try:
+                if o.is_node() and not lijn:
+                    g, i = maak.create_point(o), f"node/{o.id}"
+                elif o.is_way() and lijn:
+                    g, i = maak.create_linestring(o), f"way/{o.id}"
+                elif o.is_area() and not lijn:
+                    g, i = maak.create_multipolygon(o), f"{'way' if o.from_way() else 'relation'}/{o.orig_id()}"
+                else:
+                    continue
+            except (RuntimeError, osmium.InvalidLocationError):
+                continue
+            if i in gezien:
+                continue
+            gezien.add(i)
+            teller[(soort, (t.get("voltage") or t.get("plant:source") or t.get("substance") or "")[:24])] += 1
+            feats.append({"type": "Feature", "geometry": json.loads(g), "properties": {
+                "soort": soort, "naam": t.get("name"), "spanning": t.get("voltage"), "bron": t.get("plant:source"),
+                "vermogen": t.get("plant:output:electricity"), "functie": t.get("substation"), "stof": t.get("substance"), "id": i}})
     for k, v in sorted(teller.items(), key=lambda x: -x[1])[:40]:
         print("     ", k, v)
-    return schrijf_geojson("osm/energie.geojson", feats)
+    feats = [f for f in feats if f["properties"]["functie"] != "minor_distribution"]
+    return schrijf_geojson("osm/energie.geojson", vereenvoudig(in_drenthe(feats, 0.02), 4))
 
 
 PROV = {"grondwaterbescherming": "86102-omgevingsverordening-drenthe---grondwaterbeschermingsgebied",
@@ -436,14 +462,14 @@ def _():
             for u in links:
                 try:
                     if "/server/services/" in u and "WFSServer" in u:
-                        f = arcgis(u.split("/MapServer")[0].replace("/server/services/", "/server/rest/services/") + "/MapServer/0")
+                        f = arcgis_wfs(u)
                     elif u.lower().endswith(".zip"):
                         f = shapezip(u)
                     if f:
                         break
                 except Exception as e:
-                    fouten.append(f"{type(e).__name__} {str(e)[:110]}")
-            print("  ", naam, len(f), "|", str(d.get("modified"))[:10], "|", d.get("license_id"), "" if f else [links, fouten])
+                    fouten.append(f"{type(e).__name__} {str(e)[:260]}")
+            print("  ", naam, len(f), "|", str(d.get("modified"))[:10], "|", d.get("license_id"), "" if f else fouten)
             toon(f, 1)
             if f:
                 n += schrijf_geojson(f"provincie/{naam}.geojson", vereenvoudig(f, 25, 0.5))
@@ -455,16 +481,21 @@ def _():
 # ---------------------------------------------------------------- ETM: Koersvaste Middenweg Drenthe
 @bron("etm-km")
 def _():
-    for u in ("https://my.energytransitionmodel.com/saved_scenarios/21154.json",
-              "https://my.energytransitionmodel.com/api/v1/saved_scenarios/21154",
-              "https://my.energytransitionmodel.com/saved_scenarios/21154",
-              "https://energytransitionmodel.com/saved_scenarios/21154"):
+    """Zoekt bij de opgeslagen provinciale scenario's Koersvaste Middenweg (KM) het scenario-nummer dat de ETM-rekenkern gebruikt."""
+    def een(i):
         try:
-            t = haal(u, t=20, pogingen=1).decode("utf-8", "replace")
-            print("   OK", u, len(t), re.findall(r"scenarios?/(\d{5,8})", t)[:10], re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", t))[:500])
+            return js(f"https://my.energytransitionmodel.com/api/v1/saved_scenarios/{i}", t=20, pogingen=1)
         except Exception as e:
-            print("   --", u, str(e)[:160])
-    return 0
+            return {"id": i, "fout": str(e)[:60]}
+    with ThreadPoolExecutor(4) as ex:
+        d = list(ex.map(een, range(21130, 21216)))
+    d = [x for x in d if "Drenthe" in str(x.get("title")) or "PV22" in str(x.get("area_code"))]
+    for x in d:
+        print("  ", {k: x.get(k) for k in ("id", "scenario_id", "title", "area_code", "end_year", "version", "updated_at")})
+    if d:
+        print("   toelichting:", re.sub(r"<[^>]+>|\s+", " ", str(d[0].get("description")))[:1800])
+    return schrijf_csv("etm/km-scenarios-drenthe.csv", ["opgeslagen_scenario", "scenario_id", "titel", "gebied", "eindjaar", "versie"],
+                       [[x.get(k) for k in ("id", "scenario_id", "title", "area_code", "end_year", "version")] for x in d])
 
 
 # ---------------------------------------------------------------- uitvoeren
