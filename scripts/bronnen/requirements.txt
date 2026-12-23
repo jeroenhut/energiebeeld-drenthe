@@ -3,3 +3,4 @@ pyproj
 openpyxl
 pyshp
 osmium
+pyogrio

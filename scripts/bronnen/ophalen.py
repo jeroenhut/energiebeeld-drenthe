@@ -26,9 +26,9 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-from hulp import (BBOX_RD, BBOX_WGS, GEM, UIT, behoud, cbs_buurten, cbs_dims, cbs_kolommen,
+from hulp import (BBOX_RD, BBOX_WGS, GEM, UIT, atom_bestanden, behoud, cbs_buurten, cbs_dims, cbs_kolommen,
                   cbs_opslaan, cbs_regio, cbs_rijen, getal, haal, in_drenthe, js, kop_en_rijen, q,
-                  schrijf_csv, schrijf_geojson, toon, vereenvoudig, wfs, wfs_lagen, xlsx)
+                  schrijf_csv, schrijf_geojson, toon, vereenvoudig, wfs, xlsx)
 
 REG = UIT / "register.json"
 MAX_SECONDEN = 480          # per bron; daarna door met de volgende
@@ -417,29 +417,46 @@ def _():
     return schrijf_geojson("osm/energie.geojson", vereenvoudig(in_drenthe(feats, 0.02), 4))
 
 
-@bron("ipo-gebieden")
+PROVINCIES = {"natuurnetwerk-nederland": "natuurnetwerk", "grondwaterbeschermingsgebieden": "grondwaterbescherming"}
+
+
+@bron("provincies")
 def _():
-    """Natuurnetwerk en grondwaterbescherming. Het kaartportaal van de provincie vraagt om aanmelden; dit zoekt de landelijke versie."""
-    gezien, n = set(), 0
-    for term in ("natuurnetwerk nederland provincies", "grondwaterbeschermingsgebieden provincies", "waterwingebieden",
-                 "INSPIRE beschermde gebieden provincies", "drinkwater grondwaterbescherming IPO"):
-        d = js("https://data.overheid.nl/data/api/3/action/package_search?" + q({"q": term, "rows": 40}))["result"]
-        for p in d["results"]:
-            for r in p.get("resources", []):
-                u = (r.get("url") or "").split("?")[0]
-                if u in gezien or not re.search(r"pdok|gisservices|nationaalgeoregister", u):
+    """Natuurnetwerk en grondwaterbescherming: de landelijke bestanden van de provincies, als download bij PDOK."""
+    import tempfile
+    import shapely
+    from pyogrio import list_layers
+    from pyogrio.raw import read
+    from pyproj import Transformer
+    from shapely.geometry import mapping
+    n = 0
+    for dienst, naam in PROVINCIES.items():
+        bestanden = atom_bestanden(f"https://service.pdok.nl/provincies/{dienst}/atom/index.xml")
+        print("  ", dienst, bestanden[:6])
+        url = bestanden[0]
+        with tempfile.TemporaryDirectory() as map_:
+            pad = f"{map_}/{url.split('/')[-1].split('?')[0]}"
+            with open(pad, "wb") as f:
+                f.write(haal(url, t=400))
+            pad = "/vsizip/" + pad if pad.endswith(".zip") else pad
+            feats = []
+            for laag, soort in list_layers(pad):
+                if not soort:
                     continue
-                gezien.add(u)
-                print("  ", p["title"][:60], "|", (p.get("organization") or {}).get("title"), "|", str(p.get("license_id"))[-24:], "|", u)
-    for u in sorted(gezien):
-        if "/wfs/" in u and re.search(r"natuur|grondwater|waterwin|bescherm|nnn", u, re.I):
-            try:
-                for laag in wfs_lagen(u)[:6]:
-                    f = in_drenthe(wfs(u, laag))
-                    print("     laag", u, laag, len(f))
-                    toon(f, 1)
-            except Exception as e:
-                print("     !", u, type(e).__name__, str(e)[:160])
+                meta, _, geo, velden = read(pad, layer=laag)
+                g = shapely.from_wkb(geo)
+                print("     laag", laag, soort, len(g), meta["crs"], list(meta["fields"])[:14])
+                van = Transformer.from_crs(meta["crs"] or "EPSG:28992", 4326, always_xy=True)
+                x0, y0, x1, y1 = van.transform_bounds(*BBOX_WGS, direction="INVERSE")
+                raak = shapely.intersects(g, shapely.box(x0, y0, x1, y1))
+                g = shapely.transform(g, lambda p: list(zip(*van.transform(p[:, 0], p[:, 1]))))
+                for k in raak.nonzero()[0]:
+                    eig = {v: str(w[k])[:80] for v, w in zip(meta["fields"], velden) if w[k] is not None}
+                    feats.append({"type": "Feature", "properties": eig, "geometry": mapping(g[k])})
+            f = in_drenthe(feats)
+            toon(f, 1)
+            f = [{**x, "properties": {"naam": next((v for k, v in x["properties"].items() if re.search("naam|text|name", k, re.I)), None)}} for x in f]
+            n += schrijf_geojson(f"provincies/{naam}.geojson", vereenvoudig(f, 30, 2))
     return n
 
 

@@ -223,6 +223,17 @@ def wfs(basis, laag, bbox=BBOX_WGS, srs="EPSG:4326", blad=1000, maximum=60000):
     return uit
 
 
+def atom_bestanden(index):
+    """Downloadlinks uit een ATOM-dienst van PDOK: van de index naar de feed per dataset en dan naar de bestanden."""
+    import xml.etree.ElementTree as ET
+    link = "{http://www.w3.org/2005/Atom}link"
+    feeds = [x.get("href") for x in ET.fromstring(haal(index)).iter(link)]
+    uit = []
+    for f in dict.fromkeys(h for h in feeds if h and h.endswith(".xml") and h != index):
+        uit += [x.get("href") for x in ET.fromstring(haal(f)).iter(link)]
+    return list(dict.fromkeys(h for h in uit if h and re.search(r"\.(gpkg|gml|zip)(\?|$)", h, re.I)))
+
+
 def grens():
     """Drenthe als één vlak (vereniging van de twaalf gemeenten), WGS84."""
     from shapely.geometry import shape
