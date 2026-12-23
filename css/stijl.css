@@ -74,7 +74,9 @@ img,svg,canvas{display:block}
 .diepte{display:inline-grid;gap:2.5px;width:15px;flex:none}
 .diepte i{height:3px;background:currentColor;opacity:.24;border-radius:.5px}
 .diepte[data-n="1"] i:nth-child(n+3),.diepte[data-n="2"] i:nth-child(n+2),.diepte[data-n="3"] i{opacity:1;background:var(--lila)}
-.kop.nacht{--inkt:#f4eff7;--inkt2:#c9bdd2;--op2:#ffffff1f;--rand:#ffffff1f;background:#170b1ecc;color:#f4eff7}
+.kop.nacht{--inkt:#f4eff7;--inkt2:#c9bdd2;--op2:#ffffff1f;--rand:#ffffff1f;background:#170b1e;color:#f4eff7}
+body[data-pagina=start] .proef{background:#170b1e;border-color:#ffffff1f;color:#c9bdd2}
+body[data-pagina=start] .proef u{color:#c4b1fb}
 .proef{background:var(--op2);border-bottom:1px solid var(--rand);font-size:.8125rem;line-height:1.45;color:var(--inkt2)}
 .proef summary{list-style:none;cursor:pointer;padding:8px 0;display:flex;gap:10px;align-items:baseline;justify-content:center}
 .proef summary::-webkit-details-marker{display:none}

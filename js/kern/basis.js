@@ -59,8 +59,8 @@ export const soort = s => ruw(`<span class="soort ${s}">${{ feit: 'Feit', signaa
 export const BEGRIP = {
   afname: 'De elektriciteit die aansluitingen van het net halen.',
   teruglevering: 'De elektriciteit die aansluitingen terugleveren aan het net, vooral van zon en wind.',
-  mw: 'Megawatt: vermogen, dus hoeveel stroom er op één moment loopt. 1 MW is ongeveer de piekvraag van 700 huishoudens (bij 1,4 kW per huishouden).',
-  gwh: 'Gigawattuur: hoeveelheid energie over een periode. Een huishouden haalt gemiddeld ruim 2.000 kWh per jaar van het net; 1 GWh is dus het gebruik van een kleine 500 huishoudens.',
+  mw: 'Megawatt: vermogen, dus hoeveel stroom er op één moment loopt. 1 MW is 1.000 kilowatt.',
+  gwh: 'Gigawattuur: hoeveelheid energie over een periode. Een Drentse woning haalt gemiddeld 2.800 kWh per jaar van het net; 1 GWh is dus het gebruik van ongeveer 360 woningen.',
   pj: 'Petajoule: hoeveelheid energie, los van de drager. 1 PJ is 278 GWh.',
   congestie: 'Netcongestie: de vraag naar transport is groter dan het net op piekmomenten aankan. Nieuwe of zwaardere aansluitingen komen dan op een wachtlijst.',
   voedingsgebied: 'Het gebied dat zijn stroom krijgt via één hoogspanningsstation.',

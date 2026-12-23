@@ -1,0 +1,888 @@
+{
+ "toelichting": "Alle bronnen van de site. De bronnenpagina en de tabel in README.md worden hieruit gemaakt.",
+ "groepen": [
+  [
+   "energie",
+   "Stroom, opwek en het net"
+  ],
+  [
+   "vraag",
+   "Energievraag"
+  ],
+  [
+   "warmte",
+   "Warmte"
+  ],
+  [
+   "vervoer",
+   "Vervoer"
+  ],
+  [
+   "ruimte",
+   "Ruimte"
+  ],
+  [
+   "toekomst",
+   "Toekomst"
+  ],
+  [
+   "beleid",
+   "Beleid en eigen berekeningen"
+  ]
+ ],
+ "bronnen": [
+  {
+   "id": "netbeheerders-kwartierdata",
+   "naam": "Energiegebiedsprofielen",
+   "houder": "Gezamenlijke regionale netbeheerders",
+   "groep": "energie",
+   "wat": "Afname en teruglevering per kwartier en per buurt",
+   "licentie": "Gebruiksvoorwaarden Energie Dataportaal, bronvermelding verplicht",
+   "link": null,
+   "peil": "1 okt 2025 tot en met 30 sep 2026",
+   "ruw": [],
+   "data": [
+    "data/gebied.json",
+    "data/dagen.gz",
+    "data/profielen.gz",
+    "data/data.json",
+    "data/tijd/",
+    "data/kwartier/",
+    "data/buurt/",
+    "data/stroom.json",
+    "data/koppel.json"
+   ],
+   "letop": "Zonder schriftelijke toestemming mag er geen link staan naar het portaal of naar netbeheerders. Kleine buurten zijn afgeschermd. Aansluitingen direct op het net van TenneT en een deel van de grote parken ontbreken."
+  },
+  {
+   "id": "netbeheerders-grootverbruik",
+   "naam": "Energiegebiedsprofielen grootverbruik",
+   "houder": "Gezamenlijke regionale netbeheerders en VNG",
+   "groep": "energie",
+   "wat": "Profielen van grote aansluitingen per gebied",
+   "licentie": "Gebruiksvoorwaarden Energie Dataportaal, bronvermelding verplicht",
+   "link": null,
+   "peil": "mei 2025 tot en met apr 2026",
+   "ruw": [],
+   "data": [
+    "data/verrijking.json"
+   ]
+  },
+  {
+   "id": "enexis-assetdata",
+   "naam": "Open data over aansluitingen en opwek",
+   "houder": "Enexis Netbeheer",
+   "groep": "energie",
+   "wat": "Aansluitingen, zonnepanelen en gasgebruik van kleine aansluitingen, middenspanningsstations",
+   "licentie": "CC0 1.0",
+   "link": null,
+   "peil": "2025 en 1 jul 2026",
+   "ruw": [],
+   "data": [
+    "data/gebied.json",
+    "data/verrijking.json",
+    "data/net.json"
+   ]
+  },
+  {
+   "id": "capaciteitskaart",
+   "naam": "Capaciteitskaart elektriciteitsnet",
+   "houder": "Netbeheerders",
+   "groep": "energie",
+   "wat": "Ruimte, wachtrij en verwacht jaar van uitbreiding per voedingsgebied",
+   "licentie": "Geen licentie vermeld; openbaar ter informatie",
+   "link": null,
+   "peil": "30 nov 2026",
+   "ruw": [],
+   "data": [
+    "data/net.json",
+    "data/lagen/net.json",
+    "data/gebied.json"
+   ],
+   "letop": "Indicatief en een momentopname. De netbeheerder beslist per aanvraag."
+  },
+  {
+   "id": "tennet",
+   "naam": "Netkaart en congestieonderzoeken",
+   "houder": "TenneT",
+   "groep": "energie",
+   "wat": "Hoogspanningsnet en congestiegebieden",
+   "licentie": "Geen licentie vermeld; openbaar ter informatie",
+   "link": null,
+   "peil": "2026",
+   "ruw": [],
+   "data": [
+    "data/net.json"
+   ],
+   "letop": "Alleen op de verdiepingspagina's. De lijnen zijn overgetrokken uit de netkaart."
+  },
+  {
+   "id": "osm",
+   "naam": "OpenStreetMap",
+   "houder": "OpenStreetMap-bijdragers",
+   "groep": "energie",
+   "wat": "Hoogspanningslijnen met hun spanning en de contouren van zonneparken",
+   "licentie": "ODbL 1.0",
+   "link": "https://www.openstreetmap.org/copyright",
+   "peil": "dec 2026",
+   "ruw": [
+    "bronnen/osm/energie.geojson"
+   ],
+   "data": [
+    "data/lagen/osm.json"
+   ],
+   "letop": "Een bewerking van deze gegevens valt onder dezelfde licentie. Ze staan daarom in een eigen bestand. Vrijwilligers houden de kaart bij; hij kan onvolledig zijn."
+  },
+  {
+   "id": "kadaster-hoogspanning",
+   "naam": "TOP10NL, hoogspanningslijnen",
+   "houder": "Kadaster",
+   "groep": "energie",
+   "wat": "Bovengrondse hoogspanningslijnen",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.pdok.nl/introductie/-/article/basisregistratie-topografie-brt-topnl",
+   "peil": "dec 2026",
+   "ruw": [
+    "bronnen/kadaster/hoogspanningslijnen.geojson"
+   ],
+   "data": [
+    "data/lagen/net.json"
+   ]
+  },
+  {
+   "id": "kadaster-energietopo",
+   "naam": "TOP10NL, energieobjecten",
+   "houder": "Kadaster",
+   "groep": "energie",
+   "wat": "Zonneparken, windparken, centrales en transformatorstations",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.pdok.nl/introductie/-/article/basisregistratie-topografie-brt-topnl",
+   "peil": "2016 tot en met 2022",
+   "ruw": [],
+   "data": [
+    "data/topo.json"
+   ]
+  },
+  {
+   "id": "rivm-windturbines",
+   "naam": "Windturbines, vermogen en ashoogte",
+   "houder": "RIVM",
+   "groep": "energie",
+   "wat": "Plaats, vermogen, ashoogte en rotor van elke windmolen",
+   "licentie": "Public Domain Mark 1.0",
+   "link": "https://data.overheid.nl/en/dataset/54341-windturbines---vermogen",
+   "peil": "dec 2026",
+   "ruw": [
+    "bronnen/rivm/windturbines.geojson"
+   ],
+   "data": [
+    "data/lagen/opwek.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "res-projectenlijst",
+   "naam": "Projectenlijst RES Drenthe",
+   "houder": "Drentse Energieaanpak",
+   "groep": "energie",
+   "wat": "Projecten voor zon en wind met hun fase",
+   "licentie": "Openbaar",
+   "link": null,
+   "peil": "dec 2025",
+   "ruw": [],
+   "data": [
+    "data/opwek.json",
+    "data/lagen/opwek.json",
+    "data/gebied.json"
+   ],
+   "letop": "Projecten in het voortraject of met een lopende vergunningaanvraag zijn niet openbaar; die staan er alleen opgeteld in."
+  },
+  {
+   "id": "cbs-zonnestroom",
+   "naam": "Zonnestroom; vermogen per gemeente",
+   "houder": "CBS",
+   "groep": "energie",
+   "wat": "Zonnepanelen op kleine daken, grote daken en veld",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85005NED/table",
+   "peil": "2019 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/zonnestroom-gemeenten-2019-2025.csv"
+   ],
+   "data": [
+    "data/trends.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "cbs-wind",
+   "naam": "Windenergie op land per provincie",
+   "houder": "CBS",
+   "groep": "energie",
+   "wat": "Aantal windmolens en vermogen vanaf 1990",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70960ned/table",
+   "peil": "1990 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/wind-op-land-provincies-1990-2025.csv"
+   ],
+   "data": [
+    "data/trends.json"
+   ]
+  },
+  {
+   "id": "cbs-res",
+   "naam": "Hernieuwbare energie per RES-regio",
+   "houder": "CBS",
+   "groep": "energie",
+   "wat": "Opwek voor de Regionale Energiestrategie",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85004NED/table",
+   "peil": "2018 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/hernieuwbaar-res-regio-2018-2025.csv"
+   ],
+   "data": [],
+   "letop": "Opgehaald als controle; nog niet op de site."
+  },
+  {
+   "id": "rvo-sde",
+   "naam": "SDE-projecten in beheer",
+   "houder": "RVO",
+   "groep": "energie",
+   "wat": "Aantal projecten met subsidie per gemeente en techniek",
+   "licentie": "Geen licentie vermeld",
+   "link": "https://www.rvo.nl/subsidies-financiering/sde/aanvragen/feiten-en-cijfers",
+   "peil": "okt 2026",
+   "ruw": [
+    "bronnen/rvo/sde-projecten-okt2026.csv"
+   ],
+   "data": [],
+   "letop": "Alleen aantallen; namen van aanvragers zijn weggelaten. Nog niet op de site."
+  },
+  {
+   "id": "knmi",
+   "naam": "Uurgegevens Eelde en Hoogeveen",
+   "houder": "KNMI",
+   "groep": "energie",
+   "wat": "Temperatuur, zon en wind per uur",
+   "licentie": "CC BY 4.0",
+   "link": "https://data.overheid.nl/dataset/69151-hourly--validated-and-automated-in-situ-ground-based-meteorological-observations-in-the-nether",
+   "peil": "okt 2025 tot en met sep 2026",
+   "ruw": [
+    "bronnen/knmi/uurgegevens-hoogeveen-eelde-okt2025-sep2026.csv"
+   ],
+   "data": [
+    "data/dagen.json"
+   ]
+  },
+  {
+   "id": "cbs-kerncijfers",
+   "naam": "Kerncijfers wijken en buurten 2025",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Inwoners, huishoudens, woningen, bedrijven, gas en stroom per woning",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86165NED/table",
+   "peil": "2025",
+   "ruw": [
+    "bronnen/cbs/kerncijfers-buurten-2025.csv"
+   ],
+   "data": [
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "cbs-woningen-energie",
+   "naam": "Energieverbruik van woningen",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Gas en stroom per woning, per buurt en als reeks per gemeente",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/81528NED/table",
+   "peil": "2010 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/energieverbruik-woningen-gemeenten-2010-2025.csv",
+    "bronnen/cbs/energieverbruik-woningen-buurten-2025.csv"
+   ],
+   "data": [
+    "data/trends.json"
+   ],
+   "letop": "Niet gecorrigeerd voor het weer. Stroom is wat het net levert, dus zonder eigen zonnestroom."
+  },
+  {
+   "id": "cbs-bedrijven-energie",
+   "naam": "Levering aan bedrijven per gemeente",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Stroom en gas voor bedrijven, per branche",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/82538NED/table",
+   "peil": "2010 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/levering-bedrijven-gemeenten-2010-2025.csv"
+   ],
+   "data": [
+    "data/trends.json",
+    "data/gebied.json"
+   ],
+   "letop": "Het CBS houdt een branche geheim als er een enkel bedrijf in te herkennen is."
+  },
+  {
+   "id": "cbs-bedrijventerreinen",
+   "naam": "Levering aan bedrijventerreinen",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Stroom en gas per bedrijventerrein",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/publicaties/industrie-en-energie/overzicht-aanvullende-statistische-diensten-energietransitie",
+   "peil": "2020 en 2021",
+   "ruw": [
+    "bronnen/cbs/levering-bedrijventerreinen-2020-2021.csv"
+   ],
+   "data": [],
+   "letop": "Opgehaald, nog niet op de site."
+  },
+  {
+   "id": "cbs-energiearmoede",
+   "naam": "Monitor Energiearmoede",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Huishoudens met een laag inkomen en hoge energiekosten of een slecht geïsoleerd huis",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/achtergrond/2024/27/methoderapport-monitor-energiearmoede",
+   "peil": "2019 tot en met 2024",
+   "ruw": [
+    "bronnen/cbs/energiearmoede-buurten-2019-2024.csv"
+   ],
+   "data": [
+    "data/gebied.json"
+   ],
+   "letop": "Voor 188 van de 679 buurten bekend."
+  },
+  {
+   "id": "nea-uitstoot",
+   "naam": "Uitstoot van industrie per installatie",
+   "houder": "Nederlandse Emissieautoriteit",
+   "groep": "vraag",
+   "wat": "CO₂-uitstoot van installaties onder de CO₂-heffing",
+   "licentie": "CC0 1.0",
+   "link": "https://www.emissieautoriteit.nl/documenten/2024/04/24/industriele-emissies-per-installatie-2021-2023",
+   "peil": "2021 tot en met 2025",
+   "ruw": [
+    "bronnen/nea/uitstoot-installaties-2021-2025.csv"
+   ],
+   "data": [
+    "data/lagen/uitstoot.json",
+    "data/gebied.json"
+   ],
+   "letop": "De bron noemt geen plaats. Die hebben wij per installatie opgezocht."
+  },
+  {
+   "id": "klimaatmonitor",
+   "naam": "Klimaatmonitor",
+   "houder": "Rijkswaterstaat",
+   "groep": "vraag",
+   "wat": "Energiegebruik, hernieuwbare energie en CO₂-uitstoot per gemeente",
+   "licentie": "Public Domain Mark 1.0",
+   "link": "https://klimaatmonitor.databank.nl/",
+   "peil": "2010 tot en met 2024",
+   "ruw": [
+    "bronnen/klimaatmonitor/drenthe-2010-2024.csv"
+   ],
+   "data": [
+    "data/trends.json"
+   ]
+  },
+  {
+   "id": "cbs-landbouw",
+   "naam": "Landbouw per gemeente",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Landbouwbedrijven, vee en glastuinbouw",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/80781ned/table",
+   "peil": "2020 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/landbouw-gemeenten.csv"
+   ],
+   "data": [],
+   "letop": "Opgehaald voor groen gas en warmte; nog niet op de site."
+  },
+  {
+   "id": "pbl-startanalyse",
+   "naam": "Startanalyse aardgasvrije buurten 2026",
+   "houder": "Planbureau voor de Leefomgeving",
+   "groep": "warmte",
+   "wat": "Warmteoptie met de laagste nationale kosten, labels en bouwjaren per buurt",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.pbl.nl/publicaties/actualisatie-startanalyse-aardgasvrije-buurten-2026",
+   "peil": "2026",
+   "ruw": [
+    "bronnen/pbl/startanalyse-2026-strategie-buurten.csv",
+    "bronnen/pbl/startanalyse-2026-gebouwen-buurten.csv"
+   ],
+   "data": [
+    "data/gebied.json"
+   ],
+   "letop": "Een startpunt, geen keuze. Het rapport gebruikt in de hoofdberekening geen klimaatneutraal gas voor losse installaties, de gemeentedata wel. Daarom tonen we beide uitkomsten."
+  },
+  {
+   "id": "cbs-hoofdverwarming",
+   "naam": "Hoofdverwarming van woningen",
+   "houder": "CBS",
+   "groep": "warmte",
+   "wat": "Cv-ketel, stadswarmte of elektrisch per buurt",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85677NED/table",
+   "peil": "2022",
+   "ruw": [
+    "bronnen/cbs/hoofdverwarming-buurten-2022.csv"
+   ],
+   "data": [
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "rvo-potentie",
+   "naam": "Potentiekaarten uit de WarmteAtlas",
+   "houder": "RVO",
+   "groep": "warmte",
+   "wat": "Bodemenergie, geothermie, biogas en biomassa",
+   "licentie": "Public Domain Mark 1.0",
+   "link": "https://www.pdok.nl/datasets",
+   "peil": "rond 2014",
+   "ruw": [],
+   "data": [
+    "data/warmte.json",
+    "data/opwek.json",
+    "data/gebied.json"
+   ],
+   "letop": "Oude, indicatieve kaarten."
+  },
+  {
+   "id": "rvo-aquathermie",
+   "naam": "Warmte uit afvalwater",
+   "houder": "RVO, waterschappen",
+   "groep": "warmte",
+   "wat": "Rioolwaterzuiveringen, gemalen en leidingen met gezuiverd water",
+   "licentie": "Public Domain Mark 1.0",
+   "link": "https://www.warmteatlas.nl/",
+   "peil": "2024",
+   "ruw": [
+    "bronnen/rvo/aquathermie-rwzi.geojson",
+    "bronnen/rvo/aquathermie-rioolgemalen.geojson",
+    "bronnen/rvo/aquathermie-effluentleidingen.geojson"
+   ],
+   "data": [
+    "data/lagen/warmte.json"
+   ],
+   "letop": "Theoretische hoeveelheden. Hoeveel ervan bruikbaar is, hangt af van afstand en vraag."
+  },
+  {
+   "id": "rvo-warmtenetten",
+   "naam": "Warmtenetten",
+   "houder": "RVO",
+   "groep": "warmte",
+   "wat": "Buurten met een warmtenet en netten in ontwikkeling",
+   "licentie": "CC0 1.0 en Public Domain Mark 1.0",
+   "link": "https://www.warmteatlas.nl/",
+   "peil": "2023 en jun 2026",
+   "ruw": [
+    "bronnen/rvo/warmtenetten.geojson",
+    "bronnen/rvo/warmtenetten-in-ontwikkeling.geojson"
+   ],
+   "data": [
+    "data/lagen/warmte.json"
+   ]
+  },
+  {
+   "id": "rvo-glastuinbouw",
+   "naam": "Glastuinbouw",
+   "houder": "RVO, Kadaster",
+   "groep": "warmte",
+   "wat": "Kassen met hun oppervlak",
+   "licentie": "CC0 1.0",
+   "link": "https://www.warmteatlas.nl/",
+   "peil": "2020",
+   "ruw": [
+    "bronnen/rvo/glastuinbouw.geojson"
+   ],
+   "data": [
+    "data/lagen/warmte.json"
+   ]
+  },
+  {
+   "id": "cbs-voertuigen",
+   "naam": "Voertuigen per buurt",
+   "houder": "CBS",
+   "groep": "vervoer",
+   "wat": "Personenauto's per buurt",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86489NED/table",
+   "peil": "2025",
+   "ruw": [
+    "bronnen/cbs/voertuigen-buurten-2025.csv"
+   ],
+   "data": [
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "cbs-autokilometers",
+   "naam": "Gereden kilometers per gemeente",
+   "houder": "CBS",
+   "groep": "vervoer",
+   "wat": "Personenauto's en kilometers naar brandstof",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86409NED/table",
+   "peil": "2025",
+   "ruw": [
+    "bronnen/cbs/personenautos-gemeenten-2025.csv"
+   ],
+   "data": [
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "ndw-laadpunten",
+   "naam": "Openbare laadpunten",
+   "houder": "Nationaal Dataportaal Wegverkeer",
+   "groep": "vervoer",
+   "wat": "Alle openbare laadpunten met hun vermogen",
+   "licentie": "CC0 1.0",
+   "link": "https://docs.ndw.nu/algemeen/data-gebruiksvoorwaarden",
+   "peil": "dec 2026",
+   "ruw": [
+    "bronnen/ndw/laadpunten.geojson"
+   ],
+   "data": [
+    "data/lagen/laden.json",
+    "data/gebied.json",
+    "data/logistiek.json"
+   ]
+  },
+  {
+   "id": "cbs-rustplaatsen",
+   "naam": "Rustplaatsen van bedrijfsvoertuigen",
+   "houder": "CBS, in opdracht van IenW",
+   "groep": "vervoer",
+   "wat": "Waar vracht- en bestelauto's overnachten",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/publicaties/industrie-en-energie/overzicht-aanvullende-statistische-diensten-energietransitie",
+   "peil": "2024",
+   "ruw": [],
+   "data": [
+    "data/logistiek.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "tudelft-dc",
+   "naam": "Dutch Distribution Centres 2021",
+   "houder": "TU Delft",
+   "groep": "vervoer",
+   "wat": "Distributiecentra",
+   "licentie": "CC BY-SA 4.0",
+   "link": "https://data.4tu.nl/",
+   "peil": "2021",
+   "ruw": [],
+   "data": [
+    "data/logistiek.json"
+   ],
+   "letop": "Een bewerking moet onder dezelfde licentie worden gedeeld."
+  },
+  {
+   "id": "ienw-wegen",
+   "naam": "Geluidbron hoofdwegen",
+   "houder": "Ministerie van IenW",
+   "groep": "vervoer",
+   "wat": "Hoofdwegen met verkeersintensiteit",
+   "licentie": "Open data via PDOK",
+   "link": "https://www.pdok.nl/datasets",
+   "peil": "2023",
+   "ruw": [],
+   "data": [
+    "data/logistiek.json"
+   ]
+  },
+  {
+   "id": "elaad",
+   "naam": "Outlook Logistiek 2025",
+   "houder": "ElaadNL",
+   "groep": "vervoer",
+   "wat": "Kentallen voor de laadvraag van logistiek in 2030",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://elaad.nl/",
+   "peil": "2025",
+   "ruw": [],
+   "data": [
+    "data/logistiek.json"
+   ]
+  },
+  {
+   "id": "cbs-grenzen",
+   "naam": "Wijk- en buurtkaart 2025",
+   "houder": "CBS, Kadaster",
+   "groep": "ruimte",
+   "wat": "Grenzen van gemeenten, wijken en buurten",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.pdok.nl/introductie/-/article/cbs-wijken-en-buurten",
+   "peil": "2025",
+   "ruw": [
+    "bronnen/cbs/buurtgrenzen-2025.geojson"
+   ],
+   "data": [
+    "data/kaart.json",
+    "data/geo.json"
+   ]
+  },
+  {
+   "id": "woningbouwkaart",
+   "naam": "Nationale Woningbouwkaart",
+   "houder": "ABF Research voor het ministerie van VRO",
+   "groep": "ruimte",
+   "wat": "Woningbouwplannen met aantallen en planfase",
+   "licentie": "Geen licentie vermeld; alleen openbare plannen",
+   "link": null,
+   "peil": "voorjaar 2026",
+   "ruw": [],
+   "data": [
+    "data/woningbouw.json",
+    "data/lagen/ruimte.json",
+    "data/gebied.json"
+   ],
+   "letop": "Vertrouwelijke plannen ontbreken en van Aa en Hunze staat er geen enkel plan in. 113 van de 299 plannen hebben geen plangrens; die staan op buurt-, wijk- of gemeenteniveau."
+  },
+  {
+   "id": "ibis",
+   "naam": "IBIS Bedrijventerreinen",
+   "houder": "Interprovinciaal Overleg",
+   "groep": "ruimte",
+   "wat": "Ligging, oppervlak en uitgeefbare hectares",
+   "licentie": "CC0 1.0",
+   "link": "https://data.overheid.nl/dataset/ibis-bedrijventerreinen",
+   "peil": "2024",
+   "ruw": [],
+   "data": [
+    "data/ibis.json",
+    "data/lagen/ruimte.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "pdok-natura2000",
+   "naam": "Natura 2000",
+   "houder": "RVO",
+   "groep": "ruimte",
+   "wat": "Begrenzing van Natura 2000-gebieden",
+   "licentie": "Public Domain Mark 1.0",
+   "link": "https://www.pdok.nl/datasets",
+   "peil": "2026",
+   "ruw": [
+    "bronnen/rvo/natura2000.geojson"
+   ],
+   "data": [
+    "data/lagen/natuur.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "provincies-natuur",
+   "naam": "Natuurnetwerk Nederland",
+   "houder": "Gezamenlijke provincies",
+   "groep": "ruimte",
+   "wat": "Begrenzing van het Natuurnetwerk",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.pdok.nl/introductie/-/article/natuurnetwerk-nederland-nnn-",
+   "peil": "2026",
+   "ruw": [
+    "bronnen/provincies/natuurnetwerk.geojson"
+   ],
+   "data": [
+    "data/lagen/natuur.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "provincies-water",
+   "naam": "Grondwaterbeschermingsgebieden",
+   "houder": "Gezamenlijke provincies",
+   "groep": "ruimte",
+   "wat": "Gebieden waar grondwater voor drinkwater wordt beschermd",
+   "licentie": "Public Domain Mark 1.0",
+   "link": "https://www.pdok.nl/introductie/-/article/grondwaterbeschermingsgebieden",
+   "peil": "2026",
+   "ruw": [
+    "bronnen/provincies/grondwaterbescherming.geojson"
+   ],
+   "data": [
+    "data/lagen/natuur.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "etm-km",
+   "naam": "Koersvaste Middenweg voor Drenthe",
+   "houder": "Landelijk scenario in het Energietransitiemodel",
+   "groep": "toekomst",
+   "wat": "Vraag, opwek en import in 2023, 2040 en 2050",
+   "licentie": "Openbaar scenario; het model is open source (MIT)",
+   "link": "https://docs.energytransitionmodel.com/main/intro",
+   "peil": "2025",
+   "ruw": [
+    "bronnen/etm/km-scenarios-drenthe.csv"
+   ],
+   "data": [
+    "data/etm.json",
+    "data/trends.json"
+   ],
+   "letop": "Landelijke versie, nog niet door Drenthe aangepast. In januari 2027 volgt de basisset voor de energiebeelden."
+  },
+  {
+   "id": "etm",
+   "naam": "Energietransitiemodel, startsituatie per gemeente",
+   "houder": "Quintel",
+   "groep": "toekomst",
+   "wat": "Vraag, opwek en import per gemeente in 2023",
+   "licentie": "MIT (model en definities)",
+   "link": "https://github.com/quintel/etsource",
+   "peil": "dec 2026",
+   "ruw": [],
+   "data": [
+    "data/etm.json"
+   ]
+  },
+  {
+   "id": "cbs-prognose",
+   "naam": "Regionale bevolkingsprognose",
+   "houder": "CBS",
+   "groep": "toekomst",
+   "wat": "Inwoners tot en met 2050 voor Drenthe en de grotere gemeenten",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85171NED/table",
+   "peil": "2023 tot en met 2050",
+   "ruw": [
+    "bronnen/cbs/prognose-bevolking-gemeenten-2023-2050.csv"
+   ],
+   "data": [
+    "data/trends.json"
+   ]
+  },
+  {
+   "id": "pmiek",
+   "naam": "pMIEK 2.0 en uitvoeringsagenda",
+   "houder": "Provincie Drenthe",
+   "groep": "beleid",
+   "wat": "Projecten voor energie-infrastructuur, energieclusters en de indeling in pockets",
+   "licentie": "Openbaar document",
+   "link": "https://www.provincie.drenthe.nl/",
+   "peil": "2025",
+   "ruw": [],
+   "data": [
+    "data/energiebeeld.json",
+    "data/lagen/ruimte.json",
+    "data/gebied.json"
+   ]
+  },
+  {
+   "id": "waterstof",
+   "naam": "Waterstofnetwerk Drenthe Overijssel",
+   "houder": "Ministerie van KGG",
+   "groep": "beleid",
+   "wat": "Voorkeurstracé, door ons overgetrokken",
+   "licentie": "Openbaar document",
+   "link": null,
+   "peil": "2025 en 2026",
+   "ruw": [],
+   "data": [
+    "data/energiebeeld.json",
+    "data/lagen/ruimte.json"
+   ],
+   "letop": "Indicatief."
+  },
+  {
+   "id": "handreiking",
+   "naam": "Handreiking energiebeelden",
+   "houder": "Landelijk ondersteuningsprogramma energiebeelden (in oprichting)",
+   "groep": "beleid",
+   "wat": "Processtappen, vijf elementen, rollen en kaartlagen",
+   "licentie": "Openbaar document",
+   "link": null,
+   "peil": "dec 2026",
+   "ruw": [],
+   "data": [
+    "js/inhoud/proces.js"
+   ]
+  },
+  {
+   "id": "pva",
+   "naam": "Plan van aanpak Energiebeeld Drenthe",
+   "houder": "Projectgroep energiebeeld",
+   "groep": "beleid",
+   "wat": "Planning en rollen",
+   "licentie": "Concept, niet vastgesteld",
+   "link": null,
+   "peil": "okt 2026",
+   "ruw": [],
+   "data": [
+    "js/inhoud/proces.js"
+   ],
+   "letop": "Zonder namen, uren en bedragen."
+  },
+  {
+   "id": "eigen-koppelkansen",
+   "naam": "Koppelkansen",
+   "houder": "Drentse Energieaanpak, eigen berekening",
+   "groep": "beleid",
+   "wat": "Plekken waar vraag, opwek, warmte of ruimte samenvallen",
+   "licentie": "EUPL-1.2",
+   "link": "https://github.com/jeroenhut/energiebeeld-drenthe/blob/main/scripts/bouw_koppel.py",
+   "peil": "2026",
+   "ruw": [],
+   "data": [
+    "data/koppel.json",
+    "data/gebied.json"
+   ],
+   "letop": "Verkennend. Signalen om samen na te lopen, geen advies."
+  }
+ ],
+ "niet": [
+  [
+   "Eigendommen van TenneT (ArcGIS)",
+   "Alle rechten voorbehouden"
+  ],
+  [
+   "Deelnetten 2025, 2035 en 2045",
+   "Niet openbaar; in december 2026 uit de site en de geschiedenis gehaald"
+  ],
+  [
+   "Energielevering aan bedrijven per wijk 2023 en 2024 (CBS)",
+   "Bestand niet gevonden op de aangegeven plek"
+  ],
+  [
+   "Grote batterijen (CBS)",
+   "Alleen een landelijk totaal"
+  ],
+  [
+   "Prognose van huishoudens (CBS)",
+   "Tabel tijdelijk niet beschikbaar"
+  ],
+  [
+   "Personenauto's naar brandstof (CBS)",
+   "Alleen per provincie"
+  ],
+  [
+   "Energielabels per gebouw (RIVM)",
+   "3,5 GB; de labels per buurt komen nu uit de Startanalyse"
+  ],
+  [
+   "Warmte uit oppervlaktewater (RVO)",
+   "Betekenis van de kolommen niet duidelijk genoeg"
+  ],
+  [
+   "Kaartviewer van de provincie Drenthe",
+   "Vraagt om een account"
+  ]
+ ]
+}

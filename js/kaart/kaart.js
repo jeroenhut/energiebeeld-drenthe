@@ -1,0 +1,155 @@
+/** De verkenkaart: het landschap met een cijfer als kleur en hoogte, het gekozen gebied, namen, extra lagen en een legenda. */
+import { Landschap } from './landschap.js';
+import { LAAG } from './lagen.js';
+import { html, zet, $, $$, nl, icoon } from '../kern/basis.js';
+import { schaal, klassen, uitCss, css, donker, LEEG, NUL } from '../kern/kleur.js';
+
+const STATUS = ['--s0', '--s1', '--s2', '--s3'], OPTIE = ['--k1', '--k2', '--k3', '--k4'];
+const NIVEAU = { buurt: 'buurten', wijk: 'wijken', gemeente: 'gemeenten' };
+const meng = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+
+export class Kaart {
+  /** @param {(i:number)=>void} opGebied wordt aangeroepen als iemand een gebied op de kaart kiest */
+  constructor(el, m, opGebied) {
+    this.el = el; this.m = m; this.opGebied = opGebied; this.s = {}; this.data = new Map(); this.hang = -1;
+    zet(el, html`<div class="ls" role="img" aria-label="Kaart van Drenthe"></div><div class="kaartknoppen">
+      <button type="button" data-doe="in" aria-label="Inzoomen">+</button><button type="button" data-doe="uit" aria-label="Uitzoomen">−</button>
+      <button type="button" data-doe="reliëf" aria-pressed="false" title="Hoogte aan of uit">3D</button><button type="button" data-doe="vol" aria-label="Volledig scherm" aria-pressed="false">${icoon('kaart')}</button></div>
+      <div class="legenda"></div><div class="kaarttip" hidden></div>`);
+    this.L = new Landschap($('.ls', el), m.kaart);
+    this.tip = $('.kaarttip', el);
+    this.L.tekenLagen = c => this.teken(c);
+    this.L.op('klik', (b, p) => this.klik(b, p)).op('zweef', (b, p) => this.wijs(b, p));
+    this.L.herpas = () => { if (this.s.gebied != null && Math.abs(this.L.b - (this.breed || 0)) > 60) { this.breed = this.L.b; this.kijk(0); } };
+    $('.kaartknoppen', el).addEventListener('click', e => { const d = e.target.closest('[data-doe]')?.dataset.doe; if (d === 'in' || d === 'uit') this.L.zoom(d === 'in' ? 1.5 : 1 / 1.5); else if (d === 'vol') this.vol(); else if (d) { this.eigenRelief = !this.s.relief; this.zet({ relief: this.eigenRelief }); } });
+    $('.legenda', el).addEventListener('click', e => { const n = e.target.closest('[data-niveau]')?.dataset.niveau; if (n) { this.eigenNiveau = n; this.zet({ niveau: n }); } });
+    this.herkleur = () => this.kleur(0); addEventListener('kleurstand', this.herkleur);
+    this.toets = e => { if (e.key === 'Escape' && this.el.classList.contains('vol')) this.vol(); }; addEventListener('keydown', this.toets);
+  }
+  weg() { removeEventListener('kleurstand', this.herkleur); removeEventListener('keydown', this.toets); document.body.classList.remove('kaartvol'); this.L.weg(); }
+  vol() { const v = this.el.classList.toggle('vol'); document.body.classList.toggle('kaartvol', v); $('[data-doe=vol]', this.el).setAttribute('aria-pressed', v); }
+
+  /** Welke niveaus zijn zinvol: niet grover dan het gekozen gebied, en alleen gemeenten als er geen fijner cijfer is. */
+  niveaus(kolom, gebied) {
+    if (this.m.kolommen[kolom].niveau === 'gemeente') return ['gemeente'];
+    const s = this.m.gebieden[gebied].soort;
+    return s === 'provincie' || s === 'cluster' ? ['buurt', 'wijk', 'gemeente'] : s === 'gemeente' ? ['buurt', 'wijk'] : ['buurt'];
+  }
+
+  /** Past de kaart aan; wat niet genoemd wordt, blijft gelijk. */
+  zet(d) {
+    const oud = this.s, s = this.s = { ...oud, ...d }, kan = this.niveaus(s.kolom, s.gebied);
+    s.niveau = kan.includes(s.niveau) ? s.niveau : kan.includes(this.eigenNiveau) ? this.eigenNiveau : kan[0];
+    if (d.kolom && d.kolom !== oud.kolom && d.relief == null) s.relief = this.eigenRelief ?? (this.m.alsHoogte(s.kolom) && this.L.b > 480);
+    const eerste = oud.gebied == null, ander = oud.gebied !== s.gebied;
+    if (eerste || ander || oud.kolom !== s.kolom || oud.niveau !== s.niveau || oud.relief !== s.relief || oud.ramp !== s.ramp) this.kleur(eerste ? 0 : 800);
+    if (eerste || ander || oud.relief !== s.relief) this.kijk(eerste ? 0 : 1100);
+    if (d.lagen) this.haal(d.lagen);
+    this.L.vraag();
+  }
+
+  /** Gebied (rijnummer) waar buurt b op het gekozen niveau bij hoort. */
+  cel(b) {
+    let i = this.m.eerste + b;
+    if (this.s.niveau === 'gemeente') return this.m.gemeenteVan(i);
+    return this.s.niveau === 'wijk' ? this.m.gebieden[i].ouder : i;
+  }
+
+  kleur(duur) {
+    const { m, s } = this, n = m.aantal, kl = new Float32Array(n * 3), ho = new Float32Array(n), k = m.kolommen[s.kolom], leden = new Set(m.gebieden[s.gebied].leden), heel = leden.size === n;
+    const cel = [...Array(n).keys()].map(b => this.cel(b)), v = cel.map(i => m.waarde(s.kolom, i)), leeg = LEEG(), vaag = donker() ? .62 : .6;
+    let kies;
+    if (k.klassen) { const kleuren = (s.kolom.startsWith('pbl') ? OPTIE : STATUS).map(uitCss); kies = x => kleuren[x]; this.leg = { soort: 'klassen', kleuren, namen: k.klassen }; }
+    else {
+      // De klassen gelden voor heel Drenthe, zodat een kleur overal hetzelfde betekent.
+      const uniek = [...new Set(cel)].map(i => m.waarde(s.kolom, i)), q = klassen(uniek), ramp = schaal(s.ramp || 'vraag'), nul = NUL();
+      kies = x => { const c = q.klasse(x); return c === -1 ? nul : ramp[c]; };
+      this.leg = { soort: 'schaal', q, ramp, nul, leeg: uniek.includes(null) };
+    }
+    const ruim = m.vak(s.gebied), maat = Math.max(ruim[2] - ruim[0], ruim[3] - ruim[1]) / 5000;
+    const hoog = v.filter((x, b) => x != null && (heel || leden.has(b))).sort((a, b) => a - b), top = hoog[Math.floor(hoog.length * .995)] || hoog.at(-1) || 1;
+    for (let b = 0; b < n; b++) {
+      const c = v[b] == null ? leeg : kies(v[b]), binnen = heel || leden.has(b);
+      kl.set(binnen ? c : meng(c, donker() ? [.1, .06, .13] : [.93, .92, .945], vaag), b * 3);
+      ho[b] = s.relief && binnen && v[b] != null && !k.klassen ? .002 + Math.min(1.15, v[b] / top) * maat * .16 : .001;
+    }
+    this.L.lijnKleur = donker() ? [1, 1, 1] : [.2, .1, .26]; this.L.lijnSterk = donker() ? .12 : .14;
+    this.L.zet(kl, ho, duur, .3);
+    $('[data-doe=reliëf]', this.el).setAttribute('aria-pressed', !!s.relief); $('[data-doe=reliëf]', this.el).hidden = !!k.klassen;
+    $('.ls', this.el).setAttribute('aria-label', `Kaart van ${m.gebieden[s.gebied].naam}: ${k.naam}, per ${s.niveau}. De lijst naast de kaart geeft dezelfde cijfers.`);
+    this.legenda();
+  }
+
+  kijk(duur) {
+    const smal = this.L.b < 640;
+    this.L.uitsnede = { l: 20, r: smal ? 20 : 64, o: smal ? 78 : 130, b: smal ? 12 : 40 };
+    this.L.naarVak(this.m.vak(this.s.gebied), duur, this.s.relief ? { kantel: .82, draai: -.16 } : { kantel: 0, draai: 0 });
+  }
+
+  legenda() {
+    const { m, s, leg } = this, k = m.kolommen[s.kolom], kan = this.niveaus(s.kolom, s.gebied), g = $('.legenda', this.el);
+    const kop = html`<b>${k.naam}${k.eenheid && !leg.namen ? html` <span>${k.eenheid}</span>` : ''}</b>`;
+    const lagen = (s.lagen || []).filter(l => LAAG[l]);
+    let vulling;
+    if (leg.soort === 'klassen') vulling = html`<ul>${leg.namen.map((x, i) => html`<li><i style="background:${css(leg.kleuren[i])}"></i>${x}</li>`)}</ul>`;
+    else {
+      const { q, ramp } = leg, d = m.kolommen[s.kolom].d, f = v => nl(v, v && Math.abs(v) < 10 && d ? Math.min(d, Math.abs(v) < 1 ? 2 : 1) : 0), n = q.grenzen.length + 1;
+      vulling = html`<div class="trap">${q.min === q.max && !q.grenzen.length ? '' : Array.from({ length: n }, (_, i) => html`<i style="background:${css(ramp[q.stap(i)])}"></i>`)}</div>
+        <div class="trapmaat" style="--n:${n}">${q.grenzen.map((v, i) => html`<span style="left:${(i + 1) / n * 100}%">${f(v)}</span>`)}</div>
+        ${q.metNul || leg.leeg ? html`<ul class="naast">${q.metNul ? html`<li><i style="background:${css(leg.nul)}"></i>geen</li>` : ''}${leg.leeg ? html`<li><i style="background:${css(LEEG())}"></i>niet bekend</li>` : ''}</ul>` : ''}`;
+    }
+    zet(g, html`${kop}${vulling}${lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li><i style="background:var(${LAAG[l].kleur})"></i>${LAAG[l].naam}</li>`)}</ul>` : ''}
+      ${kan.length > 1 ? html`<div class="niveaus" role="group" aria-label="Niveau op de kaart">${kan.map(n => html`<button type="button" data-niveau="${n}" aria-pressed="${n === s.niveau}">${NIVEAU[n]}</button>`)}</div>` : k.niveau === 'gemeente' ? html`<p class="klein">Alleen per gemeente bekend</p>` : ''}`);
+  }
+
+  /** Haalt de bestanden van de gekozen lagen op; een laag die niet laadt, wordt overgeslagen. */
+  haal(lagen) {
+    for (const l of lagen) if (LAAG[l] && !this.data.has(l)) { this.data.set(l, null); LAAG[l].haal().then(d => { this.data.set(l, d); this.L.vraag(); }).catch(() => this.data.delete(l)); }
+    this.legenda();
+  }
+
+  teken(c) {
+    const { L, m, s } = this;
+    if (s.gebied == null) return;
+    const p = (x, y, z = 0) => L.punt(x, y, z), inkt = donker() ? '#f4eff7' : '#21142a', hal = donker() ? '#130a18' : '#f3f0f6';
+    const omlijn = (i, kleur, dik, z = 0) => { const r = m.rand(i); c.beginPath(); for (let a = 0; a < r.length; a += 4) { c.moveTo(...p(r[a], r[a + 1], z)); c.lineTo(...p(r[a + 2], r[a + 3], z)); } c.strokeStyle = kleur; c.lineWidth = dik; c.lineCap = 'round'; c.stroke(); };
+    const soort = m.gebieden[s.gebied].soort;
+    if (!s.relief && (soort === 'provincie' || soort === 'cluster')) for (const g of m.gemeenten) omlijn(g, donker() ? '#ffffff59' : '#21142a59', 1);
+    if (s.gebied) omlijn(s.gebied, inkt, 2.5);
+    for (const l of s.lagen || []) { const d = this.data.get(l); if (d && LAAG[l]) { c.save(); LAAG[l].toon(c, p, d, L); c.restore(); } }
+    if (this.hang >= 0) omlijn(this.hang, inkt, 2, L.nu[m.gebieden[this.hang].leden[0] * 4 + 3]);
+    // Namen: één niveau onder het gekozen gebied, grootste eerst, zonder overlap.
+    const kind = soort === 'buurt' ? m.gebieden[m.gebieden[s.gebied].ouder].kinderen : m.onder(s.gebied), geweest = [];
+    c.font = '600 13px Archivo, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    for (const i of [...kind].sort((a, b) => (b === s.gebied) - (a === s.gebied) || (m.waarde('inw', b) || 0) - (m.waarde('inw', a) || 0))) {
+      const g = m.gebieden[i], [x, y] = p(g.x, g.y, s.relief ? L.nu[(g.leden[0]) * 4 + 3] * (g.leden.length > 1 ? 0 : 1) : 0), b = c.measureText(g.naam).width / 2 + 5, vak = [x - b, y - 10, x + b, y + 10];
+      if (x < b || x > L.b - b || y < 12 || y > L.h - 12 || geweest.some(q => vak[0] < q[2] && vak[2] > q[0] && vak[1] < q[3] && vak[3] > q[1])) continue;
+      geweest.push(vak); c.strokeStyle = hal; c.lineWidth = 4; c.strokeText(g.naam, x, y); c.fillStyle = inkt; c.fillText(g.naam, x, y);
+    }
+    c.textAlign = 'start';
+  }
+
+  wijs(b, p) {
+    const i = b < 0 || !p ? -1 : this.cel(b), { m, s } = this;
+    let tekst = null;
+    if (p) for (const l of [...(s.lagen || [])].reverse()) { const d = this.data.get(l); if (d && LAAG[l].raak) { tekst = LAAG[l].raak(d, (x, y) => this.L.punt(x, y), p, this.L.terug(...p)); if (tekst) break; } }
+    if (!tekst && i >= 0) { const g = m.gebieden[i], gem = m.gemeenteVan(i); tekst = html`<b>${g.naam}</b>${gem !== i ? html`<br><span>${m.gebieden[gem].naam}</span>` : ''}<br>${m.tekst(s.kolom, m.waarde(s.kolom, i))}`; }
+    $('.ls', this.el).classList.toggle('wijst', i >= 0);
+    this.tip.hidden = !tekst;
+    if (tekst) { zet(this.tip, tekst); const w = this.tip.offsetWidth, h = this.tip.offsetHeight; this.tip.style.transform = `translate(${Math.min(this.L.b - w - 10, Math.max(10, p[0] + 16))}px,${p[1] - h - 14 < 8 ? p[1] + 18 : p[1] - h - 14}px)`; }
+    if (i !== this.hang) { this.hang = i; this.L.vraag(); }
+  }
+
+  /** Klik: één niveau dieper als je binnen het gekozen gebied klikt, anders naar het buurgebied op hetzelfde niveau. */
+  klik(b) {
+    if (b < 0) return;
+    const { m, s } = this, pad = m.pad(m.eerste + b);
+    let i = s.gebied;
+    while (!pad.includes(i)) i = m.gebieden[i].ouder;
+    const k = pad.indexOf(i);
+    let doel = pad[Math.min(pad.length - 1, k + 1)];
+    if (m.gebieden[doel].soort === 'cluster') doel = pad[k + 2];
+    this.tip.hidden = true; this.hang = -1;
+    if (doel !== s.gebied) this.opGebied(doel);
+  }
+}

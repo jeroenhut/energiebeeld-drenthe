@@ -114,8 +114,11 @@ def ruimte():
 
 
 def net():
-    st = [[s["n"], *s["c"], s.get("dn") or ""] for s in lees("data/net.json")["st"]]
-    bewaar("net", {"stations": st, "lijnen": [l for _, g in feats("kadaster/hoogspanningslijnen.geojson") for l in lijnstukken(op_kaart(g))]})
+    bron = lees("data/net.json")
+    st = [[s["n"], *s["c"]] for s in bron["st"]]
+    velden = ["aaf", "baf", "ain", "bin", "waf", "win", "vaf", "vin", "oaf", "oin"]
+    vg = {k: {"naam": v["n"].title() if v["n"].isupper() else v["n"], "af": v["af"], "op": v["op"], "gem": v["gem"], **{x: v["cap"].get(x) for x in velden}} for k, v in bron["vg"].items()}
+    bewaar("net", {"stations": st, "vg": vg, "lijnen": [l for _, g in feats("kadaster/hoogspanningslijnen.geojson") for l in lijnstukken(op_kaart(g))]})
 
 
 def osm():

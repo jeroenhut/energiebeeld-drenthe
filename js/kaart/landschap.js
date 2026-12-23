@@ -329,7 +329,7 @@ export class Landschap {
       for (const g of this.luister.camera) g(this.cam);
       this.vraag();
     };
-    this.zoom = f => { const u = this.uitsnede; zoom((this.b + u.l - u.r) / 2, (this.h + u.o - u.b) / 2, f); };
+    this.zoom = f => { const u = this.uitsnede; zoom((this.b + u.l - u.r) / 2, (this.h + u.b - u.o) / 2, f); };
     el.addEventListener('wheel', e => { e.preventDefault(); zoom(...plek(e), Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? .012 : .0035))); }, { passive: false });
     el.addEventListener('pointerdown', e => {
       if (e.target.closest('button,a,input,select,label')) return;

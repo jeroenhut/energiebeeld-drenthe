@@ -1,0 +1,184 @@
+/**
+ * Verkennen: één kaart en één keuze, die je op twee manieren bekijkt. Per thema zie je alle gebieden naast elkaar,
+ * per gebied alle thema's onder elkaar. Alles wat je kiest staat in het adres, zodat een link altijd hetzelfde laat zien.
+ */
+import { html, zet, $, $$, nl, nlv, energie, icoon, soort, opsom } from '../kern/basis.js';
+import { profiel } from '../kern/data.js';
+import { laadModel } from '../kern/model.js';
+import { balken, strook, stapel, dagprofiel } from '../kern/grafiek.js';
+import { Kaart } from '../kaart/kaart.js';
+import { LAAG } from '../kaart/lagen.js';
+import { THEMAS, THEMA, STATUS_KORT, hoofdcijfer } from '../inhoud/themas.js';
+import { signalen, aandeelStatus, GROEPEN } from '../inhoud/signalen.js';
+import { bronregel } from './bronnen.js';
+
+const MEERVOUD = { gemeente: 'Gemeenten', wijk: 'Wijken', buurt: 'Buurten', cluster: 'Energieclusters' };
+const KLASSEKLEUR = { naf: ['var(--s0)', 'var(--s1)', 'var(--s2)', 'var(--s3)'], pbl: ['var(--k1)', 'var(--k2)', 'var(--k3)', 'var(--k4)'] };
+const kleurenVan = k => k.startsWith('pbl') ? KLASSEKLEUR.pbl : KLASSEKLEUR.naf;
+
+/** Een rij of een kolom uit het raster van thema's en gebieden: het teken op de wisselknop. */
+const raster = rij => html`<svg class="raster" viewBox="0 0 20 20" aria-hidden="true">${[0, 1, 2].flatMap(y => [0, 1, 2].map(x => html`<rect x="${1.5 + x * 6}" y="${1.5 + y * 6}" width="5" height="5" rx="1" class="${(rij ? y : x) === 1 ? 'aan' : ''}"/>`))}</svg>`;
+
+export function adres({ ingang, thema, gebied = 'drenthe', kolom }) {
+  const q = [];
+  if (ingang === 'thema') { if (gebied !== 'drenthe') q.push('g=' + gebied); } else if (thema) q.push('t=' + thema);
+  if (kolom) q.push('k=' + kolom);
+  return `#${ingang}/${ingang === 'thema' ? thema : gebied}${q.length ? '?' + q.join('&') : ''}`;
+}
+
+export async function toon(el, r) {
+  zet(el, html`<div class="verken"><div class="paneel"><div class="stuur"></div><div class="blad" aria-live="off"></div></div><div class="kaartvak"></div></div>`);
+  const m = await laadModel();
+  if (!el.isConnected) return () => {};
+  const lagen = new Set(), blad = $('.blad', el), stuur = $('.stuur', el);
+  let s = null, beurt = 0;
+  const kaart = new Kaart($('.kaartvak', el), m, i => { location.hash = adres({ ...s, gebied: m.gebieden[i].id, kolom: s.eigen }); });
+
+  function werkBij(r) {
+    const g = m.vind(r.gebied), t = r.thema ? THEMA[r.thema] : null, eigen = m.kolommen[r.q.k] ? r.q.k : null;
+    const nieuw = { ingang: r.ingang, thema: t?.id, gebied: g.id, i: g.i, eigen, kolom: eigen || t?.kolommen[0] || 'paf' }, oud = s;
+    s = nieuw; const mijn = ++beurt, sprong = !oud || oud.ingang !== s.ingang || oud.gebied !== s.gebied || (s.ingang === 'thema' && oud.thema !== s.thema);
+    if (oud?.thema !== s.thema) { lagen.clear(); }
+    const focus = document.activeElement?.dataset?.f, ctx = { m, s, lagen, t, link: d => adres({ ingang: s.ingang, thema: s.thema, gebied: s.gebied, kolom: s.eigen, ...d }) };
+    document.title = `${s.ingang === 'thema' ? t.naam + (g.i ? ' in ' + g.naam : '') : g.naam} · Energiebeeld Drenthe`;
+    zet(stuur, besturing(ctx));
+    zet(blad, s.ingang === 'thema' ? themablad(ctx) : gebiedsblad(ctx));
+    $('.gebiedskeuze select', stuur)?.addEventListener('change', e => { if (e.target.value) location.hash = ctx.link({ gebied: e.target.value }); });
+    naladen(ctx, blad, () => mijn === beurt);
+    kaart.zet({ kolom: s.kolom, ramp: t?.ramp || 'vraag', gebied: g.i, lagen: [...lagen] });
+    if (sprong && oud) { const top = $('.paneel', el).getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kop')); if (scrollY > top) scrollTo(0, top); }
+    if (focus) $(`[data-f="${CSS.escape(focus)}"]`, el)?.focus({ preventScroll: true });
+  }
+  blad.addEventListener('click', e => {
+    const l = e.target.closest('[data-laag]');
+    if (l) { const k = l.dataset.laag; lagen.has(k) ? lagen.delete(k) : lagen.add(k); $$(`[data-laag="${k}"]`, blad).forEach(b => b.setAttribute('aria-pressed', lagen.has(k))); kaart.zet({ lagen: [...lagen] }); }
+    const meer = e.target.closest('[data-meer]'); if (meer) { meer.previousElementSibling.classList.remove('kort'); meer.remove(); }
+  });
+  werkBij(r);
+  return { werkBij, weg: () => kaart.weg() };
+}
+
+/* ---------- keuze bovenaan ---------- */
+function besturing({ m, s, link }) {
+  const g = m.gebieden[s.i], kind = m.onder(s.i), thema = s.thema || THEMAS[0].id;
+  return html`<div class="wissel" role="group" aria-label="Bekijk per thema of per gebied">
+      <a data-f="thema" href="${adres({ ingang: 'thema', thema, gebied: s.gebied, kolom: s.eigen })}" ${s.ingang === 'thema' ? html`aria-current="true"` : ''}>${raster(true)}Per thema</a>
+      <a data-f="gebied" href="${adres({ ingang: 'gebied', thema: s.thema, gebied: s.gebied, kolom: s.eigen })}" ${s.ingang === 'gebied' ? html`aria-current="true"` : ''}>${raster(false)}Per gebied</a></div>
+    ${s.ingang === 'thema' ? html`<nav class="themakeuze" aria-label="Thema's">${THEMAS.map(t => html`<a data-f="t-${t.id}" href="${link({ thema: t.id, kolom: null })}" ${t.id === s.thema ? html`aria-current="page"` : ''}>${icoon(t.icoon)}<span>${t.naam}</span></a>`)}</nav>` : ''}
+    <div class="gebiedskeuze"><nav aria-label="Gekozen gebied">${m.pad(s.i).map((j, k, l) => k === l.length - 1 ? html`<b aria-current="page">${m.gebieden[j].naam}</b>` : html`<a data-f="p-${k}" href="${link({ gebied: m.gebieden[j].id })}">${m.gebieden[j].naam}</a><i aria-hidden="true">/</i>`)}</nav>
+      ${kind.length ? html`<label><span class="vh">Ga naar een ${m.gebieden[kind[0]].soort}</span><select data-f="kies"><option value="">Kies een ${m.gebieden[kind[0]].soort}</option>${[...kind].sort((a, b) => m.gebieden[a].naam.localeCompare(m.gebieden[b].naam, 'nl')).map(j => html`<option value="${m.gebieden[j].id}">${m.gebieden[j].naam}</option>`)}</select></label>` : html`<button type="button" class="knop stil2 klein2" data-zoek>${icoon('zoek')} Ander gebied</button>`}</div>`;
+}
+
+/* ---------- per thema ---------- */
+function themablad(c) {
+  const { m, s, t } = c, n = THEMAS.indexOf(t), volgende = THEMAS[(n + 1) % THEMAS.length], g = m.gebieden[s.i];
+  return html`<header class="bladkop"><h1>${t.vraag}</h1></header>
+    <div class="antwoord">${t.antwoord(m, s.i)}</div>
+    ${opDeKaart(c)}${rij(c)}
+    <section data-laat="grafiek"></section><section data-laat="extra"></section>
+    ${vervolg(c)}
+    <nav class="verder" aria-label="Verder"><a href="${adres({ ingang: 'thema', thema: volgende.id, gebied: s.gebied })}"><span>Volgend thema</span><b>${volgende.naam}</b>${icoon('pijl')}</a>
+      <a href="${adres({ ingang: 'gebied', gebied: s.gebied, thema: s.thema })}"><span>Alle thema's in</span><b>${g.naam}</b>${icoon('pijl')}</a></nav>`;
+}
+
+/** Keuze van het cijfer op de kaart en de extra lagen, met de waarde voor het gekozen gebied. */
+function opDeKaart(c) {
+  const { m, s, t, link, lagen } = c, k = m.kolommen[s.kolom], j = m.metWaarde(s.kolom, s.i), v = m.waarde(s.kolom, j), eigen = j === s.i;
+  const ander = Object.keys(LAAG).filter(l => !t.lagen.includes(l)), knop = l => html`<button type="button" data-laag="${l}" aria-pressed="${lagen.has(l)}"><i style="background:var(${LAAG[l].kleur})"></i>${LAAG[l].naam}</button>`;
+  return html`<section class="opkaart"><h2 class="tussenkop">Op de kaart</h2>
+    <div class="keuzes" role="group" aria-label="Cijfer op de kaart">${t.kolommen.map(x => html`<a data-f="k-${x}" href="${link({ thema: t.id, kolom: x })}" ${x === s.kolom ? html`aria-current="true"` : ''}>${m.kolommen[x].naam}</a>`)}</div>
+    <div class="waarde">${v == null ? html`<p class="stil">Voor ${m.gebieden[s.i].naam} is dit cijfer niet bekend.</p>` : k.klassen ? html`<p class="klein stil">${s.kolom.startsWith('pbl') ? 'Aandeel van de woningen' : 'Aandeel van de huishoudens'} in ${m.gebieden[s.i].naam}</p>${verdeeld(m, s.i, s.kolom)}`
+      : html`<p><b class="getal">${m.tekst(s.kolom, v)}</b> <span class="stil">${eigen ? '' : `in ${m.gebieden[j].naam} als geheel. `}${naast(m, s.kolom, j)}</span></p>${m.isSom(s.kolom) || !eigen ? '' : html`${strook(m.gelijken(j).filter(x => x !== j).map(x => m.waarde(s.kolom, x)), v, m.waarde(s.kolom, 0), { kleur: t.kleur, eenheid: k.eenheid, naam: m.gebieden[j].naam })}<p class="klein stiller strookuitleg">Stip: ${m.gebieden[j].naam}. ${j ? 'Dikke streep: Drenthe. ' : ''}Dunne streepjes: ${j ? 'andere ' : ''}${MEERVOUD[m.gebieden[m.gelijken(j)[0]].soort].toLowerCase()}${m.gebieden[j].soort === 'wijk' || m.gebieden[j].soort === 'buurt' ? ' in deze gemeente' : ''}.</p>`}`}
+      ${bronregel(k.bron, k.jaar)}</div>
+    <div class="lagenkeuze" role="group" aria-label="Extra lagen op de kaart"><span>Ook tonen</span>${t.lagen.map(knop)}<details><summary>Andere lagen</summary><div>${ander.map(knop)}</div></details></div></section>`;
+}
+/** Korte vergelijking met Drenthe: aandeel bij hoeveelheden, verschil bij gemiddelden. */
+function naast(m, k, i) {
+  const v = m.waarde(k, i), d = m.waarde(k, 0);
+  if (!i || !d || v == null) return '';
+  if (m.isSom(k)) return `${nl(v / d * 100, v / d < .1 ? 1 : 0)}% van Drenthe`;
+  if (!m.alsHoogte(k) && !m.kolommen[k].eenheid.startsWith('%')) { const p = Math.round((v / d - 1) * 100); return Math.abs(p) < 2 ? 'gelijk aan Drenthe' : `${Math.abs(p)}% ${p > 0 ? 'meer' : 'minder'} dan in Drenthe (${m.tekst(k, d, true)})`; }
+  return `Drenthe: ${m.tekst(k, d, true)}`;
+}
+function tel(m, i, k) {
+  const t = [0, 0, 0, 0], w = k.startsWith('pbl') ? 'won' : 'hh';
+  for (const b of m.gebieden[i].leden) { const j = m.eerste + b, v = m.waarde(k, j); if (v != null) t[v] += m.waarde(w, j) || 0; }
+  return t;
+}
+const verdeeld = (m, i, k) => { const t = tel(m, i, k), kl = kleurenVan(k); return stapel(m.kolommen[k].klassen.map((naam, x) => ({ naam, v: t[x], kleur: kl[x] }))); };
+
+/** Alle deelgebieden naast elkaar voor het gekozen cijfer. */
+function rij(c) {
+  const { m, s, t, link } = c, k = m.kolommen[s.kolom], grof = k.niveau === 'gemeente' && s.i, eind = !m.gebieden[s.i].kinderen.length;
+  const lijst = grof ? m.gemeenten : eind ? m.gelijken(s.i) : m.onder(s.i), van = grof ? 'Drenthe' : eind ? m.gebieden[m.gemeenteVan(s.i)].naam : m.gebieden[s.i].naam, nu = grof ? m.gemeenteVan(s.i) : s.i;
+  const titel = `${MEERVOUD[m.gebieden[lijst[0]].soort]}${van === 'Drenthe' ? '' : ' in ' + van}`, naar = j => link({ thema: t.id, gebied: m.gebieden[j].id });
+  if (k.klassen) {
+    const kl = kleurenVan(s.kolom);
+    return html`<section><h2 class="tussenkop">${titel}</h2><ol class="verdelingen${lijst.length > 14 ? ' kort' : ''}">${lijst.map(j => ({ j, t: tel(m, j, s.kolom) })).sort((a, b) => m.gebieden[a.j].naam.localeCompare(m.gebieden[b.j].naam, 'nl')).map(({ j, t: q }) => { const som = q.reduce((a, b) => a + b, 0); return html`<li class="${j === nu ? 'nu' : ''}"><a href="${naar(j)}">${m.gebieden[j].naam}</a><span class="stapel" role="img" aria-label="${som ? opsom(q.map((v, x) => v ? `${k.klassen[x]} ${nl(v / som * 100)}%` : '').filter(Boolean)) : 'niet bekend'}">${q.map((v, x) => v ? html`<i style="flex:${v} 1 0;background:${kl[x]}"></i>` : '')}</span></li>`; })}</ol>${lijst.length > 14 ? html`<button type="button" class="meer" data-meer>Toon alle ${lijst.length}</button>` : ''}</section>`;
+  }
+  const r = lijst.map(j => ({ naam: m.gebieden[j].naam, v: m.waarde(s.kolom, j), link: naar(j), nu: j === nu })).sort((a, b) => (b.v ?? -1) - (a.v ?? -1)), bekend = r.filter(x => x.v != null);
+  if (!bekend.length) return '';
+  return html`<section><h2 class="tussenkop">${titel}</h2>${grof ? html`<p class="klein stil">Dit cijfer is er alleen per gemeente.</p>` : ''}<div class="${bekend.length > 14 ? 'kort' : ''}">${balken(bekend.map(x => ({ ...x, naam: x.naam, tekst: m.tekst(s.kolom, x.v, true) })), { kleur: t.kleur })}</div>${bekend.length > 14 ? html`<button type="button" class="meer" data-meer>Toon alle ${bekend.length}</button>` : ''}${r.length > bekend.length ? html`<p class="klein stiller">Niet bekend voor ${r.length - bekend.length} van de ${r.length}.</p>` : ''}</section>`;
+}
+
+function vervolg({ m, s, t }) {
+  return html`<section class="vervolg"><details class="uitklap" open><summary>Vragen voor de gebiedsuitwerking</summary><div><ul class="vragen">${t.uitwerking.map(x => html`<li>${x}</li>`)}</ul></div></details>
+    <details class="uitklap"><summary>Wat deze cijfers niet laten zien</summary><div><ul class="vragen mist">${t.onbekend.map(x => html`<li>${x}</li>`)}</ul></div></details>
+    ${t.verdiep.length ? html`<details class="uitklap"><summary>Verdieping</summary><div><ul class="linklijst">${t.verdiep.map(([r, n]) => html`<li><a href="verdieping/#${r}">${n}</a></li>`)}</ul></div></details>` : ''}</section>`;
+}
+
+/* ---------- per gebied ---------- */
+function gebiedsblad(c) {
+  const { m, s } = c, g = m.gebieden[s.i], W = k => m.waarde(k, s.i), gem = m.gemeenteVan(s.i), kind = m.onder(s.i);
+  const soortnaam = g.soort === 'provincie' ? 'Provincie' : g.soort === 'cluster' ? `Energiecluster met ${opsom(g.kinderen.map(j => m.gebieden[j].naam))}` : g.soort === 'gemeente' ? `Gemeente in ${m.gebieden[g.ouder].naam.toLowerCase().replace(/ (.)$/, x => x.toUpperCase())}` : `${g.soort === 'wijk' ? 'Wijk' : 'Buurt'} in de gemeente ${m.gebieden[gem].naam}`;
+  return html`<header class="bladkop"><p class="stil middel">${soortnaam}</p><h1>${g.naam}</h1></header>
+    <dl class="feiten">${[['Inwoners', nl(W('inw'))], ['Woningen', nl(W('won'))], ['Land', nl(W('land') ?? g.ha) + ' ha'], ['Hoogste afname', W('paf') == null ? 'niet bekend' : nlv(W('paf')) + ' MW']].map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl>
+    <div class="antwoord">${samenvatting(m, s.i)}</div>
+    <section data-laat="dag"></section>
+    <section><h2 class="tussenkop">Acht thema's</h2><ul class="themarijen">${THEMAS.map(t => themarij(c, t))}</ul></section>
+    ${kind.length ? html`<section><h2 class="tussenkop">${MEERVOUD[m.gebieden[kind[0]].soort]} naast elkaar</h2>${matrix(c, kind)}</section>` : ''}
+    <section data-laat="signalen"><h2 class="tussenkop">Wat valt op</h2><p class="stil">Even geduld</p></section>
+    <a class="stap" href="#uitwerken/${s.gebied}"><span><b>Bereid de gebiedsuitwerking voor</b><span>Alle cijfers, knelpunten, kansen en open vragen van ${g.naam} in één dossier, met ruimte voor eigen notities.</span></span>${icoon('pijl')}</a>`;
+}
+
+function samenvatting(m, i) {
+  const g = m.gebieden[i], W = k => m.waarde(k, i), tekort = aandeelStatus(m, i, 'naf', 3), deel = i ? W('af') / m.waarde('af', 0) * 100 : null, plannen = [W('wbn') ? `${nl(W('wbn'))} extra woningen` : '', W('uitg') ? `${nl(W('uitg'), W('uitg') < 10 ? 1 : 0)} hectare uitgeefbaar bedrijventerrein` : ''].filter(Boolean);
+  return html`<p>${W('af') == null ? `Voor ${g.naam} zijn de meetgegevens afgeschermd, omdat er te weinig aansluitingen zijn.` : html`${g.naam} haalde in een jaar ${energie(W('af'))} stroom van het net${deel ? ` (${nl(deel, deel < 10 ? 1 : 0)}% van Drenthe)` : ''} en leverde ${energie(W('tl'))} terug.`}
+    ${tekort > 99 ? 'Voor extra afname is er in het hele gebied een tekort op het net.' : tekort >= 1 ? `${nl(tekort)}% van de huishoudens woont waar een tekort is voor extra afname.` : W('naf') === 2 ? 'Of er ruimte is voor extra afname, wordt nog onderzocht.' : 'Voor extra afname is hier nog geen tekort gemeld.'}</p>
+    ${plannen.length || W('kk') ? html`<p>${plannen.length ? `In openbare plannen staan ${opsom(plannen)}. ` : ''}${W('kk') ? `We vonden ${W('kk') === 1 ? 'één plek' : nl(W('kk')) + ' signalen'} waar vraag, opwek, warmte of ruimte te combineren ${W('kk') === 1 ? 'is' : 'zijn'}.` : ''}</p>` : ''}`;
+}
+
+/** Eén thema als rij met kerncijfer; open toont hij hetzelfde als de themapagina, maar dan voor dit gebied. */
+function themarij(c, t) {
+  const { m, s, link } = c, open = s.thema === t.id, k = hoofdcijfer(m, t, [s.i]), v = m.waarde(k, s.i), K = m.kolommen[k];
+  const beeld = v == null ? html`<span class="stiller klein">niet bekend</span>` : K.klassen ? html`<span class="klein"><span class="stip s${v}"></span>${STATUS_KORT[v]}</span>` : html`<b>${m.tekst(k, v, true)}</b>`;
+  return html`<li class="${open ? 'open' : ''}" style="--k:${t.kleur}"><a data-f="r-${t.id}" class="rijkop" href="${link({ thema: open ? null : t.id, kolom: null })}" aria-expanded="${open}">${icoon(t.icoon)}<span class="rijnaam"><b>${t.naam}</b><span>${K.naam}</span></span><span class="rijwaarde">${beeld}${v != null && !K.klassen && s.i ? html`<span class="klein stiller">${naast(m, k, s.i)}</span>` : ''}</span><i class="pijltje" aria-hidden="true"></i></a>
+    ${open ? html`<div class="rijinhoud"><div class="antwoord">${t.antwoord(m, s.i)}</div>${opDeKaart(c)}<section data-laat="grafiek"></section><section data-laat="extra"></section>${vervolg(c)}<p><a href="${adres({ ingang: 'thema', thema: t.id, gebied: s.gebied, kolom: s.eigen })}">Vergelijk ${t.naam.toLowerCase()} met andere gebieden</a></p></div>` : ''}</li>`;
+}
+
+/** Thema's maal gebieden: een rij brengt je naar een gebied, een kolom naar een thema. */
+function matrix({ m, s }, lijst) {
+  const kol = THEMAS.map(t => ({ t, k: hoofdcijfer(m, t, lijst) }));
+  const rang = new Map(kol.map(({ t, k }) => { const w = lijst.map(j => m.waarde(k, j)).filter(v => v != null).sort((a, b) => a - b); return [t.id, v => w.length < 2 ? 0 : w.filter(x => x < v).length / (w.length - 1)]; }));
+  const kortgetal = v => v >= 10000 ? nl(v / 1000) + 'k' : v < 10 && !Number.isInteger(v) ? nl(v, 1) : nl(v);
+  const cel = ({ t, k }, j) => { const v = m.waarde(k, j), kl = m.kolommen[k].klassen; return html`<td style="${v == null || kl ? '' : `background:color-mix(in srgb,${t.kleur} ${(5 + rang.get(t.id)(v) * 42).toFixed(0)}%,transparent)`}"><a tabindex="-1" href="${adres({ ingang: 'gebied', gebied: m.gebieden[j].id, thema: t.id })}" title="${m.gebieden[j].naam}, ${m.kolommen[k].naam}: ${m.tekst(k, v)}">${v == null ? '–' : kl ? html`<span class="stip s${v}"></span><span class="vh">${kl[v]}</span>` : kortgetal(v)}</a></td>`; };
+  return html`<div class="schuif"><table class="matrix"><thead><tr><td></td>${kol.map(({ t, k }) => html`<th scope="col"><a href="${adres({ ingang: 'thema', thema: t.id, gebied: s.gebied })}" title="${t.naam}: ${m.kolommen[k].naam}" aria-label="${t.naam}: ${m.kolommen[k].naam}">${icoon(t.icoon)}</a></th>`)}</tr></thead>
+    <tbody>${[...lijst].sort((a, b) => m.gebieden[a].naam.localeCompare(m.gebieden[b].naam, 'nl')).map(j => html`<tr><th scope="row"><a href="${adres({ ingang: 'gebied', gebied: m.gebieden[j].id })}">${m.gebieden[j].naam}</a></th>${kol.map(x => cel(x, j))}</tr>`)}</tbody></table></div>
+    <ul class="matrixleg">${kol.map(({ t, k }) => html`<li>${icoon(t.icoon)}${m.kolommen[k].naam}${m.kolommen[k].eenheid ? `, ${m.kolommen[k].eenheid}` : ''}</li>`)}</ul><p class="klein stiller">Hoe voller de kleur, hoe hoger het cijfer binnen deze lijst. Dat is geen oordeel.</p>`;
+}
+
+/* ---------- delen die later binnenkomen ---------- */
+function naladen({ m, s, t }, blad, geldig) {
+  const vul = (naam, h) => { const x = $(`[data-laat=${naam}]`, blad); if (x && geldig()) h ? zet(x, h) : x.remove(); }, mis = naam => e => { console.error(e); vul(naam, null); };
+  if (t) {
+    t.grafiek(m, s.i).then(g => vul('grafiek', html`<h2 class="tussenkop">${g.titel}</h2>${g.beeld}${g.uitleg ? html`<p class="klein stil grafuitleg">${g.uitleg}</p>` : ''}${bronregel(g.bron)}`)).catch(mis('grafiek'));
+    t.extra ? t.extra(m, s.i).then(h => vul('extra', h && String(h) ? h : null)).catch(mis('extra')) : vul('extra', null);
+  }
+  if (s.ingang !== 'gebied') return;
+  if (m.waarde('af', s.i) == null) vul('dag', null);
+  else profiel(s.i).then(p => vul('dag', html`<h2 class="tussenkop">Een gemiddelde winterdag en zomerdag</h2>${dagprofiel(p.dag)}<ul class="stapelleg"><li><i style="background:var(--vraag)"></i>afname van het net</li><li><i style="background:var(--opwek-vlak)"></i>teruglevering</li></ul>${bronregel('netbeheerders-kwartierdata', 'okt 2025 – sep 2026')}`)).catch(mis('dag'));
+  signalen(m, s.i).then(l => {
+    const per = GROEPEN.map(([id, naam]) => [naam, l.filter(x => x.groep === id)]).filter(([, x]) => x.length);
+    vul('signalen', html`<h2 class="tussenkop">Wat valt op</h2>${per.map(([naam, x]) => html`<h3 class="groepkop">${naam}</h3><ul class="signalen">${x.map(p => html`<li><details><summary>${soort(p.soort)}<span>${p.titel}</span></summary><div><p>${p.tekst}</p>${p.bron ? bronregel(p.bron) : ''}</div></details></li>`)}</ul>`)}<p class="klein stiller">Feit: komt direct uit een bron. Signaal: door ons berekend of gecombineerd, om samen na te lopen. De volgorde zegt niets over belang.</p>`);
+  }).catch(mis('signalen'));
+}
