@@ -188,14 +188,14 @@ def _():
 # ---------------------------------------------------------------- KNMI
 @bron("knmi-uur")
 def _():
-    p = {"stns": "279:280", "vars": "T:Q:FH:SQ", "start": "2025100101", "end": "2026093024", "fmt": "json"}
+    p = {"stns": "279:280", "vars": "T:Q:FH:DD:SQ", "start": "2025100101", "end": "2026093024", "fmt": "json"}
     d = js("https://www.daggegevens.knmi.nl/klimatologie/uurgegevens", data=q(p).encode(), t=180)
 
     def deel(x, n):
         return None if x is None else x / n
-    rijen = [[r["station_code"], r["date"][:10], r["hour"], deel(r.get("T"), 10), r.get("Q"), deel(r.get("FH"), 10)] for r in d]
+    rijen = [[r["station_code"], r["date"][:10], r["hour"], deel(r.get("T"), 10), r.get("Q"), deel(r.get("FH"), 10), r.get("DD")] for r in d]
     return schrijf_csv("knmi/uurgegevens-hoogeveen-eelde-okt2025-sep2026.csv",
-                       ["station", "datum", "uur_utc", "temperatuur_C", "globale_straling_J_cm2", "windsnelheid_m_s"], rijen)
+                       ["station", "datum", "uur_utc", "temperatuur_C", "globale_straling_J_cm2", "windsnelheid_m_s", "windrichting_graden"], rijen)
 
 
 # ---------------------------------------------------------------- RIVM en RVO
