@@ -1,9 +1,16 @@
 name: ETM-cijfers ophalen
 
-# Haalt de cijfers uit het Energietransitiemodel op (scripts/bouw_etm.py) en bouwt data/ opnieuw.
-# Starten: tabblad Actions > ETM-cijfers ophalen > Run workflow.
+# Haalt de cijfers uit het Energietransitiemodel op (scripts/bronnen/etm.py), zet ze in bronnen/etm/ en bouwt data/ opnieuw.
+# Starten: tabblad Actions > ETM-cijfers ophalen > Run workflow. Met 'doorrekenen testen' controleer je alleen of de knop op de site
+# die eigen waarden laat doorrekenen, nog werkt met het echte model (tests/doorrekenen.mjs).
 on:
   workflow_dispatch:
+    inputs:
+      wat:
+        description: Wat moet er gebeuren?
+        type: choice
+        options: [ophalen, doorrekenen testen]
+        default: ophalen
   schedule:
     - cron: "17 5 1 * *"   # elke eerste van de maand, 06:17 Nederlandse wintertijd
 
@@ -16,8 +23,9 @@ concurrency:
 
 jobs:
   ophalen:
+    if: ${{ inputs.wat != 'doorrekenen testen' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -25,15 +33,31 @@ jobs:
           python-version: "3.13"
       - run: pip install -q -r scripts/requirements.txt
       - name: ETM-cijfers ophalen
-        run: python scripts/bouw_etm.py
+        run: python scripts/bronnen/etm.py
       - name: Data opnieuw bouwen en controleren
+        # Op een werkbranch gaat het door als de controle nog iets vindt, zodat je met de nieuwe bestanden verder kunt.
+        continue-on-error: ${{ github.ref_name != 'main' }}
         run: python scripts/bouw.py && python scripts/controle.py
       - name: Wijziging vastleggen
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data README.md index.html verdieping/index.html
+          git add bronnen/etm data README.md index.html verdieping/index.html
           if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
           git commit -m "ETM-cijfers bijgewerkt ($(date -u +%Y-%m-%d))"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
+
+  doorrekenen:
+    name: Doorrekenen testen
+    if: ${{ inputs.wat == 'doorrekenen testen' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node tests/doorrekenen.mjs

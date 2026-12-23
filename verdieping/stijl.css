@@ -228,17 +228,6 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover,tr.sel{background:var(--panel
 .ebfs .map{flex:1;aspect-ratio:auto;max-height:none;min-height:0}.ebfs .mleg{max-height:20vh;overflow:auto}
 .ebfs .side{max-height:calc(100dvh - 24px);overflow:auto;padding-right:4px}
 body.noscroll{overflow:hidden}
-/* etm */
-.etbars{display:grid;gap:10px;margin-top:12px}
-.etr{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) minmax(76px,auto);gap:4px 12px;align-items:center;font-size:.875rem}
-.etr .l,.etr .v{grid-row:span 2}.etr.een>*{grid-row:auto}
-.etr .v{text-align:right;font-size:.8125rem;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.etr .v b{color:var(--ink);font-weight:600}
-.etb{height:8px}.etr.een .etb{height:12px}.etb i{display:block;height:100%;border-radius:0 3px 3px 0}
-.etb.p i{background:color-mix(in srgb,var(--af) 40%,var(--bg))}.etb.f i{background:var(--af)}
-.etempty{border:1px dashed var(--rand2);border-radius:var(--r2);padding:16px;color:var(--mute)}
-#et-rl svg{width:100%;height:auto;display:block}
-#et-rl .tek{fill:var(--af)}#et-rl .ove{fill:var(--inv)}#et-rl .lijn{stroke:var(--rule)}#et-rl .zero{stroke:var(--mute)}#et-rl .ax{fill:var(--mute);font-size:12px}
-#et-link{align-self:center}
 #eb-opg section{margin-top:28px}#eb-opg .sec-h{margin-bottom:10px}#eb-opg .sec-h a{font-size:.875rem}
 
 /* ---------- 7. Telefoon en afdrukken ---------- */

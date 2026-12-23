@@ -7,7 +7,6 @@ const TEKEN = {
   gebied: () => renderGebied(),
   pieken: () => renderRisk(),
   vergelijken: () => renderCmp(),
-  etm: () => renderETM(),
   woningbouw: () => renderWoningbouw(),
   bedrijven: () => renderBedrijven(),
   laden: () => renderLaden(),
@@ -23,7 +22,7 @@ const TEKEN = {
 };
 
 /** Pagina's met een eigen keuzelijst voor de gemeente. */
-const GEMEENTELIJST = { woningbouw: 'wb-gem', bedrijven: 'ib-gem', laden: 'la-gem', energiebeeld: 'eb-gem', etm: 'et-gem' };
+const GEMEENTELIJST = { woningbouw: 'wb-gem', bedrijven: 'ib-gem', laden: 'la-gem', energiebeeld: 'eb-gem' };
 
 /** '#gebied?g=Assen|Centrum' opent een pagina met dat gebied gekozen. Geeft de naam van de gemeente terug. */
 function kiesUitAdres(vraag) {
@@ -46,6 +45,7 @@ let open = null;
 function route() {
   const [id, vraag = ''] = location.hash.slice(1).split('?'),
     v = id && $('v-' + id) ? id : 'overzicht';
+  if (id === 'etm') return location.replace('../#vooruit');           // de ETM-cijfers staan sinds december 2026 op de hoofdsite
   $$('.view').forEach(x => (x.hidden = x.id !== 'v-' + v));
   if (v !== open) scrollTo(0, 0);
   open = v;

@@ -1,0 +1,819 @@
+{
+ "_uitleg": "Schuifjes uit het ETM die op de site staan. 'ja' en 'optie' volgen de invulinstructie van de Handreiking energiebeelden (bijlage 2A); 'landelijk' zijn schuifjes die daar niet in staan maar wel veel uitmaken. 'naam' en 'onderdeel' zijn de officiële Nederlandse namen uit github.com/quintel/etmodel, 'toon' is hoe we het op de site noemen.",
+ "schuifjes": [
+  {
+   "id": "households_number_of_inhabitants",
+   "toon": "Inwoners",
+   "naam": "Aantal inwoners",
+   "eenheid": "mln",
+   "onderdeel": "Bevolking & woningvoorraad",
+   "soort": "ja",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_number_of_residences_new",
+   "toon": "Nieuwe woningen",
+   "naam": "Nieuwe woningen",
+   "eenheid": "#",
+   "onderdeel": "Bevolking & woningvoorraad",
+   "soort": "ja",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_share_of_apartments",
+   "toon": "Nieuwbouw: appartementen",
+   "naam": "Appartementen",
+   "eenheid": "%",
+   "onderdeel": "Bevolking & woningvoorraad",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_share_of_terraced",
+   "toon": "Nieuwbouw: rijtjeshuizen",
+   "naam": "Rijtjeshuizen",
+   "eenheid": "%",
+   "onderdeel": "Bevolking & woningvoorraad",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_share_of_semi_detached",
+   "toon": "Nieuwbouw: hoekwoningen",
+   "naam": "Hoekwoningen",
+   "eenheid": "%",
+   "onderdeel": "Bevolking & woningvoorraad",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_share_of_detached",
+   "toon": "Nieuwbouw: vrijstaand",
+   "naam": "Vrijstaande woningen",
+   "eenheid": "%",
+   "onderdeel": "Bevolking & woningvoorraad",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_insulation_before_1945",
+   "toon": "Isolatie woningen van voor 1945",
+   "naam": "< 1945",
+   "eenheid": "%",
+   "onderdeel": "Isolatie",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_insulation_1945_1964",
+   "toon": "Isolatie woningen uit 1945-1964",
+   "naam": "1945 - 1964",
+   "eenheid": "%",
+   "onderdeel": "Isolatie",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_insulation_1965_1984",
+   "toon": "Isolatie woningen uit 1965-1984",
+   "naam": "1965 - 1984",
+   "eenheid": "%",
+   "onderdeel": "Isolatie",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_insulation_1985_2004",
+   "toon": "Isolatie woningen uit 1985-2004",
+   "naam": "1985 - 2004",
+   "eenheid": "%",
+   "onderdeel": "Isolatie",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_insulation_2005_present",
+   "toon": "Isolatie woningen van na 2005",
+   "naam": "2005 - heden",
+   "eenheid": "%",
+   "onderdeel": "Isolatie",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_insulation_new_residences",
+   "toon": "Isolatie nieuwbouw",
+   "naam": "Nieuwbouw",
+   "eenheid": "%",
+   "onderdeel": "Isolatie",
+   "soort": "optie",
+   "thema": "wonen"
+  },
+  {
+   "id": "households_heater_district_heating_mt_steam_hot_water_share",
+   "toon": "Woningen op een warmtenet, midden temperatuur",
+   "naam": "MT-warmtenet",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_heater_district_heating_lt_steam_hot_water_share",
+   "toon": "Woningen op een warmtenet, lage temperatuur",
+   "naam": "LT-warmtenet",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_heater_heatpump_air_water_electricity_share",
+   "toon": "Woningen met een luchtwarmtepomp",
+   "naam": "Luchtwarmtepomp",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_heater_heatpump_ground_water_electricity_share",
+   "toon": "Woningen met een bodemwarmtepomp",
+   "naam": "Bodemwarmtepomp",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_heater_hybrid_heatpump_air_water_electricity_share",
+   "toon": "Woningen met een hybride warmtepomp",
+   "naam": "Hybride luchtwarmtepomp (gas)",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_heater_combined_network_gas_share",
+   "toon": "Woningen met een gasketel",
+   "naam": "HR combiketel (gas)",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_heater_electricity_share",
+   "toon": "Woningen met elektrische (bij)verwarming",
+   "naam": "Elektrische boiler",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_heater_wood_pellets_share",
+   "toon": "Woningen op hout of pellets",
+   "naam": "Houtpelletkachel",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "households_water_heater_solar_thermal_share",
+   "toon": "Warm water uit zonnecollectoren",
+   "naam": "Zonthermische collectoren",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming & warm water",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "buildings_number_of_buildings_new",
+   "toon": "Nieuwe bedrijfsgebouwen, omgerekend naar woningen",
+   "naam": "Nieuwe gebouwen",
+   "eenheid": "#",
+   "onderdeel": "Gebouwvoorraad",
+   "soort": "ja",
+   "thema": "werken"
+  },
+  {
+   "id": "buildings_insulation_existing_buildings",
+   "toon": "Isolatie bestaande bedrijfsgebouwen",
+   "naam": "Bestaande gebouwen",
+   "eenheid": "%",
+   "onderdeel": "Isolatie",
+   "soort": "optie",
+   "thema": "werken"
+  },
+  {
+   "id": "industry_useful_demand_for_other_ict",
+   "toon": "Omvang datacenters en ICT",
+   "naam": "Sectorgrootte",
+   "eenheid": "%",
+   "onderdeel": "Centrale ICT",
+   "soort": "optie",
+   "thema": "werken"
+  },
+  {
+   "id": "industry_useful_demand_for_other_food",
+   "toon": "Omvang voedselindustrie",
+   "naam": "Sectorgrootte",
+   "eenheid": "%",
+   "onderdeel": "Voedsel",
+   "soort": "optie",
+   "thema": "werken"
+  },
+  {
+   "id": "industry_useful_demand_for_chemical_other",
+   "toon": "Omvang chemie",
+   "naam": "Sectorgrootte",
+   "eenheid": "%",
+   "onderdeel": "Chemie",
+   "soort": "optie",
+   "thema": "werken"
+  },
+  {
+   "id": "industry_useful_demand_for_other_paper",
+   "toon": "Omvang papierindustrie",
+   "naam": "Sectorgrootte",
+   "eenheid": "%",
+   "onderdeel": "Papier",
+   "soort": "optie",
+   "thema": "werken"
+  },
+  {
+   "id": "industry_useful_demand_for_aggregated_other_energetic",
+   "toon": "Omvang overige industrie",
+   "naam": "Sectorgrootte (energetisch)",
+   "eenheid": "%",
+   "onderdeel": "Overig",
+   "soort": "optie",
+   "thema": "werken"
+  },
+  {
+   "id": "buildings_space_heater_district_heating_mt_steam_hot_water_share",
+   "toon": "Gebouwen op een warmtenet, midden temperatuur",
+   "naam": "MT-warmtenet",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "buildings_space_heater_district_heating_lt_steam_hot_water_share",
+   "toon": "Gebouwen op een warmtenet, lage temperatuur",
+   "naam": "LT-warmtenet",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "buildings_space_heater_heatpump_air_water_electricity_share",
+   "toon": "Gebouwen met een luchtwarmtepomp",
+   "naam": "Luchtwarmtepomp",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "buildings_space_heater_collective_heatpump_water_water_ts_electricity_share",
+   "toon": "Gebouwen met bodemwarmte en opslag (WKO)",
+   "naam": "Bodemwarmtepomp met WKO",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "buildings_space_heater_hybrid_heatpump_air_water_electricity_share",
+   "toon": "Gebouwen met een hybride warmtepomp",
+   "naam": "Hybride luchtwarmtepomp (gas)",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "buildings_space_heater_network_gas_share",
+   "toon": "Gebouwen met een gasketel",
+   "naam": "HR combiketel (gas)",
+   "eenheid": "%",
+   "onderdeel": "Ruimteverwarming",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_power_wind_turbine_inland",
+   "toon": "Wind op land",
+   "naam": "Wind op land",
+   "eenheid": "MW",
+   "onderdeel": "Windturbines",
+   "soort": "ja",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_energy_battery_wind_turbine_inland",
+   "toon": "Wind op land met batterij",
+   "naam": "Wind op land (met batterijsysteem)",
+   "eenheid": "MW",
+   "onderdeel": "Windturbines",
+   "soort": "ja",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_households_solar_pv_solar_radiation",
+   "toon": "Zon op daken van woningen",
+   "naam": "Zon op dak (huishoudens)",
+   "eenheid": "MW",
+   "onderdeel": "Zonne-energie",
+   "soort": "ja",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_buildings_solar_pv_solar_radiation",
+   "toon": "Zon op daken van gebouwen",
+   "naam": "Zon op dak (gebouwen)",
+   "eenheid": "MW",
+   "onderdeel": "Zonne-energie",
+   "soort": "ja",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_energy_power_solar_pv_solar_radiation",
+   "toon": "Zon op land",
+   "naam": "Zon op land",
+   "eenheid": "MW",
+   "onderdeel": "Zonne-energie",
+   "soort": "ja",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_energy_battery_solar_pv_solar_radiation",
+   "toon": "Zon op land met batterij",
+   "naam": "Zon op land (met batterijsysteem)",
+   "eenheid": "MW",
+   "onderdeel": "Zonne-energie",
+   "soort": "ja",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_energy_power_nuclear_small_modular_reactor_uranium_oxide",
+   "toon": "Kleine kerncentrale (SMR)",
+   "naam": "Kern kleine modulaire reactor",
+   "eenheid": "MW",
+   "onderdeel": "Kerncentrales",
+   "soort": "optie",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_energy_power_supercritical_waste_mix",
+   "toon": "Stroom uit afval",
+   "naam": "Afvalverbranding",
+   "eenheid": "MW",
+   "onderdeel": "Afvalverbrandingscentrales",
+   "soort": "landelijk",
+   "thema": "opwek"
+  },
+  {
+   "id": "capacity_of_energy_heat_well_deep_mt_geothermal",
+   "toon": "Warmtenet: diepe aardwarmte",
+   "naam": "Diepe geothermie",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_heatpump_surface_water_water_ts_mt_electricity",
+   "toon": "Warmtenet: warmte uit oppervlaktewater",
+   "naam": "Warmtepomp met aquathermie (TEO) en WKO",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "volume_of_mt_residual_heat",
+   "toon": "Warmtenet: restwarmte",
+   "naam": "Restwarmte",
+   "eenheid": "PJ",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_boiler_mt_electricity",
+   "toon": "Warmtenet: elektrische boiler",
+   "naam": "Elektrische boiler",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_well_shallow_lt_geothermal",
+   "toon": "Warmtenet lage temperatuur: ondiepe aardwarmte",
+   "naam": "Geothermie (ondiep)",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_heatpump_surface_water_water_ts_lt_electricity",
+   "toon": "Warmtenet lage temperatuur: oppervlaktewater",
+   "naam": "Warmtepomp met aquathermie (TEO) en WKO",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "volume_of_lt_residual_heat",
+   "toon": "Warmtenet lage temperatuur: restwarmte",
+   "naam": "Restwarmte",
+   "eenheid": "PJ",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_boiler_lt_electricity",
+   "toon": "Warmtenet lage temperatuur: elektrische boiler",
+   "naam": "Elektrische boiler",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "ja",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_heatpump_waste_water_water_ts_mt_electricity",
+   "toon": "Warmtenet: warmte uit afvalwater",
+   "naam": "Warmtepomp met aquathermie (TEA) en WKO",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_well_shallow_heatpump_mt_geothermal",
+   "toon": "Warmtenet: ondiepe aardwarmte met warmtepomp",
+   "naam": "Ondiepe geothermie met warmtepomp",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_burner_mt_wood_pellets",
+   "toon": "Warmtenet: biomassaketel",
+   "naam": "Biomassaketel",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_burner_mt_network_gas",
+   "toon": "Warmtenet: gasketel",
+   "naam": "Gasketel (netwerkgas)",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "capacity_of_energy_heat_solar_mt_solar_thermal",
+   "toon": "Warmtenet: zonnewarmte",
+   "naam": "Zonthermie",
+   "eenheid": "MW",
+   "onderdeel": "Bronnen",
+   "soort": "optie",
+   "thema": "warmte"
+  },
+  {
+   "id": "transport_useful_demand_passenger_kms",
+   "toon": "Groei personenvervoer, per jaar",
+   "naam": "Groeisnelheid",
+   "eenheid": "%",
+   "onderdeel": "Applicaties",
+   "soort": "optie",
+   "thema": "vervoer"
+  },
+  {
+   "id": "transport_useful_demand_freight_tonne_kms",
+   "toon": "Groei goederenvervoer, per jaar",
+   "naam": "Groeisnelheid",
+   "eenheid": "%",
+   "onderdeel": "Applicaties",
+   "soort": "optie",
+   "thema": "vervoer"
+  },
+  {
+   "id": "transport_car_using_electricity_share",
+   "toon": "Kilometers met elektrische personenauto's",
+   "naam": "Elektriciteit",
+   "eenheid": "%",
+   "onderdeel": "Technologie auto's",
+   "soort": "landelijk",
+   "thema": "vervoer"
+  },
+  {
+   "id": "transport_van_using_electricity_share",
+   "toon": "Kilometers met elektrische bestelauto's",
+   "naam": "Elektriciteit",
+   "eenheid": "%",
+   "onderdeel": "Technologie bestelbussen",
+   "soort": "landelijk",
+   "thema": "vervoer"
+  },
+  {
+   "id": "transport_truck_using_electricity_share",
+   "toon": "Kilometers met elektrische vrachtwagens",
+   "naam": "Elektriciteit",
+   "eenheid": "%",
+   "onderdeel": "Technologie vrachtwagens",
+   "soort": "landelijk",
+   "thema": "vervoer"
+  },
+  {
+   "id": "transport_truck_using_hydrogen_share",
+   "toon": "Kilometers met vrachtwagens op waterstof",
+   "naam": "Waterstof",
+   "eenheid": "%",
+   "onderdeel": "Technologie vrachtwagens",
+   "soort": "landelijk",
+   "thema": "vervoer"
+  },
+  {
+   "id": "transport_bus_using_electricity_share",
+   "toon": "Kilometers met elektrische bussen",
+   "naam": "Elektriciteit",
+   "eenheid": "%",
+   "onderdeel": "Technologie bussen",
+   "soort": "landelijk",
+   "thema": "vervoer"
+  },
+  {
+   "id": "households_flexibility_p2p_electricity_market_penetration",
+   "toon": "Woningen met een thuisbatterij",
+   "naam": "Marktaandeel",
+   "eenheid": "%",
+   "onderdeel": "Batterijen in huishoudens",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "transport_car_using_electricity_availability",
+   "toon": "Elektrische auto's die terugleveren",
+   "naam": "Inzetbaar vermogen",
+   "eenheid": "%",
+   "onderdeel": "Batterijen in elektrische voertuigen",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "capacity_of_energy_flexibility_mv_batteries_electricity",
+   "toon": "Grote batterijen, vermogen",
+   "naam": "Geïnstalleerd vermogen",
+   "eenheid": "MW",
+   "onderdeel": "Grootschalige batterijopslag",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "volume_of_energy_flexibility_mv_batteries_electricity",
+   "toon": "Grote batterijen, uren op vol vermogen",
+   "naam": "Relatief opslagvolume",
+   "eenheid": "hours",
+   "onderdeel": "Grootschalige batterijopslag",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "capacity_of_energy_flexibility_flow_batteries_electricity",
+   "toon": "Flowbatterijen, vermogen",
+   "naam": "Geïnstalleerd vermogen",
+   "eenheid": "MW",
+   "onderdeel": "Flowbatterijen",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "transport_car_using_electricity_home_charging_share",
+   "toon": "Laden: thuis",
+   "naam": "Thuis opladen",
+   "eenheid": "%",
+   "onderdeel": "Vraagsturing - laadgedrag elektrische auto's",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "transport_car_using_electricity_public_charging_share",
+   "toon": "Laden: openbare paal",
+   "naam": "Publiek opladen",
+   "eenheid": "%",
+   "onderdeel": "Vraagsturing - laadgedrag elektrische auto's",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "transport_car_using_electricity_work_charging_share",
+   "toon": "Laden: op het werk",
+   "naam": "Opladen op het werk",
+   "eenheid": "%",
+   "onderdeel": "Vraagsturing - laadgedrag elektrische auto's",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "transport_car_using_electricity_fast_charging_share",
+   "toon": "Laden: snellader",
+   "naam": "Snel opladen",
+   "eenheid": "%",
+   "onderdeel": "Vraagsturing - laadgedrag elektrische auto's",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "curtailment_of_households_solar_pv_solar_radiation",
+   "toon": "Zon op woningen afgetopt",
+   "naam": "Zon op dak (huishoudens)",
+   "eenheid": "%",
+   "onderdeel": "Productiebeperking - zon-PV",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "curtailment_of_buildings_solar_pv_solar_radiation",
+   "toon": "Zon op gebouwen afgetopt",
+   "naam": "Zon op dak (gebouwen)",
+   "eenheid": "%",
+   "onderdeel": "Productiebeperking - zon-PV",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "curtailment_of_energy_power_solar_pv_solar_radiation",
+   "toon": "Zon op land afgetopt",
+   "naam": "Zon op land",
+   "eenheid": "%",
+   "onderdeel": "Productiebeperking - zon-PV",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "capacity_of_energy_hydrogen_flexibility_p2g_electricity",
+   "toon": "Waterstof maken uit stroom",
+   "naam": "Elektrolyse van stroomnet op land",
+   "eenheid": "MW",
+   "onderdeel": "Conversie naar waterstof",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "capacity_of_energy_heat_flexibility_p2h_boiler_electricity",
+   "toon": "Warmtenet: boiler op stroomoverschot",
+   "naam": "Power-to-heat boiler",
+   "eenheid": "MW",
+   "onderdeel": "Conversie naar warmte voor warmtenetten",
+   "soort": "optie",
+   "thema": "flex"
+  },
+  {
+   "id": "electricity_interconnector_1_capacity",
+   "toon": "Ruimte voor in- en uitvoer van stroom",
+   "naam": "Interconnectiecapaciteit",
+   "eenheid": "MW",
+   "onderdeel": "Interconnector 1",
+   "soort": "optie",
+   "thema": "net"
+  },
+  {
+   "id": "agriculture_useful_demand_electricity",
+   "toon": "Groei stroomvraag landbouw, per jaar",
+   "naam": "Elektriciteit",
+   "eenheid": "%",
+   "onderdeel": "Vraagontwikkeling",
+   "soort": "optie",
+   "thema": "ruimte"
+  },
+  {
+   "id": "agriculture_useful_demand_useable_heat",
+   "toon": "Groei warmtevraag landbouw, per jaar",
+   "naam": "Warmte",
+   "eenheid": "%",
+   "onderdeel": "Vraagontwikkeling",
+   "soort": "optie",
+   "thema": "ruimte"
+  },
+  {
+   "id": "agriculture_burner_network_gas_share",
+   "toon": "Landbouwwarmte uit een gasketel",
+   "naam": "Gasketel",
+   "eenheid": "%",
+   "onderdeel": "Warmte",
+   "soort": "optie",
+   "thema": "ruimte"
+  },
+  {
+   "id": "agriculture_heatpump_water_water_electricity_share",
+   "toon": "Landbouwwarmte uit een warmtepomp",
+   "naam": "Water warmtepomp",
+   "eenheid": "%",
+   "onderdeel": "Warmte",
+   "soort": "optie",
+   "thema": "ruimte"
+  },
+  {
+   "id": "agriculture_geothermal_share",
+   "toon": "Landbouwwarmte uit aardwarmte",
+   "naam": "Geothermisch",
+   "eenheid": "%",
+   "onderdeel": "Warmte",
+   "soort": "optie",
+   "thema": "ruimte"
+  },
+  {
+   "id": "agriculture_final_demand_mt_central_steam_hot_water_share",
+   "toon": "Landbouwwarmte uit een warmtenet",
+   "naam": "MT-warmtenet",
+   "eenheid": "%",
+   "onderdeel": "Warmte",
+   "soort": "optie",
+   "thema": "ruimte"
+  }
+ ],
+ "_groepen": "Schuifjes die samen altijd 100% zijn (share_group in etsource). Wie er een aanpast, moet de rest mee laten schuiven.",
+ "groepen": {
+  "agri_heat": [
+   "agriculture_burner_crude_oil_share",
+   "agriculture_burner_hydrogen_share",
+   "agriculture_burner_network_gas_share",
+   "agriculture_burner_wood_pellets_share",
+   "agriculture_final_demand_ht_central_steam_hot_water_share",
+   "agriculture_final_demand_local_steam_hot_water_share",
+   "agriculture_final_demand_mt_central_steam_hot_water_share",
+   "agriculture_geothermal_share",
+   "agriculture_heatpump_water_water_electricity_share",
+   "agriculture_heatpump_water_water_ts_electricity_share"
+  ],
+  "electric_cars_charging_profile": [
+   "transport_car_using_electricity_custom_profile_charging_share",
+   "transport_car_using_electricity_fast_charging_share",
+   "transport_car_using_electricity_home_charging_share",
+   "transport_car_using_electricity_public_charging_share",
+   "transport_car_using_electricity_work_charging_share"
+  ],
+  "heating_buildings": [
+   "buildings_space_heater_coal_share",
+   "buildings_space_heater_collective_heatpump_water_water_ts_electricity_share",
+   "buildings_space_heater_combined_hydrogen_share",
+   "buildings_space_heater_crude_oil_share",
+   "buildings_space_heater_district_heating_ht_steam_hot_water_share",
+   "buildings_space_heater_district_heating_lt_steam_hot_water_share",
+   "buildings_space_heater_district_heating_mt_steam_hot_water_share",
+   "buildings_space_heater_electricity_share",
+   "buildings_space_heater_heatpump_air_water_electricity_share",
+   "buildings_space_heater_heatpump_air_water_network_gas_share",
+   "buildings_space_heater_heatpump_surface_water_water_ts_electricity_share",
+   "buildings_space_heater_hybrid_crude_oil_heatpump_air_water_electricity_share",
+   "buildings_space_heater_hybrid_heatpump_air_water_electricity_share",
+   "buildings_space_heater_hybrid_hydrogen_heatpump_air_water_electricity_share",
+   "buildings_space_heater_network_gas_share",
+   "buildings_space_heater_wood_pellets_share"
+  ],
+  "heating_households": [
+   "households_heater_airconditioning_with_heat_pump_boiler_share",
+   "households_heater_coal_share",
+   "households_heater_combined_hydrogen_share",
+   "households_heater_combined_network_gas_share",
+   "households_heater_crude_oil_share",
+   "households_heater_district_heating_ht_steam_hot_water_share",
+   "households_heater_district_heating_lt_steam_hot_water_share",
+   "households_heater_district_heating_mt_steam_hot_water_share",
+   "households_heater_electricity_share",
+   "households_heater_heatpump_air_water_electricity_share",
+   "households_heater_heatpump_ground_water_electricity_share",
+   "households_heater_heatpump_pvt_electricity_share",
+   "households_heater_heatpump_surface_water_water_ts_electricity_share",
+   "households_heater_hybrid_airconditioning_combined_network_gas_share",
+   "households_heater_hybrid_crude_oil_heatpump_air_water_electricity_share",
+   "households_heater_hybrid_heatpump_air_water_electricity_share",
+   "households_heater_hybrid_hydrogen_heatpump_air_water_electricity_share",
+   "households_heater_network_gas_share",
+   "households_heater_wood_pellets_share"
+  ],
+  "households_new_residences": [
+   "households_share_of_apartments",
+   "households_share_of_detached",
+   "households_share_of_semi_detached",
+   "households_share_of_terraced"
+  ]
+ }
+}

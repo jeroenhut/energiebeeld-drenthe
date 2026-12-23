@@ -16,7 +16,7 @@ function een(pad, lees) {
 export const json = naam => een(`data/${naam}.json`, r => r.json());
 
 /** Een .gz-bestand uitpakken in de browser. Pages stuurt het als bestand, niet als gecomprimeerde overdracht. */
-const uitgepakt = naam => een(`data/${naam}.gz`, async r => {
+export const uitgepakt = naam => een(`data/${naam}.gz`, async r => {
   const b = new Uint8Array(await r.arrayBuffer());
   if (b[0] !== 0x1f || b[1] !== 0x8b) return b.buffer;             // de server pakte het al uit
   return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();

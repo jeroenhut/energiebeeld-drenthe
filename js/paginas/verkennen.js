@@ -128,9 +128,9 @@ function dieper({ m, s }) {
   const naam = m.gebieden[m.gemeenteVan(s.i)]?.naam, met = (pagina, sleutel) => `${pagina}?g=${encodeURIComponent(sleutel)}`;
   const l = naam
     ? [[met('gebied', g.sleutel), `Dagprofiel, pieken en netbelasting van ${g.naam}`], [met('energiebeeld', naam), `Kaart met koppelkansen en projecten in ${naam}`], [met('woningbouw', naam), `Woningbouwplannen in ${naam}`],
-      [met('bedrijven', naam), `Bedrijventerreinen in ${naam}`], [met('laden', naam), `Laden van vracht- en bestelauto’s in ${naam}`], [met('etm', naam), `ETM-cijfers van ${naam}`]]
-    : [['vergelijken', 'Alle gemeenten, wijken en buurten vergelijken'], ['energiebeeld', 'Kaart met koppelkansen, projecten en planning'], ['tijdlijn', 'Een jaar elektriciteit per kwartier'], ['net', 'Netcapaciteit en wachtrij per voedingsgebied'], ['etm', 'ETM-cijfers van Drenthe']];
-  return html`<section><h2 class="tussenkop">Meer detail</h2><ul class="linklijst">${l.map(([r, n]) => html`<li><a href="verdieping/#${r}">${n}</a></li>`)}</ul></section>`;
+      [met('bedrijven', naam), `Bedrijventerreinen in ${naam}`], [met('laden', naam), `Laden van vracht- en bestelauto’s in ${naam}`], ['#vooruit/uitgangspunten?naar=basis', 'Startcijfers van het Energietransitiemodel naast de metingen']]
+    : [['vergelijken', 'Alle gemeenten, wijken en buurten vergelijken'], ['energiebeeld', 'Kaart met koppelkansen, projecten en planning'], ['tijdlijn', 'Een jaar elektriciteit per kwartier'], ['net', 'Netcapaciteit en wachtrij per voedingsgebied'], ['#vooruit', 'Vooruitkijken naar 2040 en 2050'], ['#vooruit/uitgangspunten?naar=basis', 'Startcijfers van het Energietransitiemodel naast de metingen']];
+  return html`<section><h2 class="tussenkop">Meer detail</h2><ul class="linklijst">${l.map(([r, n]) => html`<li><a href="${r[0] === '#' ? r : 'verdieping/#' + r}">${n}</a></li>`)}</ul></section>`;
 }
 function gebiedsblad(c) {
   const { m, s } = c, g = m.gebieden[s.i], kind = m.onder(s.i);

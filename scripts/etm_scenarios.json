@@ -1,121 +1,183 @@
 {
- "_uitleg": "Per gebied (CBS-code) de ETM-scenario-id's. De startsituatie haalt het script altijd op; leeg (null) slaat een scenario over. KM 2040 en 2050 voor Drenthe zijn de provinciale scenario's Koersvaste Middenweg van Netbeheer Nederland (opgeslagen scenario's 21169 en 21190). Vul basis, verrijkt en visie in zodra de ETM-basisset van het LOE er is (januari 2027).",
+ "_uitleg": [
+  "Welke ETM-scenario's de site gebruikt. scripts/bronnen/etm.py haalt ze op, .github/workflows/etm.yml draait dat elke maand.",
+  "Vul bij Drenthe en de gemeenten basis, verrijkt en visie in zodra de ETM-basisset van het LOE er is (januari 2027). Een kaal getal is een scenario op de maandelijks bijgewerkte modelversie; op de vaste versie schrijf je {\"id\": 123, \"model\": \"vast\"}. Leeg (null) slaat over.",
+  "omvang: vol = alles, ook elk uur per bron en sector; kern = per uur alleen over of tekort; start = alleen de startsituatie van de ETM-dataset.",
+  "De Koersvaste Middenweg per provincie staat door dezelfde makers op beide modelversies (november 2025). De landelijke Koersvaste Middenweg staat alleen op de vaste versie."
+ ],
+ "modellen": {
+  "maandelijks": {
+   "naam": "maandelijks bijgewerkte versie",
+   "adres": "https://engine.energytransitionmodel.com",
+   "site": "https://energytransitionmodel.com"
+  },
+  "vast": {
+   "naam": "vaste versie van januari 2025",
+   "adres": "https://2025-01.engine.energytransitionmodel.com",
+   "site": "https://2025-01.energytransitionmodel.com"
+  }
+ },
  "soorten": {
-  "start": "Startsituatie ETM",
-  "km40": "Koersvaste Middenweg 2040",
-  "km50": "Koersvaste Middenweg 2050",
-  "basis": "KM25-basisscenario (LOE)",
-  "verrijkt": "Lokaal verrijkt scenario",
-  "visie": "Visiescenario"
+  "nu": {
+   "naam": "Startsituatie",
+   "kort": "2023"
+  },
+  "km40": {
+   "naam": "Koersvaste Middenweg 2040",
+   "kort": "2040"
+  },
+  "km50": {
+   "naam": "Koersvaste Middenweg 2050",
+   "kort": "2050"
+  },
+  "km40v": {
+   "naam": "Koersvaste Middenweg 2040, vaste versie",
+   "kort": "2040",
+   "model": "vast"
+  },
+  "km50v": {
+   "naam": "Koersvaste Middenweg 2050, vaste versie",
+   "kort": "2050",
+   "model": "vast"
+  },
+  "basis": {
+   "naam": "KM25-basisscenario (LOE)",
+   "kort": "basis"
+  },
+  "verrijkt": {
+   "naam": "Lokaal verrijkt scenario",
+   "kort": "verrijkt"
+  },
+  "visie": {
+   "naam": "Visiescenario",
+   "kort": "visie"
+  }
  },
  "gebieden": {
   "PV22": {
-   "naam": "Drenthe"
+   "naam": "Drenthe",
+   "omvang": "vol",
+   "scenarios": { "km40": 1388163, "km50": 1388253, "km40v": 20140, "km50v": 20169, "basis": null, "verrijkt": null, "visie": null }
+  },
+  "PV20": {
+   "naam": "Groningen",
+   "omvang": "vol",
+   "scenarios": { "km40": 1388171, "km50": 1388261, "km40v": 20135, "km50v": 20177 }
+  },
+  "PV21": {
+   "naam": "Friesland",
+   "omvang": "vol",
+   "scenarios": { "km40": 1388167, "km50": 1388257, "km40v": 20138, "km50v": 20173 }
+  },
+  "PV23": {
+   "naam": "Overijssel",
+   "omvang": "vol",
+   "scenarios": { "km40": 1388180, "km50": 1388270, "km40v": 20142, "km50v": 20185 }
+  },
+  "NL": {
+   "naam": "Nederland",
+   "omvang": "vol",
+   "scenarios": { "km40": { "id": 504, "model": "vast" }, "km50": { "id": 506, "model": "vast" } }
+  },
+  "PV24": {
+   "naam": "Flevoland",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388165, "km50": 1388255 }
+  },
+  "PV25": {
+   "naam": "Gelderland",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388169, "km50": 1388259 }
+  },
+  "PV26": {
+   "naam": "Utrecht",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388182, "km50": 1388272 }
+  },
+  "PV27": {
+   "naam": "Noord-Holland",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388178, "km50": 1388267 }
+  },
+  "PV28": {
+   "naam": "Zuid-Holland",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388186, "km50": 1388276 }
+  },
+  "PV29": {
+   "naam": "Zeeland",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388184, "km50": 1388274 }
+  },
+  "PV30": {
+   "naam": "Noord-Brabant",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388176, "km50": 1388265 }
+  },
+  "PV31": {
+   "naam": "Limburg",
+   "omvang": "kern",
+   "scenarios": { "km40": 1388173, "km50": 1388263 }
   },
   "GM1680": {
-   "naam": "Aa en Hunze"
+   "naam": "Aa en Hunze",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM0106": {
-   "naam": "Assen"
+   "naam": "Assen",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM1681": {
-   "naam": "Borger-Odoorn"
+   "naam": "Borger-Odoorn",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM0109": {
-   "naam": "Coevorden"
+   "naam": "Coevorden",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM1690": {
-   "naam": "De Wolden"
+   "naam": "De Wolden",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM0114": {
-   "naam": "Emmen"
+   "naam": "Emmen",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM0118": {
-   "naam": "Hoogeveen"
+   "naam": "Hoogeveen",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM0119": {
-   "naam": "Meppel"
+   "naam": "Meppel",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM1731": {
-   "naam": "Midden-Drenthe"
+   "naam": "Midden-Drenthe",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM1699": {
-   "naam": "Noordenveld"
+   "naam": "Noordenveld",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM1730": {
-   "naam": "Tynaarlo"
+   "naam": "Tynaarlo",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   },
   "GM1701": {
-   "naam": "Westerveld"
-  }
- },
- "scenarios": {
-  "PV22": {
-   "km40": 1388163,
-   "km50": 1388253,
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM1680": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM0106": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM1681": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM0109": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM1690": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM0114": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM0118": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM0119": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM1731": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM1699": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM1730": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
-  },
-  "GM1701": {
-   "basis": null,
-   "verrijkt": null,
-   "visie": null
+   "naam": "Westerveld",
+   "omvang": "start",
+   "scenarios": { "basis": null, "verrijkt": null, "visie": null }
   }
  }
 }

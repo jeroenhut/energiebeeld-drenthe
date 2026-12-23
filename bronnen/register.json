@@ -100,7 +100,8 @@
     "data/net.json",
     "data/lagen/net.json",
     "data/gebied.json",
-    "data/kansen.json"
+    "data/kansen.json",
+    "data/buren.json"
    ],
    "letop": "Indicatief en een momentopname. De netbeheerder beslist per aanvraag."
   },
@@ -233,7 +234,8 @@
    ],
    "data": [
     "data/trends.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/etm/start.json"
    ]
   },
   {
@@ -282,6 +284,22 @@
    ],
    "data": [],
    "letop": "Opgehaald als controle; nog niet op de site."
+  },
+  {
+   "id": "cbs-provincies-zon-wind",
+   "naam": "Hernieuwbare elektriciteit per provincie",
+   "houder": "CBS",
+   "groep": "energie",
+   "wat": "Vermogen en productie van zonnepanelen en van windmolens op land, om Drenthe met andere provincies te vergelijken",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85004NED/table",
+   "peil": "2018 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/zon-en-wind-provincies-2018-2025.csv"
+   ],
+   "data": [
+    "data/buren.json"
+   ]
   },
   {
    "id": "rvo-sde",
@@ -363,9 +381,42 @@
    ],
    "data": [
     "data/trends.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/etm/start.json"
    ],
    "letop": "Het CBS houdt een branche geheim als er een enkel bedrijf in te herkennen is."
+  },
+  {
+   "id": "cbs-provincies-woningen",
+   "naam": "Energieverbruik van woningen per provincie",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Gemiddeld gas- en stroomgebruik per woning",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/81528NED/table",
+   "peil": "2019 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/energieverbruik-woningen-provincies-2019-2025.csv"
+   ],
+   "data": [
+    "data/buren.json"
+   ]
+  },
+  {
+   "id": "cbs-provincies-bedrijven",
+   "naam": "Levering van energie aan bedrijven per provincie",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Stroom en aardgas per bedrijfstak",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/82538NED/table",
+   "peil": "2019 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/levering-bedrijven-provincies-2019-2025.csv"
+   ],
+   "data": [
+    "data/buren.json"
+   ]
   },
   {
    "id": "cbs-bedrijventerreinen",
@@ -430,7 +481,8 @@
     "bronnen/klimaatmonitor/drenthe-2010-2024.csv"
    ],
    "data": [
-    "data/trends.json"
+    "data/trends.json",
+    "data/buren.json"
    ]
   },
   {
@@ -693,6 +745,39 @@
    "regels": 679
   },
   {
+   "id": "cbs-provincies-kerncijfers",
+   "naam": "Regionale kerncijfers per provincie",
+   "houder": "CBS",
+   "groep": "ruimte",
+   "wat": "Inwoners, woningen, auto’s, vee en grondgebruik",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70072ned/table",
+   "peil": "tot en met 2026",
+   "ruw": [
+    "bronnen/cbs/kerncijfers-provincies.csv"
+   ],
+   "data": [
+    "data/buren.json"
+   ]
+  },
+  {
+   "id": "cbs-provinciegrenzen",
+   "naam": "Provinciegrenzen 2025",
+   "houder": "CBS, Kadaster",
+   "groep": "ruimte",
+   "wat": "Grenzen van de twaalf provincies",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.pdok.nl/introductie/-/article/cbs-gebiedsindelingen",
+   "peil": "2025",
+   "ruw": [
+    "bronnen/cbs/provinciegrenzen-2025.geojson"
+   ],
+   "data": [
+    "data/provincies.json",
+    "data/buren.json"
+   ]
+  },
+  {
    "id": "cbs-pc6",
    "naam": "Postcodes, middelpunten 2024",
    "houder": "CBS",
@@ -796,35 +881,47 @@
   },
   {
    "id": "etm-km",
-   "naam": "Koersvaste Middenweg voor Drenthe",
-   "houder": "Landelijk scenario in het Energietransitiemodel",
+   "naam": "Koersvaste Middenweg (KM25)",
+   "houder": "Netbeheer Nederland, uitgewerkt in het Energietransitiemodel",
    "groep": "toekomst",
-   "wat": "Vraag, opwek en import in 2023, 2040 en 2050",
+   "wat": "Landelijk scenario voor 2040 en 2050, verdeeld over de provincies",
    "licentie": "Openbaar scenario; het model is open source (MIT)",
    "link": "https://docs.energytransitionmodel.com/main/intro",
-   "peil": "2025",
+   "peil": "Editie 2025; twaalf provincies en Nederland",
    "ruw": [
-    "bronnen/etm/km-scenarios-drenthe.csv"
+    "bronnen/etm/"
    ],
    "data": [
-    "data/etm.json",
-    "data/trends.json"
+    "data/etm/kern.json",
+    "data/etm/stromen.json",
+    "data/etm/schuifjes.json",
+    "data/etm/groepen.json",
+    "data/etm/saldo.gz",
+    "data/etm/uren/"
    ],
-   "letop": "Landelijke versie, nog niet door Drenthe aangepast. In januari 2027 volgt de basisset voor de energiebeelden."
+   "letop": "Landelijke versie, nog niet door Drenthe aangepast. In januari 2027 volgt de basisset voor de energiebeelden. Er zijn twee versies van het model: een die elke maand verandert en een vaste. Voor 2050 verschillen ze, vooral bij wind en warmtenetten."
   },
   {
    "id": "etm",
-   "naam": "Energietransitiemodel, startsituatie per gemeente",
+   "naam": "Energietransitiemodel (ETM), startsituatie",
    "houder": "Quintel",
    "groep": "toekomst",
-   "wat": "Vraag, opwek en import per gemeente in 2023",
+   "wat": "Vraag, opwek en import in 2023 per gemeente, provincie en voor Nederland",
    "licentie": "MIT (model en definities)",
    "link": "https://github.com/quintel/etsource",
    "peil": "dec 2026",
-   "ruw": [],
+   "ruw": [
+    "bronnen/etm/"
+   ],
    "data": [
-    "data/etm.json"
-   ]
+    "data/etm/kern.json",
+    "data/etm/stromen.json",
+    "data/etm/schuifjes.json",
+    "data/etm/saldo.gz",
+    "data/etm/uren/",
+    "data/etm/start.json"
+   ],
+   "letop": "In de provinciale en gemeentelijke startcijfers zitten zonneparken twee keer: bij gebouwen en bij zon op land. In Drenthe is dat 2.268 tegen 1.342 GWh volgens het CBS."
   },
   {
    "id": "cbs-prognose",
@@ -840,6 +937,22 @@
    ],
    "data": [
     "data/trends.json"
+   ]
+  },
+  {
+   "id": "cbs-provincies-prognose",
+   "naam": "Regionale bevolkingsprognose per provincie",
+   "houder": "CBS en PBL",
+   "groep": "toekomst",
+   "wat": "Inwoners tot en met 2050",
+   "licentie": "CC BY 4.0",
+   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85171NED/table",
+   "peil": "2023 tot en met 2050",
+   "ruw": [
+    "bronnen/cbs/prognose-bevolking-provincies-2023-2050.csv"
+   ],
+   "data": [
+    "data/buren.json"
    ]
   },
   {

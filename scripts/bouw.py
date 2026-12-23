@@ -1,4 +1,4 @@
-"""Bouwt alles wat uit de bestanden in deze repository te maken is, in de goede volgorde (ongeveer 15 seconden).
+"""Bouwt alles wat uit de bestanden in deze repository te maken is, in de goede volgorde (ongeveer 25 seconden).
 
     pip install -r scripts/requirements.txt
     python scripts/bouw.py              bouwen
@@ -20,10 +20,12 @@ STAPPEN = [
     ["bouw_energiebeeld.py"],            # projecten, waterstoftracé en mijlpalen
     ["bouw_koppel.py"],                  # koppelkansen en stromen tussen buurten
     ["site/bouw_profielen.py"],          # dagverloop en maanden
-    ["site/bouw_trends.py"],             # 2010 tot nu, en het scenario voor 2040 en 2050
+    ["site/bouw_trends.py"],             # 2010 tot nu
     ["site/bouw_gebied.py"],             # alle cijfers per gebied
     ["site/bouw_lagen.py"],              # kaartlagen
     ["site/bouw_wind.py"],               # wind op drie dagen, en wat de windmolens leveren
+    ["site/bouw_etm.py"],                # nu, 2040 en 2050 volgens het Energietransitiemodel
+    ["site/bouw_buren.py"],              # vergelijking met andere provincies, en de controle van de startcijfers
     ["bronnenlijst.py"],                 # de bronnentabel in README.md
     ["versie.py"],                       # kenmerken achter de bestandsnamen, altijd als laatste
 ]

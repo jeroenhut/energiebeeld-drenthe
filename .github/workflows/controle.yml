@@ -1,8 +1,11 @@
 name: Controle
 
 # Bouwt de data opnieuw, controleert de gegevens en opent elke pagina. Zie "Controles" in README.md.
+# Bij elke wijziging op main. Een werkbranch controleer je met de hand (Actions > Controle > Run workflow), zodat GitHub geen mail
+# stuurt over werk dat nog niet af is.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

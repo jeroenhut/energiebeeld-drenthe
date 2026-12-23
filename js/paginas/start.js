@@ -1,6 +1,7 @@
 /** Startpagina: eerst het verhaal van een winterdag, een lentedag en een dag waarop de wind aantrekt, daarna waarvoor het energiebeeld is en hoe ver we zijn. */
 import { html, zet, $, $$, nl, icoon, diepte, energie, datum, ruw } from '../kern/basis.js';
 import { json, dagen } from '../kern/data.js';
+import { laadEtm, PJ_TWH } from '../kern/etm.js';
 import { laadModel } from '../kern/model.js';
 import { Landschap } from '../kaart/landschap.js';
 import { Wind } from '../kaart/wind.js';
@@ -50,12 +51,12 @@ export async function toon(el) {
   zet(el, pagina());
   document.querySelector('.kop').classList.add('nacht');
   const verhaal = $('.verhaal', el), opruimen = [() => document.querySelector('.kop').classList.remove('nacht')];
-  const [m, d, koppel, net, trends, wind, opwek] = await Promise.all([laadModel(), dagen(), json('koppel'), json('lagen/net'), json('trends'), json('wind'), json('lagen/opwek')]);
+  const [m, d, koppel, net, etm, wind, opwek] = await Promise.all([laadModel(), dagen(), json('koppel'), json('lagen/net'), laadEtm(), json('wind'), json('lagen/opwek')]);
   if (!el.contains(verhaal)) return () => opruimen.forEach(f => f());
   const L = new Landschap($('.ls', verhaal), m.kaart, { vast: true });
   opruimen.push(() => L.weg());
   const W = new Wind(L, opwek.molens), stroom = windstroom(wind, opwek.molens, W.buurt, m.aantal);
-  invullen(el, m, d, koppel, net, trends, wind, stroom, opwek.molens.length);
+  invullen(el, m, d, koppel, net, etm, wind, stroom, opwek.molens.length);
   opruimen.push(regie(verhaal, L, m, d, koppel, wind, W, stroom));
   rollen(el);
   return () => opruimen.forEach(f => f());
@@ -146,7 +147,7 @@ const pagina = () => html`
 </section>`;
 
 /** Zet de cijfers in de teksten; ze komen uit dezelfde bestanden als de kaart. */
-function invullen(el, m, d, koppel, net, trends, wind, stroom, molens) {
+function invullen(el, m, d, koppel, net, etm, wind, stroom, molens) {
   const v = (k, h) => zet($(`[data-v=${k}]`, el), h), W = (k, i = 0) => m.waarde(k, i);
   const top = (dag, r, half) => {
     const kw = d.kw(dag, r, half), l = [...kw].map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]), som = l.reduce((s, x) => s + x[0], 0);
@@ -168,9 +169,9 @@ function invullen(el, m, d, koppel, net, trends, wind, stroom, molens) {
   const vg = Object.values(net.vg), waf = vg.reduce((s, x) => s + (x.waf || 0), 0), win = vg.reduce((s, x) => s + (x.win || 0), 0);
   v('net', html`Ruim ${nl(Math.floor(hh[3] / som * 100))}% van de huishoudens woont in een gebied met een tekort aan capaciteit. Wie daar een nieuwe of zwaardere aansluiting wil, komt op een wachtlijst.`);
   v('net2', html`In de ${vg.length} voedingsgebieden die Drenthe raken staat ${nl(waf)} megawatt aan extra afname in de wachtrij, en ${nl(win)} megawatt aan opwek. Niet elke aanvraag wordt een project, maar het laat zien hoe groot de vraag is.`);
-  const km = trends.km, el_ = km.pj.drager.find(x => x[0] === 'Elektriciteit')[1];
+  const vraag = j => nl(etm.w('drager.electricity', 'PV22', j) * PJ_TWH, 1);
   v('straks', html`Er liggen plannen voor ${nl(W('wbn'))} extra woningen en er is ${nl(W('uitg'))} hectare bedrijventerrein uitgeefbaar. Hoe hoger het blok, hoe meer woningen in de plannen.`);
-  v('straks2', html`Ook het bestaande gebruik verandert: auto’s, verwarming en fabrieken gaan over op stroom. In het landelijke scenario voor het energiebeeld groeit het stroomgebruik in Drenthe van ${nl(el_[0] / 3.6, 1)} naar ${nl(el_[2] / 3.6, 1)} terawattuur in 2050.`);
+  v('straks2', html`Ook het bestaande gebruik verandert: auto’s, verwarming en fabrieken gaan over op stroom. In het landelijke scenario voor het energiebeeld groeit het stroomgebruik in Drenthe van ${vraag(2023)} naar ${vraag(2050)} terawattuur in 2050.`);
   v('kansen', html`Soms heeft de ene buurt stroom over op het moment dat een buurt verderop die nodig heeft. Volgens onze berekening gaat het om ${energie(koppel.flows.reduce((s, f) => s + f[2], 0))} per jaar, binnen enkele kilometers.`);
   const n = k => LAGEN.filter(l => l[2] === k).length;
   v('lagen', html`<h3>${n('site')} van de ${LAGEN.length} kaartlagen uit de handreiking staan op deze site</h3>

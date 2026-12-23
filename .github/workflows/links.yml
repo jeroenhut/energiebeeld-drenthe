@@ -6,6 +6,7 @@ on:
   schedule:
     - cron: "41 5 2 * *"   # elke tweede van de maand, 06:41 Nederlandse wintertijd
   push:
+    branches: [main]
     paths: ["bronnen/register.json", "scripts/links.py", ".github/workflows/links.yml"]
 
 permissions:

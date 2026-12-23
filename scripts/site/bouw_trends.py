@@ -1,11 +1,11 @@
-"""Bouwt data/trends.json: hoe het de afgelopen jaren ging en waar het in het landelijke scenario heen gaat.
+"""Bouwt data/trends.json: hoe het de afgelopen jaren ging.
 
-Reeksen per gemeente en voor Drenthe uit CBS-tabellen, reeksen voor Drenthe uit de Klimaatmonitor, en de jaren
-2040 en 2050 uit het KM-scenario (Koersvaste Middenweg) van Netbeheer Nederland, doorgerekend in het ETM.
+Reeksen per gemeente en voor Drenthe uit CBS-tabellen, en reeksen voor Drenthe uit de Klimaatmonitor. Waar het heen
+gaat (2040 en 2050) staat in data/etm/, gemaakt door bouw_etm.py.
 """
 from collections import defaultdict
 
-from gemeen import getal, indeling, lees, schrijf, tabel
+from gemeen import getal, indeling, schrijf, tabel
 
 GEBIED = {x["naam"]: x["id"] for x in indeling() if x["soort"] == "gemeente"} | {"Drenthe (PV)": "drenthe", "Drenthe": "drenthe", "Nederland": "nederland"}
 TAKKEN = [("Landbouw", "A"), ("Industrie, winning en afval", "BCE"), ("Energiebedrijven", "D"), ("Bouw", "F"), ("Handel, vervoer en horeca", "GHI"),
@@ -51,34 +51,6 @@ def klimaatmonitor(*indicatoren, eenheid):
     return [[v if v is None or eenheid == "%" else round(v) for v in x] for x in uit]
 
 
-def km():
-    """Kerncijfers uit het ETM voor Drenthe: startjaar 2023 en het KM-scenario in 2040 en 2050."""
-    s = lees("data/etm.json")["gebieden"]["PV22"]["scenarios"]
-    m40, m50 = s["km40"], s["km50"]
-
-    def rij(*vragen, deel=1, d=1):
-        def som(bron, i):
-            x = sum(bron["q"][v][i] or 0 for v in vragen) / deel
-            return round(x, d) if d else round(x)
-        return [som(m50, 0), som(m40, 1), som(m50, 1)]
-    v, e = "final_demand_from_{}_energetic", "final_demand_of_{}_energetic"
-    pj, gwh = {}, {}
-    pj["sector"] = [["Woningen", rij(v.format("households"))], ["Gebouwen", rij(v.format("buildings"))], ["Industrie", rij(v.format("industry"))],
-                    ["Landbouw", rij(v.format("agriculture"))], ["Vervoer", rij(v.format("transport"))]]
-    pj["drager"] = [["Elektriciteit", rij(e.format("electricity"))], ["Aardgas", rij(e.format("natural_gas_and_derivatives"))],
-                    ["Olie", rij(e.format("oil_and_derivatives"))], ["Warmte", rij(e.format("heat"))], ["Waterstof", rij(e.format("hydrogen"))],
-                    ["Biomassa en overig", rij(*(e.format(x) for x in ("biomass_products", "solar", "geothermal", "ambient", "coal_and_derivatives", "waste_mix", "ammonia", "methanol")))]]
-    p = "electricity_produced_from_{}"
-    gwh["opwek"] = [["Zon", rij(p.format("solar"), deel=3.6e6, d=0)], ["Wind", rij(p.format("wind"), deel=3.6e6, d=0)],
-                    ["Afval, biogas en aardgas", rij(*(p.format(x) for x in ("waste", "biogas", "greengas", "natural_gas")), deel=3.6e6, d=0)]]
-    gwh["totaal"] = [rij("total_electricity_produced", deel=3.6e6, d=0), rij("total_electricity_consumed", deel=3.6e6, d=0)]
-    start = s["start"]["rl"]
-    rl = [start, m40["rl"], m50["rl"]]
-    return {"jaren": [2023, 2040, 2050], "pj": pj, "gwh": gwh, "import": rij("net_import_of_energy", deel=.01, d=0),
-            "woningen": rij("number_of_residences", d=0), "tekort_mw": [round(x["max"]) for x in rl], "overschot_mw": [round(-x["min"]) for x in rl],
-            "uren_overschot": [x["uren_overschot"] for x in rl], "links": [s[k]["url"] for k in ("start", "km40", "km50")]}
-
-
 def main():
     won = "cbs/energieverbruik-woningen-gemeenten-2010-2025.csv"
     lev = "cbs/levering-bedrijven-gemeenten-2010-2025.csv"
@@ -115,8 +87,7 @@ def main():
         "klimaatmonitor": {"van": 2010, "sectoren": ["Gebouwen en woningen", "Vervoer", "Industrie", "Landbouw"], "tj": sect,
                            "totaal": klimaatmonitor(hv + "(aardgas, elektriciteit, stadswarmte, verkeer en vervoer)", eenheid="TJ")[0],
                            "hernieuwbaar": klimaatmonitor("Percentage bekende hernieuwbare energie t.o.v. totaal bekend energieverbruik", eenheid="%")[0],
-                           "co2": klimaatmonitor("Totaal bekende CO₂-uitstoot (aardgas, elektr., stadswarmte, voertuigbrandstoffen)", eenheid="kton")[0]},
-        "km": km()})
+                           "co2": klimaatmonitor("Totaal bekende CO₂-uitstoot (aardgas, elektr., stadswarmte, voertuigbrandstoffen)", eenheid="kton")[0]}})
 
 
 if __name__ == "__main__":

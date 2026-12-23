@@ -34,6 +34,8 @@ jobs:
           WELKE="$(printf '%s' "$WELKE" | tr -cd 'a-z0-9 -')"
           python scripts/bronnen/ophalen.py $WELKE
       - name: Data opnieuw bouwen en controleren
+        # Op een werkbranch gaat het door als de controle nog iets vindt, zodat je met de nieuwe bestanden verder kunt.
+        continue-on-error: ${{ github.ref_name != 'main' }}
         run: python scripts/bouw.py && python scripts/controle.py
       - name: Wijziging vastleggen
         run: |

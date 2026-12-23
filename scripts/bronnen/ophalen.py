@@ -155,6 +155,73 @@ def _():
     return cbs_regio("85171NED", "cbs/prognose-bevolking-gemeenten-2023-2050.csv")
 
 
+# ---------------------------------------------------------------- CBS: alle provincies, om Drenthe mee te vergelijken
+PROVINCIECODES = [f"PV{n}" for n in range(20, 32)] + ["NL01"]
+
+
+@bron("cbs-provincies-zon-wind")
+def _():
+    """Vermogen en productie van zon en wind op land per provincie."""
+    return cbs_regio("85004NED", "cbs/zon-en-wind-provincies-2018-2025.csv", PROVINCIECODES)
+
+
+@bron("cbs-provincies-woningen")
+def _():
+    return cbs_regio("81528NED", "cbs/energieverbruik-woningen-provincies-2019-2025.csv", PROVINCIECODES, "Perioden ge '2019JJ00'")
+
+
+@bron("cbs-provincies-bedrijven")
+def _():
+    return cbs_regio("82538NED", "cbs/levering-bedrijven-provincies-2019-2025.csv", PROVINCIECODES, "Perioden ge '2019JJ00'")
+
+
+@bron("cbs-provincies-prognose")
+def _():
+    return cbs_regio("85171NED", "cbs/prognose-bevolking-provincies-2023-2050.csv", PROVINCIECODES)
+
+
+@bron("cbs-provincies-kerncijfers")
+def _():
+    """Inwoners, woningen, auto's, land en vee per provincie: een kleine keuze uit de ruim 300 regionale kerncijfers."""
+    kol, info = cbs_kolommen("70072ned")
+    dims = cbs_dims("70072ned", kol)
+    print("   ", [(k, len(v), list(v.items())[-3:]) for k, v in dims.items()])
+    regio = next(k for k, v in dims.items() if "PV22" in v)
+    jaar = next(k for k in dims if k != regio)
+    laatste = list(dims[jaar])[-5:]
+    rijen = []
+    for c in PROVINCIECODES:
+        rijen += [r for r in cbs_rijen("70072ned", f"startswith({regio},'{c}')") if r[jaar].strip() in laatste]
+    houd = [k for k in kol if k.get("Type") in ("Dimension", "GeoDimension", "GeoDetail", "TimeDimension")
+            or re.search(r"^(totale bevolking|bevolkingsdichtheid|totaal (particuliere )?huishoudens|voorraad op 1 januari|woningvoorraad|percentage (eengezins|meergezins)|"
+                         r"personenauto|bedrijfsmotor|motorvoertuigen|totale oppervlakte|land$|oppervlakte land|binnenwater|landbouwterrein|cultuurgrond|rundvee|melk|varkens|kippen|glastuinbouw|"
+                         r"vestigingen|bedrijfsvestigingen|bruto binnenlands|bbp|banen)", k.get("Title") or "", re.I)]
+    print("    kolommen", [(k["Key"], k.get("Title"), k.get("Unit")) for k in houd])
+    return cbs_opslaan("70072ned", "cbs/kerncijfers-provincies.csv", [{k["Key"]: r.get(k["Key"]) for k in houd} for r in rijen], dims, houd, info)
+
+
+@bron("cbs-provinciegrenzen")
+def _():
+    """Provinciegrenzen 2025 (alleen land), sterk vereenvoudigd en sluitend."""
+    import shapely
+    from pyproj import Transformer
+    from shapely.geometry import mapping, shape
+    f = wfs("https://service.pdok.nl/cbs/gebiedsindelingen/2025/wfs/v1_0", "gebiedsindelingen:provincie_gegeneraliseerd", bbox=None, srs="EPSG:28992")
+    print("   velden", list(f[0]["properties"]), len(f))
+    g = [shape(x["geometry"]) for x in f]
+    s = shapely.coverage_simplify(g, 900)
+    terug = Transformer.from_crs(28992, 4326, always_xy=True).transform
+    uit = []
+    for x, o, v in zip(f, g, s):
+        # kleine eilandjes en losse punten weg; de Waddeneilanden blijven
+        delen = [d for d in getattr(v, "geoms", [v]) if d.area > 6e6]
+        v = delen[0] if len(delen) == 1 else shapely.MultiPolygon(delen)
+        uit.append({"type": "Feature", "geometry": mapping(shapely.transform(v, terug, interleaved=False)),
+                    "properties": {"code": x["properties"]["statcode"], "naam": x["properties"]["statnaam"], "km2": round(o.area / 1e6)}})
+    uit.sort(key=lambda x: x["properties"]["code"])
+    return schrijf_geojson("cbs/provinciegrenzen-2025.geojson", uit, 4)
+
+
 # ---------------------------------------------------------------- CBS: maatwerktabellen
 @bron("cbs-energiearmoede")
 def _():

@@ -9,16 +9,14 @@
  *
  * Nodig: npm install playwright && npx playwright install chromium
  */
-import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { extname, join, normalize } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { VERDIEPING } from '../js/inhoud/verdieping.js';
+import { TABS } from '../js/inhoud/etm.js';
+import { ROOT, start } from './server.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SOORT = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.gz': 'application/gzip' };
 const RONDES = [
   { naam: 'scherm, licht', viewport: { width: 1280, height: 800 }, colorScheme: 'light' },
   { naam: 'telefoon, donker', viewport: { width: 390, height: 844 }, colorScheme: 'dark', hasTouch: true, isMobile: true },
@@ -26,15 +24,7 @@ const RONDES = [
 
 const woorden = process.argv.slice(2), plek = woorden.indexOf('--site'), site = plek < 0 ? null : woorden.splice(plek, 2)[1];
 
-const server = createServer(async (vraag, antwoord) => {
-  const pad = normalize(decodeURIComponent(new URL(vraag.url, 'http://x').pathname)), bestand = join(ROOT, pad.endsWith('/') ? pad + 'index.html' : pad);
-  try {
-    const inhoud = await readFile(bestand);
-    antwoord.writeHead(200, { 'content-type': SOORT[extname(bestand)] || 'application/octet-stream' }).end(inhoud);
-  } catch { antwoord.writeHead(404).end(); }
-});
-if (!site) await new Promise(klaar => server.listen(0, '127.0.0.1', klaar));
-const BASIS = site || `http://127.0.0.1:${server.address().port}/`;
+const server = site ? null : await start(), BASIS = site || server.adres;
 
 /** Na een publicatie duurt het even voordat de nieuwe versie online staat. index.html noemt van elk bestand het kenmerk, dus die ene vergelijking is genoeg. */
 async function wachtOpPublicatie() {
@@ -51,13 +41,14 @@ if (site) await wachtOpPublicatie();
 const lees = async pad => JSON.parse(await readFile(join(ROOT, pad), 'utf8'));
 const [gebied, register] = await Promise.all([lees('data/gebied.json'), lees('bronnen/register.json')]);
 const gebieden = gebied.gebieden.map(g => g[0]), themas = [...(await readFile(join(ROOT, 'js/inhoud/themas.js'), 'utf8')).matchAll(/^ {2,4}id: '(\w+)'|^ {2}\{ id: '(\w+)'/gm)].map(m => m[1] || m[2]);
-const diep = VERDIEPING.flatMap(g => g.paginas.map(p => p.id)), bronnen = new Set(register.bronnen.map(b => b.id));
+const diep = VERDIEPING.flatMap(g => g.paginas.map(p => p.id)), tabs = TABS.map(t => t[0]), bronnen = new Set(register.bronnen.map(b => b.id));
 const zonderMeting = gebieden[gebied.w.af.lastIndexOf(null)];
 const sleutels = new Set(gebied.gebieden.map(g => g[7])), laatste = encodeURIComponent(gebied.gebieden.at(-1)[7]);
 
 const ADRESSEN = [
   '#start', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte',
   `#gebied/${gebieden.at(-1).split('/').slice(0, 2).join('/')}`, `#gebied/${gebieden.at(-1)}`, `#gebied/${zonderMeting}`,
+  '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
   '#uitwerken', '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#bronnen', '#bronnen?b=osm',
   'verdieping/', ...diep.map(d => `verdieping/#${d}`), `verdieping/#gebied?g=${laatste}`, 'verdieping/#energiebeeld?g=Emmen', '404.html',
 ];
@@ -99,6 +90,7 @@ function linkfout(link) {
   if (deel === 'thema') return themas.includes(doel) ? null : 'onbekend thema';
   if (deel === 'gebied') return gebieden.includes(doel) ? null : 'onbekend gebied';
   if (deel === 'uitwerken') return !doel || gebieden.includes(doel) ? null : 'onbekend gebied';
+  if (deel === 'vooruit') return !doel || tabs.includes(doel) ? null : 'onbekend tabblad';
   return ['', 'start', 'stand', 'bronnen', 'inhoud', 'verkennen'].includes(deel) ? null : 'onbekende pagina';
 }
 const idsVerdieping = new Set([...(await readFile(join(ROOT, 'verdieping/index.html'), 'utf8')).matchAll(/id="([\w-]+)"/g)].map(m => m[1]));
@@ -147,6 +139,6 @@ if (site && !woorden.length) {
   if (antwoord.status() !== 404 || !links.length || links.some(l => !l.startsWith(BASIS))) fouten.push(`404-pagina: code ${antwoord.status()}, links ${links.join(' ')}`);
 }
 await browser.close();
-server.close();
+server?.stop();
 console.log(`Klaar in ${Math.round((Date.now() - begin) / 1000)} seconden. ${fouten.length ? `${fouten.length} fouten:\n- ${[...new Set(fouten)].join('\n- ')}` : 'Geen fouten.'}`);
 process.exitCode = fouten.length ? 1 : 0;

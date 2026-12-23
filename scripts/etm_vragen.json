@@ -1,0 +1,1256 @@
+{
+ "_uitleg": "Welke cijfers scripts/bronnen/etm.py aan het ETM vraagt. Per groep: de Nederlandse naam, de map in github.com/quintel/etsource (gqueries/...) waar de definities staan, de eenheid en per cijfer [naam, gquery]. 'indicator' verwijst naar de negen vaste indicatoren uit de Handreiking energiebeelden. Vragen die een modelversie niet kent worden overgeslagen.",
+ "groepen": [
+  {
+   "id": "sector",
+   "naam": "Eindgebruik energie per sector (energetisch)",
+   "map": "general/final_demand/mece_energetic",
+   "eenheid": "PJ",
+   "indicator": [
+    1,
+    2
+   ],
+   "vragen": {
+    "households": [
+     "Wonen",
+     "final_demand_from_households_energetic"
+    ],
+    "buildings": [
+     "Gebouwen en diensten",
+     "final_demand_from_buildings_energetic"
+    ],
+    "industry": [
+     "Industrie",
+     "final_demand_from_industry_energetic"
+    ],
+    "agriculture": [
+     "Landbouw",
+     "final_demand_from_agriculture_energetic"
+    ],
+    "transport": [
+     "Vervoer",
+     "final_demand_from_transport_energetic"
+    ],
+    "energy_sector": [
+     "Energiesector",
+     "final_demand_from_energy_sector_energetic"
+    ],
+    "other_sector": [
+     "Overig",
+     "final_demand_from_other_sector_energetic"
+    ],
+    "bunkers": [
+     "Internationaal vervoer",
+     "final_demand_from_bunkers_energetic"
+    ]
+   }
+  },
+  {
+   "id": "drager",
+   "naam": "Eindgebruik energie per drager (energetisch)",
+   "map": "output_elements/output_series/bezier_300_final_demand_per_carrier_energetic",
+   "eenheid": "PJ",
+   "indicator": [
+    3
+   ],
+   "vragen": {
+    "electricity": [
+     "Elektriciteit",
+     "final_demand_of_electricity_energetic_in_bezier"
+    ],
+    "natural_gas_and_derivatives": [
+     "Aardgas en groengas",
+     "final_demand_of_natural_gas_and_derivatives_energetic_in_bezier"
+    ],
+    "oil_and_derivatives": [
+     "Olie en benzine",
+     "final_demand_of_oil_and_derivatives_energetic_in_bezier"
+    ],
+    "heat": [
+     "Warmte uit een net",
+     "final_demand_of_heat_energetic_in_bezier"
+    ],
+    "ambient": [
+     "Omgevingswarmte",
+     "final_demand_of_ambient_energetic_in_bezier"
+    ],
+    "solar": [
+     "Zonnewarmte",
+     "final_demand_of_solar_energetic_in_bezier"
+    ],
+    "geothermal": [
+     "Aardwarmte",
+     "final_demand_of_geothermal_energetic_in_bezier"
+    ],
+    "biomass_products": [
+     "Biomassa",
+     "final_demand_of_biomass_products_energetic_in_bezier"
+    ],
+    "hydrogen": [
+     "Waterstof",
+     "final_demand_of_hydrogen_energetic_in_bezier"
+    ],
+    "coal_and_derivatives": [
+     "Kolen",
+     "final_demand_of_coal_and_derivatives_energetic_in_bezier"
+    ],
+    "ammonia": [
+     "Ammoniak",
+     "final_demand_of_ammonia_energetic_in_bezier"
+    ],
+    "methanol": [
+     "Methanol",
+     "final_demand_of_methanol_energetic_in_bezier"
+    ]
+   }
+  },
+  {
+   "id": "bron",
+   "naam": "Elektriciteitsproductie per bron",
+   "map": "output_elements/output_series/vertical_stacked_bar_99_source_of_electricity_production",
+   "eenheid": "TWh",
+   "indicator": [
+    4,
+    5
+   ],
+   "vragen": {
+    "solar": [
+     "Zon",
+     "solar_in_source_of_electricity_production"
+    ],
+    "wind": [
+     "Wind",
+     "wind_in_source_of_electricity_production"
+    ],
+    "waste": [
+     "Afval",
+     "waste_in_source_of_electricity_production"
+    ],
+    "biomass": [
+     "Biomassa",
+     "biomass_in_source_of_electricity_production"
+    ],
+    "biogas": [
+     "Biogas",
+     "biogas_in_source_of_electricity_production"
+    ],
+    "greengas": [
+     "Groengas",
+     "greengas_in_source_of_electricity_production"
+    ],
+    "gas": [
+     "Aardgas",
+     "gas_in_source_of_electricity_production"
+    ],
+    "hydrogen": [
+     "Waterstof",
+     "hydrogen_in_source_of_electricity_production"
+    ],
+    "nuclear": [
+     "Kernenergie",
+     "nuclear_in_source_of_electricity_production"
+    ],
+    "geothermal": [
+     "Aardwarmte",
+     "geothermal_in_source_of_electricity_production"
+    ],
+    "hydro": [
+     "Waterkracht",
+     "hydro_in_source_of_electricity_production"
+    ],
+    "coal": [
+     "Kolen",
+     "coal_in_source_of_electricity_production"
+    ],
+    "coal_gas": [
+     "Kolengas",
+     "coal_gas_in_source_of_electricity_production"
+    ],
+    "oil": [
+     "Olie",
+     "oil_in_source_of_electricity_production"
+    ],
+    "import": [
+     "Invoer",
+     "import_in_source_of_electricity_production"
+    ],
+    "demand": [
+     "Vraag",
+     "demand_in_source_of_electricity_production"
+    ]
+   }
+  },
+  {
+   "id": "stroomvraag",
+   "naam": "Vraag naar elektriciteit",
+   "map": "output_elements/output_series/mekko_of_electricity_network",
+   "eenheid": "PJ",
+   "indicator": [
+    3,
+    5
+   ],
+   "uitleg": "Alleen in de maandelijks bijgewerkte modelversie.",
+   "vragen": {
+    "households_final_demand_for_space_heating_and_hot_water": [
+     "Wonen, warmte",
+     "demand_for_households_final_demand_for_space_heating_and_hot_water_electricity_network_mekko"
+    ],
+    "households_final_demand_excl_space_heating_and_hot_water": [
+     "Wonen, overig",
+     "demand_for_households_final_demand_excl_space_heating_and_hot_water_for_electricity_network_mekko"
+    ],
+    "buildings_final_demand_for_space_heating": [
+     "Gebouwen, warmte",
+     "demand_for_buildings_final_demand_for_space_heating_for_electricity_network_mekko"
+    ],
+    "buildings_final_demand_excl_space_heating": [
+     "Gebouwen, overig",
+     "demand_for_buildings_final_demand_excl_space_heating_for_electricity_network_mekko"
+    ],
+    "national_transport_final_demand": [
+     "Vervoer",
+     "demand_for_national_transport_final_demand_for_electricity_network_mekko"
+    ],
+    "international_transport_final_demand": [
+     "Internationaal vervoer",
+     "demand_for_international_transport_final_demand_for_electricity_network_mekko"
+    ],
+    "industry_final_demand_excl_ict": [
+     "Industrie",
+     "demand_for_industry_final_demand_excl_ict_for_electricity_network_mekko"
+    ],
+    "industry_final_demand_ict": [
+     "Datacenters en ICT",
+     "demand_for_industry_final_demand_ict_for_electricity_network_mekko"
+    ],
+    "industry_transformation": [
+     "Industrie, omzetting",
+     "demand_for_industry_transformation_for_electricity_network_mekko"
+    ],
+    "agriculture_final_demand_excl_space_heating": [
+     "Landbouw, overig",
+     "demand_for_agriculture_final_demand_excl_space_heating_for_electricity_network_mekko"
+    ],
+    "agriculture_final_demand_for_space_heating": [
+     "Landbouw, warmte",
+     "demand_for_agriculture_final_demand_for_space_heating_for_electricity_network_mekko"
+    ],
+    "central_heating": [
+     "Warmtenetten",
+     "demand_for_central_heating_for_electricity_network_mekko"
+    ],
+    "electrolysis": [
+     "Waterstof maken",
+     "demand_for_electrolysis_for_electricity_network_mekko"
+    ],
+    "synthetic_fuel_production": [
+     "Brandstof maken",
+     "demand_for_synthetic_fuel_production_for_electricity_network_mekko"
+    ],
+    "energy_final_demand": [
+     "Energiesector",
+     "demand_for_energy_final_demand_for_electricity_network_mekko"
+    ],
+    "other_final_demand": [
+     "Overig",
+     "demand_for_other_final_demand_for_electricity_network_mekko"
+    ],
+    "storage_losses": [
+     "Verlies in opslag",
+     "demand_for_storage_losses_for_electricity_network_mekko"
+    ],
+    "distribution_losses": [
+     "Verlies in het net",
+     "demand_for_distribution_losses_for_electricity_network_mekko"
+    ],
+    "curtailment": [
+     "Niet opgewekt of afgeregeld",
+     "demand_for_curtailment_for_electricity_network_mekko"
+    ],
+    "export": [
+     "Uitvoer",
+     "demand_for_export_for_electricity_network_mekko"
+    ]
+   }
+  },
+  {
+   "id": "stroomaanbod",
+   "naam": "Aanbod van elektriciteit",
+   "map": "output_elements/output_series/mekko_of_electricity_network",
+   "eenheid": "PJ",
+   "indicator": [
+    4,
+    5
+   ],
+   "uitleg": "Alleen in de maandelijks bijgewerkte modelversie.",
+   "vragen": {
+    "solar_pv_roof": [
+     "Zon op dak",
+     "supply_of_solar_pv_roof_for_electricity_network_mekko"
+    ],
+    "solar_pv_on_land": [
+     "Zon op land",
+     "supply_of_solar_pv_on_land_for_electricity_network_mekko"
+    ],
+    "solar_pv_offshore": [
+     "Zon op zee",
+     "supply_of_solar_pv_offshore_for_electricity_network_mekko"
+    ],
+    "wind_onshore": [
+     "Wind op land",
+     "supply_of_wind_onshore_for_electricity_network_mekko"
+    ],
+    "wind_offshore": [
+     "Wind op zee",
+     "supply_of_wind_offshore_for_electricity_network_mekko"
+    ],
+    "waste_power": [
+     "Afval",
+     "supply_of_waste_power_for_electricity_network_mekko"
+    ],
+    "waste_chp": [
+     "Afval, met warmte",
+     "supply_of_waste_chp_for_electricity_network_mekko"
+    ],
+    "biomass_chp": [
+     "Biomassa, met warmte",
+     "supply_of_biomass_chp_for_electricity_network_mekko"
+    ],
+    "biomass_power": [
+     "Biomassa",
+     "supply_of_biomass_power_for_electricity_network_mekko"
+    ],
+    "gas_chp": [
+     "Gas, met warmte",
+     "supply_of_gas_chp_for_electricity_network_mekko"
+    ],
+    "gas_power": [
+     "Gas",
+     "supply_of_gas_power_for_electricity_network_mekko"
+    ],
+    "hydrogen_chp": [
+     "Waterstof, met warmte",
+     "supply_of_hydrogen_chp_for_electricity_network_mekko"
+    ],
+    "hydrogen_power": [
+     "Waterstof",
+     "supply_of_hydrogen_power_for_electricity_network_mekko"
+    ],
+    "nuclear_power": [
+     "Kernenergie",
+     "supply_of_nuclear_power_for_electricity_network_mekko"
+    ],
+    "coal_power": [
+     "Kolen",
+     "supply_of_coal_power_for_electricity_network_mekko"
+    ],
+    "geothermal_power": [
+     "Aardwarmte",
+     "supply_of_geothermal_power_for_electricity_network_mekko"
+    ],
+    "hydro": [
+     "Waterkracht",
+     "supply_of_hydro_for_electricity_network_mekko"
+    ],
+    "import": [
+     "Invoer",
+     "supply_of_import_for_electricity_network_mekko"
+    ],
+    "power_shortage": [
+     "Tekort",
+     "supply_of_power_shortage_for_electricity_network_mekko"
+    ]
+   }
+  },
+  {
+   "id": "warmtenet_mt",
+   "naam": "Warmtenetten vraag en aanbod, middene temperatuur",
+   "map": "output_elements/output_series/mekko_collective_heat_network_mt",
+   "eenheid": "PJ",
+   "indicator": [
+    4,
+    5
+   ],
+   "vragen": {
+    "energy_heat_well_deep_geothermal": [
+     "Diepe aardwarmte",
+     "energy_heat_well_deep_mt_geothermal_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_well_shallow_heatpump_geothermal": [
+     "Ondiepe aardwarmte met warmtepomp",
+     "energy_heat_well_shallow_heatpump_mt_geothermal_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_heatpump_surface_water_water_ts_electricity": [
+     "Warmte uit oppervlaktewater",
+     "energy_heat_heatpump_surface_water_water_ts_mt_electricity_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_heatpump_waste_water_water_ts_electricity": [
+     "Warmte uit afvalwater",
+     "energy_heat_heatpump_waste_water_water_ts_mt_electricity_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_heatpump_drink_water_water_ts_electricity": [
+     "Warmte uit drinkwater",
+     "energy_heat_heatpump_drink_water_water_ts_mt_electricity_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_heatpump_water_water_electricity": [
+     "Collectieve warmtepomp",
+     "energy_heat_heatpump_water_water_mt_electricity_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_boiler_electricity": [
+     "Elektrische boiler",
+     "energy_heat_boiler_mt_electricity_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_flexibility_p2h_boiler_electricity": [
+     "Elektrische boiler op stroomoverschot",
+     "energy_heat_flexibility_p2h_boiler_mt_electricity_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_flexibility_p2h_heatpump_electricity": [
+     "Warmtepomp op stroomoverschot",
+     "energy_heat_flexibility_p2h_heatpump_mt_electricity_for_heat_network_mt_mekko"
+    ],
+    "residual_heat_in_heat_network": [
+     "Restwarmte",
+     "residual_heat_in_mt_heat_network_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_import_steam_hot_water": [
+     "Warmte van buiten",
+     "energy_heat_import_mt_steam_hot_water_for_heat_network_mt_mekko"
+    ],
+    "energy_chp_supercritical_waste_mix": [
+     "Afvalcentrale",
+     "energy_chp_supercritical_mt_waste_mix_for_heat_network_mt_mekko"
+    ],
+    "energy_chp_supercritical_ccs_waste_mix": [
+     "Afvalcentrale met CO₂-afvang",
+     "energy_chp_supercritical_ccs_mt_waste_mix_for_heat_network_mt_mekko"
+    ],
+    "energy_chp_local_engine_biogas": [
+     "Biogasmotor",
+     "energy_chp_local_engine_mt_biogas_for_heat_network_mt_mekko"
+    ],
+    "energy_chp_local_engine_network_gas": [
+     "Gasmotor",
+     "energy_chp_local_engine_mt_network_gas_for_heat_network_mt_mekko"
+    ],
+    "energy_chp_combined_cycle_network_gas": [
+     "Gascentrale",
+     "energy_chp_combined_cycle_mt_network_gas_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_burner_network_gas": [
+     "Gasketel",
+     "energy_heat_burner_mt_network_gas_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_backup_burner_network_gas": [
+     "Gasketel, reserve",
+     "energy_heat_backup_burner_mt_network_gas_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_burner_wood_pellets": [
+     "Biomassaketel",
+     "energy_heat_burner_mt_wood_pellets_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_burner_waste_mix": [
+     "Afvalketel",
+     "energy_heat_burner_mt_waste_mix_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_burner_hydrogen": [
+     "Waterstofketel",
+     "energy_heat_burner_mt_hydrogen_for_heat_network_mt_mekko"
+    ],
+    "energy_heat_solar_solar_thermal": [
+     "Zonnewarmte",
+     "energy_heat_solar_mt_solar_thermal_for_heat_network_mt_mekko"
+    ],
+    "final_demand_of_heat_in_households": [
+     "Vraag van woningen",
+     "final_demand_of_mt_heat_in_households_for_heat_network_mt_mekko"
+    ],
+    "final_demand_of_heat_in_buildings": [
+     "Vraag van gebouwen",
+     "final_demand_of_mt_heat_in_buildings_for_heat_network_mt_mekko"
+    ],
+    "final_demand_of_heat_in_agriculture": [
+     "Vraag van landbouw",
+     "final_demand_of_mt_heat_in_agriculture_for_heat_network_mt_mekko"
+    ],
+    "losses_in_heat_network_distribution": [
+     "Verlies onderweg",
+     "losses_in_heat_network_mt_distribution_for_heat_network_mt_mekko"
+    ],
+    "losses_in_heat_network_storage": [
+     "Verlies in opslag",
+     "losses_in_heat_network_mt_storage_for_heat_network_mt_mekko"
+    ],
+    "unused_heat_in_heat_network": [
+     "Niet gebruikt",
+     "unused_heat_in_heat_network_mt_for_heat_network_mt_mekko"
+    ]
+   }
+  },
+  {
+   "id": "warmtenet_lt",
+   "naam": "Warmtenetten vraag en aanbod, laage temperatuur",
+   "map": "output_elements/output_series/mekko_collective_heat_network_lt",
+   "eenheid": "PJ",
+   "indicator": [
+    4,
+    5
+   ],
+   "vragen": {
+    "energy_heat_well_shallow_geothermal": [
+     "Ondiepe aardwarmte",
+     "energy_heat_well_shallow_lt_geothermal_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_heatpump_surface_water_water_ts_electricity": [
+     "Warmte uit oppervlaktewater",
+     "energy_heat_heatpump_surface_water_water_ts_lt_electricity_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_heatpump_waste_water_water_ts_electricity": [
+     "Warmte uit afvalwater",
+     "energy_heat_heatpump_waste_water_water_ts_lt_electricity_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_heatpump_drink_water_water_ts_electricity": [
+     "Warmte uit drinkwater",
+     "energy_heat_heatpump_drink_water_water_ts_lt_electricity_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_heatpump_water_water_electricity": [
+     "Collectieve warmtepomp",
+     "energy_heat_heatpump_water_water_lt_electricity_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_boiler_electricity": [
+     "Elektrische boiler",
+     "energy_heat_boiler_lt_electricity_for_heat_network_lt_mekko"
+    ],
+    "residual_heat_in_heat_network": [
+     "Restwarmte",
+     "residual_heat_in_lt_heat_network_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_import_steam_hot_water": [
+     "Warmte van buiten",
+     "energy_heat_import_lt_steam_hot_water_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_backup_burner_network_gas": [
+     "Gasketel, reserve",
+     "energy_heat_backup_burner_lt_network_gas_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_burner_hydrogen": [
+     "Waterstofketel",
+     "energy_heat_burner_lt_hydrogen_for_heat_network_lt_mekko"
+    ],
+    "energy_heat_solar_solar_thermal": [
+     "Zonnewarmte",
+     "energy_heat_solar_lt_solar_thermal_for_heat_network_lt_mekko"
+    ],
+    "final_demand_of_heat_in_households": [
+     "Vraag van woningen",
+     "final_demand_of_lt_heat_in_households_for_heat_network_lt_mekko"
+    ],
+    "final_demand_of_heat_in_buildings": [
+     "Vraag van gebouwen",
+     "final_demand_of_lt_heat_in_buildings_for_heat_network_lt_mekko"
+    ],
+    "losses_in_heat_network_distribution": [
+     "Verlies onderweg",
+     "losses_in_heat_network_lt_distribution_for_heat_network_lt_mekko"
+    ],
+    "losses_in_heat_network_storage": [
+     "Verlies in opslag",
+     "losses_in_heat_network_lt_storage_for_heat_network_lt_mekko"
+    ],
+    "unused_heat_in_heat_network": [
+     "Niet gebruikt",
+     "unused_heat_in_heat_network_lt_for_heat_network_lt_mekko"
+    ]
+   }
+  },
+  {
+   "id": "warmtenet_ht",
+   "naam": "Warmtenetten vraag en aanbod, hoge temperatuur",
+   "map": "output_elements/output_series/mekko_collective_heat_network_ht",
+   "eenheid": "PJ",
+   "indicator": [
+    4,
+    5
+   ],
+   "vragen": {
+    "energy_heat_well_deep_geothermal": [
+     "Diepe aardwarmte",
+     "energy_heat_well_deep_ht_geothermal_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_heatpump_water_water_electricity": [
+     "Collectieve warmtepomp",
+     "energy_heat_heatpump_water_water_ht_electricity_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_boiler_electricity": [
+     "Elektrische boiler",
+     "energy_heat_boiler_ht_electricity_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_flexibility_p2h_boiler_electricity": [
+     "Elektrische boiler op stroomoverschot",
+     "energy_heat_flexibility_p2h_boiler_ht_electricity_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_flexibility_p2h_heatpump_electricity": [
+     "Warmtepomp op stroomoverschot",
+     "energy_heat_flexibility_p2h_heatpump_ht_electricity_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_import_steam_hot_water": [
+     "Warmte van buiten",
+     "energy_heat_import_ht_steam_hot_water_for_heat_network_ht_mekko"
+    ],
+    "energy_chp_supercritical_waste_mix": [
+     "Afvalcentrale",
+     "energy_chp_supercritical_ht_waste_mix_for_heat_network_ht_mekko"
+    ],
+    "energy_chp_supercritical_ccs_waste_mix": [
+     "Afvalcentrale met CO₂-afvang",
+     "energy_chp_supercritical_ccs_ht_waste_mix_for_heat_network_ht_mekko"
+    ],
+    "energy_chp_local_engine_biogas": [
+     "Biogasmotor",
+     "energy_chp_local_engine_ht_biogas_for_heat_network_ht_mekko"
+    ],
+    "energy_chp_local_engine_network_gas": [
+     "Gasmotor",
+     "energy_chp_local_engine_ht_network_gas_for_heat_network_ht_mekko"
+    ],
+    "energy_chp_combined_cycle_network_gas": [
+     "Gascentrale",
+     "energy_chp_combined_cycle_ht_network_gas_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_burner_network_gas": [
+     "Gasketel",
+     "energy_heat_burner_ht_network_gas_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_backup_burner_network_gas": [
+     "Gasketel, reserve",
+     "energy_heat_backup_burner_ht_network_gas_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_burner_wood_pellets": [
+     "Biomassaketel",
+     "energy_heat_burner_ht_wood_pellets_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_burner_waste_mix": [
+     "Afvalketel",
+     "energy_heat_burner_ht_waste_mix_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_burner_hydrogen": [
+     "Waterstofketel",
+     "energy_heat_burner_ht_hydrogen_for_heat_network_ht_mekko"
+    ],
+    "energy_heat_solar_solar_thermal": [
+     "Zonnewarmte",
+     "energy_heat_solar_ht_solar_thermal_for_heat_network_ht_mekko"
+    ],
+    "final_demand_of_heat_in_households": [
+     "Vraag van woningen",
+     "final_demand_of_ht_heat_in_households_for_heat_network_ht_mekko"
+    ],
+    "final_demand_of_heat_in_buildings": [
+     "Vraag van gebouwen",
+     "final_demand_of_ht_heat_in_buildings_for_heat_network_ht_mekko"
+    ],
+    "final_demand_of_heat_in_agriculture": [
+     "Vraag van landbouw",
+     "final_demand_of_ht_heat_in_agriculture_for_heat_network_ht_mekko"
+    ],
+    "losses_in_heat_network_distribution": [
+     "Verlies onderweg",
+     "losses_in_heat_network_ht_distribution_for_heat_network_ht_mekko"
+    ],
+    "losses_in_heat_network_storage": [
+     "Verlies in opslag",
+     "losses_in_heat_network_ht_storage_for_heat_network_ht_mekko"
+    ],
+    "unused_heat_in_heat_network": [
+     "Niet gebruikt",
+     "unused_heat_in_heat_network_ht_for_heat_network_ht_mekko"
+    ]
+   }
+  },
+  {
+   "id": "invoer_nu",
+   "naam": "Energie-invoer nu, netto",
+   "map": "output_elements/output_series/waterfall_present_energy_net_imports",
+   "eenheid": "PJ",
+   "indicator": [
+    7
+   ],
+   "vragen": {
+    "electricity": [
+     "Elektriciteit",
+     "electricity_in_present_energy_net_imports"
+    ],
+    "natural_gas": [
+     "Aardgas",
+     "natural_gas_in_present_energy_net_imports"
+    ],
+    "oil_products": [
+     "Olieproducten",
+     "oil_products_in_present_energy_net_imports"
+    ],
+    "crude_oil": [
+     "Ruwe olie",
+     "crude_oil_in_present_energy_net_imports"
+    ],
+    "biomass_products": [
+     "Biomassa",
+     "biomass_products_in_present_energy_net_imports"
+    ],
+    "hydrogen": [
+     "Waterstof",
+     "hydrogen_in_present_energy_net_imports"
+    ],
+    "liquid_hydrogen": [
+     "Vloeibare waterstof",
+     "liquid_hydrogen_in_present_energy_net_imports"
+    ],
+    "lohc": [
+     "Waterstof in vloeibare drager",
+     "lohc_in_present_energy_net_imports"
+    ],
+    "ammonia": [
+     "Ammoniak",
+     "ammonia_in_present_energy_net_imports"
+    ],
+    "methanol": [
+     "Methanol",
+     "methanol_in_present_energy_net_imports"
+    ],
+    "heat": [
+     "Warmte",
+     "heat_in_present_energy_net_imports"
+    ],
+    "lng": [
+     "Vloeibaar aardgas",
+     "lng_in_present_energy_net_imports"
+    ],
+    "coal_and_coal_products": [
+     "Kolen",
+     "coal_and_coal_products_in_present_energy_net_imports"
+    ],
+    "non_biogenic_waste": [
+     "Afval, niet-biogeen",
+     "non_biogenic_waste_in_present_energy_net_imports"
+    ],
+    "uranium_oxide": [
+     "Uranium",
+     "uranium_oxide_in_present_energy_net_imports"
+    ]
+   }
+  },
+  {
+   "id": "invoer",
+   "naam": "Energie-invoer in het scenariojaar, netto",
+   "map": "output_elements/output_series/waterfall_future_energy_net_imports",
+   "eenheid": "PJ",
+   "indicator": [
+    7
+   ],
+   "vragen": {
+    "electricity": [
+     "Elektriciteit",
+     "electricity_in_future_energy_net_imports"
+    ],
+    "natural_gas": [
+     "Aardgas",
+     "natural_gas_in_future_energy_net_imports"
+    ],
+    "oil_products": [
+     "Olieproducten",
+     "oil_products_in_future_energy_net_imports"
+    ],
+    "crude_oil": [
+     "Ruwe olie",
+     "crude_oil_in_future_energy_net_imports"
+    ],
+    "biomass_products": [
+     "Biomassa",
+     "biomass_products_in_future_energy_net_imports"
+    ],
+    "hydrogen": [
+     "Waterstof",
+     "hydrogen_in_future_energy_net_imports"
+    ],
+    "liquid_hydrogen": [
+     "Vloeibare waterstof",
+     "liquid_hydrogen_in_future_energy_net_imports"
+    ],
+    "lohc": [
+     "Waterstof in vloeibare drager",
+     "lohc_in_future_energy_net_imports"
+    ],
+    "ammonia": [
+     "Ammoniak",
+     "ammonia_in_future_energy_net_imports"
+    ],
+    "methanol": [
+     "Methanol",
+     "methanol_in_future_energy_net_imports"
+    ],
+    "heat": [
+     "Warmte",
+     "heat_in_future_energy_net_imports"
+    ],
+    "lng": [
+     "Vloeibaar aardgas",
+     "lng_in_future_energy_net_imports"
+    ],
+    "coal_and_coal_products": [
+     "Kolen",
+     "coal_and_coal_products_in_future_energy_net_imports"
+    ],
+    "non_biogenic_waste": [
+     "Afval, niet-biogeen",
+     "non_biogenic_waste_in_future_energy_net_imports"
+    ],
+    "uranium_oxide": [
+     "Uranium",
+     "uranium_oxide_in_future_energy_net_imports"
+    ]
+   }
+  },
+  {
+   "id": "dashboard",
+   "naam": "Dashboard onderaan het ETM",
+   "map": "output_elements/dashboard",
+   "eenheid": "",
+   "indicator": [
+    6,
+    7
+   ],
+   "vragen": {
+    "energiegebruik": [
+     "Primair energiegebruik",
+     "primary_demand_caused_by_final_demand"
+    ],
+    "import": [
+     "Netto energie-invoer, aandeel",
+     "net_import_of_energy"
+    ],
+    "hernieuwbaar": [
+     "Aandeel hernieuwbaar",
+     "renewability"
+    ],
+    "co2": [
+     "CO₂ ten opzichte van 1990",
+     "dashboard_reduction_of_co2_emissions_versus_1990"
+    ],
+    "kosten": [
+     "Totale kosten per jaar",
+     "total_costs"
+    ],
+    "hernieuwbare_stroom": [
+     "Aandeel hernieuwbare elektriciteit",
+     "share_of_renewable_electricity"
+    ],
+    "beperkt": [
+     "Niet geleverde opwek",
+     "dashboard_total_curtailment"
+    ],
+    "beperkt_aandeel": [
+     "Niet geleverde opwek, aandeel",
+     "dashboard_share_of_curtailment_in_inflexible_production"
+    ],
+    "tekort_uren": [
+     "Uren met een tekort",
+     "dashboard_power_shortage_hours"
+    ],
+    "overschot_momenten": [
+     "Aantal keer een overschot",
+     "dashboard_total_number_of_excess_events"
+    ],
+    "inwoners": [
+     "Inwoners",
+     "households_number_of_inhabitants"
+    ],
+    "woningen": [
+     "Woningen",
+     "households_number_of_residences"
+    ],
+    "gebouwen": [
+     "Gebouwen in woningequivalenten",
+     "number_of_buildings"
+    ]
+   }
+  },
+  {
+   "id": "net",
+   "naam": "Elektriciteitsnetwerk capaciteit en pieken",
+   "map": "modules/network_calculation",
+   "eenheid": "MW",
+   "indicator": [
+    9
+   ],
+   "vragen": {
+    "lv_net_piek_nu": [
+     "Laagspanningsnet, piek nu",
+     "lv_net_peak_load_present"
+    ],
+    "lv_net_piek": [
+     "Laagspanningsnet, piek",
+     "lv_net_peak_load_future"
+    ],
+    "lv_net_capaciteit_nu": [
+     "Laagspanningsnet, capaciteit nu",
+     "lv_net_capacity_present"
+    ],
+    "lv_net_capaciteit": [
+     "Laagspanningsnet, capaciteit",
+     "lv_net_capacity_future"
+    ],
+    "lv_net_tekort": [
+     "Laagspanningsnet, tekort",
+     "lv_net_extra_capacity_needed"
+    ],
+    "lv_mv_trafo_piek_nu": [
+     "Trafo's laag naar midden, piek nu",
+     "lv_mv_trafo_peak_load_present"
+    ],
+    "lv_mv_trafo_piek": [
+     "Trafo's laag naar midden, piek",
+     "lv_mv_trafo_peak_load_future"
+    ],
+    "lv_mv_trafo_capaciteit_nu": [
+     "Trafo's laag naar midden, capaciteit nu",
+     "lv_mv_trafo_capacity_present"
+    ],
+    "lv_mv_trafo_capaciteit": [
+     "Trafo's laag naar midden, capaciteit",
+     "lv_mv_trafo_capacity_future"
+    ],
+    "lv_mv_trafo_tekort": [
+     "Trafo's laag naar midden, tekort",
+     "lv_mv_trafo_extra_capacity_needed"
+    ],
+    "mv_net_piek_nu": [
+     "Middenspanningsnet, piek nu",
+     "mv_net_peak_load_present"
+    ],
+    "mv_net_piek": [
+     "Middenspanningsnet, piek",
+     "mv_net_peak_load_future"
+    ],
+    "mv_net_capaciteit_nu": [
+     "Middenspanningsnet, capaciteit nu",
+     "mv_net_capacity_present"
+    ],
+    "mv_net_capaciteit": [
+     "Middenspanningsnet, capaciteit",
+     "mv_net_capacity_future"
+    ],
+    "mv_net_tekort": [
+     "Middenspanningsnet, tekort",
+     "mv_net_extra_capacity_needed"
+    ],
+    "mv_hv_trafo_piek_nu": [
+     "Trafo's midden naar hoog, piek nu",
+     "mv_hv_trafo_peak_load_present"
+    ],
+    "mv_hv_trafo_piek": [
+     "Trafo's midden naar hoog, piek",
+     "mv_hv_trafo_peak_load_future"
+    ],
+    "mv_hv_trafo_capaciteit_nu": [
+     "Trafo's midden naar hoog, capaciteit nu",
+     "mv_hv_trafo_capacity_present"
+    ],
+    "mv_hv_trafo_capaciteit": [
+     "Trafo's midden naar hoog, capaciteit",
+     "mv_hv_trafo_capacity_future"
+    ],
+    "mv_hv_trafo_tekort": [
+     "Trafo's midden naar hoog, tekort",
+     "mv_hv_trafo_extra_capacity_needed"
+    ],
+    "hv_net_piek_nu": [
+     "Hoogspanningsnet, piek nu",
+     "hv_net_peak_load_present"
+    ],
+    "hv_net_piek": [
+     "Hoogspanningsnet, piek",
+     "hv_net_peak_load_future"
+    ],
+    "hv_net_capaciteit_nu": [
+     "Hoogspanningsnet, capaciteit nu",
+     "hv_net_capacity_present"
+    ],
+    "hv_net_capaciteit": [
+     "Hoogspanningsnet, capaciteit",
+     "hv_net_capacity_future"
+    ],
+    "hv_net_tekort": [
+     "Hoogspanningsnet, tekort",
+     "hv_net_extra_capacity_needed"
+    ]
+   }
+  },
+  {
+   "id": "ruimte",
+   "naam": "Ruimtegebruik zon en wind",
+   "map": "output_elements/output_series/table_260_land_use_solar_wind",
+   "eenheid": "",
+   "vragen": {
+    "zon_dak_woningen_vermogen": [
+     "zon dak woningen, vermogen",
+     "land_use_solar_wind_solar_pv_households_installed_capacity"
+    ],
+    "zon_dak_woningen_opwek": [
+     "zon dak woningen, opwek",
+     "land_use_solar_wind_solar_pv_households_electricity_output"
+    ],
+    "zon_dak_woningen_vollasturen": [
+     "zon dak woningen, vollasturen",
+     "land_use_solar_wind_solar_pv_households_full_load_hours"
+    ],
+    "zon_dak_woningen_aantal": [
+     "zon dak woningen, aantal",
+     "land_use_solar_wind_solar_pv_households_number_of_units"
+    ],
+    "zon_dak_woningen_ruimte": [
+     "zon dak woningen, ruimte",
+     "land_use_solar_wind_solar_pv_households_total_land_use"
+    ],
+    "zon_dak_gebouwen_vermogen": [
+     "zon dak gebouwen, vermogen",
+     "land_use_solar_wind_solar_pv_buildings_installed_capacity"
+    ],
+    "zon_dak_gebouwen_opwek": [
+     "zon dak gebouwen, opwek",
+     "land_use_solar_wind_solar_pv_buildings_electricity_output"
+    ],
+    "zon_dak_gebouwen_vollasturen": [
+     "zon dak gebouwen, vollasturen",
+     "land_use_solar_wind_solar_pv_buildings_full_load_hours"
+    ],
+    "zon_dak_gebouwen_aantal": [
+     "zon dak gebouwen, aantal",
+     "land_use_solar_wind_solar_pv_buildings_number_of_units"
+    ],
+    "zon_dak_gebouwen_ruimte": [
+     "zon dak gebouwen, ruimte",
+     "land_use_solar_wind_solar_pv_buildings_total_land_use"
+    ],
+    "zon_land_vermogen": [
+     "zon land, vermogen",
+     "land_use_solar_wind_solar_pv_plants_onshore_installed_capacity"
+    ],
+    "zon_land_opwek": [
+     "zon land, opwek",
+     "land_use_solar_wind_solar_pv_plants_onshore_electricity_output"
+    ],
+    "zon_land_vollasturen": [
+     "zon land, vollasturen",
+     "land_use_solar_wind_solar_pv_plants_onshore_full_load_hours"
+    ],
+    "zon_land_aantal": [
+     "zon land, aantal",
+     "land_use_solar_wind_solar_pv_plants_onshore_number_of_units"
+    ],
+    "zon_land_ruimte": [
+     "zon land, ruimte",
+     "land_use_solar_wind_solar_pv_plants_onshore_total_land_use"
+    ],
+    "zon_land_batterij_vermogen": [
+     "zon land batterij, vermogen",
+     "land_use_solar_wind_battery_solar_pv_installed_capacity"
+    ],
+    "zon_land_batterij_opwek": [
+     "zon land batterij, opwek",
+     "land_use_solar_wind_battery_solar_pv_electricity_output"
+    ],
+    "zon_land_batterij_vollasturen": [
+     "zon land batterij, vollasturen",
+     "land_use_solar_wind_battery_solar_pv_full_load_hours"
+    ],
+    "zon_land_batterij_aantal": [
+     "zon land batterij, aantal",
+     "land_use_solar_wind_battery_solar_pv_number_of_units"
+    ],
+    "zon_land_batterij_ruimte": [
+     "zon land batterij, ruimte",
+     "land_use_solar_wind_battery_solar_pv_total_land_use"
+    ],
+    "wind_groot_vermogen": [
+     "wind groot, vermogen",
+     "land_use_solar_wind_wind_inland_large_installed_capacity"
+    ],
+    "wind_groot_opwek": [
+     "wind groot, opwek",
+     "land_use_solar_wind_wind_inland_large_electricity_output"
+    ],
+    "wind_groot_vollasturen": [
+     "wind groot, vollasturen",
+     "land_use_solar_wind_wind_inland_large_full_load_hours"
+    ],
+    "wind_groot_aantal": [
+     "wind groot, aantal",
+     "land_use_solar_wind_wind_inland_large_number_of_units"
+    ],
+    "wind_groot_ruimte": [
+     "wind groot, ruimte",
+     "land_use_solar_wind_wind_inland_large_total_land_use"
+    ],
+    "wind_klein_vermogen": [
+     "wind klein, vermogen",
+     "land_use_solar_wind_wind_inland_small_installed_capacity"
+    ],
+    "wind_klein_opwek": [
+     "wind klein, opwek",
+     "land_use_solar_wind_wind_inland_small_electricity_output"
+    ],
+    "wind_klein_vollasturen": [
+     "wind klein, vollasturen",
+     "land_use_solar_wind_wind_inland_small_full_load_hours"
+    ],
+    "wind_klein_aantal": [
+     "wind klein, aantal",
+     "land_use_solar_wind_wind_inland_small_number_of_units"
+    ],
+    "wind_klein_ruimte": [
+     "wind klein, ruimte",
+     "land_use_solar_wind_wind_inland_small_total_land_use"
+    ],
+    "wind_batterij_vermogen": [
+     "wind batterij, vermogen",
+     "land_use_solar_wind_battery_wind_inland_installed_capacity"
+    ],
+    "wind_batterij_opwek": [
+     "wind batterij, opwek",
+     "land_use_solar_wind_battery_wind_inland_electricity_output"
+    ],
+    "wind_batterij_vollasturen": [
+     "wind batterij, vollasturen",
+     "land_use_solar_wind_battery_wind_inland_full_load_hours"
+    ],
+    "wind_batterij_aantal": [
+     "wind batterij, aantal",
+     "land_use_solar_wind_battery_wind_inland_number_of_units"
+    ],
+    "wind_batterij_ruimte": [
+     "wind batterij, ruimte",
+     "land_use_solar_wind_battery_wind_inland_total_land_use"
+    ],
+    "dak_woningen": [
+     "Geschikt dak op woningen",
+     "land_use_solar_wind_households_roof_surface_area_available"
+    ],
+    "dak_gebouwen": [
+     "Geschikt dak op gebouwen",
+     "land_use_solar_wind_buildings_roof_surface_area_available"
+    ]
+   }
+  },
+  {
+   "id": "zon",
+   "naam": "Productiebeperking zon",
+   "map": "output_elements/output_series/table_256_solar_pv_curtailment",
+   "eenheid": "",
+   "vragen": {
+    "zon_dak_woningen_mogelijk": [
+     "zon dak woningen, mogelijk",
+     "households_solar_pv_production_before_curtailment"
+    ],
+    "zon_dak_woningen_geleverd": [
+     "zon dak woningen, geleverd",
+     "households_solar_pv_production_after_curtailment"
+    ],
+    "zon_dak_gebouwen_mogelijk": [
+     "zon dak gebouwen, mogelijk",
+     "buildings_solar_pv_production_before_curtailment"
+    ],
+    "zon_dak_gebouwen_geleverd": [
+     "zon dak gebouwen, geleverd",
+     "buildings_solar_pv_production_after_curtailment"
+    ],
+    "zon_land_mogelijk": [
+     "zon land, mogelijk",
+     "energy_power_solar_pv_production_before_curtailment"
+    ],
+    "zon_land_geleverd": [
+     "zon land, geleverd",
+     "energy_power_solar_pv_production_after_curtailment"
+    ],
+    "zon_land_batterij_mogelijk": [
+     "zon land batterij, mogelijk",
+     "energy_battery_solar_pv_production_before_curtailment"
+    ],
+    "zon_land_batterij_geleverd": [
+     "zon land batterij, geleverd",
+     "energy_battery_solar_pv_production_after_curtailment"
+    ]
+   }
+  },
+  {
+   "id": "uitstoot",
+   "naam": "Broeikasgas per klimaatsector",
+   "map": "output_elements/output_series/direct_emissions_per_klimaatsector_category_chart",
+   "eenheid": "Mton",
+   "uitleg": "Alleen in de maandelijks bijgewerkte modelversie.",
+   "vragen": {
+    "elektriciteit": [
+     "Elektriciteit",
+     "direct_emissions_klimaatsector_elektriciteit_total_ghg_for_direct_emissions_chart"
+    ],
+    "gebouwde_omgeving": [
+     "Gebouwde omgeving",
+     "direct_emissions_klimaatsector_gebouwde_omgeving_total_ghg_for_direct_emissions_chart"
+    ],
+    "industrie": [
+     "Industrie",
+     "direct_emissions_klimaatsector_industrie_total_ghg_for_direct_emissions_chart"
+    ],
+    "landbouw": [
+     "Landbouw",
+     "direct_emissions_klimaatsector_landbouw_total_ghg_for_direct_emissions_chart"
+    ],
+    "landgebruik": [
+     "Landgebruik",
+     "direct_emissions_klimaatsector_landgebruik_total_ghg_for_direct_emissions_chart"
+    ],
+    "mobiliteit": [
+     "Mobiliteit",
+     "direct_emissions_klimaatsector_mobiliteit_total_ghg_for_direct_emissions_chart"
+    ],
+    "internationaal_transport": [
+     "Internationaal transport",
+     "direct_emissions_klimaatsector_internationaal_transport_total_ghg_for_direct_emissions_chart"
+    ],
+    "indirecte_emissies": [
+     "Indirecte uitstoot",
+     "direct_emissions_klimaatsector_indirecte_emissies_total_ghg_for_direct_emissions_chart"
+    ],
+    "elektriciteit_1990": [
+     "Elektriciteit, 1990",
+     "direct_emissions_klimaatsector_elektriciteit_total_ghg_1990_for_direct_emissions_chart"
+    ],
+    "gebouwde_omgeving_1990": [
+     "Gebouwde omgeving, 1990",
+     "direct_emissions_klimaatsector_gebouwde_omgeving_total_ghg_1990_for_direct_emissions_chart"
+    ],
+    "industrie_1990": [
+     "Industrie, 1990",
+     "direct_emissions_klimaatsector_industrie_total_ghg_1990_for_direct_emissions_chart"
+    ],
+    "landbouw_1990": [
+     "Landbouw, 1990",
+     "direct_emissions_klimaatsector_landbouw_total_ghg_1990_for_direct_emissions_chart"
+    ],
+    "landgebruik_1990": [
+     "Landgebruik, 1990",
+     "direct_emissions_klimaatsector_landgebruik_total_ghg_1990_for_direct_emissions_chart"
+    ],
+    "mobiliteit_1990": [
+     "Mobiliteit, 1990",
+     "direct_emissions_klimaatsector_mobiliteit_total_ghg_1990_for_direct_emissions_chart"
+    ],
+    "internationaal_transport_1990": [
+     "Internationaal transport, 1990",
+     "direct_emissions_klimaatsector_internationaal_transport_total_ghg_1990_for_direct_emissions_chart"
+    ],
+    "indirecte_emissies_1990": [
+     "Indirecte uitstoot, 1990",
+     "direct_emissions_klimaatsector_indirecte_emissies_total_ghg_1990_for_direct_emissions_chart"
+    ]
+   }
+  }
+ ]
+}
