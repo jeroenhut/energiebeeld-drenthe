@@ -24,7 +24,7 @@ export function schaal(naam, d = donker()) {
 export const LEEG = () => donker() ? [.17, .11, .21] : [.885, .87, .9];
 export const NUL = () => donker() ? [.215, .145, .26] : [.945, .935, .955];
 
-const hex = k => [1, 3, 5].map(i => parseInt(k.slice(i, i + 2), 16) / 255);
+const hex = k => (k.length < 7 ? [1, 2, 3].map(i => k[i] + k[i]) : [1, 3, 5].map(i => k.slice(i, i + 2))).map(x => parseInt(x, 16) / 255);
 /** Leest een kleur uit de CSS, zodat kaart en legenda altijd gelijk zijn. */
 export const uitCss = naam => hex(getComputedStyle(document.documentElement).getPropertyValue(naam).trim());
 export const css = ([r, g, b]) => `rgb(${Math.round(r * 255)} ${Math.round(g * 255)} ${Math.round(b * 255)})`;

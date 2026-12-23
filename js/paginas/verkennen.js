@@ -7,7 +7,7 @@ import { profiel } from '../kern/data.js';
 import { laadModel } from '../kern/model.js';
 import { balken, strook, stapel, dagprofiel } from '../kern/grafiek.js';
 import { Kaart } from '../kaart/kaart.js';
-import { LAAG } from '../kaart/lagen.js';
+import { LAAG, teken } from '../kaart/lagen.js';
 import { THEMAS, THEMA, STATUS_KORT, hoofdcijfer } from '../inhoud/themas.js';
 import { signalen, GROEPEN } from '../inhoud/signalen.js';
 import { soortnaam, samenvatting, naast, kernfeiten } from '../inhoud/gebied.js';
@@ -28,7 +28,7 @@ export function adres({ ingang, thema, gebied = 'drenthe', kolom }) {
 }
 
 export async function toon(el, r) {
-  zet(el, html`<div class="verken"><div class="paneel"><div class="stuur"></div><div class="blad" aria-live="off"></div></div><div class="kaartvak"></div></div>`);
+  zet(el, html`<div class="verken"><div class="paneel"><div class="stuur"></div><div class="blad" data-kolom aria-live="off"></div></div><div class="kaartvak"></div></div>`);
   const m = await laadModel();
   if (!el.isConnected) return () => {};
   const lagen = new Set(), blad = $('.blad', el), stuur = $('.stuur', el);
@@ -85,7 +85,7 @@ function themablad(c) {
 /** Keuze van het cijfer op de kaart en de extra lagen, met de waarde voor het gekozen gebied. */
 function opDeKaart(c) {
   const { m, s, t, link, lagen } = c, k = m.kolommen[s.kolom], j = m.metWaarde(s.kolom, s.i), v = m.waarde(s.kolom, j), eigen = j === s.i;
-  const ander = Object.keys(LAAG).filter(l => !t.lagen.includes(l)), knop = l => html`<button type="button" data-laag="${l}" aria-pressed="${lagen.has(l)}"><i style="background:var(${LAAG[l].kleur})"></i>${LAAG[l].naam}</button>`;
+  const ander = Object.keys(LAAG).filter(l => !t.lagen.includes(l)), knop = l => html`<button type="button" data-laag="${l}" aria-pressed="${lagen.has(l)}">${teken(l)}${LAAG[l].naam}</button>`;
   return html`<section class="opkaart"><h2 class="tussenkop">Op de kaart</h2>
     <div class="keuzes" role="group" aria-label="Cijfer op de kaart">${t.kolommen.map(x => html`<a data-f="k-${x}" href="${link({ thema: t.id, kolom: x })}" ${x === s.kolom ? html`aria-current="true"` : ''}>${m.kolommen[x].naam}</a>`)}</div>
     <div class="waarde">${v == null ? html`<p class="stil">Voor ${m.gebieden[s.i].naam} is dit cijfer niet bekend.</p>` : k.klassen ? html`<p class="klein stil">${s.kolom.startsWith('pbl') ? 'Aandeel van de woningen' : 'Aandeel van de huishoudens'} in ${m.gebieden[s.i].naam}</p>${verdeeld(m, s.i, s.kolom)}`

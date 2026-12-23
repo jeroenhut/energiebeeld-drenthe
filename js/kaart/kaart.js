@@ -1,6 +1,6 @@
 /** De verkenkaart: het landschap met een cijfer als kleur en hoogte, het gekozen gebied, namen, extra lagen en een legenda. */
 import { Landschap } from './landschap.js';
-import { LAAG } from './lagen.js';
+import { LAAG, teken } from './lagen.js';
 import { html, zet, $, $$, nl, icoon } from '../kern/basis.js';
 import { schaal, klassen, uitCss, css, donker, LEEG, NUL } from '../kern/kleur.js';
 
@@ -83,8 +83,9 @@ export class Kaart {
   kijk(duur) {
     const { b, h } = this.L, smal = b < 640;
     this.breed = b; this.hoog = h;
-    // Op een telefoon staat de legenda onder de kaart, behalve op volledig scherm.
-    this.L.uitsnede = { l: 20, r: smal ? 20 : 64, o: !smal ? 130 : this.el.classList.contains('vol') ? 190 : 16, b: smal ? 16 : 40 };
+    // Op een telefoon en in een dossier staat de legenda onder de kaart; anders houdt het gebied er ruimte voor vrij.
+    const erop = getComputedStyle($('.legenda', this.el)).position === 'absolute';
+    this.L.uitsnede = { l: 20, r: smal ? 20 : 64, o: !erop ? 16 : smal ? 190 : 130, b: smal || !erop ? 16 : 40 };
     this.L.naarVak(this.m.vak(this.s.gebied), duur, this.s.relief ? { kantel: .82, draai: -.16 } : { kantel: 0, draai: 0 });
   }
 
@@ -100,7 +101,7 @@ export class Kaart {
         <div class="trapmaat" style="--n:${n}">${q.grenzen.map((v, i) => html`<span style="left:${(i + 1) / n * 100}%">${f(v)}</span>`)}</div>
         ${q.metNul || leg.leeg ? html`<ul class="naast">${q.metNul ? html`<li><i style="background:${css(leg.nul)}"></i>geen</li>` : ''}${leg.leeg ? html`<li><i style="background:${css(LEEG())}"></i>niet bekend</li>` : ''}</ul>` : ''}`;
     }
-    zet(g, html`${kop}${vulling}${lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li><i style="background:var(${LAAG[l].kleur})"></i>${LAAG[l].naam}</li>`)}</ul>` : ''}
+    zet(g, html`${kop}${vulling}${lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li>${teken(l)}${LAAG[l].naam}</li>`)}</ul>` : ''}
       ${kan.length > 1 ? html`<div class="niveaus" role="group" aria-label="Niveau op de kaart">${kan.map(n => html`<button type="button" data-niveau="${n}" aria-pressed="${n === s.niveau}">${NIVEAU[n]}</button>`)}</div>` : k.niveau === 'gemeente' ? html`<p class="klein">Alleen per gemeente bekend</p>` : ''}`);
   }
 

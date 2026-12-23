@@ -2,13 +2,15 @@
 import { html, ruw, esc, nl, nlv } from './basis.js';
 
 const netjes = max => { const p = 10 ** Math.floor(Math.log10(max || 1)), m = max / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+/** Breedte van de kolom waar een grafiek in komt, zodat de letters op elk scherm even groot zijn. */
+const kolom = () => Math.max(330, Math.min(860, document.querySelector('[data-kolom]')?.clientWidth || 560));
 const pad = p => p.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
 
 /**
  * Lijngrafiek. reeksen: [{naam, kleur, punten:[[x,y|null]], dik?}]; de eerste reeks is de hoofdreeks.
  * De namen staan rechts naast de lijn, zodat een aparte legenda niet nodig is.
  */
-export function lijnen({ reeksen, eenheid = '', titel, van0 = true, b = 560, h = 220, dec = 0 }) {
+export function lijnen({ reeksen, eenheid = '', titel, van0 = true, b = kolom(), h = 220, dec = 0 }) {
   const lijst = reeksen.map(r => ({ ...r, punten: r.punten.filter(p => p[1] != null) })).filter(r => r.punten.length > 1);
   if (!lijst.length) return html`<p class="stil klein">Voor dit gebied is geen reeks beschikbaar.</p>`;
   const xs = lijst.flatMap(r => r.punten.map(p => p[0])), ys = lijst.flatMap(r => r.punten.map(p => p[1]));
@@ -51,7 +53,7 @@ export function stapel(delen, { eenheid = '%', dec = 0 } = {}) {
 }
 
 /** Gemiddelde dag per seizoen: afname naar boven, teruglevering naar beneden. p = {Winter:[[af,inv]×24], Zomer:…} in MW */
-export function dagprofiel(p, seizoenen = ['Winter', 'Zomer'], b = 560, h = 200) {
+export function dagprofiel(p, seizoenen = ['Winter', 'Zomer'], b = kolom(), h = 200) {
   const alle = seizoenen.flatMap(s => p[s] || []), mA = Math.max(...alle.map(u => u[0]), .001), mI = Math.max(...alle.map(u => u[1]), .001);
   const T = 24, B = 22, g = 14, br = (b - g * (seizoenen.length - 1)) / seizoenen.length, Y0 = T + (h - T - B) * mA / (mA + mI), sch = (h - T - B) / (mA + mI);
   let s = '';

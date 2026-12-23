@@ -23,8 +23,15 @@ const sleutel = p => p.groep + ':' + p.titel.toLowerCase().replace(/[\d.,]+/g, '
 export async function toon(el, r) {
   const m = await laadModel();
   if (!el.isConnected) return () => {};
-  if (!r.gebied || !m.nr.has(r.gebied)) return kies(el, m);
-  return dossier(el, m, m.vind(r.gebied));
+  let weg = () => {};
+  const werkBij = r => {
+    weg();
+    const vak = document.createElement('div');            // een vers element, zodat luisteraars van het vorige dossier verdwijnen
+    el.replaceChildren(vak); scrollTo(0, 0);
+    weg = r.gebied && m.nr.has(r.gebied) ? dossier(vak, m, m.vind(r.gebied), () => werkBij(r)) : kies(vak, m);
+  };
+  werkBij(r);
+  return { werkBij, weg: () => weg() };
 }
 
 /* ---------- gebied kiezen ---------- */
@@ -44,14 +51,14 @@ function kies(el, m) {
 }
 
 /* ---------- dossier ---------- */
-function dossier(el, m, g) {
-  const n = new Notities(g.id), c = { m, g, n, lijst: [], filter: 'alles' };
+function dossier(el, m, g, opnieuw) {
+  const n = new Notities(g.id), c = { m, g, n, opnieuw, lijst: [], filter: 'alles' };
   document.title = `Uitwerken: ${g.naam} · Energiebeeld Drenthe`;
   const loop = samenloop(m, g.i), delen = [['gebied', 'Het gebied'], ...(loop.length > 1 ? [['samen', 'Waar het samenkomt']] : []), ['punten', 'Wat er speelt'], ['vragen', 'Vragen per thema'], ['check', 'Klaar voor de volgende stap'], ['vrij', 'Eigen notities'], ['cijfers', 'Alle cijfers']];
   zet(el, html`<div class="wikkel dossier"><header class="dossierkop"><div><p class="stil"><a href="#uitwerken">Uitwerken</a> <i aria-hidden="true">/</i> ${soortnaam(m, g.i)}</p><h1>${g.naam}</h1></div>
-      <div class="knoppen geenprint"><button type="button" class="knop" data-doe="word">${icoon('laad')} Word-bestand</button><button type="button" class="knop stil2" data-doe="print">${icoon('print')} Afdrukken</button></div></header>
-    <div class="dossierrooster"><nav class="delen geenprint" aria-label="Onderdelen van dit dossier"><ol>${delen.map(([id, naam]) => html`<li><button type="button" data-naar="${id}">${naam}<span data-tel="${id}"></span></button></li>`)}</ol><p class="klein stiller">Keuzes en notities staan alleen in deze browser. Het Word-bestand neemt ze mee.</p><button type="button" class="wis" data-doe="wis">Wis alles van dit dossier</button></nav>
-      <div class="dossierblad">
+      <div class="knoppen geenprint"><button type="button" class="knop" data-doe="word">${icoon('laad')} Word-bestand</button><button type="button" class="knop stil2" data-doe="print">${icoon('print')} Afdrukken</button></div><p class="middel stil geenprint">${n.kan ? 'Keuzes en notities blijven in deze browser en gaan mee in het Word-bestand.' : 'Je browser bewaart hier niets. Maak het Word-bestand voordat je de pagina sluit.'}</p><p class="alleenprint klein">Afgedrukt op ${datum(new Date().toLocaleDateString('sv-SE'))} vanaf de proefsite Energiebeeld Drenthe. De cijfers zijn indicatief en niet gecontroleerd door de netbeheerders.</p></header>
+    <div class="dossierrooster"><nav class="delen geenprint" aria-label="Onderdelen van dit dossier"><ol>${delen.map(([id, naam]) => html`<li><button type="button" data-naar="${id}">${naam}<span data-tel="${id}"></span></button></li>`)}</ol><button type="button" class="wis" data-doe="wis">Wis alles van dit dossier</button></nav>
+      <div class="dossierblad" data-kolom>
         <section id="d-gebied"><h2>Het gebied</h2><dl class="feiten">${kernfeiten(m, g.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl><div class="antwoord">${samenvatting(m, g.i)}</div><div data-laat="dag"></div>
           <h3 class="tussenkop">Plannen en ruimte op het net</h3><div class="kaartvak dossierkaart"></div><p class="klein stil grafuitleg">De kleur laat zien of er ruimte is voor extra afname. Daaroverheen: woningbouwplannen, bedrijventerreinen, energieprojecten en hoogspanningsstations. <a class="geenprint" href="#gebied/${g.id}?t=net">Open de grote kaart</a></p></section>
         ${loop.length > 1 ? html`<section id="d-samen"><h2>Waar het samenkomt</h2><p>Buurten waar meer thema's tegelijk spelen. Daar is het zinvol om niet per thema te kijken, maar naar de hele plek.</p>${samentabel(m, loop)}</section>` : ''}
@@ -71,7 +78,9 @@ function dossier(el, m, g) {
   tellers(c, el);
 
   // Wat er op papier komt: het kaartbeeld als gewone afbeelding, en alles opengeklapt.
-  const voor = () => { const f = document.createElement('img'); f.src = kaart.L.foto().toDataURL('image/jpeg', .9); f.className = 'alleenprint'; f.alt = ''; $('.dossierkaart', el).append(f); $$('details', el).forEach(d => { d.dataset.was = d.open; d.open = true; }); };
+  const voor = () => { const f = document.createElement('img'); f.src = kaart.L.foto().toDataURL('image/jpeg', .9); f.className = 'alleenprint'; f.alt = ''; $('.dossierkaart', el).prepend(f);
+    $$('textarea', el).forEach(t => { const p = document.createElement('p'); p.className = 'alleenprint opgeschreven'; p.textContent = t.value; t.after(p); });
+    $$('details', el).forEach(d => { d.dataset.was = d.open; d.open = true; }); };
   const na = () => { $$('.alleenprint', el).forEach(x => x.remove()); $$('details', el).forEach(d => { d.open = d.dataset.was === 'true'; }); };
   addEventListener('beforeprint', voor); addEventListener('afterprint', na);
   const kijk = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) $$('.delen [data-naar]', el).forEach(b => b.toggleAttribute('aria-current', 'd-' + b.dataset.naar === e.target.id)); }, { rootMargin: '-20% 0px -70% 0px' });
@@ -80,7 +89,7 @@ function dossier(el, m, g) {
 }
 
 const knoppen = (deel, id, opties, nu, label) => html`<span class="keus geenprint" role="group" aria-labelledby="${label}">${Object.entries(opties).map(([k, naam]) => html`<button type="button" data-${deel}="${id}" data-waarde="${k}" aria-pressed="${nu === k}">${naam}</button>`)}</span>`;
-const veld = (id, label, waarde, rijen = 3) => html`<label class="notitie"><span>${label}</span><textarea data-veld="${id}" rows="${rijen}">${waarde || ''}</textarea></label>`;
+const veld = (id, label, waarde, rijen = 3) => html`<label class="notitie"><span>${label}</span><textarea data-veld="${id}" rows="${rijen}" style="--rijen:${rijen}">${waarde || ''}</textarea></label>`;
 
 /** Buurten maal thema's: een vol blokje betekent dat de voorwaarde geldt. */
 function samentabel(m, loop) {
@@ -116,7 +125,7 @@ function luister(c, el) {
       if (d.puntId) { const s = $('.gekozen', b.closest('.punt')); s.className = `gekozen ${aan ? '' : d.waarde}`; s.textContent = aan ? '' : KEUZE[d.waarde]; for (const [k, v] of [['uit', 'Uitwerken'], ['na', 'Navragen']]) $(`[data-filter=${k}]`, el).textContent = `${v} (${n.tel(k)})`; }
       tellers(c, el);
     } else if (d.doe === 'print') print();
-    else if (d.doe === 'wis') { if (b.dataset.zeker) { n.wis(); dispatchEvent(new HashChangeEvent('hashchange')); location.reload(); } else { b.dataset.zeker = 1; b.textContent = 'Zeker weten? Klik nog een keer'; } }
+    else if (d.doe === 'wis') { if (b.dataset.zeker) { n.wis(); c.opnieuw(); } else { b.dataset.zeker = 1; b.textContent = 'Zeker weten? Klik nog een keer'; } }
     else if (d.doe === 'word') { const oud = b.innerHTML; b.disabled = true; b.textContent = 'Bezig'; try { await word(c); } catch (f) { console.error(f); b.textContent = 'Dat lukte niet'; await new Promise(k => setTimeout(k, 2500)); } b.innerHTML = oud; b.disabled = false; }
   });
   el.addEventListener('input', e => {

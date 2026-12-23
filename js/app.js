@@ -25,7 +25,7 @@ async function ga() {
   if (location.hash === '#inhoud') { $('#inhoud').focus(); return; }
   const r = leesAdres(), mijn = ++beurt, el = $('#inhoud');
   $('.kop').classList.remove('open');
-  if (nu?.pagina === r.pagina && nu.werkBij) { nu.werkBij(r); navigatie(r); return; }
+  if (nu?.pagina === r.pagina && nu.werkBij) { navigatie(r); nu.werkBij(r); return; }
   if (nu?.pagina !== r.pagina) {
     const wacht = setTimeout(() => el.setAttribute('aria-busy', 'true'), 150);
     try {

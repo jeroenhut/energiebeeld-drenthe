@@ -122,7 +122,7 @@ table{border-collapse:collapse;width:100%;font-size:.875rem}
 th,td{padding:9px 12px 9px 0;text-align:left;vertical-align:top;border-top:1px solid var(--rand)}
 thead th{border-top:0;color:var(--inkt3);font-weight:560;font-size:.8125rem}
 td.r,th.r{text-align:right}
-.schuif{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.schuif{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .begrip{border-bottom:1.5px dotted var(--lila);cursor:help;background:none;font:inherit;color:inherit;padding:0}
 .zweefvak{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 32px));background:var(--op);border:1px solid var(--rand2);border-radius:var(--r1);box-shadow:var(--schaduw);padding:12px 14px;font-size:.875rem;line-height:1.45;pointer-events:none}
 .zweefvak b{font-weight:620}
@@ -152,6 +152,14 @@ dialog::backdrop{background:#170b1e99;backdrop-filter:blur(3px)}
 .legenda .schaal{display:flex;justify-content:space-between;color:var(--inkt2);margin-top:5px;gap:12px}
 .legenda ul{display:grid;gap:5px}.legenda li{display:flex;gap:8px;align-items:center;color:var(--inkt2)}
 .legenda li i{width:14px;height:14px;border-radius:3px;flex:none}
+i.vorm{display:inline-block;flex:none;width:12px;height:12px;background:var(--c);border-radius:3px}
+i.vorm.rond{border-radius:50%;corner-shape:round}
+i.vorm.blok{border-radius:0;width:11px;height:11px}
+i.vorm.ruit{border-radius:0;width:10px;height:10px;margin:0 1px;transform:rotate(45deg)}
+i.vorm.rand{background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1.5px var(--c);border-radius:2px}
+i.vorm.lijn{height:3px;width:15px;border-radius:2px}
+i.vorm.schuin{border-radius:2px;background:repeating-linear-gradient(135deg,var(--c) 0 1.5px,transparent 1.5px 4px)}
+i.vorm.molen{width:15px;height:15px;border-radius:0;clip-path:polygon(44% 0,56% 0,56% 47%,98% 72%,92% 82%,50% 58%,8% 82%,2% 72%,44% 47%)}
 
 /* ---------- 6. Grafieken ---------- */
 .graf{width:100%;height:auto;overflow:visible;font-size:12px}
@@ -200,7 +208,8 @@ dialog::backdrop{background:#170b1e99;backdrop-filter:blur(3px)}
 /* ---------- 7. Afdrukken ---------- */
 @media print{
   :root{--vlak:#fff;--op:#fff;--schaduw:none;font-size:10.5pt}
-  .kop,.proef,.voet,.knoppen,.geenprint,.kaartknoppen{display:none!important}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .spring,.kop,.proef,.voet,.knoppen,.geenprint,.kaartknoppen{display:none!important}
   .kaartje{break-inside:avoid}h2,h3{break-after:avoid}
   a{color:inherit;text-decoration:none}
 }
