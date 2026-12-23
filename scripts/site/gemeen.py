@@ -3,11 +3,14 @@
 De meetdata van de netbeheerders gebruikt namen (gemeente|wijk|buurt), het CBS gebruikt codes.
 Dit bestand legt die twee op elkaar en geeft elk gebied een vaste id voor in de link.
 """
+import base64
 import csv
+import gzip
 import json
 import re
 import unicodedata
 from collections import defaultdict
+from datetime import datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -131,3 +134,49 @@ def leden(lijst=None):
             uit[j].append(i - eerste)
             j = lijst[j]["ouder"]
     return uit
+
+
+@lru_cache
+def kwartierdata():
+    """Meetdata van de netbeheerders in kW: (reeks [679 buurten][afname, teruglevering][35036], tijdstippen).
+
+    Geen meting is NaN. De bestanden in data/tijd bevatten per maand de stappen tussen de kwartieren.
+    """
+    import numpy as np
+    idx = lees("data/tijd/idx.json")
+    n = len(idx["buurten"])
+    ruw = np.empty((n, 2, idx["total"]), np.uint16)
+    tijd, ontbreekt = [], set(idx["missing"])          # het uur dat vervalt bij de zomertijd
+    for m in idx["months"]:
+        b = gzip.decompress(base64.b64decode((DATA / f"tijd/{m['m']}.txt").read_text()))
+        d = np.frombuffer(b, np.uint16).reshape(n, 2, m["n"])
+        ruw[:, :, m["start"]:m["start"] + m["n"]] = np.cumsum(d.astype(np.uint32), axis=2).astype(np.uint16)
+        t, eind = datetime.strptime(m["t0"], "%Y-%m-%d %H:%M"), len(tijd) + m["n"]
+        while len(tijd) < eind:
+            if t.strftime("%Y-%m-%d %H:%M") not in ontbreekt:
+                tijd.append(t)
+            t += timedelta(minutes=15)
+    kw = ruw.astype(np.float32)
+    kw[ruw == 65535] = np.nan
+    nr = {x["sleutel"]: i for i, x in enumerate(x for x in indeling() if x["soort"] == "buurt")}
+    uit = np.full((len(nr), 2, idx["total"]), np.nan, np.float32)
+    for rij, naam in zip(kw, idx["buurten"]):
+        uit[nr["|".join(naam)]] = rij
+    return uit, tijd
+
+
+@lru_cache
+def gebiedsreeksen():
+    """De kwartierdata opgeteld voor alle 885 gebieden: (kW [885][2][35036], heeft_meting [885][2])."""
+    import numpy as np
+    kw, _ = kwartierdata()
+    lijst = indeling()
+    eerste = len(lijst) - len(kw)
+    som = np.zeros((len(lijst), *kw.shape[1:]), np.float32)
+    heeft = np.zeros((len(lijst), 2), bool)
+    som[eerste:], heeft[eerste:] = np.nan_to_num(kw), ~np.isnan(kw).all(axis=2)
+    for i in range(len(lijst) - 1, 0, -1):             # van klein naar groot
+        o = lijst[i]["ouder"]
+        som[o] += som[i]
+        heeft[o] |= heeft[i]
+    return som, heeft
