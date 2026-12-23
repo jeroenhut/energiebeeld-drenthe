@@ -50,7 +50,7 @@ void main(){
   float lang = uLang * (.6 + .8 * zaad.z), l = kop - g.x * lang;
   vec3 A = punt(l, d, z), B = punt(l - .04 * lang, d, z);
   gl_Position = strook(A, B, g.y, g.z, 0., (.5 + .5 * zaad.z) * uDpr);
-  a = uSterk * (1. - g.x) * smoothstep(0., .08, g.x + .04) * (1. - smoothstep(.85, 1.3, length(A.xy))) * (.35 + .65 * zaad.z);
+  a = uSterk * (1. - g.x) * smoothstep(0., .08, g.x + .04) * (1. - smoothstep(.85, 1.3, length(A.xy))) * (.35 + .65 * zaad.z) * smoothstep(.35, .9, gl_Position.w);
 }`;
 const FS = `#version 300 es
 precision mediump float;

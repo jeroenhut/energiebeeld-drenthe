@@ -1,6 +1,8 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-23', regels: [
+    ['nieuw', 'Wind in het verhaal op de voorpagina: de windsnelheid en windrichting van 24 maart 2026 per uur, en wat de 122 windmolens daarbij opleveren. Je kunt ook zelf een windsnelheid kiezen. De wind is gemeten door het KNMI in Eelde en Hoogeveen; de opbrengst is per molen berekend en afgestemd op het jaarcijfer van het CBS.'],
+    ['verbeterd', '3D-kaart op de voorpagina: de schaduw draait mee met de zon, je draait de kaart door te slepen en een tik op een blok toont het cijfer van die buurt.'],
     ['gewijzigd', 'De site is opnieuw opgebouwd in drie stappen: begrijpen (waar is het energiebeeld voor en hoe ver zijn we), verkennen (per thema of per gebied) en uitwerken (een gebied voorbereiden). Je kunt steeds wisselen tussen thema en gebied, en elk gebied heeft een eigen link.'],
     ['nieuw', 'Eén kaart in 3D voor acht thema’s en 885 gebieden: van de provincie en de energieclusters tot elke wijk en buurt, met cijfers, trends, knelpunten en kansen.'],
     ['nieuw', 'Gebiedsuitwerking: een dossier per cluster, gemeente, wijk of buurt. Je eigen keuzes en notities blijven in je browser en gaan mee in een Word-bestand of een afdruk.'],

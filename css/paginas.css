@@ -41,7 +41,11 @@
 .klok-voet .weer svg{display:none;width:18px;height:18px;fill:none;stroke:var(--tekst);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .klok[data-bron=wind] .weer svg{display:block}
 .klok[data-bron=wind] .lijn{stroke:#e9b13d}.klok[data-bron=wind] .vlak{fill:#e9b13d}
-.hs p.hint{margin-top:18px;font-size:.875rem}
+.klok-keuze{display:flex;gap:2px;padding:3px;margin-bottom:12px;background:color-mix(in srgb,var(--tekst) 10%,transparent);border-radius:var(--r1)}.klok-keuze[hidden]{display:none}
+.klok-keuze button{flex:1;min-height:32px;border-radius:calc(var(--r1) - 3px);font-size:.875rem;font-weight:560;color:var(--tekst2);transition:background-color .2s,color .2s}
+.klok-keuze button[aria-pressed=true]{background:color-mix(in srgb,var(--tekst) 16%,var(--plaat));color:var(--tekst)}
+.klok.zelf .klok-kop{font-size:.875rem}
+.hs p.hint{margin-top:18px;font-size:.875rem}.hs p.bij{font-size:.875rem}
 .toelegenda{width:auto;max-width:320px;font-size:.875rem}
 .toelegenda b{display:block;margin-bottom:9px;font-weight:600}
 .toelegenda ul{display:grid;gap:6px}.toelegenda li{display:flex;gap:9px;align-items:center;color:var(--tekst2)}
@@ -104,6 +108,11 @@
   .stappen li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
   .stappen h3{margin:0;grid-row:1}.stappen p{grid-column:1/-1}
 }
+@media (min-width:820px){
+  /* Van dichtbij loopt het landschap onder de tekst door; een zachte achtergrond houdt de letters leesbaar. */
+  .hs[data-stap="3"]>div{position:relative}
+  .hs[data-stap="3"]>div::before{content:"";position:absolute;z-index:-1;inset:-120px -140px -120px max(-50vw,-600px);background:radial-gradient(closest-side at 62% 50%,color-mix(in srgb,var(--licht) 88%,transparent) 45%,transparent)}
+}
 @media (max-width:819px){
   .hs,.hs.hero{align-items:flex-end;width:calc(100% - 24px);padding-bottom:12px}
   .hs{min-height:135svh}
@@ -115,7 +124,7 @@
   .hs .knoppen{margin-top:18px;gap:8px}.hs.hero .knop{padding-inline:14px;font-size:.9375rem}
   .klok,.toelegenda{bottom:auto;top:12px;right:12px;padding:10px 14px;width:min(250px,calc(100% - 24px))}
   .toelegenda{left:12px;width:auto;max-width:none}.toelegenda ul{grid-template-columns:repeat(2,auto);justify-content:start;gap:5px 18px}
-  .klok-kop .getal{font-size:1.625rem}.klok-baan{height:34px;margin:6px 0}.klok-baan input{height:46px}
+  .klok-keuze{margin-bottom:8px}.klok-kop .getal{font-size:1.625rem}.klok-baan{height:34px;margin:6px 0}.klok-baan input{height:46px}
 }
 @media (max-width:480px){.clusters{gap:18px 16px}}
 

@@ -1,4 +1,4 @@
-/** Startpagina: eerst het verhaal van een winterdag, een lentedag en een dag waarop de wind gaat liggen, daarna waarvoor het energiebeeld is en hoe ver we zijn. */
+/** Startpagina: eerst het verhaal van een winterdag, een lentedag en een dag waarop de wind aantrekt, daarna waarvoor het energiebeeld is en hoe ver we zijn. */
 import { html, zet, $, $$, nl, icoon, diepte, energie, datum, ruw } from '../kern/basis.js';
 import { json, dagen } from '../kern/data.js';
 import { laadModel } from '../kern/model.js';
@@ -15,6 +15,20 @@ const DAG = { grond: [.845, .815, .87], top: [.86, .56, .03], lijn: [.25, .1, .3
 const STATUS = [[.18, .56, .42], [.79, .64, .05], [.81, .35, .12], [.62, .1, .21]];
 const WINDSTREKEN = ['noord', 'noordoost', 'oost', 'zuidoost', 'zuid', 'zuidwest', 'west', 'noordwest'];
 const streek = graden => WINDSTREKEN[Math.round(graden / 45) % 8];
+/** Naam bij de windkracht (schaal van Beaufort, gemiddelde wind op 10 meter). */
+const windkracht = ms => ['windstil', 'zwakke wind', 'matige wind', 'vrij krachtige wind', 'krachtige wind', 'harde wind'][[.3, 3.4, 8, 10.8, 13.9].findIndex(g => ms < g)] || 'harde wind';
+
+/** Berekende stroom van alle molens bij elke windsnelheid op 10 meter, per buurt en samen in MW. De tabel per soort molen staat in wind.json. */
+function windstroom(wind, molens, buurt, n) {
+  const soort = new Map(wind.soorten.map(([s, kw]) => [s.join(), kw])), tabel = Array.from({ length: wind.soorten[0][1].length }, () => new Float32Array(n + 1));
+  molens.forEach((m, i) => soort.get(m.slice(2).join()).forEach((kw, j) => { tabel[j][buurt[i] < 0 ? n : buurt[i]] += kw / 1000; }));
+  const samen = tabel.map(t => t.reduce((a, b) => a + b, 0)), plek = ms => { const x = Math.max(0, Math.min(tabel.length - 1, ms / wind.stap)), a = Math.min(tabel.length - 2, Math.floor(x)); return [a, x - a]; };
+  return {
+    mw: ms => { const [a, f] = plek(ms); return mix(samen[a], samen[a + 1], f); },
+    buurt: (i, ms) => { const [a, f] = plek(ms); return mix(tabel[a][i], tabel[a + 1][i], f); },
+    top: Math.max(...tabel.at(-1).slice(0, n)), hoogste: (tabel.length - 1) * wind.stap,
+  };
+}
 
 /** Richting naar de zon [oost, noord, omhoog] boven Drenthe, op een datum en een uur in Nederlandse zomertijd. */
 function zonnestand(datum, uur) {
@@ -40,8 +54,9 @@ export async function toon(el) {
   if (!el.contains(verhaal)) return () => opruimen.forEach(f => f());
   const L = new Landschap($('.ls', verhaal), m.kaart, { vast: true });
   opruimen.push(() => L.weg());
-  invullen(el, m, d, koppel, net, trends, wind, opwek);
-  opruimen.push(regie(verhaal, L, m, d, koppel, wind, new Wind(L, opwek.molens)));
+  const W = new Wind(L, opwek.molens), stroom = windstroom(wind, opwek.molens, W.buurt, m.aantal);
+  invullen(el, m, d, koppel, net, trends, wind, stroom, opwek.molens.length);
+  opruimen.push(regie(verhaal, L, m, d, koppel, wind, W, stroom));
   rollen(el);
   return () => opruimen.forEach(f => f());
 }
@@ -51,10 +66,11 @@ const pagina = () => html`
   <div class="toneel">
     <div class="ls" aria-hidden="true"></div>
     <div class="klok" hidden>
+      <div class="klok-keuze" role="group" aria-label="Welke wind" hidden><button type="button" data-wind="dag" aria-pressed="true">24 maart</button><button type="button" data-wind="zelf" aria-pressed="false">Kies de wind</button></div>
       <p class="klok-kop"><b class="getal" data-k="mw">–</b> <span data-k="soort">MW afname</span></p>
       <div class="klok-baan"><svg viewBox="0 0 288 56" preserveAspectRatio="none" aria-hidden="true"><path class="vlak"/><path class="lijn"/></svg><i data-k="stip"></i>
         <input type="range" min="0" max="95" value="71" step="1" aria-label="Tijdstip"></div>
-      <p class="klok-voet"><button type="button" data-k="speel" aria-label="Dag afspelen">${icoon('speel')}</button><b data-k="tijd">17:45</b><span class="weer"><span data-k="weer"></span><svg data-k="pijl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3.8 6.2 8 2l4.2 4.2"/></svg></span></p>
+      <p class="klok-voet"><button type="button" data-k="speel" aria-label="Afspelen">${icoon('speel')}</button><b data-k="tijd">17:45</b><span class="weer"><span data-k="weer"></span><svg data-k="pijl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3.8 6.2 8 2l4.2 4.2"/></svg></span></p>
     </div>
     <div class="toelegenda" hidden></div>
   </div>
@@ -76,7 +92,7 @@ const pagina = () => html`
     <article class="hs" data-stap="3"><div>
       <h2>De wind bepaalt zijn eigen dag</h2>
       <p data-v="wind"></p><p data-v="wind2"></p>
-      <p class="klein" data-v="wind3"></p>
+      <p class="klein bij" data-v="wind3"></p>
     </div></article>
     <article class="hs" data-stap="4"><div>
       <h2>Het net zit op veel plekken vol</h2>
@@ -130,7 +146,7 @@ const pagina = () => html`
 </section>`;
 
 /** Zet de cijfers in de teksten; ze komen uit dezelfde bestanden als de kaart. */
-function invullen(el, m, d, koppel, net, trends, wind, opwek) {
+function invullen(el, m, d, koppel, net, trends, wind, stroom, molens) {
   const v = (k, h) => zet($(`[data-v=${k}]`, el), h), W = (k, i = 0) => m.waarde(k, i);
   const top = (dag, r, half) => {
     const kw = d.kw(dag, r, half), l = [...kw].map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]), som = l.reduce((s, x) => s + x[0], 0);
@@ -143,11 +159,10 @@ function invullen(el, m, d, koppel, net, trends, wind, opwek) {
   v('winter2', html`Elk blok is een buurt; hoe hoger, hoe meer stroom. Het hoogste blok is ${a.eerste.naam} in ${gemA}, met ${nl(a.deel)}% van het totaal. De helft van de vraag kwam uit ${a.n} van de ${m.aantal} buurten.`);
   v('lente', html`Op ${datum(le.datum)} om ${tijd(qt)} stroomde het de andere kant op. Vooral zonnepanelen leverden ${nl(piekT)} megawatt terug, meer dan de hoogste winterpiek.`);
   v('lente2', html`De hoogste blokken liggen nu in het buitengebied, met ${b.eerste.naam.replace('Verspreide huizen ', 'het gebied rond ')} voorop. Ook gewone woonwijken leveren terug. Het net moet dus beide kanten op groot genoeg zijn.`);
-  const wd = wind.dagen.wind, stil = wd.mw.findIndex((x, u) => u > 6 && x < 10), jr = i => wind.maand.reduce((t, x) => t + x[i], 0), half = i => wind.maand.slice(0, 6).reduce((t, x) => t + x[i], 0) / jr(i) * 100;
-  const rond = x => nl(Math.round(x / 10) * 10), ww = wind.dagen.winter;
-  v('wind', html`Op ${datum(wd.datum)} begon de dag met ${nl(wd.ms[0])} meter wind per seconde. De ${nl(opwek.molens.length)} windmolens in Drenthe konden toen bijna voluit draaien, goed voor ongeveer ${rond(wd.mw[0])} megawatt. Rond ${tijd(stil * 4)} was de wind gaan liggen en stonden ze zo goed als stil.`);
-  v('wind2', html`Wind vult aan wat de zon laat liggen: ${nl(half(0))}% komt in oktober tot en met maart, tegen ${nl(half(1))}% van de zon. Ook op de koude avond van ${datum(ww.datum).replace(/ \d{4}$/, '')} waaide het stevig, genoeg voor ongeveer ${rond(ww.mw[17])} megawatt.`);
-  v('wind3', html`Wind gemeten door het KNMI, stroom per molen berekend en afgestemd op het CBS-jaarcijfer van ${wind.ijk.jaar}. De grote windparken zitten niet in de meetdata per buurt. De molens zijn vergroot.`);
+  const wd = wind.dagen.wind, jr = i => wind.maand.reduce((t, x) => t + x[i], 0), half = i => wind.maand.slice(0, 6).reduce((t, x) => t + x[i], 0) / jr(i) * 100, rond = x => nl(Math.round(x / 10) * 10);
+  v('wind', html`Op ${datum(wd.datum)} was het eerst bijna windstil en stonden de ${nl(molens)} windmolens in Drenthe zo goed als stil. ’s Avonds woei het ${nl(Math.max(...wd.ms))} meter per seconde, genoeg voor ongeveer ${rond(stroom.mw(Math.max(...wd.ms)))} megawatt.`);
+  v('wind2', html`Twee keer zoveel wind geeft tot acht keer zoveel stroom. Kies zelf een windsnelheid en kijk wat er gebeurt.`);
+  v('wind3', html`Wind vult de zon aan: ${nl(half(0))}% ervan komt in oktober tot en met maart, tegen ${nl(half(1))}% van de zon. De wind is gemeten door het KNMI; de stroom is per molen berekend en afgestemd op het CBS-jaarcijfer van ${wind.ijk.jaar}. De molens zijn vergroot.`);
   const hh = [0, 0, 0, 0]; let som = 0;
   for (let i = m.eerste; i < m.gebieden.length; i++) { hh[W('naf', i)] += W('hh', i) || 0; som += W('hh', i) || 0; }
   const vg = Object.values(net.vg), waf = vg.reduce((s, x) => s + (x.waf || 0), 0), win = vg.reduce((s, x) => s + (x.win || 0), 0);
@@ -180,34 +195,33 @@ function rollen(el) {
 }
 
 /** Stuurt het landschap: elk hoofdstuk heeft een eigen licht, camera en betekenis van hoogte en kleur. */
-function regie(verhaal, L, m, d, koppel, wind, W) {
+function regie(verhaal, L, m, d, koppel, wind, W, stroom) {
   const n = m.aantal, kl = new Float32Array(n * 3), ho = new Float32Array(n), klok = $('.klok', verhaal), leg = $('.toelegenda', verhaal), schuif = $('input', klok);
   const K = k => $(`[data-k=${k}]`, klok), stroken = koppel.flows.slice().sort((a, b) => b[2] - a[2]).slice(0, 90);
-  let scene = -1, dag = 0, richting = 0, q = 24, speelt = false, vorig = 0, labels = [], boog = 0, tik = null, waait = null, zonAan = 0, zonUur = 15;
+  let pak = null, zweef = 0;                    // sleepbeweging, en hoeveel de camera nog uit zichzelf draait
+  let scene = -1, dag = 0, richting = 0, q = 24, speelt = false, vorig = 0, labels = [], boog = 0, tik = null, zonAan = 0, zonUur = 15, zelf = false;
   const top = [0, 1].map(j => Math.max(...[...Array(48).keys()].map(h => Math.max(...d.kw(j, j, h)))));
   const smal = () => L.b < 820, tot2 = (r, u) => { const a = Math.max(0, Math.min(23, Math.floor(u))), b = Math.min(23, a + 1); return mix(r[a], r[b], Math.max(0, Math.min(1, u - a))); };
-  // Berekende windstroom per buurt en per uur, in MW.
-  const windMw = Array.from({ length: 24 }, () => new Float32Array(n));
-  wind.dagen.wind.kw.forEach((r, i) => { if (W.buurt[i] >= 0) r.forEach((kw, u) => { windMw[u][W.buurt[i]] += kw / 1000; }); });
-  const windTop = Math.max(...windMw.map(r => Math.max(...r)));
-  /** Reeks van de klok: 96 kwartieren van afname, teruglevering of berekende windstroom. */
-  const reeks = () => dag === 2 ? Array.from({ length: 96 }, (_, i) => tot2(wind.dagen.wind.mw, i / 4)) : richting ? d.dagen.lente.tl : d.dagen.winter.af;
+  const winterpiek = Math.max(...d.dagen.winter.af), zelfMs = kwart => kwart / 95 * stroom.hoogste;
+  /** Reeks van de klok: 96 kwartieren van afname, teruglevering of berekende windstroom, of bij een zelf gekozen wind de stroom per windsnelheid. */
+  const reeks = () => dag === 2 ? Array.from({ length: 96 }, (_, i) => stroom.mw(zelf ? zelfMs(i) : tot2(wind.dagen.wind.ms, i / 4))) : richting ? d.dagen.lente.tl : d.dagen.winter.af;
   let kromme = [];
 
   /** Zet de wind van dit moment: richting en snelheid lopen vloeiend van uur naar uur. */
   function waai(u) {
     const w = wind.dagen[['winter', 'lente', 'wind'][dag]], a = Math.min(23, Math.floor(u)), b = Math.min(23, a + 1), draai = ((w.ri[b] - w.ri[a] + 540) % 360) - 180;
     W.ms = tot2(w.ms, u); W.graden = (w.ri[a] + draai * (u - a) + 360) % 360;
+    if (zelf && dag === 2) { W.ms = zelfMs(u * 4); W.graden = 225; }
   }
+  const wijs = () => { K('pijl').style.transform = `rotate(${Math.round(W.graden + 180 - L.cam.draai * 180 / Math.PI)}deg)`; };
 
   function uur(kwart, duur = 0) {
     const u = kwart / 4, P = richting === 1 && dag === 1 ? DAG : NACHT, r = Math.round(kwart), dd = d.dagen[dag ? 'lente' : 'winter'];
     waai(u); zonUur = u;
     if (dag === 2) {
-      const a = Math.min(23, Math.floor(u)), b = Math.min(23, a + 1);
       for (let i = 0; i < n; i++) {
-        const v = mix(windMw[a][i], windMw[b][i], u - a) / windTop, t = Math.pow(v, .5);
-        ho[i] = .004 + .15 * v;
+        const v = stroom.buurt(i, W.ms) / stroom.top, t = Math.pow(v, .5);
+        ho[i] = .004 + .042 * v;
         for (let c = 0; c < 3; c++) kl[i * 3 + c] = mix(P.grond[c], WINDGOUD[c], t);
       }
     } else {
@@ -219,16 +233,21 @@ function regie(verhaal, L, m, d, koppel, wind, W) {
       }
     }
     L.zet(kl, ho, duur, .3);
-    K('mw').textContent = nl(kromme[r]); K('tijd').textContent = tijd(r); K('stip').style.left = r / 95 * 100 + '%';
-    K('weer').textContent = dag === 2 ? `${nl(W.ms, 1)} m/s, ${streek(W.graden)}` : `${datum(dd.datum).replace(/ \d{4}$/, '')}, ${nl(dd.temp[Math.floor(r / 4)])} °C`;
-    K('pijl').style.transform = `rotate(${Math.round(W.graden + 180 - L.cam.draai * 180 / Math.PI)}deg)`;
+    const eigen = dag === 2 && zelf, mw = dag === 2 ? stroom.mw(W.ms) : kromme[r];
+    K('mw').textContent = nl(mw); K('tijd').textContent = eigen ? `${nl(W.ms, 1)} m/s` : tijd(r); K('stip').style.left = kwart / 95 * 100 + '%';
+    K('weer').textContent = eigen ? windkracht(W.ms) : dag === 2 ? `${nl(W.ms, 1)} m/s${smal() ? '' : ', ' + streek(W.graden)}` : `${datum(dd.datum).replace(/ \d{4}$/, '')}, ${nl(dd.temp[Math.floor(r / 4)])} °C`;
+    if (eigen) K('soort').textContent = `MW${smal() ? '' : ' wind'}, ${nl(mw / winterpiek * 100)}% van de winterpiek`;
+    wijs();
     if (+schuif.value !== r) schuif.value = r;
-    schuif.setAttribute('aria-valuetext', `${tijd(r)}, ${nl(kromme[r])} megawatt${dag === 2 ? `, ${nl(W.ms, 1)} meter wind per seconde` : ''}`);
+    schuif.setAttribute('aria-label', eigen ? 'Windsnelheid' : 'Tijdstip');
+    schuif.setAttribute('aria-valuetext', `${eigen ? '' : tijd(r) + ', '}${nl(mw)} megawatt${dag === 2 ? `, ${nl(W.ms, 1)} meter wind per seconde` : ''}`);
   }
   function lijn() {
     const r = kromme = reeks(), mx = Math.max(...r) * 1.06, p = r.map((v, i) => `${i ? 'L' : 'M'}${(i / 95 * 288).toFixed(1)} ${(56 - v / mx * 54).toFixed(1)}`).join('');
     $('.klok-baan .lijn', klok).setAttribute('d', p); $('.klok-baan .vlak', klok).setAttribute('d', p + 'L288 56L0 56Z');
     K('soort').textContent = dag === 2 ? 'MW wind, berekend' : richting ? 'MW teruglevering' : 'MW afname'; klok.dataset.bron = dag === 2 ? 'wind' : 'net';
+    klok.classList.toggle('zelf', dag === 2 && zelf); $('.klok-keuze', klok).hidden = dag !== 2;
+    $$('[data-wind]', klok).forEach(b => b.setAttribute('aria-pressed', (b.dataset.wind === 'zelf') === zelf));
   }
   function speel(van, tot) {
     if (rustig) { uur(tot); return; }
@@ -250,10 +269,12 @@ function regie(verhaal, L, m, d, koppel, wind, W) {
       L.zon = [x * f, y * f, laag, zonAan * (scene > 3 ? .4 : 1) * Math.max(0, Math.min(1, z * 9 + .3))];
     }
     if (speelt !== false) {
-      q = Math.min(speelt, q + (vorig ? Math.min(60, t - vorig) : 0) * (dag === 2 ? .007 : .0085)); vorig = t;
+      q = Math.min(speelt, q + (vorig ? Math.min(60, t - vorig) : 0) * (dag === 2 ? zelf ? .014 : .0062 : .0085)); vorig = t;
       uur(q); door = true;
       if (q >= speelt) stop();
     }
+    // Van dichtbij schuift de camera langzaam om de molens heen.
+    if (scene === 3 && !rustig && !pak && !L.camVan && zweef > 0) { const s = dt * Math.min(.022, zweef); L.cam.draai += s; zweef -= s; wijs(); door = true; }
     if (scene === 6 && !rustig) { boog = (t / 2600) % 1; door = true; }
     return door;
   };
@@ -280,7 +301,7 @@ function regie(verhaal, L, m, d, koppel, wind, W) {
     () => { dag = richting = 0; licht('nacht'); lijn(); klok.hidden = false; leg.hidden = true; beeld(.99, -.32, 0); speel(20, 71); },
     () => { dag = richting = 0; licht('nacht'); lijn(); klok.hidden = false; leg.hidden = true; stop(); q = 71; uur(71, 700); beeld(.93, -.5, 1800); labels = hoogste(0, 0, 35, 3, top[0]); },
     () => { dag = richting = 1; licht('dag'); lijn(); klok.hidden = false; leg.hidden = true; beeld(.93, .12, 1800); uur(24, 700); setTimeout(() => scene === 2 && speel(24, 54), rustig ? 0 : 700); labels = hoogste(1, 1, 27, 3, top[1]); },
-    () => { stop(); dag = 2; richting = 1; licht('nacht'); lijn(); klok.hidden = false; leg.hidden = true; beeld(1.04, -.34, 2400, smal() ? [4300, 900, 9900, 9900] : [4700, 1300, 9900, 9700]); uur(0, 900); setTimeout(() => scene === 3 && speel(0, 90), rustig ? 0 : 1100); },
+    () => { stop(); dag = 2; richting = 1; zelf = false; licht('nacht'); lijn(); klok.hidden = false; leg.hidden = true; zweef = .3; beeld(1.1, .22, 2600, smal() ? [7000, 1500, 9300, 5400] : [7350, 2350, 9750, 5300]); uur(0, 900); setTimeout(() => scene === 3 && !zelf && speel(0, 95), rustig ? 0 : 1300); },
     () => { stop(); zonUur = 16; licht('dag'); klok.hidden = true;
       legenda('Ruimte op het net voor extra afname', [['var(--s0)', 'ruimte'], ['var(--s1)', 'beperkte ruimte'], ['var(--s2)', 'in onderzoek, met wachtrij'], ['var(--s3)', 'tekort, met wachtrij']]);
       kleurPer(i => STATUS[m.waarde('naf', i)] || DAG.grond, i => .012 + (m.waarde('naf', i) || 0) * .035); beeld(.72, .05, 1500); },
@@ -294,7 +315,7 @@ function regie(verhaal, L, m, d, koppel, wind, W) {
   function licht(s) {
     verhaal.dataset.licht = s; const P = s === 'nacht' ? NACHT : DAG;
     L.lijnKleur = P.lijn; L.lijnSterk = P.sterk; labels = []; tik = null;
-    W.kleur = s === 'dag' ? [.3, .2, .36] : [.93, .9, .96]; W.sliert = [.72, .84, 1]; W.groeiDoel = scene === 3 ? 1.7 : scene < 4 ? 1 : 0; W.sterkDoel = scene === 3 ? .8 : 0;
+    W.kleur = s === 'dag' ? [.3, .2, .36] : [.93, .9, .96]; W.sliert = [.72, .84, 1]; W.groeiDoel = scene < 4 ? 1 : 0; W.sterkDoel = scene === 3 ? .8 : 0;
     if (scene >= 0 && verhaal.getBoundingClientRect().bottom > 80) document.querySelector('.kop').classList.toggle('nacht', s === 'nacht');
   }
   function legenda(titel, r) { leg.hidden = false; zet(leg, html`<b>${titel}</b><ul>${r.map(([k, t]) => html`<li><i style="background:${k}"></i>${t}</li>`)}</ul>`); }
@@ -305,12 +326,13 @@ function regie(verhaal, L, m, d, koppel, wind, W) {
       c.font = '600 13px Archivo, sans-serif'; c.textBaseline = 'middle';
       const nacht = verhaal.dataset.licht === 'nacht', geweest = [];
       for (const p of namen) {
-        const [x, y] = l.punt(p.x, p.y, p.b == null ? p.z : l.nu[p.b * 4 + 3]), b = Math.max(c.measureText(p.t).width, c.measureText(p.s).width), yy = y - 34, vak = [x - 4, yy - 20, x + b + 4, yy + 18];
-        if (geweest.some(g => vak[0] < g[2] && vak[2] > g[0] && vak[1] < g[3] && vak[3] > g[1]) || (!p.b && x + b > l.b - 8)) continue;
+        const [x, y] = l.punt(p.x, p.y, p.b == null ? p.z : l.nu[p.b * 4 + 3]), b = Math.max(c.measureText(p.t).width, c.measureText(p.s).width), yy = y - 34;
+        const tx = p.b == null ? x : Math.max(8, Math.min(x, l.b - b - 10)), vak = [tx - 4, yy - 20, tx + b + 4, yy + 18];
+        if (geweest.some(g => vak[0] < g[2] && vak[2] > g[0] && vak[1] < g[3] && vak[3] > g[1]) || (p.b == null && x + b > l.b - 8)) continue;
         geweest.push(vak);
         c.strokeStyle = nacht ? '#ffffff80' : '#21142a80'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x, yy + 14); c.stroke();
         c.fillStyle = nacht ? '#fff' : '#21142a'; c.strokeStyle = nacht ? '#170b1e' : '#e6e9f2'; c.lineWidth = 4; c.lineJoin = 'round';
-        c.font = '600 13px Archivo, sans-serif'; c.strokeText(p.t, x, yy - 8); c.fillText(p.t, x, yy - 8); c.font = '400 12px Archivo, sans-serif'; c.strokeText(p.s, x, yy + 7); c.fillText(p.s, x, yy + 7);
+        c.font = '600 13px Archivo, sans-serif'; c.strokeText(p.t, tx, yy - 8); c.fillText(p.t, tx, yy - 8); c.font = '400 12px Archivo, sans-serif'; c.strokeText(p.s, tx, yy + 7); c.fillText(p.s, tx, yy + 7);
       }
     }
     if (scene === 6) {
@@ -327,20 +349,20 @@ function regie(verhaal, L, m, d, koppel, wind, W) {
   function uitleg(b) {
     const i = m.eerste + b, a = Math.min(47, Math.floor(q / 2));
     if (scene < 3) return nl(d.kw(dag, richting, a)[b] / 1000, 1) + (richting ? ' MW teruglevering' : ' MW afname');
-    if (scene === 3) return nl(windMw[Math.min(23, Math.floor(q / 4))][b], 1) + ' MW wind';
+    if (scene === 3) return nl(stroom.buurt(b, W.ms), 1) + ' MW wind';
     if (scene === 4) return ['ruimte', 'beperkte ruimte', 'in onderzoek, wachtrij', 'tekort, wachtrij'][m.waarde('naf', i)] || 'niet bekend';
     if (scene === 5) return nl(m.waarde('wbn', i) || 0) + ' woningen in plannen';
     return energie(m.waarde('over', i) || 0) + ' over per jaar';
   }
   // Opzij slepen draait de kaart, tikken noemt de buurt. Omhoog en omlaag vegen blijft gewoon scrollen.
-  const vak = L.el; let pak = null;
-  vak.addEventListener('pointerdown', e => { if (e.button) return; pak = { id: e.pointerId, x: e.clientX, y: e.clientY, draai: (L.camNaar || L.cam).draai, los: false }; });
+  const vak = L.el;
+  vak.addEventListener('pointerdown', e => { if (e.button) return; pak = { id: e.pointerId, x: e.clientX, y: e.clientY, draai: L.cam.draai, los: false }; zweef = 0; });
   vak.addEventListener('pointermove', e => {
     if (!pak || e.pointerId !== pak.id) return;
     const dx = e.clientX - pak.x;
     if (!pak.los && Math.abs(dx) < 7) return;
     if (!pak.los) { pak.los = true; vak.setPointerCapture(e.pointerId); vak.classList.add('sleept'); }
-    L.camera({ draai: pak.draai + dx * .006 }, 0);
+    L.camera({ draai: pak.draai + dx * .006 }, 0); wijs();
   });
   const los = e => {
     if (!pak || e.pointerId !== pak.id) return;
@@ -354,6 +376,11 @@ function regie(verhaal, L, m, d, koppel, wind, W) {
 
   schuif.addEventListener('input', () => { stop(); labels = []; q = +schuif.value; uur(q); });
   K('speel').addEventListener('click', () => { if (speelt !== false) stop(); else speel(q >= 94 ? 0 : q, 95); });
+  $('.klok-keuze', klok).addEventListener('click', e => {
+    const b = e.target.closest('[data-wind]'); if (!b || (b.dataset.wind === 'zelf') === zelf) return;
+    const ms = W.ms; stop(); zelf = !zelf; lijn();
+    if (zelf) { q = Math.max(24, ms / stroom.hoogste * 95); uur(q, 300); } else speel(0, 95);
+  });
   const kijk = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { const s = +e.target.dataset.stap; if (s !== scene) { scene = s; SCENES[s](); $$('.hs', verhaal).forEach(h => h.classList.toggle('nu', h === e.target)); } } }, { rootMargin: '-50% 0px -50% 0px' });
   $$('.hs', verhaal).forEach(h => kijk.observe(h));
   const einde = new IntersectionObserver(([e]) => { const kop = document.querySelector('.kop'); if (!e.isIntersecting && e.boundingClientRect.top < 0) kop.classList.remove('nacht'); else kop.classList.toggle('nacht', verhaal.dataset.licht === 'nacht'); }, { rootMargin: '0px 0px -92% 0px' });
