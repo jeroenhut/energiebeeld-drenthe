@@ -35,7 +35,7 @@ jaar,sleutel,naam,waarde,eenheid,soort,bron,uitleg
 1900,molens,Windmolens,60,molens,schatting,,"Vooral korenmolens, elk goed voor ongeveer 30.000 kWh per jaar"
 1900,bodem_turf,Turf uit de Drentse venen,14,PJ,schatting,gerding,"Heel Nederland gebruikte 24 PJ turf. Bijna alles kwam uit het noorden, en 72% van het veenwerk daar gebeurde in Drenthe"
 1900,marge,Onzekerheid van het totaal,30,%,schatting,,Vooral door het stookgedrag en de fabrieken
-1950,inwoners,Inwoners van Drenthe,280000,mensen,schatting,volkstellingen,Tussen de volkstellingen van 1947 (271.909) en 1960 (312.176)
+1950,inwoners,Inwoners van Drenthe,280798,mensen,geteld,cbs-bevolking,Op 1 januari
 1950,nl60_woning,Energie in huis per inwoner in 1960,18.3,GJ,landelijk,cbs-energiehistorie,"209,5 PJ in alle Nederlandse woningen, voor 11,4 miljoen mensen"
 1950,groei,Energiegebruik per inwoner in 1950 ten opzichte van 1960,74,%,landelijk,cbs-energiehistorie,"59 en 80 GJ, alle sectoren samen; dat geeft 13,6 GJ in huis"
 1950,woning_stroom,Stroom in huis per inwoner,0.4,GJ,schatting,cbs-energiehistorie,"Ongeveer 110 kWh; in 1960 was het 0,9 GJ"
@@ -54,7 +54,7 @@ jaar,sleutel,naam,waarde,eenheid,soort,bron,uitleg
 1950,landbouw_stroom,Stroom op boerderijen,0.01,PJ,schatting,,
 1950,bodem_olie,Olie uit het veld bij Schoonebeek,30,PJ,schatting,cbs-200jaar,"Nederland won 391 PJ, waarvan 357 PJ steenkool. De rest was bijna helemaal olie, en die kwam uit Schoonebeek"
 1950,marge,Onzekerheid van het totaal,25,%,schatting,,Vooral door de industrie
-1990,inwoners,Inwoners van Drenthe,440000,mensen,schatting,estat-drenthe,Teruggerekend uit de groei van ongeveer 9% tussen 1990 en 2003
+1990,inwoners,Inwoners van Drenthe,441028,mensen,geteld,cbs-bevolking,Op 1 januari
 1990,woning_gas,Gas in woningen ten opzichte van 2010,86.1,%,landelijk,cbs-sectoren,Landelijk 350 en 407 PJ. Het deel van de Nederlanders dat in Drenthe woont was in beide jaren gelijk
 1990,woning_stroom,Stroom in woningen ten opzichte van 2010,68.2,%,landelijk,cbs-sectoren,Landelijk 56 en 83 PJ
 1990,nl_woning_olie,Huisbrandolie en propaan in Nederlandse woningen,10.17,PJ,landelijk,cbs-sectoren,Drenthe naar inwoners

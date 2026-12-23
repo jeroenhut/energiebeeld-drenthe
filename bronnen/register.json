@@ -994,7 +994,7 @@
    "naam": "Volkstellingen per provincie, 1795 tot 1971",
    "houder": "Algemene geschiedenis der Nederlanden, deel 10 (E.W. Hofstee)",
    "groep": "vroeger",
-   "wat": "Inwoners van Drenthe en Nederland in 1899, 1947 en 1960",
+   "wat": "Inwoners van Drenthe en Nederland op 31 december 1899",
    "licentie": "Publicatie; alleen kentallen overgenomen",
    "link": "https://edepot.wur.nl/429176",
    "peil": "1981",
@@ -1010,26 +1010,10 @@
    "naam": "Bevolkingsontwikkeling per regio",
    "houder": "CBS",
    "groep": "vroeger",
-   "wat": "Inwoners van Nederland in 1950, 1960, 1990 en 2010, en van Drenthe in 2010 en 2020",
+   "wat": "Inwoners van Drenthe en Nederland tussen 1950 en 2020",
    "licentie": "CC BY 4.0",
    "link": "https://www.cbs.nl/nl-nl/cijfers/detail/37259ned",
    "peil": "1950 tot en met 2020",
-   "ruw": [
-    "bronnen/eigen/vroeger.csv"
-   ],
-   "data": [
-    "data/vroeger.json"
-   ]
-  },
-  {
-   "id": "estat-drenthe",
-   "naam": "Portret van de regio Drenthe",
-   "houder": "Eurostat",
-   "groep": "vroeger",
-   "wat": "Groei van de bevolking tussen 1990 en 2003",
-   "licentie": "Publicatie; alleen kentallen overgenomen",
-   "link": "https://circabc.europa.eu/webdav/CircaBC/ESTAT/regportraits/Information/nl13_pop.htm",
-   "peil": "2004",
    "ruw": [
     "bronnen/eigen/vroeger.csv"
    ],
