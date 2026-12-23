@@ -14,7 +14,7 @@ def haal(url, body=None, method=None, accept="application/json", t=240, tries=3)
             r = urllib.request.Request(url, data=d, method=method or ("POST" if d else "GET"), headers={**KOP, "Accept": accept, "Content-Type": "application/json"})
             with urllib.request.urlopen(r, timeout=t) as f: return f.status, f.read()
         except urllib.error.HTTPError as e:
-            x = e.read()[:6000]
+            x = e.read()
             if e.code < 500 or i == tries - 1: return e.code, x
         except Exception as e:
             if i == tries - 1: return 0, str(e).encode()
@@ -39,6 +39,10 @@ TAKEN.append(("PV22", "vaststart", VAST, {"area_code": "PV22_drenthe", "end_year
 TAKEN.append(("NL", "vaststart", VAST, {"area_code": "nl2019", "end_year": 2050}))
 
 def taak(t):
+    try: return _taak(t)
+    except Exception as e:
+        import traceback; return [f"== {t[0]} {t[1]} MISLUKT", traceback.format_exc()]
+def _taak(t):
     g, naam, api, body = t; log = [f"== {g} {naam}"]; t0 = time.time()
     s, k = js(api + "/scenarios", body={"scenario": body})
     if not isinstance(k, dict) or "id" not in k: return log + [f"kopie mislukt {s} {str(k)[:300]}"]
@@ -50,6 +54,7 @@ def taak(t):
             tekst = " ".join(map(str, r["errors"])); weg = [q for q in rest if q in tekst.replace("'", " ").replace('"', " ").replace(",", " ").replace(".", " ").split()]
             if not weg: log.append("onbekende fout: " + tekst[:400]); break
             fout += weg; rest = [q for q in rest if q not in weg]; continue
+        if not isinstance(r, dict): log.append(f"PUT {s} {r[:300]}"); break
         uit["q"] = {q: [v.get("present"), v.get("future"), v.get("unit")] for q, v in (r.get("gqueries") or {}).items()}; break
     uit["onbekend"] = fout
     s, b = haal(f"{api}/scenarios/{sid}/sankey", accept="text/csv"); log.append(f"sankey {s} {len(b)}")
@@ -68,5 +73,5 @@ def taak(t):
         else: (UIT / f"{c}-{g}-{naam}.csv.gz").write_bytes(gzip.compress(b, 9))
     (UIT / f"q-{g}-{naam}.json").write_text(json.dumps(uit, ensure_ascii=False))
     log.append(f"{uit['gebied']} {uit['start']} {uit['eind']} {len(uit['q'])} antwoorden, onbekend {len(fout)}: {fout[:200]} in {time.time() - t0:.0f} s"); return log
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(6) as ex:
     for l in ex.map(taak, TAKEN): print("\n".join(l), flush=True)
