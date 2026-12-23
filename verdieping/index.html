@@ -14,8 +14,9 @@
 </script>
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/stijl.css">
-<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="../css/stijl.css?v=c8d8815c">
+<link rel="stylesheet" href="stijl.css?v=44791237">
+<script type="importmap">{"imports":{"./../js/app.js":"./../js/app.js?v=3d0a8d2f","./../js/inhoud/gebied.js":"./../js/inhoud/gebied.js?v=f870e6fb","./../js/inhoud/proces.js":"./../js/inhoud/proces.js?v=1bac6d2a","./../js/inhoud/signalen.js":"./../js/inhoud/signalen.js?v=d541d7eb","./../js/inhoud/themas.js":"./../js/inhoud/themas.js?v=b2dbb7ec","./../js/inhoud/verdieping.js":"./../js/inhoud/verdieping.js?v=0f0800f8","./../js/inhoud/wijzigingen.js":"./../js/inhoud/wijzigingen.js?v=ea15506d","./../js/kaart/kaart.js":"./../js/kaart/kaart.js?v=c6e33be3","./../js/kaart/lagen.js":"./../js/kaart/lagen.js?v=f363a461","./../js/kaart/landschap.js":"./../js/kaart/landschap.js?v=4ce522fb","./../js/kern/basis.js":"./../js/kern/basis.js?v=a54245b0","./../js/kern/data.js":"./../js/kern/data.js?v=5c2e16ad","./../js/kern/docx.js":"./../js/kern/docx.js?v=81cea976","./../js/kern/grafiek.js":"./../js/kern/grafiek.js?v=b642e52d","./../js/kern/kleur.js":"./../js/kern/kleur.js?v=59cfa78d","./../js/kern/model.js":"./../js/kern/model.js?v=87fb272a","./../js/kern/notities.js":"./../js/kern/notities.js?v=72ea05bd","./../js/kern/schil.js":"./../js/kern/schil.js?v=5f65227c","./../js/paginas/bronnen.js":"./../js/paginas/bronnen.js?v=4d2ce45d","./../js/paginas/stand.js":"./../js/paginas/stand.js?v=e1ff14bf","./../js/paginas/start.js":"./../js/paginas/start.js?v=c3b12bc2","./../js/paginas/uitwerken.js":"./../js/paginas/uitwerken.js?v=7ad23a00","./../js/paginas/verkennen.js":"./../js/paginas/verkennen.js?v=7dcfd014","./../js/vendor/earcut.js":"./../js/vendor/earcut.js?v=52d07e62"}}</script>
 </head>
 <body data-pagina="verdieping" data-thuis="../">
 <a class="spring" href="#inhoud">Naar de inhoud</a>
@@ -613,7 +614,7 @@
     <div class="sec-h"><div><h2>Rekenhulp: wat als je hier iets doet?</h2>
       <p class="lead">Kies een gebied en zet maatregelen aan. De rekenhulp speelt het hele jaar uur voor uur af met de netto belasting van de buurten in dat gebied.</p></div>
       <label for="k-sel">Gebied<select id="k-sel"></select></label></div>
-    <div class="knoppen">
+    <div class="rekenknoppen">
         <div class="card"><h3>Batterij</h3>
           <label class="sl">Vermogen: <b id="k-bp-l"></b><input type="range" id="k-bp" min="0" max="60" step="0.5" value="0"></label>
           <label class="sl">Opslagduur: <b id="k-bh-l"></b><input type="range" id="k-bh" min="1" max="8" step="1" value="2"></label>
@@ -723,28 +724,28 @@
 </div>
 <footer class="voet" id="voet"></footer>
 <dialog id="zoek" aria-label="Zoeken"></dialog>
-<script type="application/json" id="versies">{}</script>
-<script type="module" src="js/menu.js"></script>
-<script defer src="js/basis.js"></script>
-<script defer src="js/figuren.js"></script>
-<script defer src="js/kaart.js"></script>
-<script defer src="js/gebied.js"></script>
-<script defer src="js/kaartpagina.js"></script>
-<script defer src="js/pieken.js"></script>
-<script defer src="js/vergelijken.js"></script>
-<script defer src="js/tijdlijn.js"></script>
-<script defer src="js/netcapaciteit.js"></script>
-<script defer src="js/netwerk.js"></script>
-<script defer src="js/rekenhulp.js"></script>
-<script defer src="js/oplossingen.js"></script>
-<script defer src="js/bedrijven.js"></script>
-<script defer src="js/woningbouw.js"></script>
-<script defer src="js/warmte.js"></script>
-<script defer src="js/laden.js"></script>
-<script defer src="js/buurtkansen.js"></script>
-<script defer src="js/energiebeeld.js"></script>
-<script defer src="js/koppelkansen.js"></script>
-<script defer src="js/etm.js"></script>
-<script defer src="js/start.js"></script>
+<script type="application/json" id="versies">{"data/buurt/aa-en-hunze.json":"151f7632","data/buurt/assen.json":"379c9964","data/buurt/borger-odoorn.json":"4e6e9b4c","data/buurt/coevorden.json":"23fb9fd5","data/buurt/de-wolden.json":"2860a8bc","data/buurt/emmen.json":"a0ecd872","data/buurt/hoogeveen.json":"e9062777","data/buurt/meppel.json":"8abbe15c","data/buurt/midden-drenthe.json":"776b6cbd","data/buurt/noordenveld.json":"24ea6531","data/buurt/tynaarlo.json":"c76e3403","data/buurt/westerveld.json":"34440555","data/dagen.gz":"010269a1","data/dagen.json":"51d815a5","data/data.json":"7c149063","data/energiebeeld.json":"23fd8a38","data/etm.json":"4e2bc9ec","data/gebied.json":"c41bc8c9","data/geo.json":"f3176db5","data/ibis.json":"c2de0135","data/kaart.json":"72c25792","data/kansen.json":"ee563876","data/koppel.json":"44741fd1","data/kwartier/aa-en-hunze.json":"9744e45d","data/kwartier/assen.json":"feededb3","data/kwartier/borger-odoorn.json":"985a26ea","data/kwartier/coevorden.json":"a38d0020","data/kwartier/de-wolden.json":"317f0803","data/kwartier/emmen.json":"947c9b0e","data/kwartier/hoogeveen.json":"19806876","data/kwartier/meppel.json":"85221d66","data/kwartier/midden-drenthe.json":"df0a3e1a","data/kwartier/noordenveld.json":"159a3ee8","data/kwartier/tynaarlo.json":"e9011924","data/kwartier/westerveld.json":"a6c864ee","data/lagen/laden.json":"69ba64f4","data/lagen/natuur.json":"90187297","data/lagen/net.json":"35adcfca","data/lagen/opwek.json":"ae24326a","data/lagen/osm.json":"add608c9","data/lagen/ruimte.json":"77cd7505","data/lagen/uitstoot.json":"3a278309","data/lagen/warmte.json":"a71d942a","data/logistiek.json":"b4811cb0","data/net.json":"6c78b2a1","data/opwek.json":"b3acfe4b","data/profielen.gz":"e4a3f9ad","data/stroom.json":"f90bf497","data/tijd/2025-10.txt":"9275a70a","data/tijd/2025-11.txt":"83b461da","data/tijd/2025-12.txt":"958020f7","data/tijd/2026-01.txt":"52d81fe7","data/tijd/2026-02.txt":"d502d29e","data/tijd/2026-03.txt":"41b82cc8","data/tijd/2026-04.txt":"a8d9e93e","data/tijd/2026-05.txt":"8ab0d513","data/tijd/2026-06.txt":"100f1dcf","data/tijd/2026-07.txt":"aab59b81","data/tijd/2026-08.txt":"55881ea6","data/tijd/2026-09.txt":"97eb6e50","data/tijd/idx.json":"b8c99191","data/topo.json":"c040f5c5","data/trends.json":"77570fb6","data/verrijking.json":"bd7d1a50","data/warmte.json":"1fd551e5","data/woningbouw.json":"e2319a2d","bronnen/register.json":"22fb64ee"}</script>
+<script type="module" src="js/menu.js?v=456e3b14"></script>
+<script defer src="js/basis.js?v=62ceffc9"></script>
+<script defer src="js/figuren.js?v=6fc1ce17"></script>
+<script defer src="js/kaart.js?v=02172866"></script>
+<script defer src="js/gebied.js?v=18e14194"></script>
+<script defer src="js/kaartpagina.js?v=321a3ade"></script>
+<script defer src="js/pieken.js?v=91642e8b"></script>
+<script defer src="js/vergelijken.js?v=12aad85b"></script>
+<script defer src="js/tijdlijn.js?v=e97c94b6"></script>
+<script defer src="js/netcapaciteit.js?v=f206a21a"></script>
+<script defer src="js/netwerk.js?v=0dc0a4fb"></script>
+<script defer src="js/rekenhulp.js?v=d6ce89bf"></script>
+<script defer src="js/oplossingen.js?v=8279a382"></script>
+<script defer src="js/bedrijven.js?v=9f80420a"></script>
+<script defer src="js/woningbouw.js?v=6598cf92"></script>
+<script defer src="js/warmte.js?v=07a00104"></script>
+<script defer src="js/laden.js?v=004ec0bc"></script>
+<script defer src="js/buurtkansen.js?v=dcf10963"></script>
+<script defer src="js/energiebeeld.js?v=3e0c051c"></script>
+<script defer src="js/koppelkansen.js?v=3225b908"></script>
+<script defer src="js/etm.js?v=ba152725"></script>
+<script defer src="js/start.js?v=dcf725bb"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 /** Bronnen: alle gegevens achter de site, met herkomst, licentie en wat eraan ontbreekt. Leest bronnen/register.json. */
 import { html, zet, $, $$, ruw, esc } from '../kern/basis.js';
+import { link } from '../kern/data.js';
 
 let register;
-export const haal = () => register || (register = fetch(new URL('../../bronnen/register.json', import.meta.url)).then(r => { if (!r.ok) throw new Error('register.json: ' + r.status); return r.json(); }).catch(e => { register = null; throw e; }));
+export const haal = () => register || (register = fetch(link('bronnen/register.json')).then(r => { if (!r.ok) throw new Error('register.json: ' + r.status); return r.json(); }).catch(e => { register = null; throw e; }));
 
 /** Bronregel onder een cijfer of grafiek. De naam wordt ingevuld zodra het register binnen is. */
 export function bronregel(id, peil) {

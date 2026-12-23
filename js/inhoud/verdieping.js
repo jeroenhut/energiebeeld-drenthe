@@ -17,11 +17,11 @@ export const VERDIEPING = [
     { id: 'warmte', naam: 'Warmtebronnen', kort: 'Bodemenergie, geothermie en biogas, naast het gasverbruik per gemeente.', bronnen: ['rvo-potentie', ENEXIS, GRENS] },
   ] },
   { groep: 'Energie-infra', paginas: [
-    { id: 'netwerk', naam: 'Opbouw van het net', kort: 'Van hoogspanning tot de meterkast: welk station voedt welk gebied, en waar stroom heen gaat.', bronnen: ['tennet', 'netschema-110kv', NET, ENEXIS, PROFIEL, GROOT] },
-    { id: 'net', naam: 'Netcapaciteit', kort: 'Capaciteit, wachtrij en geplande uitbreidingen per voedingsgebied, naast de gemeten pieken.', bronnen: [NET, 'tennet', PROFIEL, GRENS] },
+    { id: 'netwerk', naam: 'Opbouw van het net', kort: 'Van hoogspanning tot de meterkast: welk station voedt welk gebied, en waar stroom heen gaat.', bronnen: ['osm', 'tennet', NET, ENEXIS, PROFIEL, GROOT] },
+    { id: 'net', naam: 'Netcapaciteit', kort: 'Capaciteit, wachtrij en geplande uitbreidingen per voedingsgebied, naast de gemeten pieken.', bronnen: [NET, 'tennet', 'osm', PROFIEL, GRENS] },
   ] },
   { groep: 'Energie-opgaven', paginas: [
-    { id: 'energiebeeld', naam: 'Energiebeeld-kaart', kort: 'Koppelkansen, projecten, opwek en de meerjarenplanning over elkaar gelegd.', bronnen: ['eigen-koppelkansen', 'res-projectenlijst', 'res-begrippen', 'pmiek', 'waterstof', 'rijksbeleid', 'handreiking', NET, PROFIEL, ENEXIS, 'woningbouwkaart', 'ibis', 'cbs-rustplaatsen', 'rvo-potentie', 'kadaster-energietopo', GRENS] },
+    { id: 'energiebeeld', naam: 'Energiebeeld-kaart', kort: 'Koppelkansen, projecten, opwek en de meerjarenplanning over elkaar gelegd.', bronnen: ['eigen-koppelkansen', 'res-projectenlijst', 'res-begrippen', 'pmiek', 'waterstof', 'rijksbeleid', 'handreiking', NET, PROFIEL, ENEXIS, 'woningbouwkaart', 'ibis', 'cbs-rustplaatsen', 'rvo-potentie', 'kadaster-energietopo', 'osm', GRENS] },
     { id: 'oplossingen', naam: 'Oplossingen per gebied', kort: 'Waar past sturen, opslag, een hub of juist meer opwek het best?', bronnen: [PROFIEL, NET, ENEXIS, GROOT, 'ibis'] },
     { id: 'kansen', naam: 'Rekenhulp', kort: 'Reken uit wat een batterij, slim laden of begrenzen op de piek scheelt.', bronnen: [PROFIEL, NET, ENEXIS, GROOT] },
   ] },

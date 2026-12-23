@@ -59,7 +59,7 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 /* ---------- 3. Tekst en bediening ---------- */
 .view h1{font-size:clamp(1.75rem,1.4rem + 1.3vw,2.5rem);line-height:1.08}
 .view h2{font-size:clamp(1.3125rem,1.15rem + .6vw,1.625rem);line-height:1.18}
-.view h3{font-size:1.0625rem;line-height:1.3}
+.view h3{font-size:1.0625rem;line-height:1.3}.view h3+:is(.grid3,.grid4,.grid5){margin-top:12px}
 .view h1,.view h2,.view h3{scroll-margin-top:calc(var(--kop) + 20px)}
 .view p{max-width:none}
 .view p+p{margin-top:0}
@@ -110,9 +110,9 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 .grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:28px 36px}
 .tel{margin-left:5px;font-size:.875em;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
-.knoppen{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.knoppen>:first-child{grid-row:span 2}.knoppen .callout{margin:0}
+.rekenknoppen{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.rekenknoppen>:first-child{grid-row:span 2}.rekenknoppen .callout{margin:0}
 .naast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:start}
-@media (max-width:980px){.knoppen,.naast{grid-template-columns:minmax(0,1fr)}.knoppen>:first-child{grid-row:auto}}
+@media (max-width:980px){.rekenknoppen,.naast{grid-template-columns:minmax(0,1fr)}.rekenknoppen>:first-child{grid-row:auto}}
 @media (min-width:900px){.view:not(#v-gebied) .kpis:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}.view:not(#v-gebied) .kpis:is(:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:16px}
 .kpi{border:1px solid var(--rule);border-radius:var(--r2);padding:15px 18px;background:var(--card)}

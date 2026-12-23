@@ -157,7 +157,7 @@ fig('c-sc', (s, W, H) => {
   const st = nice(mx / 5);
   for (let v = 0; v <= mx; v += st)
     o += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="var(--rule)"/><line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${X(v)}" y="${H - B + 15}" text-anchor="middle" font-size="11" fill="var(--mute)">${nf(v)}</text><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${nf(v)}</text>`;
-  o += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><text x="${X(mx * 0.3)}" y="${Y(mx * 0.3) - 6}" font-size="11" fill="var(--mute)" transform="rotate(${(-Math.atan2(Y(0) - Y(mx), X(mx) - X(0)) * 180) / Math.PI} ${X(mx * 0.3)} ${Y(mx * 0.3) - 6})">even groot</text>
+  o += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><text x="${X(mx * 0.72)}" y="${Y(mx * 0.72) - 6}" font-size="11" fill="var(--mute)" transform="rotate(${(-Math.atan2(Y(0) - Y(mx), X(mx) - X(0)) * 180) / Math.PI} ${X(mx * 0.72)} ${Y(mx * 0.72) - 6})">even groot</text>
    <text x="${L + 8}" y="${T + 16}" font-size="12" font-weight="600" fill="var(--inv)">teruglevering maatgevend</text><text x="${W - R - 8}" y="${H - B - 10}" text-anchor="end" font-size="12" font-weight="600" fill="var(--af)">afname maatgevend</text>
    <text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--ink)">hoogste afname (MW) →</text><text x="12" y="${(T + H - B) / 2}" text-anchor="middle" font-size="12" fill="var(--ink)" transform="rotate(-90 12 ${(T + H - B) / 2})">hoogste teruglevering (MW) →</text>`;
   [...rows]
@@ -167,17 +167,24 @@ fig('c-sc', (s, W, H) => {
         on = sel === r.a;
       o += `<g class="crow" data-i="${k}" style="cursor:pointer"><circle cx="${X(r.piek_afname_MW)}" cy="${Y(r.piek_invoeding_MW)}" r="${rad(r)}" fill="${KC[r.klasse] || 'var(--mute)'}" fill-opacity=".55" stroke="${on ? 'var(--ink)' : 'var(--op)'}" stroke-width="${on ? 2.5 : 1}"><title>${esc(r.naam)}: afname ${nf(r.piek_afname_MW, 1)} MW, teruglevering ${nf(r.piek_invoeding_MW, 1)} MW, ${nf(r.hh)} huishoudens</title></circle></g>`;
     });
-  const lab = [];
+  // Een naam staat rechts van de bol, anders links, eronder of erboven. Raakt hij dan nog een andere naam, dan blijft hij weg (aanwijzen toont hem).
+  const raakt = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const vak = r => [X(r.piek_afname_MW) - rad(r), Y(r.piek_invoeding_MW) - rad(r), X(r.piek_afname_MW) + rad(r), Y(r.piek_invoeding_MW) + rad(r)];
+  const namen = [];
   [...rows]
     .sort((a, b) => (b.hh || 0) - (a.hh || 0))
     .forEach(r => {
       const w = r.naam.length * 6.2,
-        x0 = X(r.piek_afname_MW) + rad(r) + 3,
-        x = x0 + w > W - R ? X(r.piek_afname_MW) - rad(r) - 3 - w : x0,
-        y = Y(r.piek_invoeding_MW) + 4;
-      if (x < L || lab.some(q => Math.abs(q[1] - y) < 12 && x < q[0] + q[2] && q[0] < x + w)) return;
-      lab.push([x, y, w]);
-      o += `<text x="${x}" y="${y}" font-size="11" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(r.naam)}</text>`;
+        q = rad(r) + 3,
+        cx = X(r.piek_afname_MW),
+        cy = Y(r.piek_invoeding_MW),
+        plekken = [[cx + q, cy + 4], [cx - q - w, cy + 4], [cx - w / 2, cy + q + 9], [cx - w / 2, cy - q]]
+          .map(([x, y]) => [x, y - 10, x + w, y + 3])
+          .filter(v => v[0] >= L && v[2] <= W - R && v[1] >= T && v[3] <= H - B && !namen.some(n => raakt(n, v))),
+        v = plekken.find(v => !rows.some(a => a !== r && raakt(vak(a), v))) || plekken[0];
+      if (!v) return;
+      namen.push(v);
+      o += `<text x="${v[0]}" y="${v[1] + 10}" font-size="11" fill="var(--ink)" stroke="var(--bg)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(r.naam)}</text>`;
     });
   s.innerHTML = o;
   s.onclick = e => {

@@ -141,7 +141,7 @@ const platte = h => { const d = document.createElement('div'); zet(d, h); return
 
 async function word({ m, g, n, lijst, kaart }) {
   const [{ Word }, reg] = await Promise.all([import('../kern/docx.js'), haal()]), vandaag = datum(new Date().toLocaleDateString('sv-SE')), w = new Word(`Gebiedsuitwerking ${g.naam}`, `Energiebeeld Drenthe, ${g.naam}, ${vandaag}`);
-  const klein = t => ({ t, klein: true, grijs: true }), bronnen = new Set(['capaciteitskaart', 'woningbouwkaart', 'ibis', 'pmiek', 'netbeheerders-kwartierdata']), naam = id => { bronnen.add(id); const b = reg.bronnen.find(x => x.id === id); return b ? `${b.houder}, ${b.naam}` : id; };
+  const klein = t => ({ t, klein: true, grijs: true }), bronnen = new Set(['capaciteitskaart', 'woningbouwkaart', 'ibis', 'pmiek', 'osm', 'tennet', 'netbeheerders-kwartierdata']), naam = id => { bronnen.add(id); const b = reg.bronnen.find(x => x.id === id); return b ? `${b.houder}, ${b.naam}` : id; };
   w.titelblad(`Gebiedsuitwerking ${g.naam}`, `Startdocument, ${vandaag}`);
   w.alinea([klein('Gemaakt met de proefsite Energiebeeld Drenthe van de Drentse Energieaanpak. De cijfers zijn indicatief en niet gecontroleerd door de netbeheerders. Dit document stelt geen prioriteiten en zegt niets toe over aansluitingen of transportcapaciteit.')]);
 

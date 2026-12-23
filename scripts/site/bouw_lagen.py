@@ -8,6 +8,7 @@ import heapq
 import json
 import math
 import re
+import sys
 from collections import defaultdict
 
 import shapely
@@ -248,5 +249,6 @@ def uitstoot():
 
 
 if __name__ == "__main__":
-    for f in (opwek, laden, warmte, natuur, ruimte, net, osm, uitstoot):
-        f()
+    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, ruimte, net, osm, uitstoot)}
+    for naam in sys.argv[1:] or LAGEN:                               # zonder namen erachter: alle lagen
+        LAGEN[naam]()

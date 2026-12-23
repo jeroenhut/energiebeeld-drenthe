@@ -1,0 +1,3 @@
+# Voor scripts/bouw.py en scripts/controle.py. Vaste versies, zodat iedereen precies dezelfde bestanden bouwt.
+numpy==2.5.3
+shapely==2.2.0

@@ -3,7 +3,7 @@ const versies = JSON.parse(document.getElementById('versies')?.textContent || '{
 const BASIS = new URL('../../', import.meta.url);
 const bewaard = new Map();
 
-const link = pad => new URL(pad + (versies[pad] ? '?v=' + versies[pad] : ''), BASIS);
+export const link = pad => new URL(pad + (versies[pad] ? '?v=' + versies[pad] : ''), BASIS);
 
 function een(pad, lees) {
   if (!bewaard.has(pad)) bewaard.set(pad, fetch(link(pad)).then(r => {

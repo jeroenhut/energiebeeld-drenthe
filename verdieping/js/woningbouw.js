@@ -312,7 +312,7 @@ async function renderWoningbouw() {
     }
     WB.t.forEach(t => (t.s = wbSig(t)));
     $('wb-note').textContent =
-      `Plannen: Nationale Woningbouwkaart, peilmoment ${WB.peil.toLowerCase()} (Landelijke Monitor Voortgang Woningbouw, verwerkt door ABF Research in opdracht van BZK). Plannen met een plangrens staan met hun omtrek op de kaart. Plannen zonder plangrens zijn via de plannaam aan een buurt of wijk gekoppeld en staan als cirkel met stippelrand in het midden daarvan; lukt dat niet, dan staan ze alleen in de tabel. Vertrouwelijke plannen ontbreken. Energie en wachtrij horen bij de CBS-buurt waarin het plan ligt.`;
+      `Plannen: Nationale Woningbouwkaart, peilmoment ${WB.peil.toLowerCase()} (Landelijke Monitor Voortgang Woningbouw, verwerkt door ABF Research in opdracht van BZK). Plannen met een plangrens staan met hun omtrek op de kaart. Plannen zonder plangrens zijn via de plannaam aan een buurt of wijk gekoppeld en staan als open rondje in het midden daarvan; lukt dat niet, dan staan ze alleen in de tabel. Vertrouwelijke plannen ontbreken. Energie en wachtrij horen bij de CBS-buurt waarin het plan ligt.`;
     $('wb-gem').innerHTML =
       '<option value="">Alle Drentse gemeenten</option>' +
       [...new Set(D.areas.filter(a => a.n === 'gemeente').map(a => a.g))]

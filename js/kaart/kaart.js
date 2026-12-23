@@ -101,7 +101,7 @@ export class Kaart {
         <div class="trapmaat" style="--n:${n}">${q.grenzen.map((v, i) => html`<span style="left:${(i + 1) / n * 100}%">${f(v)}</span>`)}</div>
         ${q.metNul || leg.leeg ? html`<ul class="naast">${q.metNul ? html`<li><i style="background:${css(leg.nul)}"></i>geen</li>` : ''}${leg.leeg ? html`<li><i style="background:${css(LEEG())}"></i>niet bekend</li>` : ''}</ul>` : ''}`;
     }
-    zet(g, html`${kop}${vulling}${lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li>${teken(l)}${LAAG[l].naam}</li>`)}</ul>` : ''}
+    zet(g, html`${kop}${vulling}${lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li>${teken(l)}${LAAG[l].naam}</li>`)}</ul>${lagen.some(l => LAAG[l].bron === 'osm') ? html`<p class="klein"><a href="#bronnen?b=osm">© OpenStreetMap-bijdragers</a></p>` : ''}` : ''}
       ${kan.length > 1 ? html`<div class="niveaus" role="group" aria-label="Niveau op de kaart">${kan.map(n => html`<button type="button" data-niveau="${n}" aria-pressed="${n === s.niveau}">${NIVEAU[n]}</button>`)}</div>` : k.niveau === 'gemeente' ? html`<p class="klein">Alleen per gemeente bekend</p>` : ''}`);
   }
 

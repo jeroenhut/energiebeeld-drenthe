@@ -46,15 +46,15 @@ def bijgewerkt(naam, naar_hoofdmap):
     html = re.sub(r'(?P<voor><(?:link rel="stylesheet" href|script (?:type="module" |defer )src)=")(?P<pad>[^"?]+)(?:\?v=\w+)?"', met_kenmerk, html)
     compact = {"ensure_ascii": False, "separators": (",", ":")}
     html = blok(html, '<script type="importmap">', "</script>", json.dumps(importmap(naar_hoofdmap), **compact))
-    versies = {p: kenmerk(ROOT / p) for p in bestanden("data", ".json", ".gz", ".txt")}
-    return html, blok(html, '<script type="application/json" id="versies">', "</script>", json.dumps(versies, **compact))
+    versies = {p: kenmerk(ROOT / p) for p in [*bestanden("data", ".json", ".gz", ".txt"), "bronnen/register.json"]}
+    return blok(html, '<script type="application/json" id="versies">', "</script>", json.dumps(versies, **compact))
 
 
 def main():
     controle, fout = "--controle" in sys.argv, []
     for naam, naar_hoofdmap in PAGINAS.items():
         pagina = ROOT / naam
-        _, nieuw = bijgewerkt(naam, naar_hoofdmap)
+        nieuw = bijgewerkt(naam, naar_hoofdmap)
         if nieuw == pagina.read_text(encoding="utf-8"):
             continue
         fout.append(naam)

@@ -264,14 +264,17 @@ function m7custom() {
       '<div><i style="background:var(--nodata)"></i>grotendeels buiten Drenthe</div>'
   };
 }
+/** Plek van een naam op de kaart: het midden van het voedingsgebied. Marsdijk en Zeijerveen liggen zo dicht bij elkaar dat ze uiteen moeten. */
+const NAAM_OPZIJ = { ZYV: -350, MAK: 250 };
+const naamplek = i => [N.vg[i].c[0] + (NAAM_OPZIJ[i] || 0), N.vg[i].c[1]];
 function m7extra() {
   return (
     '<g pointer-events="none">' +
     Object.keys(OSC)
       .map(i => {
-        const [x, y] = N.vg[i].c,
+        const [x, y] = naamplek(i),
           [o, v] = oBest(i);
-        return `<text x="${x}" y="${y}" data-s="11.5" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(vgN(i))}</text><text x="${x}" y="${y + 190}" data-s="10.5" text-anchor="middle" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(OPC[o].n.split(' ')[0])} · ${v.s}</text>`;
+        return `<text x="${x}" y="${y}" data-s="11.5" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(vgN(i))}<tspan x="${x}" dy="1.15em" font-weight="400">${esc(OPC[o].n.split(' ')[0])}, ${v.s}</tspan></text>`;
       })
       .join('') +
     '</g>'
@@ -291,8 +294,8 @@ function m8extra() {
     '<g pointer-events="none">' +
     Object.keys(OSC)
       .map(i => {
-        const [x, y] = N.vg[i].c;
-        return `<text x="${x}" y="${y}" data-s="12" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${OSC[i][oSel].s}</text><text x="${x}" y="${y + 170}" data-s="10.5" text-anchor="middle" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(vgN(i))}</text>`;
+        const [x, y] = naamplek(i);
+        return `<text x="${x}" y="${y}" data-s="12" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${OSC[i][oSel].s}<tspan x="${x}" dy="1.15em" font-weight="400" font-size=".88em">${esc(vgN(i))}</tspan></text>`;
       })
       .join('') +
     '</g>'

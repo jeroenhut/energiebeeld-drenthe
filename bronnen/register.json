@@ -103,46 +103,33 @@
   },
   {
    "id": "tennet",
-   "naam": "Netkaart en congestieonderzoeken",
+   "naam": "Congestieonderzoeken Drenthe",
    "houder": "TenneT",
    "groep": "energie",
-   "wat": "Hoogspanningsnet en congestiegebieden",
+   "wat": "Congestiegebieden, knelpunten, deelnetten en nieuwe stations op het 110 kV-net",
    "licentie": "Geen licentie vermeld; openbaar ter informatie",
    "link": null,
-   "peil": "2026",
-   "ruw": [],
-   "data": [
-    "data/net.json"
-   ],
-   "letop": "Alleen op de verdiepingspagina's. De lijnen zijn overgetrokken uit de netkaart."
-  },
-  {
-   "id": "netschema-110kv",
-   "naam": "Netschema 110 kV Groningen en Drenthe",
-   "houder": "Herkomst wordt nagevraagd",
-   "groep": "energie",
-   "wat": "Schematisch 110 kV-net met stations",
-   "licentie": "Niet openbaar",
-   "link": null,
-   "peil": "14 okt 2024",
+   "peil": "aug 2023, okt 2024 en dec 2025",
    "ruw": [],
    "data": [
     "data/net.json",
-    "scripts/net110.py"
+    "data/lagen/net.json",
+    "data/lagen/osm.json"
    ],
-   "letop": "Aangeleverd voor intern gebruik. Staat alleen nog in de verdieping; of dat mag, wordt nagevraagd. De nieuwe kaarten gebruiken openbare lijnen van het Kadaster en OpenStreetMap."
+   "letop": "De plek van de nieuwe stations is bij benadering. De route van een knelpunt is de kortste weg over de lijnen op de kaart, niet een opgave van TenneT."
   },
   {
    "id": "osm",
    "naam": "OpenStreetMap",
    "houder": "OpenStreetMap-bijdragers",
    "groep": "energie",
-   "wat": "Hoogspanningslijnen met hun spanning en de contouren van zonneparken",
+   "wat": "Hoogspanningslijnen en stations in en rond Drenthe met hun spanning, en de contouren van zonneparken",
    "licentie": "ODbL 1.0",
    "link": "https://www.openstreetmap.org/copyright",
    "peil": "dec 2026",
    "ruw": [
-    "bronnen/osm/energie.geojson"
+    "bronnen/osm/energie.geojson",
+    "bronnen/osm/hoogspanning.geojson"
    ],
    "data": [
     "data/lagen/osm.json"
@@ -161,9 +148,8 @@
    "ruw": [
     "bronnen/kadaster/hoogspanningslijnen.geojson"
    ],
-   "data": [
-    "data/lagen/net.json"
-   ]
+   "data": [],
+   "letop": "Alleen gebruikt als controle: 99% van deze lijnen ligt binnen 100 meter van een lijn uit OpenStreetMap. De spanning staat er niet bij."
   },
   {
    "id": "kadaster-energietopo",
@@ -867,7 +853,9 @@
    "licentie": "Openbaar document",
    "link": null,
    "peil": "2025 en 2026",
-   "ruw": [],
+   "ruw": [
+    "bronnen/eigen/waterstofnetwerk-trace.json"
+   ],
    "data": [
     "data/energiebeeld.json",
     "data/lagen/ruimte.json"
@@ -938,6 +926,10 @@
   [
    "Eigendommen van TenneT (ArcGIS)",
    "Alle rechten voorbehouden"
+  ],
+  [
+   "Netschema 110 kV Groningen en Drenthe",
+   "Niet openbaar; in december 2026 vervangen door lijnen en stations uit OpenStreetMap"
   ],
   [
    "Deelnetten 2025, 2035 en 2045",
