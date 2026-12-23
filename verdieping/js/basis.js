@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 /** Getal in Nederlandse notatie met d decimalen; onbekend wordt een streepje. */
-const nf = (v, d = 0) => (v == null || isNaN(v) ? '–' : new Intl.NumberFormat('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v));
+const nf = (v, d = 0) => (v == null || isNaN(v) ? '–' : new Intl.NumberFormat('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v).replace('-', '−'));
 
 /** Datum voluit in Nederlandse tijd, bijvoorbeeld 23 december 2026. */
 const datumNL = t => new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' }).format(new Date(t));

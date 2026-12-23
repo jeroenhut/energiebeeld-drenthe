@@ -9,17 +9,10 @@ let IB = null,
   bShow = { kaart: false, opl: false };
 const SPOOR = { A: 'geen spoor', B: 'spoor, geen aftakking', C: 'spooraftakking, niet in gebruik', D: 'spooraftakking, particulier', E: 'spooraftakking, publiek' },
   WATER = { A: 'kade (overheid)', B: 'kade (particulier)', C: 'kade, niet meer in gebruik', D: 'aan vaarwater, geen kade', E: 'geen vaarwater' };
-const tc = s =>
-  /[a-z]/.test(s)
-    ? s
-    : String(s)
-        .toLowerCase()
-        .replace(/(^|[\s\-(])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 async function loadIbis() {
   if (IB) return IB;
   IB = await haalJson('ibis');
   IB.t.forEach(t => {
-    t.nm = tc(t.n);
     t.s = ibScore(t);
     const n = t.p.replace(/[MLZ]/g, ' ').trim().split(/\s+/).map(Number);
     let x0 = 1e9,
@@ -104,7 +97,7 @@ function m9custom() {
         : `<div style="color:var(--ink);font-weight:600;width:100%">Capaciteitskaart, ${bLay === 'af' ? 'afname' : 'teruglevering'} (buurt of voedingsgebied)</div>` +
           C.map((c, i) => `<div><i style="background:${c};outline:1px solid var(--rule)"></i>${CAPL[i]}</div>`).join('');
   return {
-    items: ibL().map(t => ({ k: t.id, p: t.p, zp: t.zp, t, name: t.nm })),
+    items: ibL().map(t => ({ k: t.id, p: t.p, zp: t.zp, t, name: t.n })),
     color,
     legend: legend + '<div style="width:100%;height:0"></div><div>zoom in voor de precieze omtrek van een terrein</div>'
   };
@@ -117,12 +110,12 @@ function ibInfo(it) {
     [lv, lc] = bLev(S.s),
     big = x.m.sh >= 0.5;
   const row = (a, b) => `<tr><td class="l">${a}</td><td>${b}</td></tr>`;
-  return `<h3>${esc(t.nm)}</h3><p class="mute sm">${t.kern && t.kern.toLowerCase() !== t.gem.toLowerCase() ? esc(t.kern) + ', ' : ''}${esc(t.gem)}${t.start ? ' · sinds ' + esc(t.start) : ''}</p>
+  return `<h3>${esc(t.n)}</h3><p class="mute sm">${t.kern && t.kern.toLowerCase() !== t.gem.toLowerCase() ? esc(t.kern) + ', ' : ''}${esc(t.gem)}${t.start ? ' · sinds ' + esc(t.start) : ''}</p>
    <p style="margin-top:8px"><b>Energiehub-kans: ${S.s}</b> <span style="color:${lc};font-weight:600">${lv}</span></p>
    <div class="obar2" style="margin-top:6px">${S.p.map((v, i) => `<span style="flex:${IBW[i][1]}" title="${esc(IBW[i][0])}: ${Math.round(v * IBW[i][1])} van ${IBW[i][1]}"><i style="width:${Math.round(v * 100)}%;background:var(--goed)"></i></span>`).join('')}</div>
    <table style="margin-top:10px"><tbody>
    ${row('Bruto / netto', `${nf(t.bruto, 1)} / ${nf(t.netto, 1)} ha`)}${row('Nog uitgeefbaar', `${nf(t.nog, 1)} ha${t.uit ? ` (${nf(t.uit, 1)} ha direct)` : ''}`)}
-   ${row('Max. milieucategorie', t.mc && t.mc !== 'X' ? esc(t.mc) : 'onbekend')}${row('Parkmanagement', esc(tc(t.pm || 'onbekend')))}${row('Spoor / water', `${esc(SPOOR[t.spoor] || 'onbekend')} / ${esc(WATER[t.water] || 'onbekend')}`)}
+   ${row('Max. milieucategorie', t.mc && t.mc !== 'X' ? esc(t.mc) : 'onbekend')}${row('Parkmanagement', esc((t.pm || 'onbekend').toLowerCase()))}${row('Spoor / water', `${esc(SPOOR[t.spoor] || 'onbekend')} / ${esc(WATER[t.water] || 'onbekend')}`)}
    ${row('Voedingsgebied', x.vg ? `<button class="lnk" data-vg="${esc(x.vg)}">${esc(vgN(x.vg))}</button>` : '–')}
    ${row('Wachtrij afname', x.af >= 0 ? capChip(x.af) : '–')}${row('Wachtrij teruglevering', x.op >= 0 ? capChip(x.op) : '–')}
    ${row('Zon / wind grootverbruik', `${nf(x.zon, 1)} / ${nf(x.wind, 1)} MW${x.aanleg > 0.05 ? ` (+${nf(x.aanleg, 1)} in aanleg)` : ''}`)}
@@ -137,7 +130,7 @@ function renderIbTable() {
   const rows = ibL().map(t => ({
     t,
     hub: t.s.s,
-    naam: t.nm,
+    naam: t.n,
     gem: t.gem,
     bruto: t.bruto || 0,
     nog: t.nog || 0,
@@ -266,7 +259,7 @@ async function renderBedrijven() {
         ],
         ...ibL().map(t => [
           t.id,
-          t.nm,
+          t.n,
           t.kern,
           t.gem,
           t.s.s,

@@ -688,7 +688,7 @@ function netG() {
     (n.ben
       ? '<p class="note" style="grid-column:1/-1">Deze buurt heeft geen eigen postcodemiddelpunt; de kleuren zijn een benadering via de dichtstbijzijnde postcodes.</p>'
       : '') +
-    `<p style="grid-column:1/-1;margin-top:4px"><button data-vg="${esc(n.vg)}">Netcapaciteit van ${esc(vgN(n.vg))} →</button></p>`;
+    `<p style="grid-column:1/-1;margin-top:4px"><button data-vg="${esc(n.vg)}">Netcapaciteit van ${esc(vgN(n.vg))}</button></p>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-vg]');

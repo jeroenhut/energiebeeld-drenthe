@@ -316,7 +316,7 @@ async function extG() {
     IB.t.forEach(t => {
       try {
         (typeof t.b === 'string' ? JSON.parse(t.b.replace(/'/g, '"')) : t.b || []).forEach(([k]) => {
-          (laIB[k] ??= []).push(t.nm || t.n);
+          (laIB[k] ??= []).push(t.n);
         });
       } catch (e) {}
     });
@@ -366,7 +366,7 @@ async function extG() {
         .sort((x, y) => y.sc[o.id].s - x.sc[o.id].s)
         .filter(x => x.sc[o.id].s >= 40)
         .slice(0, 3);
-      return `<div class="card" style="border-top:4px solid ${o.c}"><h3>${esc(o.n)}</h3>${b.length ? `<p class="sm" style="margin-top:6px">${b.map(x => `<a href="#gebied" data-go="${esc(x.g + '|' + x.w + '|' + x.b)}">${esc(x.b)}</a> (${x.sc[o.id].s})`).join('<br>')}</p>` : '<p class="sm mute" style="margin-top:6px">Geen buurt boven 40.</p>'}</div>`;
+      return `<div class="card"><h3><i class="vlakje" style="background:${o.c}"></i>${esc(o.n)}</h3>${b.length ? `<p class="sm" style="margin-top:6px">${b.map(x => `<a href="#gebied" data-go="${esc(x.g + '|' + x.w + '|' + x.b)}">${esc(x.b)}</a> (${x.sc[o.id].s})`).join('<br>')}</p>` : '<p class="sm mute" style="margin-top:6px">Geen buurt boven 40.</p>'}</div>`;
     }).join('');
     h += `<div class="grid4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">${top}</div>`;
   }

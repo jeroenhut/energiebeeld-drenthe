@@ -317,14 +317,13 @@ function renderOCards() {
     const top = Object.keys(OSC)
       .sort((a, b) => OSC[b][o.id].s - OSC[a][o.id].s)
       .slice(0, 3);
-    return `<button class="ocard ${o.id === oSel ? 'on' : ''}" data-o="${o.id}" style="--oc:${o.c}"><span class="obar"></span><b>${o.n}</b><span class="sm">${o.kort}</span><span class="sm mute" style="margin-top:8px">Beste gebieden: ${top.map(i => esc(vgN(i))).join(', ')}</span></button>`;
+    return `<button class="card" data-o="${o.id}" aria-pressed="${o.id === oSel}"><h3><i class="vlakje" style="background:${o.c}"></i>${o.n}</h3><p class="sm">${o.kort}</p><p class="sm mute" style="margin-top:8px">Beste gebieden: ${top.map(i => esc(vgN(i))).join(', ')}</p></button>`;
   }).join('');
 }
 function renderODetail() {
   const o = OPC[oSel],
     ids = Object.keys(OSC).sort((a, b) => OSC[b][oSel].s - OSC[a][oSel].s);
   $('op-title').textContent = o.n;
-  $('op-title').style.color = o.c;
   $('o-wat').textContent = o.wat;
   $('o-nut').textContent = o.nut;
   $('op-top').innerHTML = ids
@@ -333,13 +332,13 @@ function renderODetail() {
       (
         i,
         n
-      ) => `<div class="card" style="border-top:5px solid ${o.c}"><div class="sm mute">#${n + 1} · score <b style="color:var(--ink)">${OSC[i][oSel].s}</b> van 100 · <span style="color:${oLev(OSC[i][oSel].s)[1]}">${oLev(OSC[i][oSel].s)[0]}</span></div><h3 style="margin-top:4px">${esc(vgN(i))}</h3><p class="sm mute">${esc(N.vg[i].gem.join(', '))}</p>${oBar(i, oSel)}<p class="sm mute" style="margin-top:2px">Opbouw: ${OSC[i][oSel].p.map(([l, v, m]) => `${esc(l)} ${nf(v * 100)}/${nf(m * 100)}`).join(' · ')}</p><ul class="sm" style="padding-left:18px;margin:8px 0 0">${oWhy(
+      ) => `<div class="card"><div class="sm mute">Plek ${n + 1} · ${oLev(OSC[i][oSel].s)[0]}, score <b style="color:var(--ink)">${OSC[i][oSel].s}</b> van 100</div><h3 style="margin-top:4px"><i class="vlakje" style="background:${o.c}"></i>${esc(vgN(i))}</h3><p class="sm mute">${esc(N.vg[i].gem.join(', '))}</p>${oBar(i, oSel)}<p class="sm mute" style="margin-top:2px">Opbouw: ${OSC[i][oSel].p.map(([l, v, m]) => `${esc(l)} ${nf(v * 100)}/${nf(m * 100)}`).join(' · ')}</p><ul class="sm" style="padding-left:18px;margin:8px 0 0">${oWhy(
         oSel,
         i
       )
         .map(t => `<li>${esc(t)}</li>`)
         .join('')}</ul>
-    <div data-ospark="${esc(i)}" style="margin-top:10px"></div><p style="margin-top:10px"><button data-ok="${esc(i)}">Reken het door →</button> <button data-vg="${esc(i)}">Netcapaciteit →</button></p></div>`
+    <div data-ospark="${esc(i)}" style="margin-top:10px"></div><p style="margin-top:10px"><button data-ok="${esc(i)}">Reken het door</button> <button data-vg="${esc(i)}">Netcapaciteit</button></p></div>`
     )
     .join('');
   renderOExp();
@@ -365,8 +364,8 @@ function renderOExp() {
       )
       .join('') +
     `<div class="oex tot"><div><b>Totaal</b></div><div class="oexb"><span style="flex:1;min-width:0"><span class="ost" style="width:100%"><i style="width:${S.s}%;background:${o.c}"></i></span></span><b>${S.s}</b><span class="sm mute">/ 100</span></div></div>`;
-  const [lv, lc] = oLev(S.s);
-  $('o-exlev').innerHTML = `${esc(vgN(oEx))} scoort <b>${S.s}</b> op ${esc(o.n.toLowerCase())}: <b style="color:${lc}">${lv}</b>.`;
+  const [lv] = oLev(S.s);
+  $('o-exlev').innerHTML = `${esc(vgN(oEx))} scoort <b>${S.s}</b> op ${esc(o.n.toLowerCase())}: <b>${lv}</b>.`;
 }
 function drawSparks() {
   $$('[data-ospark]').forEach(el => {
@@ -405,7 +404,7 @@ function drawSparks() {
       X = k => L + ((W - L - R) * k) / 23,
       Y = v => T + ((H - T - B) * (mx - v)) / (mx - mn);
     const P = arr => arr.map((v, k) => (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
-    el.innerHTML = `<svg width="${W}" height="${H}"><line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/><text x="${L - 4}" y="${Y(mx) + 8}" text-anchor="end" font-size="10" fill="var(--mute)">${nf(mx, 1)}</text><text x="${L - 4}" y="${Y(mn)}" text-anchor="end" font-size="10" fill="var(--mute)">${nf(mn, 1)}</text><path d="${P(b)}" fill="none" stroke="var(--af)" stroke-width="2"/><path d="${P(a)}" fill="none" stroke="var(--inv)" stroke-width="2"/>${[0, 6, 12, 18].map(k => `<text x="${X(k)}" y="${H - 3}" font-size="10" text-anchor="middle" fill="var(--mute)">${k}u</text>`).join('')}</svg><div class="sm mute" style="margin-top:2px">Gemiddelde netto belasting per uur (MW): <span style="color:var(--inv)">zomer</span> en <span style="color:var(--af)">winter</span>; onder 0 = teruglevering</div>`;
+    el.innerHTML = `<svg width="${W}" height="${H}"><line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/><text x="${L - 4}" y="${Y(mx) + 8}" text-anchor="end" font-size="10" fill="var(--mute)">${nf(mx, 1)}</text><text x="${L - 4}" y="${Y(mn)}" text-anchor="end" font-size="10" fill="var(--mute)">${nf(mn, 1)}</text><path d="${P(b)}" fill="none" stroke="var(--af)" stroke-width="2"/><path d="${P(a)}" fill="none" stroke="var(--inv)" stroke-width="2"/>${[0, 6, 12, 18].map(k => `<text x="${X(k)}" y="${H - 3}" font-size="10" text-anchor="middle" fill="var(--mute)">${k}u</text>`).join('')}</svg><div class="legend" style="margin:4px 0 0"><span><i style="background:var(--inv)"></i>zomer</span><span><i style="background:var(--af)"></i>winter</span><span>MW netto per uur, onder 0 is teruglevering</span></div>`;
   });
 }
 fig('o-rank', (s, W, H) => {
@@ -428,7 +427,7 @@ fig('o-rank', (s, W, H) => {
   ]
     .map(
       ([a, b, l, c]) =>
-        `<rect x="${X(a)}" y="${T}" width="${X(b) - X(a)}" height="${ids.length * rh}" fill="${c}" opacity=".07"/><text x="${(X(a) + X(b)) / 2}" y="${T - 7}" text-anchor="middle" font-size="11" font-weight="600" fill="${c}">${l}</text>`
+        `<rect x="${X(a)}" y="${T}" width="${X(b) - X(a)}" height="${ids.length * rh}" fill="${c}" opacity=".07"/><text x="${(X(a) + X(b)) / 2}" y="${T - 7}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--mute)">${l}</text>`
     )
     .join('');
   [0, 25, 50, 75, 100].forEach(

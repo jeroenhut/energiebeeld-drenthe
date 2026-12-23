@@ -109,7 +109,7 @@ fig('c-bf', (s, W, H) => {
     hw = (W - nmW) / 2 - 6,
     Xs = v => (hw * v) / mx,
     sel = area();
-  let o = `<text x="${C - 6}" y="14" text-anchor="end" font-size="12" font-weight="600" fill="var(--af)">◀ afname</text><text x="${C + 6}" y="14" font-size="12" font-weight="600" fill="var(--inv)">teruglevering ▶</text><line x1="${C}" x2="${C}" y1="${T - 4}" y2="${hh - 4}" stroke="var(--ink)"/>`;
+  let o = `<rect x="${C - 17}" y="5" width="10" height="10" rx="2" fill="var(--af)"/><text x="${C - 23}" y="14" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">afname</text><rect x="${C + 7}" y="5" width="10" height="10" rx="2" fill="var(--inv)"/><text x="${C + 23}" y="14" font-size="12" font-weight="600" fill="var(--ink)">teruglevering</text><line x1="${C}" x2="${C}" y1="${T - 4}" y2="${hh - 4}" stroke="var(--ink)"/>`;
   rows.forEach((r, i) => {
     const y = T + i * rh,
       a = r[m[1]] || 0,
@@ -201,7 +201,7 @@ function renderCmpVis() {
     a = cRows.filter(r => r.klasse === 'afname').length,
     top = [...cRows].sort((x, y) => (y.omk || 0) - (x.omk || 0))[0];
   $('c-sum').innerHTML =
-    `<div class="kpi"><b>${cRows.length}</b><span>${cmode === 'buurt' ? 'buurten' : cmode === 'wijk' ? 'wijken' : 'gemeenten'}</span></div><div class="kpi"><b style="color:var(--inv)">${t}</b><span>teruglevering maatgevend</span></div><div class="kpi"><b style="color:var(--af)">${a}</b><span>afname maatgevend</span></div>${top ? `<div class="kpi"><b>${nf(top.omk, 1)}×</b><span>hoogste omkeerfactor: ${esc(top.naam)}</span></div>` : ''}`;
+    `<div class="kpi"><b>${cRows.length}</b><span>${cmode === 'buurt' ? 'buurten' : cmode === 'wijk' ? 'wijken' : 'gemeenten'}</span></div><div class="kpi"><b class="inv">${t}</b><span>teruglevering maatgevend</span></div><div class="kpi"><b class="af">${a}</b><span>afname maatgevend</span></div>${top ? `<div class="kpi"><b>${nf(top.omk, 1)}×</b><span>hoogste omkeerfactor: ${esc(top.naam)}</span></div>` : ''}`;
   redraw();
 }
 $('c-met').onclick = e => {

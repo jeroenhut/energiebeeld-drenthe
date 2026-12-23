@@ -227,7 +227,7 @@ async function renderLaden() {
       IB.t.forEach(t => {
         try {
           (typeof t.b === 'string' ? JSON.parse(t.b.replace(/'/g, '"')) : t.b || []).forEach(([k]) => {
-            (laIB[k] ??= []).push(t.nm || t.n);
+            (laIB[k] ??= []).push(t.n);
           });
         } catch (e) {}
       });

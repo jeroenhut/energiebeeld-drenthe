@@ -83,7 +83,7 @@ function dnCol(n) {
   return i < 0 ? 'var(--nodata)' : DNC[i % DNC.length];
 }
 const ebGemCl = g => Object.keys(EB.cl).find(c => EB.cl[c].includes(g));
-const ebChip = (d, f) => `<span class="chip" style="--c:${EBD[d][1]}">${EBD[d][0]}</span> <span class="chip k-gelijk">${EBF[f][0]}</span>`;
+const ebChip = (d, f) => `<span class="chip" style="--c:${EBD[d][1]}">${EBD[d][0]}</span> <span class="chip">${EBF[f][0]}</span>`;
 function ebProj(i) {
   const p = EB.pj[i];
   return `<div style="border-top:1px solid var(--rule);padding-top:8px;margin-top:8px"><b>${esc(p[0])}</b><div style="margin:4px 0">${ebChip(p[1], p[2])}</div>
@@ -128,7 +128,7 @@ function ebInfo(it) {
 }
 function ebOpRow(i) {
   const p = OP.pj[i];
-  return `<div style="border-top:1px solid var(--rule);padding-top:8px;margin-top:8px"><b>${esc(p[0])}</b><div style="margin:4px 0"><span class="chip" style="--c:${OPS[p[1]][1]}">${OPS[p[1]][0]}</span> <span class="chip k-gelijk">${esc(OPF[p[2]])}</span></div>
+  return `<div style="border-top:1px solid var(--rule);padding-top:8px;margin-top:8px"><b>${esc(p[0])}</b><div style="margin:4px 0"><span class="chip" style="--c:${OPS[p[1]][1]}">${OPS[p[1]][0]}</span> <span class="chip">${esc(OPF[p[2]])}</span></div>
   <p class="sm">${p[4] ? nf(p[4], 1) + ' MW · ' : ''}${nf(p[5], 1)} GWh per jaar (theoretisch)${p[6] > 1 ? ' · ' + p[6] + ' objecten' : ''}${p[10] != null && p[10] < 1 ? ` · realisatiegraad ${nf(p[10] * 100)}%` : ''}</p>
   <p class="sm mute">${esc(p[3])}${p[9] ? ', ' + esc(p[9].split('|').slice(-1)[0]) : ''} · locatie ${p[8].startsWith('g') ? 'onbekend, op de gemeente gezet' : 'indicatief, op naam aan ' + (p[8][0] === 'w' ? 'de wijk' : 'het dorp of de buurt') + ' gekoppeld'}</p></div>`;
 }
@@ -702,7 +702,7 @@ function pm3Rows() {
     R.push([
       'Industrie en bedrijven',
       'Verduurzaming bestaande bedrijventerreinen',
-      t.nm || t.n,
+      t.n,
       t.gem,
       loc(b?.[0]?.[0] || ''),
       t.netto,
@@ -817,7 +817,7 @@ function fillKaders() {
     el.className = 'callout';
     el.style.borderColor = 'var(--lilac)';
     el.style.marginTop = '16px';
-    el.innerHTML = `<b>Beleid dat hier meeweegt.</b><ul class="sm" style="margin:6px 0 0 18px;padding:0">${L.map(([k, t]) => `<li style="margin-bottom:3px">${esc(t)} <span class="mute">(${KDL[k] || k})</span></li>`).join('')}</ul><p class="sm" style="margin-top:6px"><a href="#energiebeeld">Alle kaders staan bij de Energiebeeld-kaart</a></p>`;
+    el.innerHTML = `<b>Beleid dat hier meeweegt</b><ul class="sm" style="margin:6px 0 0 18px;padding:0">${L.map(([k, t]) => `<li style="margin-bottom:3px">${esc(t)} <span class="mute">(${KDL[k] || k})</span></li>`).join('')}</ul><p class="sm" style="margin-top:6px"><a href="#energiebeeld">Alle kaders staan bij de Energiebeeld-kaart</a></p>`;
   });
 }
 setTimeout(fillKaders, 0);

@@ -94,7 +94,7 @@ function wbOverlay() {
     .filter(t => t.p)
     .map(t =>
       t.lv !== 'plan'
-        ? `<path d="${t.p}" fill="var(--plan)" fill-opacity=".7" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`
+        ? `<path d="${t.p}" fill="var(--plan)" fill-opacity=".2" stroke="var(--plan)" stroke-width="2" vector-effect="non-scaling-stroke"/>`
         : `<path d="${t.p}" fill="var(--plan)" stroke="var(--plan)" stroke-width="5" stroke-linejoin="round" paint-order="stroke" style="filter:drop-shadow(0 0 .8px var(--ink))" vector-effect="non-scaling-stroke"/>`
     )
     .join('')}</g>`;
@@ -122,7 +122,7 @@ function m10custom() {
     color: it => wbFill(it.t),
     legend:
       legend +
-      '<div style="width:100%;height:0"></div><div>stippelrand: geen plangrens, geplaatst in het midden van de buurt of wijk uit de plannaam (grootte = aantal woningen) · zoom in voor de precieze omtrek</div>'
+      '<div style="width:100%;height:0"></div><div>open rondje: geen plangrens, geplaatst in het midden van de buurt of wijk uit de plannaam (grootte = aantal woningen) · zoom in voor de precieze omtrek</div>'
   };
 }
 function wbInfo(it) {
@@ -196,7 +196,7 @@ function renderWbTable() {
     rows
       .map(
         r =>
-          `<tr class="${r.t.p ? 'click' : ''}" data-id="${esc(r.t.id)}"><td class="l">${esc(r.naam)}</td><td class="l">${esc(r.gem)}</td><td class="l">${esc(r.lvs)}</td><td>${nf(r.netto)}</td><td>${nf(r.f1)}</td><td class="l">${r.hz === 'Hard' ? 'hard' : 'zacht'}</td><td>${r.bet >= 0 ? nf(r.bet) : '–'}</td><td>${r.t.s ? capChip(r.af) : '<span class="sm mute">alleen gemeente</span>'}</td><td>${r.t.s ? nf(r.ex, 2) : '–'}</td><td>${r.t.s ? nf(r.paf, 2) : '–'}</td><td>${r.t.s ? `<span class="chip" style="background:${WSL[r.sig][1]};color:#fff;white-space:nowrap">${['geen', 'aandacht', 'afstemmen'][r.sig]}</span>` : '–'}</td></tr>`
+          `<tr class="${r.t.p ? 'click' : ''}" data-id="${esc(r.t.id)}"><td class="l">${esc(r.naam)}</td><td class="l">${esc(r.gem)}</td><td class="l">${esc(r.lvs)}</td><td>${nf(r.netto)}</td><td>${nf(r.f1)}</td><td class="l">${r.hz === 'Hard' ? 'hard' : 'zacht'}</td><td>${r.bet >= 0 ? nf(r.bet) : '–'}</td><td>${r.t.s ? capChip(r.af) : '<span class="sm mute">alleen gemeente</span>'}</td><td>${r.t.s ? nf(r.ex, 2) : '–'}</td><td>${r.t.s ? nf(r.paf, 2) : '–'}</td><td>${r.t.s ? `<span class="chip" style="--c:${WSL[r.sig][1]}">${['geen', 'aandacht', 'afstemmen'][r.sig]}</span>` : '–'}</td></tr>`
       )
       .join('') +
     '</tbody>';
@@ -287,7 +287,7 @@ function renderWbSum() {
   ]
     .map(
       ([l, u], i) =>
-        `<div class="oex"><div><b>${esc(l)}</b><p class="sm mute">${esc(u)}</p></div><div class="oexb">${i === 2 ? WSL.map(([a, c]) => `<span class="chip" style="--c:${c};margin:2px">${a}</span>`).join('') : ''}</div></div>`
+        `<div class="oex"><div><b>${esc(l)}</b><p class="sm mute">${esc(u)}</p></div><div class="oexb">${i === 2 ? WSL.map(([a, c]) => `<span class="chip" style="--c:${c}">${a}</span>`).join('') : ''}</div></div>`
     )
     .join('');
 }
@@ -331,7 +331,7 @@ async function renderWoningbouw() {
           .join('')}</g>`,
       pst: (it, f) =>
         it.t.lv !== 'plan'
-          ? `stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3" fill-opacity=".8"`
+          ? `stroke="${f}" stroke-width="2.4" fill-opacity=".2"`
           : `stroke="${f === 'var(--nodata)' ? 'var(--mute)' : f}" stroke-width="7" stroke-linejoin="round" paint-order="stroke" style="filter:drop-shadow(0 0 .6px var(--ink))"`,
       leg: 'm10leg',
       hover: it => {

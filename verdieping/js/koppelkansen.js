@@ -31,7 +31,7 @@ function kkInfo(k) {
     L.slice(0, 3)
       .map(
         ([c, s, t]) =>
-          `<div style="border-left:4px solid ${KKT[c][1]};padding:2px 0 2px 8px;margin-top:6px"><b class="sm">${esc(KKT[c][0])}</b> <span class="chip k-gelijk">${s}</span><p class="sm" style="margin-top:2px">${esc(t)}</p></div>`
+          `<div style="margin-top:8px"><i class="vlakje" style="background:${KKT[c][1]}"></i><b class="sm">${esc(KKT[c][0])}</b> <span class="tel">score ${s}</span><p class="sm" style="margin-top:2px">${esc(t)}</p></div>`
       )
       .join('') +
     (f.length
@@ -74,7 +74,7 @@ function ebKK() {
     .map(([c, [n, col, u]]) => {
       const L = all.filter(x => x[1] === c).sort((a, b) => b[2] - a[2]);
       if (!L.length) return '';
-      return `<div class="card" style="border-top:4px solid ${col}"><h3>${esc(n)} <span class="chip k-gelijk">${L.length}</span></h3><p class="sm mute" style="margin-top:4px">${esc(u)}</p>${L.slice(
+      return `<div class="card"><h3><i class="vlakje" style="background:${col}"></i>${esc(n)} <span class="tel">${L.length}</span></h3><p class="sm mute" style="margin-top:4px">${esc(u)}</p>${L.slice(
         0,
         3
       )
@@ -113,8 +113,9 @@ const MJC = {
 function yrs(s) {
   const m = String(s || '').match(/(19|20)\d{2}/g);
   if (!m) return null;
-  const a = m.map(Number);
-  return [Math.min(...a), Math.max(...a), /^>/.test(String(s).trim())];
+  const na = /^>/.test(String(s).trim()),
+    a = na ? [+m[0]] : m.map(Number);
+  return [Math.min(...a), Math.max(...a), na];
 }
 function mjItems() {
   const g = ebGem,
@@ -136,7 +137,10 @@ function mjItems() {
       if (!y || y[1] < 2025) return;
       I.push([
         'rn',
-        p[0].replace(/^Extra capaciteit op /i, 'Extra capaciteit ') + ' (' + p[3] + ')',
+        p[0]
+          .replace(/^Extra capaciteit op /i, 'Extra capaciteit ')
+          .replace(/knooppunt OS (\S+).*/, '$1')
+          .replace(/\b[A-Z]{4,}\b/g, w => w[0] + w.slice(1).toLowerCase()) + ` (${p[3]})`,
         y[0] - 1,
         y[1],
         p[2] === 'inProgress' ? 'in uitvoering' : p[2] === 'scheduled' ? 'gepland' : p[2] || ''
@@ -168,7 +172,9 @@ function mjItems() {
     const n = wb.reduce((s, t) => s + ((t.f || [])[i] || 0), 0);
     if (n) I.push(['wb', nf(n) + ' woningen in plannen' + (g ? '' : ' (Drenthe)'), a, b, 'Nationale Woningbouwkaart, ' + a + '–' + b]);
   });
-  return I;
+  // Een netproject telt vaak voor afname en voor teruglevering: dezelfde regel hoeft er maar één keer in.
+  const gehad = new Set();
+  return I.filter(r => !gehad.has((r = r.slice(0, 4).join('|'))) && gehad.add(r));
 }
 function ebMJ() {
   const el = $('mj-body');
@@ -183,12 +189,20 @@ function ebMJ() {
     ).join(''),
     axis = `<div></div><div style="position:relative;height:16px">${[2025, 2030, 2035, 2040].map(y => `<small class="mute" style="position:absolute;left:${px(y)}%;top:0;transform:translateX(${y === Y1 ? '-100%' : '2px'})">${y}</small>`).join('')}</div>`;
   const now = `<div style="position:absolute;left:${px(2026.95)}%;top:0;bottom:0;border-left:2px solid var(--stop)" title="nu (december 2026)"></div>`;
+  // Een moment is een rondje, een periode een balk; wat na 2040 begint staat als jaartal aan de rechterkant.
+  const balk = (t, a, b, s, m, kleur) => {
+    const titel = `title="${esc(t + ' · ' + s)}"`;
+    if (a > Y1) return `<small ${titel} class="mute" style="position:absolute;right:0;top:3px;background:var(--bg);padding-left:6px">in ${a}</small>`;
+    const van = px(Math.max(Y0, a));
+    if (a === b) return `<div ${titel} style="position:absolute;top:4px;width:14px;height:14px;left:calc(${van + 50 / (Y1 - Y0 + 1)}% - 7px);background:${kleur};border-radius:50%;corner-shape:round"></div>`;
+    return `<div ${titel} style="position:absolute;top:4px;height:14px;left:${van}%;width:${px(Math.min(Y1, b) + 1) - van}%;background:${kleur};opacity:${m ? 0.55 : 0.9};border-radius:4px"></div>`;
+  };
   el.innerHTML =
     Object.entries(MJC)
       .map(([c, [n, col]]) => {
         const L = I.filter(x => x[0] === c).sort((a, b) => a[2] - b[2] || a[3] - b[3]);
         if (!L.length) return '';
-        return `<h3 style="margin-top:18px">${esc(n)} <span class="chip k-gelijk">${L.length}</span></h3><div style="display:grid;grid-template-columns:minmax(160px,34%) 1fr;gap:4px 12px;margin-top:8px;align-items:center">${axis}${L.map(([, t, a, b, s, m]) => `<div class="sm" style="line-height:1.25">${esc(t)}</div><div style="position:relative;height:22px">${yrsH}${now}<div title="${esc(t + ' · ' + s)}" style="position:absolute;top:4px;height:14px;left:${px(Math.max(Y0, a))}%;width:${Math.max(1.2, px(Math.min(Y1, b) + 1) - px(Math.max(Y0, a)))}%;background:${col};opacity:${m ? 0.55 : 0.9};border-radius:${a === b ? '50%' : '4px'}"></div></div>`).join('')}</div>`;
+        return `<h3 style="margin-top:18px">${esc(n)} <span class="tel">${L.length}</span></h3><div style="display:grid;grid-template-columns:minmax(160px,34%) 1fr;gap:4px 12px;margin-top:8px;align-items:center">${axis}${L.map(([, t, a, b, s, m]) => `<div class="sm" style="line-height:1.25">${esc(t)}</div><div style="position:relative;height:22px">${yrsH}${now}${balk(t, a, b, s, m, col)}</div>`).join('')}</div>`;
       })
       .join('') +
     `<p class="note">Balk: van start tot oplevering, voor zover bekend; een rondje is een moment. Rode lijn: nu. TenneT-projecten voor heel Drenthe; regionale netprojecten, netruimte en woningbouw ${ebGem ? 'voor ' + esc(ebGem) : 'voor alle gemeenten'}. Bronnen: TenneT, Enexis, RENDO en Liander (Capaciteitskaart), pMIEK 2.0, waterstofnetwerk, Nationale Woningbouwkaart, NPE.</p>`;

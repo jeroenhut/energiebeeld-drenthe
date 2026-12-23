@@ -32,7 +32,6 @@ const RC = [
   ['naam', 'Gebied'],
   ['omk', 'Omkeer­factor'],
   ['klasse', 'Maatgevend'],
-  ['hoofd', 'Richting'],
   ['ntk', 'Netto terug kW/hh'],
   ['nak', 'Netto afname kW/hh'],
   ['pct', 'Terug % van afname'],
@@ -54,12 +53,12 @@ function renderRisk() {
   });
   rRows = rows;
   $('rk').innerHTML =
-    `<thead><tr>${RC.map((c, i) => `<th data-k="${c[0]}" class="${i === 1 || ['klasse', 'hoofd', 'typ'].includes(c[0]) ? 'l' : ''}" ${c[0] === rk.k || (c[0] === 'rang' && rk.k === 'ob') ? `aria-sort="${rk.d < 0 ? 'descending' : 'ascending'}"` : ''}>${c[1]}${c[0] === rk.k || (c[0] === 'rang' && rk.k === 'ob') ? (rk.d < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>` +
+    `<thead><tr>${RC.map((c, i) => `<th data-k="${c[0]}" class="${i === 1 || ['klasse', 'typ'].includes(c[0]) ? 'l' : ''}" ${c[0] === rk.k || (c[0] === 'rang' && rk.k === 'ob') ? `aria-sort="${rk.d < 0 ? 'descending' : 'ascending'}"` : ''}>${c[1]}${c[0] === rk.k || (c[0] === 'rang' && rk.k === 'ob') ? (rk.d < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>` +
     rows
       .slice(0, rAll ? 1e9 : 30)
       .map(
         (r, i) =>
-          `<tr class="click" data-i="${i}"><td>${nf(r.rang)}</td><td class="l" style="min-width:190px">${esc(r.naam)}</td><td>${nf(r.omk, 2)}</td><td class="l">${chip(r.klasse)}</td><td class="l">${r.hoofd === 'teruglevering' ? 'teruglevering hoger' : r.hoofd === 'afname' ? 'afname hoger' : '–'}</td><td>${isW(r.a) ? nf(r.ntk, 2) : 'n.v.t.'}</td><td>${isW(r.a) ? nf(r.nak, 2) : 'n.v.t.'}</td><td>${nf(r.pct)}</td><td>${nf(r.afi, 1)}</td><td>${nf(r.afa, 1)}</td><td class="l">${esc(TY(r.typ))}</td><td>${nf(r.dek)}</td></tr>`
+          `<tr class="click" data-i="${i}"><td>${nf(r.rang)}</td><td class="l" style="min-width:190px">${esc(r.naam)}</td><td>${nf(r.omk, 2)}</td><td class="l">${chip(r.klasse)}</td><td>${isW(r.a) ? nf(r.ntk, 2) : 'n.v.t.'}</td><td>${isW(r.a) ? nf(r.nak, 2) : 'n.v.t.'}</td><td>${nf(r.pct)}</td><td>${nf(r.afi, 1)}</td><td>${nf(r.afa, 1)}</td><td class="l">${esc(TY(r.typ))}</td><td>${nf(r.dek)}</td></tr>`
       )
       .join('') +
     '</tbody>';

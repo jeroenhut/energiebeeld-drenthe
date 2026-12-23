@@ -21,7 +21,6 @@ const KANS = {
   h2: ['werken', 'Bedrijventerrein dicht bij het waterstoftracé'], wko: ['warmte', 'Nieuwbouw met bodemenergie'], pv: ['opwek', 'Gepland zonnepark met vraag in de buurt'],
 };
 const ZONDER_PARKEN = ['aa-en-hunze', 'borger-odoorn', 'hoogeveen', 'midden-drenthe'];
-const getallen = s => s.replace(/(\d)\.(\d)/g, '$1,$2').replace(/\b(\d{5,})\b/g, v => nl(+v)).replace('Bedrijventerrein Bedrijventerrein', 'Bedrijventerrein');
 
 /** Deel van de huishoudens (in %) waarvoor een status geldt. */
 export function aandeelStatus(m, i, kolom, status) {
@@ -55,7 +54,7 @@ export async function kansen(m, i) {
   const { kk } = await json('koppel'), uit = {};
   for (const b of m.gebieden[i].leden) {
     const g = m.buurt(b);
-    for (const [soort, score, tekst] of kk[g.sleutel] || []) (uit[soort] ??= []).push({ soort, score, tekst: getallen(tekst), gebied: g });
+    for (const [soort, score, tekst] of kk[g.sleutel] || []) (uit[soort] ??= []).push({ soort, score, tekst, gebied: g });
   }
   return Object.entries(uit).map(([soort, l]) => ({ soort, thema: KANS[soort][0], titel: KANS[soort][1], lijst: l.sort((a, b) => b.score - a.score) })).sort((a, b) => b.lijst.length - a.lijst.length);
 }

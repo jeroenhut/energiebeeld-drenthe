@@ -52,7 +52,7 @@ const kchip = ([t, c]) => `<span class="chip" style="--c:${c};margin:2px 4px 2px
 function renderKTypes() {
   $('k-types').innerHTML = KT.map(
     t =>
-      `<div class="card" style="border-top:5px solid ${t[1]}"><h3>${t[0]}</h3><p class="sm" style="margin-top:8px">${t[2]}</p><p class="sm mute" style="margin-top:8px">Herken je aan: ${t[3]}</p></div>`
+      `<div class="card"><h3><i class="vlakje" style="background:${t[1]}"></i>${t[0]}</h3><p class="sm" style="margin-top:8px">${t[2]}</p><p class="sm mute" style="margin-top:8px">Herken je aan: ${t[3]}</p></div>`
   ).join('');
 }
 function renderKTab() {
@@ -324,10 +324,10 @@ function kTint(o, L, W, R, Y, top, bot, nol) {
     (nol
       ? ''
       : (Y(0) - top > 20
-          ? `<text x="${W - R - 6}" y="${Y(0) - 6}" text-anchor="end" font-size="11" font-weight="600" fill="var(--af)" stroke="var(--card)" stroke-width="3" paint-order="stroke">▲ afname</text>`
+          ? `<text x="${W - R - 6}" y="${Y(0) - 6}" text-anchor="end" font-size="11" font-weight="600" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke">afname</text>`
           : '') +
         (bot - Y(0) > 20
-          ? `<text x="${L + 6}" y="${Y(0) + 15}" font-size="11" font-weight="600" fill="var(--inv)" stroke="var(--card)" stroke-width="3" paint-order="stroke">▼ teruglevering</text>`
+          ? `<text x="${L + 6}" y="${Y(0) + 15}" font-size="11" font-weight="600" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke">teruglevering</text>`
           : ''))
   );
 }
@@ -415,7 +415,7 @@ fig('k-wk', (s, W, H) => {
     Y = v => T + ((Hm - T) * (mx - v)) / (mx - mn);
   let o =
     kTint('', L, W, R, Y, T, Hm, 1) +
-    `<text x="${L}" y="${T - 5}" font-size="11" font-weight="600" fill="var(--af)">▲ afname</text><text x="${L}" y="${Hm + 12}" font-size="11" font-weight="600" fill="var(--inv)">▼ teruglevering</text>`;
+    `<text x="${L}" y="${T - 5}" font-size="11" font-weight="600" fill="var(--ink)">afname</text><text x="${L}" y="${Hm + 12}" font-size="11" font-weight="600" fill="var(--ink)">teruglevering</text>`;
   const st2 = nice((mx - mn) / 4);
   for (let v = Math.ceil(mn / st2) * st2; v <= mx; v += st2)
     o += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? 'var(--ink)' : 'var(--rule)'}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${nf(v)}</text>`;

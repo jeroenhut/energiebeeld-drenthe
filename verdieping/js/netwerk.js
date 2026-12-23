@@ -151,7 +151,7 @@ function m5info(it) {
    <tr><td class="l">Wachtrij afname</td><td>${capChip(v.af)}${c.oaf ? ' tot ' + c.oaf : ''}</td></tr><tr><td class="l">Wachtrij teruglevering</td><td>${capChip(v.op)}${c.oin ? ' tot ' + c.oin : ''}</td></tr>
    ${r ? `<tr><td class="l">Zon op daken (kleinverbruik)</td><td>${nf(r.kwp / 1000, 1)} MWp</td></tr><tr><td class="l">Zon en wind grootverbruik</td><td>${nf(r.zb, 1)} MW zon${r.za ? ` (+${nf(r.za, 1)} in aanleg)` : ''}${r.wb ? `, ${nf(r.wb, 1)} MW wind` : ''}</td></tr>` : ''}
    <tr><td class="l">Gemeenten</td><td>${esc(v.gem.join(', '))}</td></tr></tbody></table>
-   <button class="pri" style="margin-top:12px" data-vg="${esc(it.vg)}">Netcapaciteit van ${esc(v.n)} →</button>`;
+   <button class="pri" style="margin-top:12px" data-vg="${esc(it.vg)}">Netcapaciteit van ${esc(v.n)}</button>`;
 }
 /* ladder */
 const STEPS = [
@@ -202,9 +202,9 @@ function renderSteps() {
     VR ? `${nf(K.en)} aansluitingen, ${nf(K.kvpv)} met zonnepanelen (${nf(K.kwp / 1000)} MWp) (Enexis).` : ''
   ];
   const T = [
-    ['koppelstation', '380/220 → 110 kV'],
-    ['onderstation', '110 → 10/20 kV, voedt een voedingsgebied'],
-    ['wijkstation', '10 → 0,4 kV']
+    ['koppelstation', 'van 380 of 220 naar 110 kV'],
+    ['onderstation', 'van 110 naar 10 of 20 kV, voedt een voedingsgebied'],
+    ['wijkstation', 'van 10 naar 0,4 kV']
   ];
   $('w-steps').innerHTML = STEPS.map(
     (s, i) =>
@@ -229,7 +229,7 @@ function renderBuren() {
       .sort((a, b) => N.vg[b].npc - N.vg[a].npc)
       .map(i => `<button class="lnk" data-vg="${esc(i)}">${esc(N.vg[i].n)}</button> <span class="mute">(${nf(N.vg[i].npc)})</span>`)
       .join(', ');
-  const C = (h, col, body) => `<div class="card" style="border-top:5px solid ${col}"><h3>${h}</h3>${body}</div>`;
+  const C = (h, col, body) => `<div class="card"><h3><i class="vlakje" style="background:${col}"></i>${h}</h3>${body}</div>`;
   $('w-buren').innerHTML = [
     C(
       'Groningen',

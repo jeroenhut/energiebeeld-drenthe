@@ -208,7 +208,7 @@ function renderBkSum() {
   $('bk-cards').innerHTML = BKO.map(o => {
     const n = R.filter(r => r.sc[o.id].s >= 67).length,
       m = R.filter(r => r.sc[o.id].s >= 40).length;
-    return `<button class="card" data-bk="${o.id}" style="text-align:left;border-top:4px solid ${o.c};cursor:pointer${bkSel === o.id ? ';outline:2px solid var(--ink)' : ''}"><h3>${esc(o.n)}</h3><p class="sm mute" style="margin-top:4px">${esc(o.kort)}</p><p style="margin-top:8px"><b>${nf(n)}</b> buurten met een sterke kans, <b>${nf(m)}</b> kansrijk</p></button>`;
+    return `<button class="card" data-bk="${o.id}" aria-pressed="${bkSel === o.id}"><h3><i class="vlakje" style="background:${o.c}"></i>${esc(o.n)}</h3><p class="sm mute" style="margin-top:4px">${esc(o.kort)}</p><p style="margin-top:8px"><b>${nf(n)}</b> buurten met een sterke kans, <b>${nf(m)}</b> kansrijk</p></button>`;
   }).join('');
 }
 async function renderBk() {
@@ -224,7 +224,7 @@ async function renderBk() {
       IB.t.forEach(t => {
         try {
           (typeof t.b === 'string' ? JSON.parse(t.b.replace(/'/g, '"')) : t.b || []).forEach(([k]) => {
-            (laIB[k] ??= []).push(t.nm || t.n);
+            (laIB[k] ??= []).push(t.n);
           });
         } catch (e) {}
       });

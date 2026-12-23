@@ -432,7 +432,7 @@
       <div><h3>Hoogste netto belasting per maand, energieprofielen</h3><div class="legend"><span><i class="sw" style="background:var(--af)"></i>netto afname</span><span><i class="sw" style="background:var(--inv)"></i>netto teruglevering</span><span>MW, Drentse buurten in dit gebied</span></div><div class="fig small" id="nd-mm"></div>
         <p class="note">Laat zien in welke maanden het gebied het zwaarst belast wordt in elke richting. Alleen openbare buurtdata; aansluitingen op het hoogspanningsnet ontbreken.</p></div>
     </div>
-    <p style="margin-top:18px"><button class="pri" id="nd-kans">Verken oplossingen voor dit gebied →</button></p>
+    <p style="margin-top:18px"><button class="pri" id="nd-kans">Verken oplossingen voor dit gebied</button></p>
     <h3 style="margin-top:26px">Geplande netuitbreidingen</h3>
     <div class="scroll"><table id="nd-pr"></table></div>
   </div></div>
@@ -479,7 +479,7 @@
     <p class="note">Het energiebeeld zelf wordt gezamenlijk opgesteld door provincie, gemeenten en netbeheerders. Deze site is daar een bron voor, geen vervanging. Getallen zijn feitelijk; er worden geen keuzes of prioriteiten in gemaakt.</p>
   </div></div>
   <div class="band"><div class="wrap">
-    <div class="sec-h"><div><h2>Energiebeeld-kaart: alles over elkaar</h2><p class="lead">Leg de bouwstenen van het energiebeeld over elkaar: koppelkansen en energiestromen, netsituatie, pockets, opwek, projecten in de energie-infrastructuur, woningbouw, bedrijventerreinen en logistiek. Kies een gemeente, een achtergrond en zet lagen aan of uit. Klik op een buurt, rondje, ruit, lijn of bedrijventerrein voor de toelichting.</p></div></div>
+    <div class="sec-h"><div><h2>Alles over elkaar</h2><p class="lead">Leg de bouwstenen van het energiebeeld over elkaar: koppelkansen en energiestromen, netsituatie, pockets, opwek, projecten in de energie-infrastructuur, woningbouw, bedrijventerreinen en logistiek. Kies een gemeente, een achtergrond en zet lagen aan of uit. Klik op een buurt, rondje, ruit, lijn of bedrijventerrein voor de toelichting.</p></div></div>
     <div class="grid2" id="eb-mapwrap" style="margin-top:12px">
       <div><div class="map" id="m14"></div><p class="sm mute" id="eb-zl" style="margin:8px 0 0"></p><div class="mleg" id="m14leg" style="margin-top:6px"></div></div>
       <div class="side">
@@ -529,7 +529,7 @@
   </div></div>
   <div class="band"><div class="wrap">
     <h2>Kaders die meewegen</h2>
-    <div class="grid4" id="eb-kd" style="margin-top:12px"></div>
+    <div class="grid3" id="eb-kd" style="margin-top:12px"></div>
   </div></div>
   <div class="band"><div class="wrap">
     <div class="sec-h"><div><h2>Alle projecten energie-infrastructuur</h2><p class="lead">Projecten uit het pMIEK 2.0 (concreet, verkenning en groslijst) en het waterstofnetwerk. Voor de projecten per voedingsgebied van Enexis, RENDO en TenneT: zie Netcapaciteit.</p></div><div class="ctl"><button id="cp-eb">Kopieer als CSV</button></div></div>
@@ -550,10 +550,10 @@
     <p class="lead">Per voedingsgebied de oplossing met de hoogste score; hoe voller de kleur, hoe sterker de kans. Het getal is de score (0–100).</p>
     <div class="grid2" style="margin-top:14px">
       <div><div class="map" id="m7"></div><div class="mleg" id="m7leg" style="margin-top:10px"></div></div>
-      <div class="side"><div><div class="sm mute" style="margin-bottom:4px">Extra kaartlaag</div><div class="seg lagen"><button type="button" data-cb="ib-opl" aria-pressed="false">Bedrijventerreinen</button></div><input type="checkbox" id="ib-opl" hidden></div><div class="card info" id="m7info"><p class="mute">Wijs een voedingsgebied aan. Klik om het vast te zetten.</p></div>
-        <h3>Per regio: wat heeft het meeste nut?</h3><p class="sm mute">Scores van de voedingsgebieden, gewogen naar de omvang van hun pieken. De balk laat de verhouding tussen de oplossingen zien.</p></div>
+      <div class="side"><div><div class="sm mute" style="margin-bottom:4px">Extra kaartlaag</div><div class="seg lagen"><button type="button" data-cb="ib-opl" aria-pressed="false">Bedrijventerreinen</button></div><input type="checkbox" id="ib-opl" hidden></div><div class="card info" id="m7info"><p class="mute">Wijs een voedingsgebied aan. Klik om het vast te zetten.</p></div></div>
     </div>
-    <div class="grid3" id="o-reg" style="margin-top:18px"></div>
+    <h3 style="margin-top:32px">Per regio: wat heeft het meeste nut?</h3><p class="sm mute" style="margin-top:4px">Scores van de voedingsgebieden, gewogen naar de omvang van hun pieken. De balk laat de verhouding tussen de oplossingen zien.</p>
+    <div class="grid3" id="o-reg" style="margin-top:14px"></div>
   </div></div>
 
   <div class="band" id="bk-band"><div class="wrap">
@@ -597,7 +597,7 @@
     <div class="callout" style="border-color:var(--lilac)"><b>Verkenning, geen ontwerp.</b> De berekeningen op deze pagina zijn indicatief: uurwaarden van de Drentse buurten per voedingsgebied, zonder grote aansluitingen die in de buurtdata ontbreken en zonder netberekening. Ze helpen om te kiezen wáár je verder kijkt en wélke oplossing je onderzoekt. Of er werkelijk ruimte ontstaat, bepaalt de netbeheerder.</div>
   </div></div>
 
-  <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="band"><div class="wrap">
     <h2>Vier soorten oplossingen, en waaraan je ze herkent</h2>
     <div class="grid4" id="k-types" style="margin-top:16px"></div>
   </div></div>
@@ -613,8 +613,7 @@
     <div class="sec-h"><div><h2>Rekenhulp: wat als je hier iets doet?</h2>
       <p class="lead">Kies een gebied en zet maatregelen aan. De rekenhulp speelt het hele jaar uur voor uur af met de netto belasting van de buurten in dat gebied.</p></div>
       <label for="k-sel">Gebied<select id="k-sel"></select></label></div>
-    <div class="grid2" style="margin-top:8px">
-      <div class="side" style="gap:18px">
+    <div class="knoppen">
         <div class="card"><h3>Batterij</h3>
           <label class="sl">Vermogen: <b id="k-bp-l"></b><input type="range" id="k-bp" min="0" max="60" step="0.5" value="0"></label>
           <label class="sl">Opslagduur: <b id="k-bh-l"></b><input type="range" id="k-bh" min="1" max="8" step="1" value="2"></label>
@@ -625,13 +624,16 @@
           <label class="sl">Teruglevering begrenzen op: <b id="k-ct-l"></b><input type="range" id="k-ct" min="40" max="100" step="1" value="100"></label></div>
         <div class="card"><h3>Extra opwek</h3><p class="sm mute">Wat gebeurt er als er zon bij komt, bijvoorbeeld wat nu in aanleg is?</p>
           <label class="sl">Extra zon: <b id="k-pv-l"></b><input type="range" id="k-pv" min="0" max="100" step="1" value="0"></label><p class="sm mute" id="k-pv-n" style="margin-top:4px"></p></div>
+        <div class="callout"><b>Wat het oplevert</b><p class="drv" id="k-drv"></p></div>
+    </div>
+    <div class="kpis" id="k-kpi"></div>
+    <div class="naast" style="margin-top:28px">
+      <div>
+        <h3>Het hele jaar in één lijn</h3><p class="sm mute" style="margin-top:4px">Alle 8.760 uren van het jaar op volgorde gezet, van de drukste afname (links) naar de grootste teruglevering (rechts). Hoe dichter de lijn bij 0 blijft, hoe minder het net hoeft te doen. Het groene vlak is wat de maatregelen veranderen.</p><div class="legend" style="margin-top:6px"><span><i style="background:var(--mute);opacity:.55"></i>nu</span><span><i style="background:var(--ink)"></i>met maatregelen</span><span><i class="sw" style="background:#2a7f62;opacity:.35"></i>verschil door maatregelen</span><span><i style="background:var(--ink);height:0;border-top:2px dashed var(--ink)"></i>aanwezige capaciteit (netbeheerder)</span></div>
+        <div class="fig small" id="k-dk" style="min-height:260px"></div>
       </div>
       <div>
-        <div class="kpis" id="k-kpi" style="margin-top:0;grid-template-columns:1fr 1fr"></div>
-        <p class="drv" id="k-drv"></p>
-        <h3 style="margin-top:22px">Het hele jaar in één lijn</h3><p class="sm mute" style="margin-top:4px">Alle 8.760 uren van het jaar op volgorde gezet, van de drukste afname (links) naar de grootste teruglevering (rechts). Hoe dichter de lijn bij 0 blijft, hoe minder het net hoeft te doen. Het groene vlak is wat de maatregelen veranderen.</p><div class="legend" style="margin-top:6px"><span><i style="background:var(--mute);opacity:.55"></i>nu</span><span><i style="background:var(--ink)"></i>met maatregelen</span><span><i class="sw" style="background:#2a7f62;opacity:.35"></i>verschil door maatregelen</span><span><i style="background:var(--ink);height:0;border-top:2px dashed var(--ink)"></i>aanwezige capaciteit (netbeheerder)</span></div>
-        <div class="fig small" id="k-dk" style="min-height:260px"></div>
-        <h3 style="margin-top:22px">Zo werkt het in de drukste week</h3><p class="sm mute" style="margin-top:4px" id="k-wk-t">De week met de grootste teruglevering, uur voor uur. Boven de nullijn neemt het gebied stroom af, eronder levert het terug.</p><div class="legend" style="margin-top:6px"><span><i style="background:var(--mute);opacity:.55"></i>nu</span><span><i style="background:var(--ink)"></i>met maatregelen</span><span><i class="sw" style="background:#2a7f62;opacity:.35"></i>verschil door maatregelen</span><span class="kbleg"><i class="sw" style="background:var(--lilac)"></i>batterij: hoe vol (onderste strook)</span></div>
+        <h3>Zo werkt het in de drukste week</h3><p class="sm mute" style="margin-top:4px" id="k-wk-t">De week met de grootste teruglevering, uur voor uur. Boven de nullijn neemt het gebied stroom af, eronder levert het terug.</p><div class="legend" style="margin-top:6px"><span><i style="background:var(--mute);opacity:.55"></i>nu</span><span><i style="background:var(--ink)"></i>met maatregelen</span><span><i class="sw" style="background:#2a7f62;opacity:.35"></i>verschil door maatregelen</span><span class="kbleg"><i class="sw" style="background:var(--lilac)"></i>batterij: hoe vol (onderste strook)</span></div>
         <div class="fig small" id="k-wk" style="min-height:300px"></div>
       </div>
     </div>
@@ -682,8 +684,8 @@
       <li>Status, capaciteit, wachtrij, verwachte einddatum en projecten komen uit een export van de Capaciteitskaart van 30 november 2026. Die kaart is een momentopname en indicatief; er kunnen geen rechten aan worden ontleend.</li>
       <li>De status is een indicatie voor aansluitingen groter dan 3×80 A. De wachtrij telt ook klanten mee die op TenneT wachten en zegt niets over de wachttijd. Een 0 kan ook betekenen dat de gegevens niet volledig zijn.</li>
       <li>De Capaciteitskaart werkt per postcode. Elke Drentse postcode is via haar middelpunt (CBS, 2024) aan een buurt gekoppeld. Per buurt, wijk en gemeente telt de status die voor de meeste woningen geldt; de verdeling staat in het gebiedsprofiel.</li>
-      <li>Gebieden, capaciteiten en projecten op het net van TenneT komen uit het congestieonderzoek Drenthe van december 2025. Het schema op deze site is een eigen vereenvoudiging.</li>
-      <li>De lijnen van 380 en 220 kV komen van de netkaart van TenneT (30 juni 2026) en zijn door ons op de kaart gelegd; de ligging wijkt tot enkele kilometers af. De verbindingen van 110 kV komen uit een netschema van 14 oktober 2024 en zijn als rechte lijnen tussen de stations getekend. Stations met een * staan bij benadering op plaatsniveau.</li>
+      <li>Gebieden, capaciteiten en projecten op het net van TenneT komen uit het congestieonderzoek Drenthe van december 2025.</li>
+      <li>De lijnen en stations van 110, 220 en 380 kV komen uit OpenStreetMap. Van de lijnen in de topografische kaart van het Kadaster ligt 99% binnen 100 meter van een lijn uit OpenStreetMap. Welk station bij welk voedingsgebied hoort, is op naam gekoppeld. De route van een knelpunt is de kortste weg over de getekende lijnen tussen de twee stations die TenneT noemt. De plek van nieuwe stations is bij benadering.</li>
       <li>De gemeten pieken per voedingsgebied zijn sommen van de Drentse buurten, naar rato van hun postcodes in dat gebied. Dat is niet hetzelfde als de belasting die een netbeheerder op een station meet.</li>
     </ul>
 

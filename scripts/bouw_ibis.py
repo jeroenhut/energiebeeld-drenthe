@@ -5,6 +5,7 @@ from shapely import wkb
 from shapely.geometry import shape
 from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
+from tekst import terreinnaam
 GP=sys.argv[1]; OUT=sys.argv[2]
 def rd2wgs(x,y):
     dX=(x-155000)*1e-5; dY=(y-463000)*1e-5
@@ -44,7 +45,7 @@ for r in rows:
     ov.sort(reverse=True);tot=sum(o[0] for o in ov) or 1
     cen=g.representative_point()
     gm=r['gemeentenaam'].title().replace('En ','en ').replace('De Wolden','De Wolden')
-    out.append(dict(id=r['rin_nummer'],n=r['plan_naam'],kern=(r['kern_naam'] or '').title(),gem=gm,
+    out.append(dict(id=r['rin_nummer'],n=terreinnaam(r['plan_naam']),kern=(r['kern_naam'] or '').title(),gem=gm,
       bruto=num(r['bruto_oppervlakte']),netto=num(r['netto_oppervlakte']),uit=num(r['oppervlakte_totaal_terstond_uitgeefbaar']),
       nog=(num(r['oppervlakte_uitgeefbaar_gemeente']) or 0)+(num(r['oppervlakte_uitgeefbaar_particulier']) or 0),
       typ=r['werklocatie_type'],mc=r['maximale_milieucategorie'],pm=r['park_management'],spoor=r['spoor_ontsluiting'],water=r['water_ontsluiting'],
