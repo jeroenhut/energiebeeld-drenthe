@@ -1,4 +1,13 @@
-# IBIS bedrijventerreinen Drenthe -> data/ibis.json
+"""Bouwt data/ibis.json: de bedrijventerreinen in Drenthe uit IBIS, gekoppeld aan de buurten van de site.
+
+Gebruik:
+  python scripts/bouw_ibis.py <ibis_bedrijventerreinen.gpkg> data/ibis.json
+
+- ibis_bedrijventerreinen.gpkg: open data van de provincies (tabel 'merged'), via data.overheid.nl.
+- cbs_drenthe_2025.json: buurten en wijken van de CBS Wijk- en Buurtkaart 2025, in de map waar je het script start.
+- Een terrein hoort bij de buurten waar minstens 5% van zijn oppervlak in ligt.
+Benodigd: pip install shapely
+"""
 import os
 import sqlite3, json, math, sys
 from shapely import wkb

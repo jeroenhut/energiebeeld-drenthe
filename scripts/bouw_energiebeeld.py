@@ -2,7 +2,7 @@
 """Bouwt data/energiebeeld.json: projecten energie-infrastructuur, tracé
 Waterstofnetwerk Drenthe Overijssel, energieclusters en mijlpalen voor de pagina Energiebeeld.
 
-Gebruik:  python scripts/bouw_energiebeeld.py   (na scripts/site/bouw_lagen.py)
+Gebruik:  python scripts/bouw_energiebeeld.py   (na scripts/site/bouw_lagen.py osm)
 
 Bronnen (handmatig overgenomen, zie de lijst PROJ en MIJL hieronder):
   - pMIEK 2.0 Drenthe (provincie, jan 2025) en Uitvoeringsagenda pMIEK (6 mei 2025)

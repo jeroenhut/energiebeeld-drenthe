@@ -4,6 +4,7 @@ const OPL = [
   {
     id: 'opslag',
     n: 'Opslag (batterij)',
+    mini: 'Opslag',
     c: 'var(--k-bat)',
     kort: 'Overschot van de middag bewaren voor de avond',
     nut: 'Minder teruglevering op de zonnigste uren én minder afname in de avond: één batterij helpt in twee richtingen.',
@@ -12,6 +13,7 @@ const OPL = [
   {
     id: 'aftop',
     n: 'Aftoppen en cable pooling',
+    mini: 'Aftoppen',
     c: 'var(--k-top)',
     kort: 'De paar zonnigste uren niet alles terugleveren',
     nut: 'Kost weinig energie als de piek kort is, en maakt ruimte voor extra zon- of windparken op dezelfde aansluiting.',
@@ -20,6 +22,7 @@ const OPL = [
   {
     id: 'flex',
     n: 'Flexibele afname',
+    mini: 'Flexibel',
     c: 'var(--k-flex)',
     kort: 'Verbruik verschuiven naar rustiger of zonnige uren',
     nut: 'Verlaagt de avondpiek in afname zonder extra kabels: slim laden, warmtepompen met buffer, bedrijfsprocessen.',
@@ -28,6 +31,7 @@ const OPL = [
   {
     id: 'hub',
     n: 'Energiehub',
+    mini: 'Hub',
     c: 'var(--k-hub)',
     kort: 'Bedrijven delen opwek en verbruik',
     nut: 'Lokale opwek dekt direct lokaal verbruik, zodat beide richtingen minder van het net vragen.',
@@ -36,6 +40,7 @@ const OPL = [
   {
     id: 'verzw',
     n: 'Netverzwaring nodig',
+    mini: 'Verzwaren',
     c: 'var(--k-net)',
     kort: 'Waar de piek te lang duurt voor flexibiliteit',
     nut: 'Laat zien waar de structurele oplossing (meer kabels en transformatoren) het belangrijkst is en flexibiliteit hooguit tijd koopt.',
@@ -274,7 +279,7 @@ function m7extra() {
       .map(i => {
         const [x, y] = naamplek(i),
           [o, v] = oBest(i);
-        return `<text x="${x}" y="${y}" data-s="11.5" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(vgN(i))}<tspan x="${x}" dy="1.15em" font-weight="400">${esc(OPC[o].n.split(' ')[0])}, ${v.s}</tspan></text>`;
+        return `<text x="${x}" y="${y}" data-s="11.5" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(vgN(i))}<tspan x="${x}" dy="1.15em" font-weight="400">${OPC[o].mini}, ${v.s}</tspan></text>`;
       })
       .join('') +
     '</g>'

@@ -145,6 +145,12 @@ html{scroll-padding-top:calc(var(--kop) + 20px)}
 .mleg .klant{width:10px;height:10px;border-radius:0;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .mleg .nieuw{width:10px;height:10px;border-radius:0;background:var(--bg);box-shadow:inset 0 0 0 2px var(--accent);transform:rotate(45deg)}
 .mleg .koppel,.mleg .onder,.mleg .bol{corner-shape:round}.mleg .bol{width:13px;height:13px;border-radius:50%}
+.vg-h{background:var(--inv)}.vg-p{background:color-mix(in srgb,var(--inv) 45%,var(--card))}.vg-a{border:1.5px solid color-mix(in srgb,var(--inv) 60%,var(--card))}
+.voortgang{display:flex;gap:4px;margin-top:14px}
+.voortgang>div{flex:1;min-width:0}
+.voortgang>div>div{height:180px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.voortgang i{flex:none;border-radius:3px;text-align:center;font-size:.6875rem;line-height:1;padding-top:6px;font-style:normal;font-weight:600;color:#21142a;overflow:hidden}
+.voortgang small{display:block;margin-top:6px;text-align:center;font-size:.6875rem;line-height:1.3;color:var(--mute)}
 .vlakje{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;flex:none}
 .legend i.stip2{height:0;border-radius:0;background:none;border-top:2.5px dotted currentColor}
 .side{display:grid;gap:18px}.info{min-height:150px}

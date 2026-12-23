@@ -159,7 +159,7 @@ function m13custom() {
       return v < 40 ? 'var(--nodata)' : mix(bg, kleur[r.sc.best], v >= 67 ? 1 : 0.5);
     };
     legend =
-      '<div style="color:var(--ink);font-weight:600;width:100%">Beste kans per buurt (vol = sterke kans 67+, licht = kansrijk 40–66)</div>' +
+      '<div style="color:var(--ink);font-weight:600;width:100%">Beste kans per buurt (vol = sterke kans 67+, flets = kansrijk 40–66)</div>' +
       BKO.map(o => `<div><i style="background:${o.c}"></i>${esc(o.n)}</div>`).join('') +
       '<div><i style="background:var(--nodata)"></i>geen duidelijke kans (onder 40)</div>';
   } else {

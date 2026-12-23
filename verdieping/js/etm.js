@@ -200,7 +200,7 @@ async function renderETM() {
   etBars('et-sec', sec, [sy, ey]);
   etBars('et-dra', dra, [sy, ey]);
   etBars('et-aan', aan, [sy, ey]);
-  $('et-uitleg').textContent = ey ? `De lichte balk is ${sy}, de donkere ${ey}.` : `Alle balken gaan over ${sy}.`;
+  $('et-uitleg').textContent = ey ? `De fletse balk is ${sy}, de volle ${ey}.` : `Alle balken gaan over ${sy}.`;
   $('et-uurjaar').textContent = ey ? `in ${ey}` : `bij de vraag en opwek van ${sy}`;
   etUren(s.rl);
 

@@ -561,6 +561,27 @@ async function ebGP() {
   return h;
 }
 /* ---------- opwek (RES), pMIEK 3.0-uitvraag, biogas, beleidskaders ---------- */
+const OPT = [
+  ['a', 'ambitie'],
+  ['p', 'pijplijn'],
+  ['h', 'in bedrijf']
+];
+/* Gestapelde kolom per monitormoment: vol is in bedrijf, licht is pijplijn, open is ambitie. */
+function opVoortgang() {
+  const momenten = OP.ts.map(([datum, r]) => ({ datum: new Date(datum), v: Object.fromEntries(OPT.map(([f]) => [f, opSum(Object.values(r[f] || {}))])) })),
+    hoogste = Math.max(...momenten.map(m => m.v.a + m.v.p + m.v.h)),
+    maand = (d, vorm) => d.toLocaleDateString('nl-NL', { month: vorm, timeZone: 'UTC' }),
+    jaar = d => d.getUTCFullYear(),
+    [eerste, laatste] = [momenten[0], momenten.at(-1)];
+  return `<p class="sm">In bedrijf: van ${nf(eerste.v.h)} GWh in ${maand(eerste.datum, 'long')} ${jaar(eerste.datum)} naar ${nf(laatste.v.h)} GWh in ${maand(laatste.datum, 'long')} ${jaar(laatste.datum)}. De pijplijn ging in die tijd van ${nf(eerste.v.p)} naar ${nf(laatste.v.p)} GWh.</p>
+  <div class="mleg" style="margin-top:12px">${[...OPT].reverse().map(([f, naam]) => `<div><i class="vg-${f}"></i>${naam}</div>`).join('')}</div>
+  <div class="voortgang">${momenten
+    .map(
+      ({ datum, v }) =>
+        `<div title="${maand(datum, 'long')} ${jaar(datum)}: ${[...OPT].reverse().map(([f, naam]) => `${naam} ${nf(v[f])}`).join(', ')} GWh"><div>${OPT.map(([f]) => `<i class="vg-${f}" style="height:calc((100% - 4px)*${(v[f] / hoogste).toFixed(4)})">${f === 'h' ? nf(v.h) : ''}</i>`).join('')}</div><small>${maand(datum, 'short').replace('.', '')}<br>${jaar(datum)}</small></div>`
+    )
+    .join('')}</div>`;
+}
 function ebRES() {
   const gs = Object.keys(OP.gm).sort((a, b) => a.localeCompare(b, 'nl')),
     T = f => gs.reduce((s, g) => s + opSum(OP.gm[g][f]), 0),
@@ -582,15 +603,7 @@ function ebRES() {
     K(nf(a) + ' GWh', 'ambitie (nog uit te werken)', `totaal ${nf(h + p + a)} GWh`) +
     K(nf((h / afn) * 100) + '%', 'opwek in bedrijf t.o.v. de elektriciteitsafname', 'afname ' + nf(afn) + ' GWh, okt 2025 – sep 2026') +
     K(nf(zk) + ' MW', 'zon op veld in de pijplijn in een buurt met tekort voor teruglevering', `van ${nf(zp)} MW openbare pijplijn`);
-  const mx = Math.max(...OP.ts.map(([, r]) => ['h', 'p', 'a'].reduce((s, f) => s + opSum(Object.values(r[f] || {})), 0))),
-    C = { h: '#2b8a3e', p: '#f59f00', a: '#adb5bd' };
-  $('op-ts').innerHTML = `<div style="display:flex;gap:10px;align-items:flex-end;height:180px">${OP.ts
-    .map(([d, r]) => {
-      const v = f => opSum(Object.values(r[f] || {}));
-      return `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%" title="${esc(d)}: huidig ${nf(v('h'))}, pijplijn ${nf(v('p'))}, ambitie ${nf(v('a'))} GWh">${['a', 'p', 'h'].map(f => `<div style="height:${(v(f) / mx) * 100}%;background:${C[f]}"></div>`).join('')}<small class="mute" style="text-align:center;margin-top:4px">${esc(d.slice(0, 7))}</small></div>`;
-    })
-    .join('')}</div>
-   <div class="mleg" style="margin-top:8px"><div><i style="background:${C.h}"></i>huidig</div><div><i style="background:${C.p}"></i>pijplijn</div><div><i style="background:${C.a}"></i>ambitie</div></div>`;
+  $('op-ts').innerHTML = opVoortgang();
   $('op-tab').innerHTML =
     '<thead><tr><th class="l">Gemeente</th><th>In bedrijf, GWh</th><th>Zon op veld, MW</th><th>Wind, MW</th><th>Pijplijn, GWh</th><th>Niet openbaar</th><th>Verwacht uit pijplijn, GWh</th><th>Ambitie, GWh</th><th>Opwek / afname</th><th>Biogas, TJ</th></tr></thead><tbody>' +
     gs

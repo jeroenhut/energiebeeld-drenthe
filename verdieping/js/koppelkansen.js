@@ -108,7 +108,7 @@ const MJC = {
   pm: ['pMIEK-projecten', '#7048e8'],
   h2: ['Waterstof', '#1c7ed6'],
   wb: ['Woningbouw', '#c2255c'],
-  be: ['Beleid en energiebeeld', '#495057']
+  be: ['Beleid en energiebeeld', 'var(--mute)']
 };
 function yrs(s) {
   const m = String(s || '').match(/(19|20)\d{2}/g);
@@ -298,7 +298,7 @@ function kkColor(it) {
 }
 function kkLegend() {
   return (
-    `<div style="color:var(--ink);font-weight:600;width:100%">${ebKT ? esc(KKT[ebKT][0]) + ': hoe donkerder de buurt, hoe sterker de kans' : 'Hoe donkerder de buurt, hoe sterker de beste koppelkans daar'}</div>` +
+    `<div style="color:var(--ink);font-weight:600;width:100%">${ebKT ? esc(KKT[ebKT][0]) + ': hoe sterk is de kans per buurt' : 'Hoe sterk is de beste koppelkans per buurt'}</div>` +
     [
       [30, 'zwak'],
       [60, 'kansrijk'],
@@ -383,7 +383,7 @@ function ebFlows(all) {
         const o = a === fk ? b : a;
         if (!G.b[o]) return '';
         const [x, y] = bCen(o);
-        return `<g class="eic" data-x="${Math.round(x)}" data-y="${Math.round(y)}" data-r="24"><text text-anchor="middle" dy=".35em" style="font-size:8.5px;font-weight:700;stroke-width:3px" fill="#1b5e20" stroke="#fff" paint-order="stroke">${a === fk ? '→ ' : '← '}${nf(m)} MWh</text></g>`;
+        return `<g class="eic" data-x="${Math.round(x)}" data-y="${Math.round(y)}" data-r="24"><text text-anchor="middle" dy=".35em" style="font-size:8.5px;font-weight:700;stroke-width:3px" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${a === fk ? '→ ' : '← '}${nf(m)} MWh</text></g>`;
       }
     ).join('')}</g>`;
   }
@@ -417,7 +417,7 @@ function ebExtra() {
       .filter(t => t[0] !== 't')
       .map(
         t =>
-          `<path d="${t[1]}" fill="${t[0] === 'z' ? OPS.z[1] : t[0] === 'w' ? OPS.w[1] : '#495057'}" fill-opacity=".55" stroke="${t[0] === 'z' ? '#c2410c' : '#212529'}" stroke-width="1" vector-effect="non-scaling-stroke"><title>${t[0] === 'z' ? 'Zonnepark' : t[0] === 'w' ? 'Windpark' : 'Elektriciteitscentrale'} (TOP10NL ${t[4]}, ${nf(t[3], 1)} ha)</title></path>`
+          `<path d="${t[1]}" fill="${t[0] === 'z' ? OPS.z[1] : t[0] === 'w' ? OPS.w[1] : 'var(--mute)'}" fill-opacity=".55" stroke="${t[0] === 'z' ? '#c2410c' : 'var(--ink)'}" stroke-width="1" vector-effect="non-scaling-stroke"><title>${t[0] === 'z' ? 'Zonnepark' : t[0] === 'w' ? 'Windpark' : 'Elektriciteitscentrale'} (TOP10NL ${t[4]}, ${nf(t[3], 1)} ha)</title></path>`
       )
       .join('')}</g>`;
   if (on('ib')) {
@@ -433,7 +433,7 @@ function ebExtra() {
       .join('')}</g>`;
   }
   if (on('dg'))
-    s += `<g pointer-events="none">${OP.dn.pmiek.map(([n, p, c]) => `<path d="${p}" fill="none" stroke="#212529" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/><text x="${c[0]}" y="${c[1]}" data-s="12" text-anchor="middle" font-weight="700" fill="#212529" stroke="#fff" paint-order="stroke">${esc(n)}</text>`).join('')}</g>`;
+    s += `<g pointer-events="none">${OP.dn.pmiek.map(([n, p, c]) => `<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/><text x="${c[0]}" y="${c[1]}" data-s="12" text-anchor="middle" font-weight="700" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke">${esc(n)}</text>`).join('')}</g>`;
   if (on('h'))
     s += `<g>${EB.lijn
       .map(([k, p]) => {
@@ -455,7 +455,7 @@ function ebExtra() {
   if (on('lg'))
     s += `<g>${LG.dc.map(d => ico('warehouse', d[0], d[1], 18, '#343a40', { z: 4, title: `Distributiecentrum${d[5] ? ' ' + d[5] : ''} (${nf(d[2])} m²)` })).join('')}${LG.cp.map(c => ico('plug', c[0], c[1], 15, '#3b5bdb', { z: 6, title: `Snellader ${c[4] || ''}, ${nf(c[2])} kW` })).join('')}</g>`;
   if (on('st'))
-    s += `<g>${HS.stations.filter(t => t[4] || t[1] >= 220).map(([n, , x, y]) => ico('station', x, y, 22, '#212529', { z: 1, title: 'Hoogspanningsstation ' + n }) + `<text x="${x}" y="${y - 110}" data-s="10" data-z="2" text-anchor="middle" fill="#212529" stroke="#fff" paint-order="stroke" pointer-events="none">${esc(n)}</text>`).join('')}${
+    s += `<g>${HS.stations.filter(t => t[4] || t[1] >= 220).map(([n, , x, y]) => ico('station', x, y, 22, '#212529', { z: 1, title: 'Hoogspanningsstation ' + n }) + `<text x="${x}" y="${y - 110}" data-s="10" data-z="2" text-anchor="middle" fill="var(--ink)" stroke="var(--bg)" paint-order="stroke" pointer-events="none">${esc(n)}</text>`).join('')}${
       on('tp') && TP?.t
         ? TP.t
             .filter(t => t[0] === 't')
@@ -546,14 +546,14 @@ function ebLegend() {
   if (on('w')) L.push(D_(legI('flame', EBD.w[1]), 'warmte') + D_(legI('leaf', EBD.g[1]), 'groen gas'));
   const ru = [];
   if (on('wb')) ru.push(D_(legI('house', '#c2255c'), 'woningbouwplan'));
-  if (on('ib')) ru.push(`<div><i style="background:#7048e8;opacity:.7"></i>bedrijventerrein (donkerder = hogere energiehub-score)</div>`);
+  if (on('ib')) ru.push(`<div><i style="background:#7048e8;opacity:.7"></i>bedrijventerrein (voller = hogere energiehub-score)</div>`);
   if (on('lg')) ru.push(D_(legI('warehouse', '#343a40'), 'distributiecentrum') + D_(legI('plug', '#3b5bdb'), 'snellader'));
   if (on('st')) ru.push(D_(legI('station', '#212529'), 'hoogspanningsstation'));
   if (on('tp'))
     ru.push(
       `<div><i style="background:${OPS.z[1]};opacity:.6"></i>zonnepark (TOP10NL)</div><div><i style="background:${OPS.w[1]};opacity:.6"></i>windpark (TOP10NL)</div>`
     );
-  if (on('dg')) ru.push(`<div><i style="background:none;border:2px dashed #212529"></i>grens pocket (pMIEK 2.0)</div>`);
+  if (on('dg')) ru.push(`<div><i style="background:none;border:2px dashed var(--ink)"></i>grens pocket (pMIEK 2.0)</div>`);
   if (ru.length) L.push(`<div style="color:var(--ink);font-weight:600;width:100%;margin-top:6px">Ruimte en net</div>`, ...ru);
   return L.join('');
 }

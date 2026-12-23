@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="../logo.png">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/stijl.css?v=c8d8815c">
-<link rel="stylesheet" href="stijl.css?v=44791237">
+<link rel="stylesheet" href="stijl.css?v=8d36043b">
 <script type="importmap">{"imports":{"./../js/app.js":"./../js/app.js?v=3d0a8d2f","./../js/inhoud/gebied.js":"./../js/inhoud/gebied.js?v=f870e6fb","./../js/inhoud/proces.js":"./../js/inhoud/proces.js?v=1bac6d2a","./../js/inhoud/signalen.js":"./../js/inhoud/signalen.js?v=d541d7eb","./../js/inhoud/themas.js":"./../js/inhoud/themas.js?v=b2dbb7ec","./../js/inhoud/verdieping.js":"./../js/inhoud/verdieping.js?v=0f0800f8","./../js/inhoud/wijzigingen.js":"./../js/inhoud/wijzigingen.js?v=ea15506d","./../js/kaart/kaart.js":"./../js/kaart/kaart.js?v=c6e33be3","./../js/kaart/lagen.js":"./../js/kaart/lagen.js?v=f363a461","./../js/kaart/landschap.js":"./../js/kaart/landschap.js?v=4ce522fb","./../js/kern/basis.js":"./../js/kern/basis.js?v=a54245b0","./../js/kern/data.js":"./../js/kern/data.js?v=5c2e16ad","./../js/kern/docx.js":"./../js/kern/docx.js?v=81cea976","./../js/kern/grafiek.js":"./../js/kern/grafiek.js?v=b642e52d","./../js/kern/kleur.js":"./../js/kern/kleur.js?v=59cfa78d","./../js/kern/model.js":"./../js/kern/model.js?v=87fb272a","./../js/kern/notities.js":"./../js/kern/notities.js?v=72ea05bd","./../js/kern/schil.js":"./../js/kern/schil.js?v=5f65227c","./../js/paginas/bronnen.js":"./../js/paginas/bronnen.js?v=4d2ce45d","./../js/paginas/stand.js":"./../js/paginas/stand.js?v=e1ff14bf","./../js/paginas/start.js":"./../js/paginas/start.js?v=c3b12bc2","./../js/paginas/uitwerken.js":"./../js/paginas/uitwerken.js?v=7ad23a00","./../js/paginas/verkennen.js":"./../js/paginas/verkennen.js?v=7dcfd014","./../js/vendor/earcut.js":"./../js/vendor/earcut.js?v=52d07e62"}}</script>
 </head>
 <body data-pagina="verdieping" data-thuis="../">
@@ -156,7 +156,7 @@
       <div class="ctl"><div class="seg" id="c-mode"><button data-m="gem" aria-pressed="true">Alle Drentse gemeenten</button><button data-m="wijk">Wijken binnen een gemeente</button><button data-m="buurt">Buurten</button></div><label for="c-gem" id="c-geml" hidden>Gemeente<select id="c-gem"></select></label><label for="c-wijk" id="c-wijkl" hidden>Wijk<select id="c-wijk"></select></label><button id="cp-c">Kopieer als CSV</button></div></div>
     <div class="kpis" id="c-sum" style="margin-top:6px"></div>
     <div class="grid2 cvis" style="margin-top:22px"><div><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h3 id="c-bf-t">Afname tegenover teruglevering</h3><div class="seg" id="c-met"><button data-m="mwh" aria-pressed="true">Per jaar</button><button data-m="piek">Piek</button><button data-m="hh">Per huishouden</button></div></div>
-      <p class="sm mute" style="margin-top:4px">Langste balk bovenaan. De richting die het minst speelt is lichter gekleurd. Klik op een rij voor het gebiedsprofiel.</p><div class="fig" id="c-bf" style="margin-top:8px"></div></div>
+      <p class="sm mute" style="margin-top:4px">Langste balk bovenaan. De richting die het minst speelt is flets gekleurd. Klik op een rij voor het gebiedsprofiel.</p><div class="fig" id="c-bf" style="margin-top:8px"></div></div>
       <div><h3>Waar is teruglevering maatgevend?</h3><p class="sm mute" style="margin-top:4px">Elke bol is een gebied, de grootte staat voor het aantal huishoudens. Boven de stippellijn is de piek in teruglevering hoger dan die in afname; in het gouden vlak minstens anderhalf keer zo hoog.</p><div class="fig" id="c-sc" style="margin-top:8px"></div></div></div>
     <details class="ctab" style="margin-top:24px"><summary><b>Alle cijfers in een tabel</b> <span class="sm mute">(sorteren, kopiëren)</span></summary>
     <div class="scroll" style="margin-top:10px"><table class="stack" id="cmp"></table></div></details>
@@ -510,7 +510,7 @@
     <div class="sec-h"><div><h2>Hernieuwbare opwek (RES)</h2><p class="lead">Wind en zon uit de projectenlijst van de RES Drenthe, per fase volgens het Begrippenkader RES: in bedrijf, in de pijplijn en ambitie. Met de verwachte opbrengst van de pijplijn na de realisatiegraad, die bij zon op veld afhangt van de netcongestie op de plek.</p></div></div>
     <div class="kpis" id="op-kpi" style="margin-top:12px"></div>
     <div class="grid2" style="margin-top:18px">
-      <div class="card"><h3>Voortgang per monitormoment, GWh per jaar</h3><div id="op-ts" style="margin-top:12px"></div><p class="sm mute" style="margin-top:6px">Theoretische productie (vermogen × standaard vollasturen), zonder realisatiegraad. Zon op dak volgens de Klimaatmonitor.</p></div>
+      <div class="card"><h3>Voortgang per monitormoment, GWh per jaar</h3><div id="op-ts" style="margin-top:12px"></div><p class="sm mute" style="margin-top:12px">Theoretische productie (vermogen × standaard vollasturen), zonder realisatiegraad. Zon op dak volgens de Klimaatmonitor.</p></div>
       <div class="card"><h3>Hoe lees je dit?</h3><ul class="sm" style="margin:8px 0 0 18px;padding:0"><li><b>Huidig</b>: in bedrijf. <b>Pijplijn</b>: voortraject, vergunningaanvraag, vergunningverlening, subsidiebeschikking en bouw. <b>Ambitie</b>: deel van het bod dat nog moet worden uitgewerkt, vaak een zoekgebied.</li><li><b>Realisatiegraad</b> (Begrippenkader): wind 10–95%, zon op veld 10–90% naar fase. Zon op veld in vergunningverlening: 80, 60, 30 of 10% bij een vrije, beperkte, onderzochte of volle Capaciteitskaart voor teruglevering.</li><li><b>Niet openbaar</b>: projecten in voortraject en vergunningaanvraag tellen mee in de totalen, maar staan zonder naam en locatie op de site.</li><li><b>Locatie</b>: de projectenlijst heeft (nog) geen coördinaten. Projecten zijn op naam aan een dorp, buurt of wijk gekoppeld; de exacte geodata wordt intern opgevraagd.</li></ul></div>
     </div>
     <div class="sec-h" style="margin-top:22px"><div><h3>Per gemeente</h3></div><div class="ctl"><button id="cp-op">Kopieer projecten als CSV</button></div></div>
@@ -737,15 +737,15 @@
 <script defer src="js/netcapaciteit.js?v=f206a21a"></script>
 <script defer src="js/netwerk.js?v=0dc0a4fb"></script>
 <script defer src="js/rekenhulp.js?v=d6ce89bf"></script>
-<script defer src="js/oplossingen.js?v=8279a382"></script>
+<script defer src="js/oplossingen.js?v=c1d8f8b8"></script>
 <script defer src="js/bedrijven.js?v=9f80420a"></script>
 <script defer src="js/woningbouw.js?v=6598cf92"></script>
 <script defer src="js/warmte.js?v=07a00104"></script>
 <script defer src="js/laden.js?v=004ec0bc"></script>
-<script defer src="js/buurtkansen.js?v=dcf10963"></script>
-<script defer src="js/energiebeeld.js?v=3e0c051c"></script>
-<script defer src="js/koppelkansen.js?v=3225b908"></script>
-<script defer src="js/etm.js?v=ba152725"></script>
+<script defer src="js/buurtkansen.js?v=2598a1ab"></script>
+<script defer src="js/energiebeeld.js?v=53923759"></script>
+<script defer src="js/koppelkansen.js?v=276389d5"></script>
+<script defer src="js/etm.js?v=76a7b107"></script>
 <script defer src="js/start.js?v=dcf725bb"></script>
 </body>
 </html>

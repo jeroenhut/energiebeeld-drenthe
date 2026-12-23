@@ -1,7 +1,7 @@
 name: ETM-cijfers ophalen
 
-# Haalt de cijfers uit het Energie Transitie Model op (scripts/bouw_etm.py) en zet
-# data/etm.json in de repository. Starten: tabblad Actions > ETM-cijfers ophalen > Run workflow.
+# Haalt de cijfers uit het Energietransitiemodel op (scripts/bouw_etm.py) en bouwt data/ opnieuw.
+# Starten: tabblad Actions > ETM-cijfers ophalen > Run workflow.
 on:
   workflow_dispatch:
   schedule:
@@ -19,19 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: "3.13"
+      - run: pip install -q -r scripts/requirements.txt
       - name: ETM-cijfers ophalen
         run: python scripts/bouw_etm.py
+      - name: Data opnieuw bouwen en controleren
+        run: python scripts/bouw.py && python scripts/controle.py
       - name: Wijziging vastleggen
         run: |
-          if git diff --quiet -- data/etm.json && git ls-files --error-unmatch data/etm.json >/dev/null 2>&1; then
-            echo "Geen wijziging in data/etm.json"; exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/etm.json
+          git add data README.md index.html verdieping/index.html
+          if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
           git commit -m "ETM-cijfers bijgewerkt ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

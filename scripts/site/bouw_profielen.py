@@ -21,9 +21,11 @@ DAGEN = {"winter": "2026-02-03", "lente": "2026-04-21"}
 
 
 def pak_in(naam, *delen):
-    b = gzip.compress(b"".join(d.astype(d.dtype.newbyteorder("<")).tobytes() for d in delen), 9, mtime=0)
-    (DATA / naam).write_bytes(b)
-    print(f"data/{naam}: {len(b) / 1024:.0f} kB")
+    inhoud, pad = b"".join(d.astype(d.dtype.newbyteorder("<")).tobytes() for d in delen), DATA / naam
+    # Python-versies pakken net iets anders in. Alleen schrijven als de inhoud echt anders is.
+    if not (pad.exists() and gzip.decompress(pad.read_bytes()) == inhoud):
+        pad.write_bytes(gzip.compress(inhoud, 9, mtime=0))
+    print(f"data/{naam}: {pad.stat().st_size / 1024:.0f} kB")
 
 
 def weer():

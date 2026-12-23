@@ -1,4 +1,4 @@
-# Bouwt data/net.json voor de website Energieprofielen Drenthe: netcapaciteit naast de energieprofielen.
+# Bouwt data/net.json: netcapaciteit naast de energieprofielen.
 # Draaien met:  py bouw_net_data.py   (na bouw_website_data.py en bouw_tijd_data.py)
 # Benodigd:     py -m pip install pandas numpy shapely
 #
