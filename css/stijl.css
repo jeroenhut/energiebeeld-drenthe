@@ -49,6 +49,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 select{appearance:none;min-height:42px;max-width:220px;padding:0 38px 0 14px;border:1px solid var(--rand2);border-radius:var(--r1);background:var(--op) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2374677f' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/18px;font-size:.9375rem;text-overflow:ellipsis}
 img,svg,canvas{display:block}
 :focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+main:focus{outline:0}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .klein{font-size:.8125rem;line-height:1.45}.middel{font-size:.9375rem}
@@ -123,7 +124,10 @@ table{border-collapse:collapse;width:100%;font-size:.875rem}
 th,td{padding:9px 12px 9px 0;text-align:left;vertical-align:top;border-top:1px solid var(--rand)}
 thead th{border-top:0;color:var(--inkt3);font-weight:560;font-size:.8125rem}
 td.r,th.r{text-align:right}
-.schuif{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* Een brede tabel schuift opzij; een schaduw aan de rand laat zien dat er meer is. */
+.schuif{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;--meer:color-mix(in srgb,var(--inkt) 20%,transparent);
+  background:linear-gradient(90deg,var(--vlak) 40%,transparent) 0 0/32px 100% no-repeat local,linear-gradient(270deg,var(--vlak) 40%,transparent) 100% 0/32px 100% no-repeat local,
+    linear-gradient(90deg,var(--meer),transparent) 0 0/9px 100% no-repeat,linear-gradient(270deg,var(--meer),transparent) 100% 0/9px 100% no-repeat}
 .begrip{border-bottom:1.5px dotted var(--lila);cursor:help;background:none;font:inherit;color:inherit;padding:0}
 .zweefvak{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 32px));background:var(--op);border:1px solid var(--rand2);border-radius:var(--r1);box-shadow:var(--schaduw);padding:12px 14px;font-size:.875rem;line-height:1.45;pointer-events:none}
 .zweefvak b{font-weight:620}
@@ -203,6 +207,10 @@ i.vorm.molen{width:15px;height:15px;border-radius:0;clip-path:polygon(44% 0,56% 
   .kaartje{padding:18px}
   .voet .wikkel{grid-template-columns:1fr}
   .proef summary{justify-content:flex-start;padding-inline:16px}
+}
+@media (max-width:380px){
+  .merk{gap:7px;font-size:.8125rem}
+  .kop .wikkel{gap:4px}.kop .extra button{padding:0 8px}
 }
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 

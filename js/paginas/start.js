@@ -136,8 +136,8 @@ function invullen(el, m, d, koppel, net, trends) {
   v('kansen', html`Soms heeft de ene buurt stroom over op het moment dat een buurt verderop die nodig heeft. Volgens onze berekening gaat het om ${energie(koppel.flows.reduce((s, f) => s + f[2], 0))} per jaar, binnen enkele kilometers.`);
   const n = k => LAGEN.filter(l => l[2] === k).length;
   v('lagen', html`<h3>${n('site')} van de ${LAGEN.length} kaartlagen uit de handreiking staan op deze site</h3>
-    <div class="meter" role="img" aria-label="${n('site')} compleet, ${n('deels')} deels, ${LAGEN.length - n('site') - n('deels')} ontbreken nog">${LAGEN.map(l => l[2]).sort((x, y) => 'site deels loe mist'.indexOf(x) - 'site deels loe mist'.indexOf(y)).map(s => html`<i class="${s}"></i>`)}</div>
-    <ul class="stapelleg"><li><i class="site"></i>compleet <b>${n('site')}</b></li><li><i class="deels"></i>deels <b>${n('deels')}</b></li><li><i class="mist"></i>ontbreekt nog <b>${n('mist') + n('loe')}</b></li></ul>`);
+    <div class="meter" role="img" aria-label="${n('site')} compleet, ${n('deels')} deels, ${n('loe')} komt in januari, ${n('mist')} ontbreken nog">${LAGEN.map(l => l[2]).sort((x, y) => 'site deels loe mist'.indexOf(x) - 'site deels loe mist'.indexOf(y)).map(s => html`<i class="${s}"></i>`)}</div>
+    <ul class="stapelleg"><li><i class="site"></i>compleet <b>${n('site')}</b></li><li><i class="deels"></i>deels <b>${n('deels')}</b></li><li><i class="loe"></i>komt in januari <b>${n('loe')}</b></li><li><i class="mist"></i>ontbreekt nog <b>${n('mist')}</b></li></ul>`);
   v('gebieden', html`<ul class="clusters">${m.gebieden.filter(g => g.soort === 'cluster').map(c => html`<li><a class="c" href="#gebied/${c.id}">${c.naam}</a>${m.gemeenten.filter(g => m.gebieden[g].ouder === c.i).map(g => html`<a href="#gebied/${m.gebieden[g].id}">${m.gebieden[g].naam}</a>`)}</li>`)}</ul>
     <p class="klein stiller">Energieclusters zijn groepen gemeenten die samen één deel van het hoogspanningsnet delen (pMIEK 2.0).</p>
     <p style="margin-top:14px"><button type="button" class="knop stil2 klein2" data-zoek>${icoon('zoek')} Zoek je dorp of buurt</button></p>`);
@@ -201,8 +201,14 @@ function regie(verhaal, L, m, d, koppel) {
 
   const kleurPer = (f, h) => { for (let i = 0; i < n; i++) { const c = f(m.eerste + i); kl.set(c, i * 3); ho[i] = h(m.eerste + i); } L.zet(kl, ho, 1100, .5); };
   const heel = [300, 0, 9900, 10083];
+  /** Op een smal scherm ligt de kaart tussen de klok of legenda bovenaan en het tekstvak onderaan. */
+  function ruimteSmal() {
+    const hs = $(`.hs[data-stap="${Math.max(0, scene)}"]`, verhaal), vak = scene > 2 ? leg : klok;
+    const onder = hs.firstElementChild.offsetHeight + 24 + (scene > 0 ? 0 : Math.max(0, L.h - hs.offsetHeight));
+    return { l: 0, r: 0, o: Math.min(onder, L.h * .52), b: Math.min(vak.offsetHeight + 24, L.h * .3) };
+  }
   function beeld(kantel, draai, duur = 1500, vak = heel) {
-    L.uitsnede = smal() ? { l: 0, r: 0, o: L.h * .46, b: L.h * .2 } : { l: Math.min(560, L.b * .4), r: 30, o: 90, b: 110 };
+    L.uitsnede = smal() ? ruimteSmal() : { l: Math.min(560, L.b * .4), r: 30, o: 90, b: 110 };
     L.naarVak(vak, duur, { kantel, draai });
   }
   function hoogste(dagNr, r, half, aantal, hoogte) {
@@ -214,12 +220,15 @@ function regie(verhaal, L, m, d, koppel) {
     () => { dag = richting = 0; licht('nacht'); lijn(); beeld(.99, -.32, 0); klok.hidden = false; leg.hidden = true; speel(20, 71); },
     () => { dag = richting = 0; licht('nacht'); lijn(); klok.hidden = false; leg.hidden = true; stop(); q = 71; uur(71, 700); beeld(.93, -.5, 1800); labels = hoogste(0, 0, 35, 3, top[0]); },
     () => { dag = richting = 1; licht('dag'); lijn(); klok.hidden = false; leg.hidden = true; beeld(.93, .12, 1800); uur(24, 700); setTimeout(() => scene === 2 && speel(24, 54), rustig ? 0 : 700); labels = hoogste(1, 1, 27, 3, top[1]); },
-    () => { stop(); licht('dag'); klok.hidden = true; kleurPer(i => STATUS[m.waarde('naf', i)] || DAG.grond, i => .012 + (m.waarde('naf', i) || 0) * .035); beeld(.72, .05, 1500);
-      legenda('Ruimte op het net voor extra afname', [['var(--s0)', 'ruimte'], ['var(--s1)', 'beperkte ruimte'], ['var(--s2)', 'in onderzoek, met wachtrij'], ['var(--s3)', 'tekort, met wachtrij']]); },
-    () => { licht('dag'); klok.hidden = true; const mx = Math.max(...[...Array(n).keys()].map(i => m.waarde('wbn', m.eerste + i))); kleurPer(i => { const t = Math.pow((m.waarde('wbn', i) || 0) / mx, .45); return DAG.grond.map((g, c) => mix(g, [.36, .2, .78][c], t)); }, i => .004 + .42 * (m.waarde('wbn', i) || 0) / mx); beeld(.86, -.12, 1500);
-      legenda('Woningen in plannen, per buurt', [['var(--vraag)', 'veel woningen in plannen'], ['var(--op3)', 'geen of weinig']]); },
-    () => { licht('nacht'); klok.hidden = true; const mx = Math.log1p(Math.max(...[...Array(n).keys()].map(i => m.waarde('over', m.eerste + i) || 0))); kleurPer(i => { const o = Math.log1p(m.waarde('over', i) || 0) / mx, t = Math.max(0, o * 1.9 - .95); return NACHT.grond.map((g, c) => mix(g, [.86, .6, .12][c], t * .55)); }, () => .003); beeld(.9, .12, 1500);
-      legenda('Overschot dat een buurt verderop kan gebruiken', [['#e9b13d', 'hier is stroom over'], ['#a78af7', 'hier is die nodig']]); },
+    () => { stop(); licht('dag'); klok.hidden = true;
+      legenda('Ruimte op het net voor extra afname', [['var(--s0)', 'ruimte'], ['var(--s1)', 'beperkte ruimte'], ['var(--s2)', 'in onderzoek, met wachtrij'], ['var(--s3)', 'tekort, met wachtrij']]);
+      kleurPer(i => STATUS[m.waarde('naf', i)] || DAG.grond, i => .012 + (m.waarde('naf', i) || 0) * .035); beeld(.72, .05, 1500); },
+    () => { licht('dag'); klok.hidden = true;
+      legenda('Woningen in plannen, per buurt', [['var(--vraag)', 'veel woningen in plannen'], ['var(--op3)', 'geen of weinig']]);
+      const mx = Math.max(...[...Array(n).keys()].map(i => m.waarde('wbn', m.eerste + i))); kleurPer(i => { const t = Math.pow((m.waarde('wbn', i) || 0) / mx, .45); return DAG.grond.map((g, c) => mix(g, [.36, .2, .78][c], t)); }, i => .004 + .42 * (m.waarde('wbn', i) || 0) / mx); beeld(.86, -.12, 1500); },
+    () => { licht('nacht'); klok.hidden = true;
+      legenda('Overschot dat een buurt verderop kan gebruiken', [['#e9b13d', 'hier is stroom over'], ['#a78af7', 'hier is die nodig']]);
+      const mx = Math.log1p(Math.max(...[...Array(n).keys()].map(i => m.waarde('over', m.eerste + i) || 0))); kleurPer(i => { const o = Math.log1p(m.waarde('over', i) || 0) / mx, t = Math.max(0, o * 1.9 - .95); return NACHT.grond.map((g, c) => mix(g, [.86, .6, .12][c], t * .55)); }, () => .003); beeld(.9, .12, 1500); },
   ];
   function licht(s) {
     verhaal.dataset.licht = s; const P = s === 'nacht' ? NACHT : DAG;

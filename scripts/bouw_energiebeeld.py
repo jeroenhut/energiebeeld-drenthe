@@ -75,7 +75,7 @@ PROJ = [
 ]
 for s, gm in [('Zeijerveen', 'Assen'), ('Marsdijk', 'Assen'), ('Beilen', 'Midden-Drenthe'), ('Gasselte Kraanlanden', 'Aa en Hunze'), ('Coevorden', 'Coevorden'), ('Veenoord', 'Emmen'),
               ('Bargermeer', 'Emmen'), ('Emmen Weerdinge', 'Emmen'), ('Klazienaveen Zwet', 'Emmen'), ('Hoogeveen', 'Hoogeveen'), ('Meppel', 'Meppel')]:
-    PROJ.append(dict(n=f'Uitbreiden station {s}', d='e', f='u', gem=gm, loc=['st', s], pl='zie Netcapaciteit', wie='Enexis', pm='groslijst pMIEK 2.0', t='In de investeringsplannen 2024–2033; planning en fase per voedingsgebied op de pagina Netcapaciteit.'))
+    PROJ.append(dict(n=f'Uitbreiden station {s}', d='e', f='u', gem=gm, loc=['st', s], pl=None, wie='Enexis', pm='groslijst pMIEK 2.0', t='In de investeringsplannen 2024–2033.'))  # pl: zie uitbreiding()
 
 LIJN = [  # tracé-onderdelen; volgorde en lengtes uit het voorkeursalternatief
  dict(k='hergebruik', n='Waterstofnetwerk Drenthe Overijssel: hergebruik aardgasleiding', d='h', f='p',
@@ -107,9 +107,20 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 def lees(*pad):
     with open(os.path.join(HIER, '..', *pad), encoding='utf-8') as f: return json.load(f)
 
+FASE = {'scheduled': 'gepland', 'approved': 'goedgekeurd', 'inProgress': 'in uitvoering'}
+
+def uitbreiding(net, station):
+    """Jaar en fase waarin een station meer capaciteit krijgt, volgens de Capaciteitskaart. Leeg als daar geen project bij staat."""
+    vg = next(v for v in net['vg'].values() if v['n'] == station)
+    projecten = [(jaar, FASE[fase]) for _, jaar, fase, _ in vg['pr'] if fase in FASE]
+    if not projecten: return ''
+    jaar, fase = max(projecten)
+    return f'{jaar}, {fase}' if int(jaar) >= vg['yr']['j'][0] else f'{fase}, jaar volgens de bron {jaar}'
+
 def main():
+    net = lees('data', 'net.json')
     st = {s[0]: s[2:4] for s in lees('data', 'lagen', 'osm.json')['stations']}
-    st.update({f'{naam} ({wanneer})': [x, y] for naam, wanneer, x, y, _ in lees('data', 'net.json')['nieuw']})
+    st.update({f'{naam} ({wanneer})': [x, y] for naam, wanneer, x, y, _ in net['nieuw']})
     T = lees('bronnen', 'eigen', 'waterstofnetwerk-trace.json')
     lijnen = []
     for L in LIJN:
@@ -124,7 +135,7 @@ def main():
         loc = p['loc']
         c = st.get(loc[1]) if isinstance(loc, list) and loc[0] == 'st' else hds if loc == 'hds' else xy(*loc) if isinstance(loc, list) else None
         if isinstance(loc, list) and loc[0] == 'st' and c is None: raise SystemExit(f'station onbekend: {loc[1]}')
-        pj.append([p['n'], p['d'], p['f'], p['gem'], gc.get(p['gem']), c, p['pl'], p['wie'], p['pm'], p['t']])
+        pj.append([p['n'], p['d'], p['f'], p['gem'], gc.get(p['gem']), c, uitbreiding(net, loc[1]) if p['pl'] is None else p['pl'], p['wie'], p['pm'], p['t']])
     res = dict(pj=pj, lijn=lijnen, ln={L['k']: [L['n'], L['d'], L['f'], L['t']] for L in LIJN}, cl=CLUSTER, mijl=MIJL)
     uit = os.path.join(HIER, '..', 'data', 'energiebeeld.json')
     with open(uit, 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, separators=(',', ':'))

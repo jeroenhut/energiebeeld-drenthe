@@ -27,16 +27,20 @@ function streepjes(c, kleur, hoek) {
 }
 addEventListener('kleurstand', () => { arcering = null; });
 
+/** Van onder naar boven: eerst vlakken, dan lijnen, dan punten. Stations bovenop: een project op een station steekt er als ruit achter uit. */
+const ORDE = ['natuur', 'grondwater', 'zonneparken', 'warmtenetten', 'terreinen', 'hoogspanning', 'stromen', 'woningbouw', 'laadpunten', 'warmtebronnen', 'molens', 'projecten', 'stations'];
+export const opVolgorde = lagen => lagen.filter(l => LAAG[l]).sort((a, b) => ORDE.indexOf(a) - ORDE.indexOf(b));
+
 /** Teken voor de legenda en de laagknoppen, in de vorm en kleur waarmee de laag op de kaart staat. */
 export const teken = l => html`<i class="vorm ${LAAG[l].vorm}" style="--c:var(${LAAG[l].kleur})"></i>`;
 
 export const LAAG = {
-  woningbouw: { naam: 'Woningbouwplannen', bron: 'woningbouwkaart', vorm: 'rond', kleur: '--accent', haal: async () => (await json('lagen/ruimte')).woningbouw,
+  woningbouw: { naam: 'Woningbouwplannen', noot: 'flets: nog geen hard plan', bron: 'woningbouwkaart', vorm: 'rond', kleur: '--accent', haal: async () => (await json('lagen/ruimte')).woningbouw,
     toon(c, p, d, L) { const g = groei(L); for (const x of d) stip(c, p(x[4], x[5]), Math.max(2.5, Math.sqrt(x[2]) * .32) * g, x[3] ? kl('--accent') : kl('--accent', .45)); },
     raak: (d, p, m) => { const x = dichtbij(d, q => p(q[4], q[5]), m); return x && html`<b>${x[0]}</b><br>${nl(x[2])} woningen extra, ${x[3] ? 'hard plan' : 'zacht plan'}${x[6] === 'plan' ? '' : html`<br>Plaats bij benadering`}`; } },
   terreinen: { naam: 'Bedrijventerreinen', bron: 'ibis', vorm: 'rand', kleur: '--inkt', haal: async () => (await json('lagen/ruimte')).terreinen,
     toon(c, p, d) { for (const x of d) vlak(c, p, x[7], kl('--inkt', .18), kl('--inkt'), 1.2); },
-    raak: (d, p, m) => { const x = dichtbij(d, q => p(q[5], q[6]), m, 18); return x && html`<b>${x[0]}</b><br>${nl(x[2], 1)} ha netto, ${nl(x[3], 1)} ha uitgeefbaar`; } },
+    raak: (d, p, m) => { const x = dichtbij(d, q => p(q[5], q[6]), m, 18); return x && html`<b>${x[0]}</b><br>${nl(x[2], 1)} ha netto, ${x[3] ? `${nl(x[3], 1)} ha` : 'niets meer'} uitgeefbaar`; } },
   laadpunten: { naam: 'Openbare laadpunten', bron: 'ndw-laadpunten', vorm: 'rond', kleur: '--net', haal: async () => (await json('lagen/laden')).punten,
     toon(c, p, d, L) { const g = groei(L); for (const x of d) if (x[4]) blok(c, p(x[0], x[1]), 3.6 * g, kl('--stop')); else { const [a, b] = p(x[0], x[1]); c.fillStyle = kl('--net'); c.beginPath(); c.arc(a, b, (1.3 + .25 * Math.min(8, x[2])) * g, 0, 7); c.fill(); } },
     raak: (d, p, m) => { const x = dichtbij(d, q => p(q[0], q[1]), m, 9); return x && html`<b>${x[4] ? 'Snellader' : 'Laadpaal'}</b><br>${nl(x[2])} laadpunt${x[2] > 1 ? 'en' : ''}, tot ${nl(x[3])} kW`; } },
@@ -54,9 +58,9 @@ export const LAAG = {
     raak: (d, p, m, k) => { for (const x of d.netten) if (binnen(x[4], ...k)) return html`<b>Warmtenet in ${x[0]}, ${x[1]}</b><br>${nl(x[3])}% van ${nl(x[2])} woningen`; for (const x of d.plannen) if (binnen(x[1], ...k)) return html`<b>Warmtenet in ontwikkeling</b><br>${x[0]}`; } },
   hoogspanning: { naam: 'Hoogspanningslijnen', bron: 'osm', vorm: 'lijn', kleur: '--inkt', haal: async () => (await json('lagen/osm')).lijnen,
     toon(c, p, d) { for (const [kv, soort, l] of d) lijn(c, p, l, kl('--inkt', kv >= 220 ? .95 : .7), kv >= 380 ? 3 : kv >= 220 ? 2.4 : 1.5, soort === 'cable' ? [5, 4] : []); } },
-  stations: { naam: 'Hoogspanningsstations', bron: 'osm', vorm: 'blok', kleur: '--inkt',
+  stations: { naam: 'Hoogspanningsstations', noot: 'open: gepland', bron: 'osm', vorm: 'blok', kleur: '--inkt',
     haal: async () => { const [o, n] = await Promise.all([json('lagen/osm'), json('lagen/net')]); return [...o.stations.filter(s => s[4] || s[1] >= 220).map(([naam, kv, x, y]) => [naam, x, y, `${kv} kV`]), ...n.nieuw.map(([naam, wat, x, y]) => [naam, x, y, `Nieuw: ${wat}. Plaats bij benadering`, 1])]; },
-    toon(c, p, d, L) { const g = groei(L); for (const [, x, y, , nieuw] of d) blok(c, p(x, y), 4.5 * g, kl(nieuw ? '--op' : '--inkt'), nieuw ? kl('--inkt') : '#fff'); },
+    toon(c, p, d, L) { const g = groei(L); for (const [, x, y, , nieuw] of d) blok(c, p(x, y), 3.3 * g, kl(nieuw ? '--op' : '--inkt'), nieuw ? kl('--inkt') : '#fff'); },
     raak: (d, p, m) => { const x = dichtbij(d, q => p(q[1], q[2]), m); return x && html`<b>Station ${x[0]}</b><br>${x[3]}`; } },
   stromen: { naam: 'Overschot naar buurten verderop', bron: 'eigen-koppelkansen', vorm: 'lijn', kleur: '--opwek', haal: async () => (await json('koppel')).flows.slice().sort((a, b) => b[2] - a[2]).slice(0, 160),
     toon(c, p, d, L) { const van = uitCss('--opwek-vlak'), naar = uitCss('--vraag'), mx = d[0][2]; for (const [, , mwh, km, a, b] of d) { const w = Math.sqrt(mwh / mx), h = .012 + km * .006, q = t => p(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, h * 4 * t * (1 - t)); for (let s = 0; s < 14; s++) { const t = s / 14; c.strokeStyle = css(van.map((v, i) => v + (naar[i] - v) * t)); c.lineWidth = 1 + 4 * w; c.lineCap = 'round'; c.beginPath(); c.moveTo(...q(t)); c.lineTo(...q((s + 1) / 14)); c.stroke(); } } } },
@@ -66,8 +70,8 @@ export const LAAG = {
   grondwater: { naam: 'Grondwaterbescherming', bron: 'provincies-water', vorm: 'schuin', kleur: '--net', haal: async () => (await json('lagen/natuur')).gwb,
     toon(c, p, d) { arcering ??= {}; arcering.g ??= streepjes(c, kl('--net', .8), 0); vlak(c, p, d, arcering.g, kl('--net'), 1.6); },
     raak: (d, p, m, k) => binnen(d, ...k) ? html`<b>Grondwaterbeschermingsgebied</b>` : null },
-  projecten: { naam: 'Energieprojecten (pMIEK)', bron: 'pmiek', vorm: 'ruit', kleur: '--stop', haal: () => json('lagen/ruimte'),
-    toon(c, p, d, L) { for (const [soort, l] of d.waterstof) { lijn(c, p, l, kl('--op', .85), 5.5); lijn(c, p, l, kl('--stop'), 2.4, soort === 'hergebruik' ? [] : [6, 5]); } const g = groei(L); for (const x of d.projecten) ruit(c, p(x[3], x[4]), 6 * g, kl('--stop')); },
+  projecten: { naam: 'Energieprojecten (pMIEK)', noot: 'lijn: waterstof', bron: 'pmiek', vorm: 'ruit', kleur: '--stop', haal: () => json('lagen/ruimte'),
+    toon(c, p, d, L) { for (const [soort, l] of d.waterstof) { lijn(c, p, l, kl('--op', .85), 5.5); lijn(c, p, l, kl('--stop'), 2.4, soort === 'hergebruik' ? [] : [6, 5]); } const g = groei(L); for (const x of d.projecten) ruit(c, p(x[3], x[4]), 7.2 * g, kl('--stop')); },
     raak: (d, p, m) => { const x = dichtbij(d.projecten, q => p(q[3], q[4]), m); return x && html`<b>${x[0]}</b><br>${x[5] || 'Planning niet bekend'}`; } },
 };
 

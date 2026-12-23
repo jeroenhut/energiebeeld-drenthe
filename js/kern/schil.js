@@ -46,9 +46,12 @@ function vindbaar(m) {
 
 async function zoekvak() {
   const d = $('#zoek'), lijst = vindbaar(await laadModel());
-  zet(d, html`<div class="zoek"><label class="vh" for="z-in">Zoek een thema, gemeente, wijk of buurt</label><input id="z-in" type="search" autocomplete="off" placeholder="Zoek een gemeente, dorp, buurt of thema" role="combobox" aria-expanded="true" aria-controls="z-uit"><ul id="z-uit"></ul></div>`);
+  zet(d, html`<div class="zoek"><label class="vh" for="z-in">Zoek een thema, gemeente, wijk of buurt</label><input id="z-in" type="search" autocomplete="off" placeholder="Zoek een gemeente, dorp, buurt of thema" role="combobox" aria-expanded="true" aria-controls="z-uit"><ul id="z-uit" role="listbox" aria-label="Gevonden"></ul></div>`);
   let op = 0, uit = [];
-  const teken = () => zet($('#z-uit'), uit.length ? html`${uit.map((x, i) => html`<li><a href="${x.l}" class="${i === op ? 'op' : ''}">${x.t}<span>${x.s}</span></a></li>`)}` : html`<li><p class="stil" style="padding:12px 14px">Niets gevonden. Probeer de naam van een dorp of gemeente.</p></li>`);
+  const teken = () => {
+    $('#z-in').setAttribute('aria-activedescendant', uit.length ? 'z-' + op : '');
+    zet($('#z-uit'), uit.length ? html`${uit.map((x, i) => html`<li id="z-${i}" role="option" aria-selected="${i === op}"><a href="${x.l}" class="${i === op ? 'op' : ''}" tabindex="-1">${x.t}<span>${x.s}</span></a></li>`)}` : html`<li role="option" aria-disabled="true" aria-selected="false"><p class="stil" style="padding:12px 14px">Niets gevonden. Probeer de naam van een dorp of gemeente.</p></li>`);
+  };
   const zoek = () => {
     const v = plat($('#z-in').value.trim());
     uit = (v ? lijst.filter(x => x.p.includes(v)).sort((a, b) => (b.p === v) - (a.p === v) || b.p.startsWith(v) - a.p.startsWith(v) || lijst.indexOf(a) - lijst.indexOf(b)) : lijst.slice(0, THEMAS.length)).slice(0, 12);

@@ -1,6 +1,6 @@
 /** De verkenkaart: het landschap met een cijfer als kleur en hoogte, het gekozen gebied, namen, extra lagen en een legenda. */
 import { Landschap } from './landschap.js';
-import { LAAG, teken } from './lagen.js';
+import { LAAG, teken, opVolgorde } from './lagen.js';
 import { html, zet, $, $$, nl, icoon } from '../kern/basis.js';
 import { schaal, klassen, uitCss, css, donker, LEEG, NUL } from '../kern/kleur.js';
 
@@ -101,7 +101,7 @@ export class Kaart {
         <div class="trapmaat" style="--n:${n}">${q.grenzen.map((v, i) => html`<span style="left:${(i + 1) / n * 100}%">${f(v)}</span>`)}</div>
         ${q.metNul || leg.leeg ? html`<ul class="naast">${q.metNul ? html`<li><i style="background:${css(leg.nul)}"></i>geen</li>` : ''}${leg.leeg ? html`<li><i style="background:${css(LEEG())}"></i>niet bekend</li>` : ''}</ul>` : ''}`;
     }
-    zet(g, html`${kop}${vulling}${lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li>${teken(l)}${LAAG[l].naam}</li>`)}</ul>${lagen.some(l => LAAG[l].bron === 'osm') ? html`<p class="klein"><a href="#bronnen?b=osm">© OpenStreetMap-bijdragers</a></p>` : ''}` : ''}
+    zet(g, html`${kop}${vulling}${lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li>${teken(l)}<span>${LAAG[l].naam}${LAAG[l].noot ? html`<small>${LAAG[l].noot}</small>` : ''}</span></li>`)}</ul>${lagen.some(l => LAAG[l].bron === 'osm') ? html`<p class="klein"><a href="#bronnen?b=osm">© OpenStreetMap-bijdragers</a></p>` : ''}` : ''}
       ${kan.length > 1 ? html`<div class="niveaus" role="group" aria-label="Niveau op de kaart">${kan.map(n => html`<button type="button" data-niveau="${n}" aria-pressed="${n === s.niveau}">${NIVEAU[n]}</button>`)}</div>` : k.niveau === 'gemeente' ? html`<p class="klein">Alleen per gemeente bekend</p>` : ''}`);
   }
 
@@ -119,15 +119,18 @@ export class Kaart {
     const soort = m.gebieden[s.gebied].soort;
     if (!s.relief && (soort === 'provincie' || soort === 'cluster')) for (const g of m.gemeenten) omlijn(g, donker() ? '#ffffff59' : '#21142a59', 1);
     if (s.gebied) omlijn(s.gebied, inkt, 2.5);
-    for (const l of s.lagen || []) { const d = this.data.get(l); if (d && LAAG[l]) { c.save(); LAAG[l].toon(c, p, d, L); c.restore(); } }
+    for (const l of opVolgorde(s.lagen || [])) { const d = this.data.get(l); if (d) { c.save(); LAAG[l].toon(c, p, d, L); c.restore(); } }
     if (this.hang >= 0) omlijn(this.hang, inkt, 2, L.nu[m.gebieden[this.hang].leden[0] * 4 + 3]);
-    // Namen: één niveau onder het gekozen gebied, grootste eerst, zonder overlap.
+    // Namen: één niveau onder het gekozen gebied, grootste eerst, zonder overlap. Een gemeentenaam mag daarvoor verder opschuiven dan een wijknaam.
     const kind = soort === 'buurt' ? m.gebieden[m.gebieden[s.gebied].ouder].kinderen : m.onder(s.gebied), geweest = [];
-    c.font = '600 13px Archivo, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    const schuif = soort === 'provincie' || soort === 'cluster' ? [0, 9, -9, 17, -17, 25, -25] : [0, 7, -7];
+    c.font = `600 ${L.b < 480 ? 12 : 13}px Archivo, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     for (const i of [...kind].sort((a, b) => (b === s.gebied) - (a === s.gebied) || (m.waarde('inw', b) || 0) - (m.waarde('inw', a) || 0))) {
-      const g = m.gebieden[i], [x, y] = p(g.x, g.y, s.relief ? L.nu[(g.leden[0]) * 4 + 3] * (g.leden.length > 1 ? 0 : 1) : 0), b = c.measureText(g.naam).width / 2 + 5, vak = [x - b, y - 10, x + b, y + 10];
-      if (x < b || x > L.b - b || y < 12 || y > L.h - 12 || geweest.some(q => vak[0] < q[2] && vak[2] > q[0] && vak[1] < q[3] && vak[3] > q[1])) continue;
-      geweest.push(vak); c.strokeStyle = hal; c.lineWidth = 4; c.strokeText(g.naam, x, y); c.fillStyle = inkt; c.fillText(g.naam, x, y);
+      const g = m.gebieden[i], [x, y0] = p(g.x, g.y, s.relief ? L.nu[(g.leden[0]) * 4 + 3] * (g.leden.length > 1 ? 0 : 1) : 0), b = c.measureText(g.naam).width / 2 + 4;
+      if (x < b || x > L.b - b) continue;
+      const y = schuif.map(d => y0 + d).find(y => y > 12 && y < L.h - 12 && !geweest.some(q => x - b < q[2] && x + b > q[0] && y - 9 < q[3] && y + 9 > q[1]));
+      if (y === undefined) continue;
+      geweest.push([x - b, y - 9, x + b, y + 9]); c.strokeStyle = hal; c.lineWidth = 4; c.strokeText(g.naam, x, y); c.fillStyle = inkt; c.fillText(g.naam, x, y);
     }
     c.textAlign = 'start';
   }
@@ -135,7 +138,8 @@ export class Kaart {
   wijs(b, p) {
     const i = b < 0 || !p ? -1 : this.cel(b), { m, s } = this;
     let tekst = null;
-    if (p) for (const l of [...(s.lagen || [])].reverse()) { const d = this.data.get(l); if (d && LAAG[l].raak) { tekst = LAAG[l].raak(d, (x, y) => this.L.punt(x, y), p, this.L.terug(...p)); if (tekst) break; } }
+    const raak = !p ? [] : opVolgorde(s.lagen || []).reverse().map(l => this.data.get(l) && LAAG[l].raak?.(this.data.get(l), (x, y) => this.L.punt(x, y), p, this.L.terug(...p))).filter(Boolean);
+    if (raak.length) tekst = html`${raak.slice(0, 3).map(t => html`<div>${t}</div>`)}`;
     if (!tekst && i >= 0) { const g = m.gebieden[i], gem = m.gemeenteVan(i); tekst = html`<b>${g.naam}</b>${gem !== i ? html`<br><span>${m.gebieden[gem].naam}</span>` : ''}<br>${m.tekst(s.kolom, m.waarde(s.kolom, i))}`; }
     $('.ls', this.el).classList.toggle('wijst', i >= 0);
     this.tip.hidden = !tekst;

@@ -44,7 +44,7 @@ function tijdbalk() {
   const kwartalen = [['2026-10-01', '4e kwartaal 2026'], ['2027-01-01', '1e kwartaal 2027'], ['2027-04-01', '2e kwartaal'], ['2027-07-01', '3e kwartaal'], ['2027-10-01', '4e kwartaal']], vandaag = new Date().toLocaleDateString('sv-SE');
   const banen = [...new Set(PLANNING.momenten.map(m => m[2]))].map(b => {
     const l = PLANNING.momenten.filter(m => m[2] === b);
-    return html`<div class="baan momentbaan"><span>${b}</span><div>${l.map(([d, t, , klaar], i) => html`<p class="${klaar ? 'klaar' : ''}" style="left:${plek(d)};width:calc(${(dagen(d, l[i + 1]?.[0] || PLANNING.eind) / duur * 100).toFixed(2)}% - 10px)"><i></i><b>${t}</b><span>${wanneer(d).replace(/ \d{4}$/, '')}</span></p>`)}</div></div>`;
+    return html`<div class="baan momentbaan"><span>${b}</span><div>${l.map(([d, t, , klaar], i) => html`<p class="${klaar ? 'klaar' : ''}" style="left:${plek(d)};max-width:calc(${(dagen(d, l[i + 1]?.[0] || PLANNING.eind) / duur * 100).toFixed(2)}%${l[i + 1] ? ' - 18px' : ''})"><i></i><b>${t}</b><span>${wanneer(d).replace(/ \d{4}$/, '')}</span></p>`)}</div></div>`;
   });
   return html`<div class="tijdbalk" aria-hidden="true"><div class="kwartalen"><span></span><div>${kwartalen.map(([d, t]) => html`<span style="left:${plek(d)}">${t}</span>`)}</div></div>${banen}
     ${PLANNING.banen.map((naam, b) => html`<div class="baan"><span>${naam}</span><div>${PLANNING.balken.filter(x => x[3] === b).map(([van, tot, t]) => html`<p class="balk b${b}" style="left:${plek(van)};width:calc(${(dagen(van, tot) / duur * 100).toFixed(2)}% - 3px)">${t}</p>`)}</div></div>`)}

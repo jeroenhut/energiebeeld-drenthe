@@ -72,6 +72,7 @@
 .meter i{flex:1;border-radius:2px;background:var(--op3)}
 .meter i.site,.stapelleg i.site{background:var(--accent)}
 .meter i.deels,.stapelleg i.deels{background:color-mix(in srgb,var(--accent) 42%,var(--op3))}
+.meter i.loe,.stapelleg i.loe{background:repeating-linear-gradient(135deg,var(--accent) 0 2px,var(--op3) 2px 5px)}
 .stapelleg i.mist{background:var(--op3)}
 .ingangen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
 .metdiepte{display:flex;align-items:center;gap:10px;margin-bottom:16px}
@@ -101,11 +102,13 @@
   .hs,.hs.hero{align-items:flex-end;width:calc(100% - 24px);padding-bottom:12px}
   .hs{min-height:135svh}
   .hs>div,.hs.hero>div{width:100%;background:var(--plaat);border-radius:var(--r2);padding:20px;transition:background-color .6s}
+  .hs.hero{min-height:calc(100svh - var(--kop) - 55px)}
   .hs.hero>div{background:none;padding:0 8px 12px}
   .hs h1{margin-bottom:12px}.hs h2{margin-bottom:10px}
   .hs p{font-size:1rem}.hs .intro{font-size:1.0625rem}
-  .hs .knoppen{margin-top:18px}
+  .hs .knoppen{margin-top:18px;gap:8px}.hs.hero .knop{padding-inline:14px;font-size:.9375rem}
   .klok,.toelegenda{bottom:auto;top:12px;right:12px;padding:10px 14px;width:min(250px,calc(100% - 24px))}
+  .toelegenda{left:12px;width:auto;max-width:none}.toelegenda ul{grid-template-columns:repeat(2,auto);justify-content:start;gap:5px 18px}
   .klok-kop .getal{font-size:1.625rem}.klok-baan{height:34px;margin:6px 0}.klok-baan input{height:46px}
 }
 @media (max-width:480px){.clusters{gap:18px 16px}}
@@ -127,7 +130,8 @@ body.kaartvol{overflow:hidden}
 .trapmaat{position:relative;height:18px;width:270px;max-width:100%;color:var(--inkt2);font-size:.75rem;margin-top:3px}
 .trapmaat span{position:absolute;transform:translateX(-50%)}
 .legenda .naast,.legenda .lagenleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
-.legenda .lagenleg{border-top:1px solid var(--rand);padding-top:9px;margin-top:10px}
+.legenda .lagenleg{border-top:1px solid var(--rand);padding-top:9px;margin-top:10px}.lagenleg small{margin-left:5px;font-size:inherit;color:var(--inkt3)}
+.kaarttip>div+div{margin-top:7px;padding-top:7px;border-top:1px solid var(--rand)}
 .legenda .klein{margin-top:8px;color:var(--inkt2)}
 .niveaus{display:flex;gap:2px;margin-top:11px;padding:3px;background:var(--op2);border-radius:var(--r1)}
 .niveaus button{flex:1;min-height:30px;border-radius:calc(var(--r1) - 3px);font-size:.8125rem;font-weight:540;color:var(--inkt2);padding:0 10px}
@@ -211,6 +215,7 @@ body.kaartvol{overflow:hidden}
 .matrix tbody td a:hover{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}.matrix .stip{margin:0}
 .matrixleg{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin:14px 0 8px;font-size:.75rem;color:var(--inkt2);line-height:1.35}
 .matrixleg li{display:flex;gap:8px}.matrixleg .icoon{width:15px;height:15px;margin-top:1px}
+@media (max-width:480px){.matrix{min-width:350px;font-size:.75rem}.matrix thead td{width:104px}.matrix tbody td a{font-size:.6875rem}}
 .groepkop{font-size:.9375rem;margin:20px 0 4px;color:var(--inkt2);font-weight:560;font-stretch:100%}
 .signalen details{border-bottom:1px solid var(--rand)}
 .signalen summary{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;padding:10px 0;cursor:pointer;list-style:none;font-size:.9375rem}
@@ -345,11 +350,11 @@ body.kaartvol{overflow:hidden}
 .tijdbalk>div>div{position:relative}.tijdbalk p{margin:0}
 .kwartalen{height:30px;color:var(--inkt3)}.kwartalen div span{position:absolute;top:0;bottom:0;padding-left:8px;border-left:1px solid var(--rand2);white-space:nowrap}
 .tijdbalk .baan{min-height:46px;border-top:1px solid var(--rand)}.tijdbalk .baan>span{font-weight:580;padding-top:14px;font-size:.875rem}
-.tijdbalk .momentbaan{min-height:92px}
-.momentbaan p{position:absolute;top:15px;z-index:1}.momentbaan p>*{background:var(--vlak)}
-.momentbaan i{display:block;width:12px;height:12px;margin:0 0 7px -6px;border-radius:2px;transform:rotate(45deg);background:var(--vlak);box-shadow:inset 0 0 0 2px var(--accent)}
+.tijdbalk .momentbaan{min-height:94px}
+.momentbaan p{position:absolute;top:10px;z-index:1;width:max-content;margin-left:-6px;padding:5px 6px 2px 0;background:var(--vlak)}
+.momentbaan i{display:block;width:12px;height:12px;margin:0 0 7px;border-radius:2px;transform:rotate(45deg);background:var(--vlak);box-shadow:inset 0 0 0 2px var(--accent)}
 .momentbaan .klaar i{background:var(--accent)}
-.momentbaan b{display:block;font-weight:560;margin-left:-6px}.momentbaan p span{color:var(--inkt2);margin-left:-6px}
+.momentbaan b{display:block;font-weight:560}.momentbaan p span{color:var(--inkt2)}
 .balk{position:absolute;top:7px;height:32px;display:flex;align-items:center;padding:0 12px;border-radius:var(--r1);background:var(--accent-zacht);font-weight:540;white-space:nowrap;overflow:hidden}
 .balk.b1{background:color-mix(in srgb,var(--opwek-vlak) 26%,var(--vlak))}.balk.b2{background:var(--op3)}
 .vandaag{position:absolute;inset:0 0 0 var(--naam);pointer-events:none}
