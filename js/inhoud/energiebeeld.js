@@ -11,8 +11,9 @@
  */
 import { nl, nlv, opsom, datum, BEGRIP } from '../kern/basis.js';
 import { json } from '../kern/data.js';
-import { laadEtm, knoppen, SOORT, JAREN, PJ_TWH } from '../kern/etm.js';
+import { JAREN, PJ_TWH } from '../kern/etm.js';
 import { SECTOREN, DRAGERS, OPWEK, NETTEN, GEBRUIK, OPVALLEND, BRONCODE, plek } from './etm.js';
+import { etmfeiten, zonneparken } from './straks.js';
 import { voedingsgebieden } from './themas.js';
 import { signalen, aandeelStatus } from './signalen.js';
 import { ROUTE, STAPPEN, STAND, PLANNING, ROLLEN, LAGEN } from './proces.js';
@@ -28,19 +29,10 @@ const wanneer = d => (+d.slice(8) >= 28 ? 'eind ' : '') + datum(d.slice(0, 7));
 
 /** Alles waar de antwoorden uit putten: het model van Drenthe, het ETM en wat er openbaar bekend is. */
 export async function feitenbasis(m, register) {
-  const [etm, knop, stromen, schuif, buren, trends, ruimte, net, punten] = await Promise.all([laadEtm(), knoppen(), json('etm/stromen'), json('etm/schuifjes'), json('buren'), json('trends'), json('lagen/ruimte'), json('lagen/net'), signalen(m, 0)]);
-  const w = (k, j) => etm.w(k, DR, j) ?? 0, reeks = trends.reeksen;
+  const [c, trends, ruimte, net, punten] = await Promise.all([etmfeiten(), json('trends'), json('lagen/ruimte'), json('lagen/net'), signalen(m, 0)]), reeksen = trends.reeksen;
   return {
-    m, etm, knop, buren, punten, register, projecten: ruimte.projecten, aannames: new Aannames(), schuif: new Map(schuif.map(x => [x.id, x])),
-    W: k => m.waarde(k, 0), w, som: (sleutels, j) => etm.som(sleutels, DR, j), totaal: (deel, j) => etm.delen(deel, DR, j).reduce((t, d) => t + d.v, 0), delen: (deel, j) => etm.delen(deel, DR, j),
-    /** [uren over, uren te kort, GWh over, GWh te kort, langste tekort in uren, hoogste tekort in MW] */
-    balans: j => etm.balans[DR][SOORT[j]],
-    stromen: j => stromen[DR][SOORT[j]], stroomtop: j => stromen[DR][SOORT[j]].filter(([a]) => !['stroom', 'net', 'h2'].includes(a)).reduce((t, x) => t + x[2], 0),
-    stroom: (j, van, naar) => stromen[DR][SOORT[j]].filter(x => (!van || x[0] === van) && (!naar || x[1] === naar)).reduce((t, x) => t + x[2], 0),
-    buur: Object.fromEntries(buren.k.map(k => [k.id, k])), reeks: k => { const l = reeks[k].w.drenthe.filter(v => v != null); return { eerst: l[0], laatst: l.at(-1), van: reeks[k].van + reeks[k].w.drenthe.findIndex(v => v != null), tot: reeks[k].van + reeks[k].w.drenthe.length - 1 }; },
-    zet: (id, j) => schuif.find(x => x.id === id)?.w[DR][JAREN.indexOf(j)] ?? 0, vg: voedingsgebieden(m, 0).map(v => net.vg[v.id]).filter(Boolean),
-    /** Zon en wind in het startjaar zoals het CBS ze telde: in het ETM staan zonneparken dan dubbel. */
-    gemeten: etm.gemeten[DR],
+    ...c, m, punten, register, projecten: ruimte.projecten, aannames: new Aannames(), W: k => m.waarde(k, 0), vg: voedingsgebieden(m, 0).map(v => net.vg[v.id]).filter(Boolean),
+    reeks: k => { const { van, w } = reeksen[k], l = w.drenthe.filter(v => v != null); return { eerst: l[0], laatst: l.at(-1), van: van + w.drenthe.findIndex(v => v != null), tot: van + w.drenthe.length - 1 }; },
   };
 }
 
@@ -153,7 +145,7 @@ export const HOOFDSTUKKEN = [
         const accu = c.zet('capacity_of_energy_flexibility_mv_batteries_electricity', 2050) + c.zet('capacity_of_energy_flexibility_flow_batteries_electricity', 2050);
         return [`In het scenario staat er in 2050 ${nl(accu)} MW aan losse batterijen in Drenthe en heeft ${nl(c.zet('households_flexibility_p2p_electricity_market_penetration', 2050))}% van de woningen een thuisbatterij. Zon op daken en velden wordt op piekmomenten afgetopt. Dit verandert er als je één van die dingen anders doet:`,
           { kop: ['', ...kol.map(k => k[0])], deel: [3, 1.3, 1.3, 1.3, 1.3, 1.3], getal: true, rijen: ['geen-batterijen', 'thuisbatterijen', 'niet-aftoppen', 'thuis-laden'].filter(id => id in c.knop.nr).map(id => [c.knop.knoppen[c.knop.nr[id] - 1].naam, ...kol.map(([, k]) => { const v = Math.round(c.knop.pct(id, k)); return c.knop.klein(id, k) || !v ? 'gelijk' : `${v > 0 ? '+' : '−'}${nl(Math.abs(v))}%`; })]) },
-          ['Per regel is het hele model opnieuw doorgerekend. Een verschil dat binnen de ruis van het model valt, heet hier gelijk. ', link('Bekijk alle verschilmakers', '#vooruit/verschil')]];
+          ['Per regel is het hele model opnieuw doorgerekend. Een verschil dat binnen de ruis van het model valt, heet hier gelijk. ', link('Bekijk alle keuzes en bouw een eigen scenario', '#vooruit/verschil')]];
       } },
     { v: 'Wat verandert er aan de infrastructuur?', stand: 'deels', mist: 'Een prognose per station, en hoeveel ruimte de uitbreidingen op het net opleveren.', wie: 'Netbeheerders en TenneT, eerste helft van 2027',
       antwoord: c => {
@@ -168,8 +160,8 @@ export const HOOFDSTUKKEN = [
   { id: '6', kort: 'Ruimtelijk beeld', titel: 'Ruimtelijk beeld', vragen: [
     { v: 'Waar landen vraag en aanbod?', stand: 'deels', mist: 'Een kaart met waar zon, wind, warmte en laden kunnen landen.', wie: 'Coördinator geodata, gemeenten en provincie',
       antwoord: c => {
-        const vlak = j => c.w('ruimte.zon_land_ruimte', j) + c.w('ruimte.zon_land_batterij_ruimte', j), mw = j => c.w('ruimte.zon_land_vermogen', j) + c.w('ruimte.zon_land_batterij_vermogen', j), nu = c.W('zonv') * vlak(2050) / mw(2050), land = c.etm.gebieden[DR].km2, wind = c.w('ruimte.wind_groot_vermogen', 2050) + c.w('ruimte.wind_batterij_vermogen', 2050);
-        return [`Zonneparken nemen in het landelijke scenario in 2050 ongeveer ${nl(vlak(2050))} vierkante kilometer in, ${nl(vlak(2050) / land * 100, 1)}% van Drenthe. De parken van nu zijn met dezelfde rekenmaat ongeveer ${nl(nu)} vierkante kilometer. Voor wind rekent het scenario in 2050 met ${nl(wind)} MW; er staat nu ${nl(c.W('wind'))} MW.`,
+        const z = zonneparken(c, c.W('zonv')), wind = c.w('ruimte.wind_groot_vermogen', 2050) + c.w('ruimte.wind_batterij_vermogen', 2050);
+        return [`Zonneparken nemen in het landelijke scenario in 2050 ongeveer ${nl(z.vlak(2050))} vierkante kilometer in, ${nl(z.deel, 1)}% van Drenthe. De parken van nu zijn met dezelfde rekenmaat ongeveer ${nl(z.nu)} vierkante kilometer. Voor wind rekent het scenario in 2050 met ${nl(wind)} MW; er staat nu ${nl(c.W('wind'))} MW.`,
           ['Het ETM zegt hoeveel er komt, niet waar. Voor woningbouw en bedrijventerreinen zijn de plekken wel bekend. ', link('Bekijk ze op de kaart', '#thema/ruimte')]];
       } },
     { v: 'Waar komen opslag en infrastructuur?', stand: 'deels', mist: 'Plekken voor batterijen en warmtenetten, en de verbindingen bij nieuwe stations.', wie: 'Netbeheerders, TenneT en gemeenten',

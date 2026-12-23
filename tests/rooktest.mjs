@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { VERDIEPING } from '../js/inhoud/verdieping.js';
 import { TABS } from '../js/inhoud/etm.js';
+import { VROEGER } from '../js/inhoud/vroeger.js';
 import { ROOT, start } from './server.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -48,9 +49,10 @@ const sleutels = new Set(gebied.gebieden.map(g => g[7])), laatste = encodeURICom
 const HOOFDSTUK = [...'123456789abce'];                              // de hoofdstukken en bijlagen van het rapport
 
 const ADRESSEN = [
-  '#start', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte',
+  '#start', '#start?naar=tijd', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#thema/wonen?dag=koud', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte', '#gebied/emmen?dag=zomer',
   `#gebied/${gebieden.at(-1).split('/').slice(0, 2).join('/')}`, `#gebied/${gebieden.at(-1)}`, `#gebied/${zonderMeting}`,
-  '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/verschil', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
+  '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', ...VROEGER.map(j => `#vooruit/nu?j=${j}`), '#vooruit/nu?j=1900&naar=eeuwen', '#vooruit/nu?kijk=wonen', '#vooruit/nu?g=friesland&j=2040&kijk=zon',
+  '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/verschil', '#vooruit/verschil?k=wind-dubbel,isolatie,geen-batterijen', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
   '#uitwerken', '#uitwerken/drenthe', ...HOOFDSTUK.map(h => `#uitwerken/drenthe?h=${h}`), '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#bronnen', '#bronnen?b=osm',
   'verdieping/', ...diep.map(d => `verdieping/#${d}`), `verdieping/#gebied?g=${laatste}`, 'verdieping/#energiebeeld?g=Emmen', '404.html',
 ];
@@ -76,7 +78,7 @@ function meet() {
   }
   const ids = [...document.querySelectorAll('[id]')].map(e => e.id), dubbel = ids.filter((v, i) => ids.indexOf(v) !== i);
   if (dubbel.length) uit.push(`id staat er dubbel in: ${[...new Set(dubbel)].slice(0, 3).join(', ')}`);
-  return { uit, links: [...document.querySelectorAll('a[href]')].map(a => a.href) };
+  return { uit, links: [...document.querySelectorAll('a[href]')].map(a => new URL(a.getAttribute('href'), document.baseURI).href) };
 }
 
 /** Geeft terug wat er mis is met een link binnen de site, of niets. */
@@ -87,6 +89,9 @@ function linkfout(link) {
   if (pad.startsWith('verdieping/')) return !hash || hash === 'inhoud' || diep.includes(deel) || idsVerdieping.has(deel) ? null : 'onbekende verdiepingspagina';
   if (pad && pad !== 'index.html') return null;
   if (q.has('b') && !bronnen.has(q.get('b'))) return 'onbekende bron';
+  if (q.has('j') && !jaren.has(+q.get('j'))) return 'onbekend jaar';
+  if (q.has('kijk') && !panelen.includes(q.get('kijk'))) return 'onbekend paneel';
+  if (q.has('dag') && !dagen.includes(q.get('dag'))) return 'onbekende dag';
   if (q.has('g') && deel === 'thema' && !gebieden.includes(q.get('g'))) return 'onbekend gebied';
   if (q.has('t') && deel === 'gebied' && !themas.includes(q.get('t'))) return 'onbekend thema';
   if (deel === 'thema') return themas.includes(doel) ? null : 'onbekend thema';
@@ -99,13 +104,18 @@ function linkfout(link) {
 const idsVerdieping = new Set([...(await readFile(join(ROOT, 'verdieping/index.html'), 'utf8')).matchAll(/id="([\w-]+)"/g)].map(m => m[1]));
 
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
-const fouten = [], begin = Date.now();
+const fouten = [], nogeens = new Set(), jaren = new Set([...VROEGER, 2023, 2040, 2050]), begin = Date.now();
+// Deze lijsten staan in modules die alleen in een browser werken.
+const hulp = await browser.newPage();
+await hulp.goto(BASIS + '404.html');
+const [panelen, dagen] = await hulp.evaluate(basis => Promise.all([import(basis + 'js/inhoud/dieper.js').then(m => Object.keys(m.DIEPER)), import(basis + 'js/kern/samen.js').then(m => Object.keys(m.DAGEN))]), BASIS);
+await hulp.close();
 for (const { naam: ronde, ...scherm } of RONDES) {
   const rij = [...adressen];
   await Promise.all(Array.from({ length: 4 }, async () => {
     const context = await browser.newContext(scherm);
     for (let adres; (adres = rij.shift()) != null;) {
-      const pagina = await context.newPage(), meld = tekst => fouten.push(`${ronde}, ${adres}: ${tekst}`);
+      const pagina = await context.newPage(), hier = [], meld = tekst => hier.push(`${ronde}, ${adres}: ${tekst}`);
       pagina.on('pageerror', e => meld(`scriptfout: ${e.message}`));
       pagina.on('console', m => m.type() === 'error' && meld(`console: ${m.text().slice(0, 200)}`));
       pagina.on('response', r => r.status() >= 400 && meld(`${r.status()} bij ${r.url().replace(BASIS, '')}`));
@@ -118,6 +128,8 @@ for (const { naam: ronde, ...scherm } of RONDES) {
         for (const l of new Set(links)) { const f = linkfout(l); if (f) meld(`${f}: ${l.replace(BASIS, '')}`); }
       } catch (e) { meld(`laadt niet: ${e.message.split('\n')[0]}`); }
       await pagina.close();
+      // De server van GitHub geeft vlak na een publicatie soms even een 5xx. Zo'n adres krijgt online één herkansing.
+      if (site && !nogeens.has(ronde + adres) && hier.some(f => /: 5\d\d bij /.test(f))) { nogeens.add(ronde + adres); rij.push(adres); console.log(`${ronde}, ${adres}: straks nog een keer`); } else fouten.push(...hier);
     }
     await context.close();
   }));

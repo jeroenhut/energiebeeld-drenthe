@@ -33,7 +33,7 @@ export function lijnen({ reeksen, eenheid = '', titel, van0 = true, b = kolom(),
 /** Liggende balken: [{naam, v, tekst?, link?, nu?, uit?, kleur?}]; tekst vervangt de waarde achter de balk. */
 export function balken(rijen, { eenheid = '', dec, max, kleur } = {}) {
   const top = max ?? Math.max(...rijen.map(r => Math.abs(r.v ?? 0)), 1e-9);
-  return html`<ol class="balken">${rijen.map(r => html`<li class="${r.nu ? 'nu' : r.uit ? 'uit' : ''}"><span>${r.link ? html`<a href="${r.link}">${r.naam}</a>` : r.naam}</span><span><span class="b" style="display:block;width:${(Math.abs(r.v ?? 0) / top * 100).toFixed(1)}%;${r.kleur || kleur ? `--k:${r.kleur || kleur}` : ''}"></span></span><span class="w">${r.tekst ?? (r.v == null ? 'onbekend' : (dec == null ? nlv(r.v) : nl(r.v, dec)) + (eenheid ? ' ' + eenheid : ''))}</span></li>`)}</ol>`;
+  return html`<ol class="balken">${rijen.map(r => html`<li class="${r.nu ? 'nu' : r.uit ? 'uit' : ''}"><span>${r.link ? html`<a href="${r.link}">${r.naam}</a>` : r.naam}</span><span><span class="b" style="display:block;width:${(Math.abs(r.v ?? 0) / top * 100).toFixed(1)}%;${r.kleur || kleur ? `--k:${r.kleur || kleur}` : ''}"></span></span><span class="w">${r.tekst ?? (r.v == null ? 'onbekend' : (dec == null ? nlv(r.v) : nl(r.v, dec)) + (eenheid ? (eenheid === '%' ? '' : ' ') + eenheid : ''))}</span></li>`)}</ol>`;
 }
 
 /** Plek van één gebied tussen de andere: streepjes voor de anderen, stip voor het gebied, dikke streep voor Drenthe. */

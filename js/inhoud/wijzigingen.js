@@ -1,5 +1,16 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
+  { datum: '2026-12-24', regels: [
+    ['nieuw', 'Bouw je scenario: zet keuzes aan en uit, zoals geen nieuwe zonneparken, twee keer zoveel wind of betere isolatie, en zie direct wat ze in 2050 doen met de stroom van buiten, de stroom die blijft liggen, het gas en de pieken op het net. Ook voor elk uur van het jaar. Het staat op de voorpagina en op het tabblad dat eerst Verschilmakers heette.'],
+    ['nieuw', 'Je eigen scenario gaat rechtstreeks naar het Energietransitiemodel (ETM) van Quintel. Dat rekent het vanaf de site precies door, en daarna open je het in het model zelf. Met een link deel je het met anderen.'],
+    ['nieuw', 'Energie in Drenthe vanaf 1500: het stroombeeld laat nu ook 1500, 1800, 1900, 1950, 1990, 2010 en 2020 zien, met een grafiek over vijf eeuwen. 2010 en 2020 zijn gemeten, 1990 is teruggerekend en alles daarvoor is een reconstructie. Per jaar staat erbij welke aannames en bronnen we hebben gebruikt.'],
+    ['nieuw', 'Klik op een sector, energiebron of net in het stroombeeld of bij de negen indicatoren voor meer uitleg: hoe het is opgebouwd, of het voor Drenthe klopt, welke keuzes ertoe doen en hoe het bij de buren zit.'],
+    ['nieuw', 'Speel een dag af op de kaart van elke gemeente, wijk en buurt. Per uur zie je waar stroom over is en welke buurten elkaar kunnen helpen, op een zomerdag, een winterdag, een koude dag en twee lentedagen.'],
+    ['nieuw', 'Het verhaal op de voorpagina volgt de windstroom van De Drentse Monden en Oostermoer: van station Gasselte via Groningen terug naar Drenthe of het land in. Dit is een schatting met een eenvoudig netmodel, geen meting.'],
+    ['gewijzigd', 'Het 3D-beeld op de voorpagina speelt door en toont 28 april 2026, een dag met veel zon en veel wind. Ernaast staat 21 april, toen de zonneparken bij Barger-Compascuum en Coevorden veel meer leverden dan de rest, met uitleg waardoor dat komt.'],
+    ['nieuw', 'Elk thema heeft een blok Naar 2050, met wat het landelijke scenario aanneemt en waar Drenthe tussen de andere provincies staat.'],
+    ['nieuw', 'Het dossier van een gemeente of cluster zet de startcijfers van het ETM naast wat er is gemeten. Dat staat ook in het Word-bestand.'],
+  ] },
   { datum: '2026-12-23', regels: [
     ['nieuw', 'Energiebeeld in opbouw: het rapport dat in september 2027 klaar moet zijn, met de hoofdstukken en vragen uit de landelijke handreiking. Per vraag staat er wat er nu al te zeggen is, wat er nog nodig is en wie dat kan leveren. Je schrijft er je eigen tekst bij en neemt het hele concept mee als Word-bestand.'],
     ['nieuw', 'Vooruitkijken naar 2040 en 2050 met het Energietransitiemodel (ETM), voor Drenthe, Groningen, Friesland, Overijssel en Nederland: hoe de energie stroomt van bron naar gebruik, de negen indicatoren uit de landelijke handreiking en het aanbod en de vraag in elk uur van het jaar. Het scenario is Koersvaste Middenweg, het landelijke vertrekpunt voor alle energiebeelden.'],

@@ -1,8 +1,8 @@
 """Bouwt het verloop door de dag en het jaar uit de kwartierdata van de netbeheerders.
 
-  data/dagen.json     twee echte dagen (de afnamepiek en de terugleverpiek): totaal per kwartier, temperatuur en zon,
-                      en per dag van het jaar de afname, teruglevering en temperatuur van heel Drenthe
-  data/dagen.gz       dezelfde twee dagen per buurt en per half uur, voor het landschap op de startpagina
+  data/dagen.json     drie echte dagen (de afnamepiek, de terugleverpiek en een dag met veel zon én wind): totaal per
+                      kwartier, temperatuur en zon, en per dag van het jaar de afname, teruglevering en temperatuur
+  data/dagen.gz       dezelfde drie dagen per buurt en per half uur, voor het landschap op de startpagina
   data/profielen.gz   per gebied een gemiddelde winter- en zomerdag en het verloop over de maanden
 
 De .gz-bestanden pakt de browser zelf uit. De indeling staat in dagen.json onder 'vorm' en in de functies hieronder.
@@ -17,7 +17,7 @@ import numpy as np
 from gemeen import DATA, gebiedsreeksen, getal, kwartierdata, schrijf, tabel
 
 HIER = ZoneInfo("Europe/Amsterdam")
-DAGEN = {"winter": "2026-02-03", "lente": "2026-04-21"}
+DAGEN = {"winter": "2026-02-03", "lente": "2026-04-21", "zonwind": "2026-04-28"}
 
 
 def pak_in(naam, *delen):
@@ -41,7 +41,7 @@ def weer():
 
 def dagen(kw, tijd, uren):
     datum = np.array([t.strftime("%Y-%m-%d") for t in tijd])
-    uit, blok = {}, np.zeros((2, 2, 48, len(kw)), np.uint16)
+    uit, blok = {}, np.zeros((len(DAGEN), 2, 48, len(kw)), np.uint16)
     for d, (naam, dag) in enumerate(DAGEN.items()):
         q = np.flatnonzero(datum == dag)
         if len(q) != 96:
@@ -103,7 +103,7 @@ def main():
     d, blok = dagen(kw, tijd, uren)
     schaal, dag, maand = profielen(som, tijd)
     schrijf("dagen.json", {"dagen": d, "jaar": jaar(kw, tijd, uren), "duur": duur(som),
-                           "vorm": {"dagen.gz": "uint16 kW [winter, lente][afname, teruglevering][48 halve uren][679 buurten]",
+                           "vorm": {"dagen.gz": f"uint16 kW [{', '.join(DAGEN)}][afname, teruglevering][48 halve uren][679 buurten]",
                                     "profielen.gz": "float32 [885][hoogste kW, hoogste MWh], uint16 [885][winter, zomer][afname, teruglevering][24 uur], "
                                                     "uint16 [885][afname, teruglevering][okt..sep]; 65535 is de hoogste waarde"}})
     pak_in("dagen.gz", blok)

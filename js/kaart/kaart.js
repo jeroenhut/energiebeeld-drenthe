@@ -9,24 +9,29 @@ const NIVEAU = { buurt: 'buurten', wijk: 'wijken', gemeente: 'gemeenten' };
 const meng = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
 export class Kaart {
-  /** @param {(i:number)=>void} opGebied wordt aangeroepen als iemand een gebied op de kaart kiest */
-  constructor(el, m, opGebied) {
-    this.el = el; this.m = m; this.opGebied = opGebied; this.s = {}; this.data = new Map(); this.hang = -1;
+  /**
+   * @param {(i:number)=>void} opGebied wordt aangeroepen als iemand een gebied op de kaart kiest
+   * @param {(dag:string|null)=>void} [opDag] als iemand een dag kiest om af te spelen; zonder deze functie is die knop er niet
+   */
+  constructor(el, m, opGebied, opDag) {
+    this.el = el; this.m = m; this.opGebied = opGebied; this.opDag = opDag; this.s = {}; this.data = new Map(); this.hang = -1; this.spel = null; this.beurt = 0;
     zet(el, html`<div class="ls" role="img" aria-label="Kaart van Drenthe"></div><div class="kaartknoppen">
       <button type="button" data-doe="in" aria-label="Inzoomen">+</button><button type="button" data-doe="uit" aria-label="Uitzoomen">−</button>
       <button type="button" data-doe="reliëf" aria-pressed="false" title="Hoogte aan of uit">3D</button><button type="button" data-doe="vol" aria-label="Volledig scherm" aria-pressed="false">${icoon('kaart')}</button></div>
-      <div class="legenda"></div><div class="kaarttip" hidden></div>`);
+      ${opDag ? html`<button type="button" class="dagknop" data-doe="dag"></button><div class="dagspel" hidden></div>` : ''}<div class="legenda"></div><div class="kaarttip" hidden></div>`);
     this.L = new Landschap($('.ls', el), m.kaart);
     this.tip = $('.kaarttip', el);
     this.L.tekenLagen = c => this.teken(c);
     this.L.op('klik', (b, p) => this.klik(b, p)).op('zweef', (b, p) => this.wijs(b, p));
+    this.L.perBeeld = t => { this.t = t; return this.spel ? this.spel.stap(t) : false; };
+    $('.dagknop', el)?.addEventListener('click', () => opDag(this.s.dag ? null : 'zomer'));
     this.L.herpas = () => { if (this.s.gebied != null && Math.hypot(this.L.b - (this.breed || 0), this.L.h - (this.hoog || 0)) > 60) this.kijk(0); };
     $('.kaartknoppen', el).addEventListener('click', e => { const d = e.target.closest('[data-doe]')?.dataset.doe; if (d === 'in' || d === 'uit') this.L.zoom(d === 'in' ? 1.5 : 1 / 1.5); else if (d === 'vol') this.vol(); else if (d) { this.eigenRelief = !this.s.relief; this.zet({ relief: this.eigenRelief }); } });
     $('.legenda', el).addEventListener('click', e => { const n = e.target.closest('[data-niveau]')?.dataset.niveau; if (n) { this.eigenNiveau = n; this.zet({ niveau: n }); } });
     this.herkleur = () => this.kleur(0); addEventListener('kleurstand', this.herkleur);
     this.toets = e => { if (e.key === 'Escape' && this.el.classList.contains('vol')) this.vol(); }; addEventListener('keydown', this.toets);
   }
-  weg() { removeEventListener('kleurstand', this.herkleur); removeEventListener('keydown', this.toets); document.body.classList.remove('kaartvol'); this.L.weg(); }
+  weg() { this.beurt++; this.spel?.weg(); removeEventListener('kleurstand', this.herkleur); removeEventListener('keydown', this.toets); document.body.classList.remove('kaartvol'); this.L.weg(); }
   vol() { const v = this.el.classList.toggle('vol'); document.body.classList.toggle('kaartvol', v); $('[data-doe=vol]', this.el).setAttribute('aria-pressed', v); }
 
   /** Welke niveaus zijn zinvol: niet grover dan het gekozen gebied, en alleen gemeenten als er geen fijner cijfer is. */
@@ -45,17 +50,35 @@ export class Kaart {
     if (eerste || ander || oud.kolom !== s.kolom || oud.niveau !== s.niveau || oud.relief !== s.relief || oud.ramp !== s.ramp) this.kleur(eerste ? 0 : 800);
     if (eerste || ander || oud.relief !== s.relief) this.kijk(eerste ? 0 : 1100);
     if (d.lagen) this.haal(d.lagen);
+    if (this.opDag && (eerste || oud.dag !== s.dag || (s.dag && ander))) this.speel(oud.dag);
     this.L.vraag();
+  }
+
+  /** Begint, vervolgt of stopt het afspelen van een dag. Het spel tekent dan de blokken, de bogen en de klok in plaats van het cijfer. */
+  async speel(vorige) {
+    const { dag } = this.s, beurt = ++this.beurt, knop = $('.dagknop', this.el);
+    this.el.classList.toggle('nacht', !!dag); knop.setAttribute('aria-pressed', !!dag);
+    zet(knop, dag ? html`${icoon('sluit')} Stop met afspelen` : html`${icoon('speel')} Speel een dag af`);
+    if (!dag) { this.spel?.weg(); this.spel = null; if (vorige) { this.kleur(800); this.kijk(1100); } return; }
+    try {
+      const spel = this.spel || await import('./dagspel.js').then(x => x.Dagspel.maak(this, $('.dagspel', this.el)));
+      if (beurt !== this.beurt) return;
+      this.spel = spel; this.L.lijnKleur = [1, 1, 1]; this.L.lijnSterk = .13;
+      spel.toon(dag, this.s.gebied); this.kijk(1300); this.L.vraag();
+      $('.ls', this.el).setAttribute('aria-label', `Kaart van ${this.m.gebieden[this.s.gebied].naam}: per uur welke buurt stroom over heeft en welke buurt stroom nodig heeft. Het paneel op de kaart noemt de cijfers.`);
+    } catch (e) { console.error(e); if (beurt === this.beurt) this.opDag(null); }
   }
 
   /** Gebied (rijnummer) waar buurt b op het gekozen niveau bij hoort. */
   cel(b) {
     let i = this.m.eerste + b;
+    if (this.s.dag) return i;
     if (this.s.niveau === 'gemeente') return this.m.gemeenteVan(i);
     return this.s.niveau === 'wijk' ? this.m.gebieden[i].ouder : i;
   }
 
   kleur(duur) {
+    if (this.s.dag) return;
     const { m, s } = this, n = m.aantal, kl = new Float32Array(n * 3), ho = new Float32Array(n), k = m.kolommen[s.kolom], leden = new Set(m.gebieden[s.gebied].leden), heel = leden.size === n;
     const cel = [...Array(n).keys()].map(b => this.cel(b)), v = cel.map(i => m.waarde(s.kolom, i)), leeg = LEEG(), vaag = donker() ? .62 : .6;
     let kies;
@@ -84,12 +107,19 @@ export class Kaart {
     const { b, h } = this.L, smal = b < 640;
     this.breed = b; this.hoog = h;
     // Op een telefoon en in een dossier staat de legenda onder de kaart; anders houdt het gebied er ruimte voor vrij.
+    if (this.spel) {
+      const paneel = $('.dagspel', this.el), los = getComputedStyle(paneel).position === 'absolute';
+      this.L.uitsnede = { l: smal ? 10 : 30, r: smal ? 10 : 60, o: los ? paneel.offsetHeight + (this.el.classList.contains('vol') ? 24 : 60) : 20, b: smal ? 44 : 34 };
+      this.L.naarVak(this.spel.hoeken, duur, { kantel: .84, draai: -.16 });
+      return;
+    }
     const erop = getComputedStyle($('.legenda', this.el)).position === 'absolute';
     this.L.uitsnede = { l: 20, r: smal ? 20 : 64, o: !erop ? 16 : smal ? 190 : 130, b: smal || !erop ? 16 : 40 };
     this.L.naarVak(this.m.vak(this.s.gebied), duur, this.s.relief ? { kantel: .82, draai: -.16 } : { kantel: 0, draai: 0 });
   }
 
   legenda() {
+    if (this.s.dag) return;               // het klokpaneel vervangt de legenda
     const { m, s, leg } = this, k = m.kolommen[s.kolom], kan = this.niveaus(s.kolom, s.gebied), g = $('.legenda', this.el);
     const kop = html`<b>${k.naam}${k.eenheid && !leg.namen ? html` <span>${k.eenheid}</span>` : ''}</b>`;
     const lagen = (s.lagen || []).filter(l => LAAG[l]);
@@ -114,19 +144,20 @@ export class Kaart {
   teken(c) {
     const { L, m, s } = this;
     if (s.gebied == null) return;
-    const p = (x, y, z = 0) => L.punt(x, y, z), inkt = donker() ? '#f4eff7' : '#21142a', hal = donker() ? '#130a18' : '#f3f0f6';
+    const nacht = donker() || s.dag, p = (x, y, z = 0) => L.punt(x, y, z), inkt = nacht ? '#f4eff7' : '#21142a', hal = nacht ? '#130a18' : '#f3f0f6';
     const omlijn = (i, kleur, dik, z = 0) => { const r = m.rand(i); c.beginPath(); for (let a = 0; a < r.length; a += 4) { c.moveTo(...p(r[a], r[a + 1], z)); c.lineTo(...p(r[a + 2], r[a + 3], z)); } c.strokeStyle = kleur; c.lineWidth = dik; c.lineCap = 'round'; c.stroke(); };
     const soort = m.gebieden[s.gebied].soort;
-    if (!s.relief && (soort === 'provincie' || soort === 'cluster')) for (const g of m.gemeenten) omlijn(g, donker() ? '#ffffff59' : '#21142a59', 1);
-    if (s.gebied) omlijn(s.gebied, inkt, 2.5);
+    if (!s.relief && !s.dag && (soort === 'provincie' || soort === 'cluster')) for (const g of m.gemeenten) omlijn(g, donker() ? '#ffffff59' : '#21142a59', 1);
+    if (s.gebied) omlijn(s.gebied, s.dag ? '#ffffffb0' : inkt, s.dag ? 1.5 : 2.5);
     for (const l of opVolgorde(s.lagen || [])) { const d = this.data.get(l); if (d) { c.save(); LAAG[l].toon(c, p, d, L); c.restore(); } }
+    this.spel?.teken(c, this.t);
     if (this.hang >= 0) omlijn(this.hang, inkt, 2, L.nu[m.gebieden[this.hang].leden[0] * 4 + 3]);
     // Namen: één niveau onder het gekozen gebied, grootste eerst, zonder overlap. Een gemeentenaam mag daarvoor verder opschuiven dan een wijknaam.
     const kind = soort === 'buurt' ? m.gebieden[m.gebieden[s.gebied].ouder].kinderen : m.onder(s.gebied), geweest = [];
     const schuif = soort === 'provincie' || soort === 'cluster' ? [0, 9, -9, 17, -17, 25, -25] : [0, 7, -7];
     c.font = `600 ${L.b < 480 ? 12 : 13}px Archivo, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-    for (const i of [...kind].sort((a, b) => (b === s.gebied) - (a === s.gebied) || (m.waarde('inw', b) || 0) - (m.waarde('inw', a) || 0))) {
-      const g = m.gebieden[i], [x, y0] = p(g.x, g.y, s.relief ? L.nu[(g.leden[0]) * 4 + 3] * (g.leden.length > 1 ? 0 : 1) : 0), b = c.measureText(g.naam).width / 2 + 4;
+    for (const i of [...kind].sort((a, b) => (b === s.gebied) - (a === s.gebied) || (m.waarde('inw', b) || 0) - (m.waarde('inw', a) || 0)).slice(0, s.dag && soort !== 'provincie' ? 9 : 99)) {   // bij het afspelen minder namen, zodat de bogen vrij blijven
+      const g = m.gebieden[i], [x, y0] = p(g.x, g.y, s.relief || s.dag ? L.nu[(g.leden[0]) * 4 + 3] * (g.leden.length > 1 ? 0 : 1) : 0), b = c.measureText(g.naam).width / 2 + 4;
       if (x < b || x > L.b - b) continue;
       const y = schuif.map(d => y0 + d).find(y => y > 12 && y < L.h - 12 && !geweest.some(q => x - b < q[2] && x + b > q[0] && y - 9 < q[3] && y + 9 > q[1]));
       if (y === undefined) continue;
@@ -140,7 +171,7 @@ export class Kaart {
     let tekst = null;
     const raak = !p ? [] : opVolgorde(s.lagen || []).reverse().map(l => this.data.get(l) && LAAG[l].raak?.(this.data.get(l), (x, y) => this.L.punt(x, y), p, this.L.terug(...p))).filter(Boolean);
     if (raak.length) tekst = html`${raak.slice(0, 3).map(t => html`<div>${t}</div>`)}`;
-    if (!tekst && i >= 0) { const g = m.gebieden[i], gem = m.gemeenteVan(i); tekst = html`<b>${g.naam}</b>${gem !== i ? html`<br><span>${m.gebieden[gem].naam}</span>` : ''}<br>${m.tekst(s.kolom, m.waarde(s.kolom, i))}`; }
+    if (!tekst && i >= 0) { const g = m.gebieden[i], gem = m.gemeenteVan(i); tekst = html`<b>${g.naam}</b>${gem !== i ? html`<br><span>${m.gebieden[gem].naam}</span>` : ''}<br>${this.spel ? this.spel.uitleg(b) : m.tekst(s.kolom, m.waarde(s.kolom, i))}`; }
     $('.ls', this.el).classList.toggle('wijst', i >= 0);
     this.tip.hidden = !tekst;
     if (tekst) { zet(this.tip, tekst); const w = this.tip.offsetWidth, h = this.tip.offsetHeight; this.tip.style.transform = `translate(${Math.min(this.L.b - w - 10, Math.max(10, p[0] + 16))}px,${p[1] - h - 14 < 8 ? p[1] + 18 : p[1] - h - 14}px)`; }

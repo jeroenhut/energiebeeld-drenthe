@@ -1,5 +1,5 @@
 /** Hoofdsite: het adres lezen en de juiste pagina laden. */
-import { $, zet, html, begrippenAan } from './kern/basis.js';
+import { $, zet, html, begrippenAan, springNaar } from './kern/basis.js';
 import { grafiekenAan } from './kern/grafiek.js';
 import { schilAan, navigatie } from './kern/schil.js';
 import { THEMAS, THEMA } from './inhoud/themas.js';
@@ -18,6 +18,15 @@ export function leesAdres(hash = location.hash) {
   if (deel === 'vooruit' || deel === 'etm') return { pagina: 'vooruit', tab: rest[0] || 'nu', q };
   if (deel === 'proces') return { pagina: 'stand', q };
   return { pagina: PAGINAS[deel] ? deel : 'start', q };
+}
+
+/** Soms mislukt het ophalen van één bestand. Eén keer opnieuw laden lost dat bijna altijd op; pas daarna krijgt de bezoeker een melding. */
+function herkans(mis) {
+  try {
+    if (!mis) sessionStorage.removeItem('herkansing');
+    else if (!sessionStorage.getItem('herkansing')) { sessionStorage.setItem('herkansing', '1'); location.reload(); return true; }
+  } catch { /* de browser bewaart niets: dan meteen de melding */ }
+  return false;
 }
 
 let nu = null, beurt = 0, bezig = false;
@@ -40,13 +49,15 @@ async function ga() {
       if (mijn !== beurt && nu.pagina !== r.pagina) { (typeof uit === 'function' ? uit : uit?.weg)?.(); return; }
       if (typeof uit === 'function') nu.weg = uit; else { nu.weg = uit?.weg; nu.werkBij = uit?.werkBij; }
       if (bezig) nieuw.focus({ preventScroll: true });
-      bezig = true;
+      bezig = true; herkans(false);
     } catch (e) {
       console.error(e);
+      if (herkans(true)) return;
       zet($('#inhoud'), html`<div class="wikkel" style="padding:64px 0"><h1>Dit laadt niet</h1><p style="margin:16px 0 24px">Een bestand is niet opgehaald. Meestal helpt het om de pagina te vernieuwen.</p><button class="knop" type="button" onclick="location.reload()">Vernieuwen</button></div>`);
     } finally { clearTimeout(wacht); }
   }
-  if (r.q?.naar) document.getElementById(r.q.naar)?.scrollIntoView({ behavior: 'smooth' });
+  const doel = r.q?.naar && document.getElementById(r.q.naar);
+  if (doel) springNaar(doel);
 }
 
 schilAan(); begrippenAan(); grafiekenAan();

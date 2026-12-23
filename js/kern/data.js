@@ -22,19 +22,25 @@ export const uitgepakt = naam => een(`data/${naam}.gz`, async r => {
   return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 });
 
-/** Twee echte dagen per buurt: kw(dag 0 winter | 1 lente, richting 0 afname | 1 teruglevering, halfuur) geeft 679 waarden. */
+/** Drie gemeten dagen per buurt: kw(dag 0 koudste piek | 1 zonnigste middag | 2 zon en wind, richting 0 afname | 1 teruglevering, halfuur) geeft 679 waarden. */
 export async function dagen() {
-  const [uitleg, b] = await Promise.all([json('dagen'), uitgepakt('dagen')]), a = new Uint16Array(b), n = a.length / (2 * 2 * 48);
+  const [uitleg, b] = await Promise.all([json('dagen'), uitgepakt('dagen')]), a = new Uint16Array(b), n = a.length / (Object.keys(uitleg.dagen).length * 2 * 48);
   return { ...uitleg, n, kw: (dag, richting, half) => { const o = ((dag * 2 + richting) * 48 + half) * n; return a.subarray(o, o + n); } };
 }
 
-/** Gemiddelde winter- en zomerdag (MW per uur) en maandsom (MWh) van één gebied. */
-export async function profiel(i) {
+/** Gemiddelde winter- en zomerdag en maandsommen van alle gebieden: mw(gebied, 0 winter | 1 zomer, 0 afname | 1 teruglevering, uur) en mwh(gebied, richting, maand). */
+export async function profielen() {
   const b = await uitgepakt('profielen'), n = b.byteLength / (8 + 2 * 96 + 2 * 24);
   const schaal = new Float32Array(b, 0, n * 2), dag = new Uint16Array(b, n * 8, n * 96), maand = new Uint16Array(b, n * 8 + n * 192, n * 24);
-  const [kw, mwh] = [schaal[i * 2] / 65535 / 1000, schaal[i * 2 + 1] / 65535];
-  const uur = (s, r) => Array.from(dag.subarray(i * 96 + (s * 2 + r) * 24, i * 96 + (s * 2 + r + 1) * 24), v => v * kw);
-  const mnd = r => Array.from(maand.subarray(i * 24 + r * 12, i * 24 + (r + 1) * 12), v => v * mwh);
-  const paar = s => { const [a, t] = [uur(s, 0), uur(s, 1)]; return a.map((v, u) => [v, t[u]]); };
-  return { dag: { Winter: paar(0), Zomer: paar(1) }, maand: { af: mnd(0), tl: mnd(1) } };
+  return {
+    mw: (i, seizoen, richting, uur) => dag[i * 96 + (seizoen * 2 + richting) * 24 + uur] * schaal[i * 2] / 65535 / 1000,
+    mwh: (i, richting, mnd) => maand[i * 24 + richting * 12 + mnd] * schaal[i * 2 + 1] / 65535,
+  };
+}
+
+/** Gemiddelde winter- en zomerdag (MW per uur, [afname, teruglevering]) en maandsom (MWh) van één gebied. */
+export async function profiel(i) {
+  const p = await profielen(), paar = s => Array.from({ length: 24 }, (_, u) => [p.mw(i, s, 0, u), p.mw(i, s, 1, u)]);
+  const maand = r => Array.from({ length: 12 }, (_, k) => p.mwh(i, r, k));
+  return { dag: { Winter: paar(0), Zomer: paar(1) }, maand: { af: maand(0), tl: maand(1) } };
 }

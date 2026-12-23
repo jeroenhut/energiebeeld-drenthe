@@ -11,6 +11,7 @@ import { Kaart } from '../kaart/kaart.js';
 import { THEMAS, THEMA } from '../inhoud/themas.js';
 import { signalen, samenloop, aandeelStatus, SAMENLOOP, GROEPEN } from '../inhoud/signalen.js';
 import { soortnaam, samenvatting, kernfeiten, cijfers } from '../inhoud/gebied.js';
+import { startcijfers, startblok, startWord } from '../inhoud/startcijfers.js';
 import { CHECK } from '../inhoud/proces.js';
 import { bronregel, haal } from './bronnen.js';
 import { maak as energiebeeld } from './energiebeeld.js';
@@ -69,16 +70,17 @@ function kies(el, m) {
 function dossier(el, m, g, opnieuw) {
   const n = new Notities(g.id), c = { m, g, n, opnieuw, lijst: [], filter: 'alles' };
   document.title = `Uitwerken: ${g.naam} · Energiebeeld Drenthe`;
-  const loop = samenloop(m, g.i), delen = [['gebied', 'Het gebied'], ...(loop.length > 1 ? [['samen', 'Waar het samenkomt']] : []), ['punten', 'Wat er speelt'], ['vragen', 'Vragen per thema'], ['check', 'Klaar voor de volgende stap'], ['vrij', 'Eigen notities'], ['cijfers', 'Alle cijfers']];
+  const loop = samenloop(m, g.i), inEtm = ['gemeente', 'cluster'].includes(g.soort), delen = [['gebied', 'Het gebied'], ...(loop.length > 1 ? [['samen', 'Waar het samenkomt']] : []), ['punten', 'Wat er speelt'], ['vragen', 'Vragen per thema'], ...(inEtm ? [['etm', 'Startcijfers in het ETM']] : []), ['check', 'Klaar voor de volgende stap'], ['vrij', 'Eigen notities'], ['cijfers', 'Alle cijfers']];
   zet(el, html`<div class="wikkel dossier"><header class="dossierkop"><div><p class="stil"><a href="#uitwerken">Uitwerken</a> <i aria-hidden="true">/</i> ${soortnaam(m, g.i)}</p><h1>${g.naam}</h1></div>
       <div class="knoppen geenprint"><button type="button" class="knop" data-doe="word">${icoon('laad')} Word-bestand</button><button type="button" class="knop stil2" data-doe="print">${icoon('print')} Afdrukken</button></div><p class="middel stil geenprint">${n.kan ? 'Keuzes en notities blijven in deze browser en gaan mee in het Word-bestand.' : 'Je browser bewaart hier niets. Maak het Word-bestand voordat je de pagina sluit.'}</p><p class="alleenprint klein">Afgedrukt op ${datum(new Date().toLocaleDateString('sv-SE'))} vanaf de proefsite Energiebeeld Drenthe. De cijfers zijn indicatief en niet gecontroleerd door de netbeheerders.</p></header>
     <div class="dossierrooster"><nav class="delen geenprint" aria-label="Onderdelen van dit dossier"><ol>${delen.map(([id, naam]) => html`<li><button type="button" data-naar="${id}">${naam}<span data-tel="${id}"></span></button></li>`)}</ol><button type="button" class="wis" data-doe="wis">Wis alles van dit dossier</button></nav>
       <div class="dossierblad" data-kolom>
-        <section id="d-gebied"><h2>Het gebied</h2><dl class="feiten">${kernfeiten(m, g.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl><div class="antwoord">${samenvatting(m, g.i)}</div><div data-laat="dag"></div>
+        <section id="d-gebied"><h2>Het gebied</h2><dl class="feiten">${kernfeiten(m, g.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl><div class="antwoord">${samenvatting(m, g.i)}</div><div data-laat="dag"></div><div data-laat="overenweer"></div>
           <h3 class="tussenkop">Plannen en ruimte op het net</h3><div class="kaartvak dossierkaart"></div><p class="klein stil grafuitleg">De kleur laat zien of er ruimte is voor extra afname. Daaroverheen: woningbouwplannen, bedrijventerreinen, energieprojecten en hoogspanningsstations. <a class="geenprint" href="#gebied/${g.id}?t=net">Open de grote kaart</a></p></section>
         ${loop.length > 1 ? html`<section id="d-samen"><h2>Waar het samenkomt</h2><p>Buurten waar meer thema's tegelijk spelen. Daar is het zinvol om niet per thema te kijken, maar naar de hele plek.</p>${samentabel(m, loop)}</section>` : ''}
         <section id="d-punten"><h2>Wat er speelt</h2><p>Afgeleid uit de cijfers met vaste regels. Kies per punt wat jullie ermee doen.</p><div data-laat="punten"><p class="stil">Even geduld</p></div></section>
         <section id="d-vragen"><h2>Vragen per thema</h2><p>Deze vragen kan de site niet beantwoorden. Schrijf op wat jullie weten of wie het moet uitzoeken.</p>${THEMAS.map(t => html`<details class="uitklap themavragen"><summary><span>${icoon(t.icoon)}${t.naam}</span></summary><div><ul class="vragen">${t.uitwerking.map(v => html`<li>${v}</li>`)}</ul>${veld(`thema:${t.id}`, `Notitie bij ${t.naam.toLowerCase()}`, n.d.thema[t.id])}</div></details>`)}</section>
+        ${inEtm ? html`<section id="d-etm"><h2>Startcijfers in het ETM</h2><p>Willen jullie dit gebied laten doorrekenen? Dan begint het Energietransitiemodel (ETM) met deze cijfers. Een deel is geschat. Loop ze eerst na.</p><div data-laat="etm"><p class="stil">Even geduld</p></div></section>` : ''}
         <section id="d-check"><h2>Klaar voor de volgende stap</h2><p>Controlevragen uit het concept-plan van aanpak, voor dit gebied.</p><ul class="checks">${CHECK.map(([id, v]) => html`<li><span id="c-${id}">${v}</span>${knoppen('check', id, STAND, n.d.check[id], `c-${id}`)}</li>`)}</ul></section>
         <section id="d-vrij"><h2>Eigen notities</h2>${veld('vrij', 'Wat moet verder mee: lokale plannen, namen van dossiers, afspraken', n.d.vrij, 6)}</section>
         <section id="d-cijfers"><h2>Alle cijfers</h2><details class="uitklap"><summary>Toon de cijfers per thema, naast die van Drenthe</summary><div>${cijfers(m, g.i).map(([t, l]) => html`<h3 class="groepkop">${t.naam}</h3><table><thead><tr><th scope="col">Cijfer</th><th scope="col" class="r">${g.naam}</th><th scope="col" class="r">Drenthe</th></tr></thead><tbody>${l.map(([a, b, d]) => html`<tr><td>${a}</td><td class="r">${b}</td><td class="r stil">${d}</td></tr>`)}</tbody></table>`)}</div></details></section>
@@ -87,8 +89,11 @@ function dossier(el, m, g, opnieuw) {
   const kaart = c.kaart = new Kaart($('.dossierkaart', el), m, i => { location.hash = '#gebied/' + m.gebieden[i].id; });
   kaart.zet({ kolom: 'naf', ramp: 'net', gebied: g.i, lagen: LAGEN });
   if (m.waarde('af', g.i) != null) profiel(g.i).then(p => { const v = $('[data-laat=dag]', el); if (v) zet(v, html`<h3 class="tussenkop">Een gemiddelde winterdag en zomerdag</h3>${dagprofiel(p.dag)}<ul class="stapelleg"><li><i style="background:var(--vraag)"></i>afname van het net</li><li><i style="background:var(--opwek-vlak)"></i>teruglevering</li></ul>${bronregel('netbeheerders-kwartierdata', 'okt 2025 – sep 2026')}`); }).catch(console.error);
+  import('../inhoud/overenweer.js').then(x => x.overenweer(m, g.i, dag => `#gebied/${g.id}?dag=${dag}`)).then(h => { const v = $('[data-laat=overenweer]', el); if (v && h) zet(v, h); }).catch(e => console.error(e));
   signalen(m, g.i).then(l => { if (!el.isConnected) return; c.lijst = l.map(p => ({ ...p, id: sleutel(p) })); punten(c, el); tellers(c, el); })
     .catch(e => { console.error(e); const v = $('[data-laat=punten]', el); if (v) zet(v, html`<p>De punten zijn niet geladen. Vernieuw de pagina om het opnieuw te proberen.</p>`); });
+  startcijfers(m, g.i).then(s => { const v = $('[data-laat=etm]', el); if (v) zet(v, startblok(s)); })
+    .catch(e => { console.error(e); const v = $('[data-laat=etm]', el); if (v) zet(v, html`<p>De startcijfers zijn niet geladen. Vernieuw de pagina om het opnieuw te proberen.</p>`); });
   luister(c, el);
   tellers(c, el);
 
@@ -186,6 +191,9 @@ async function word({ m, g, n, lijst, kaart }) {
 
   w.kop(1, 'Vragen per thema');
   for (const t of THEMAS) { w.kop(2, t.naam); for (const v of t.uitwerking) w.punt(v); if (n.d.thema[t.id]) for (const r of n.d.thema[t.id].split('\n')) w.alinea(r); else w.ruimte(2); }
+
+  const start = await startcijfers(m, g.i);
+  if (start) { bronnen.add('etm'); for (const r of start.rijen) bronnen.add(r.bron); w.kop(1, 'Startcijfers in het ETM'); startWord(w, start, g.naam); }
 
   w.kop(1, 'Klaar voor de volgende stap');
   w.tabel(['Controlevraag', 'Stand'], CHECK.map(([id, v]) => [v, STAND[n.d.check[id]] || '']), [6, 1]);

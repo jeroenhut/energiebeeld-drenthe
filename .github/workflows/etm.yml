@@ -9,7 +9,7 @@ on:
       wat:
         description: Wat moet er gebeuren?
         type: choice
-        options: [ophalen, alleen verschilmakers, doorrekenen testen]
+        options: [ophalen, alleen verschilmakers, verschilmakers met combinaties, doorrekenen testen]
         default: ophalen
   schedule:
     - cron: "17 5 1 * *"   # elke eerste van de maand, 06:17 Nederlandse wintertijd
@@ -33,7 +33,7 @@ jobs:
           python-version: "3.13"
       - run: pip install -q -r scripts/requirements.txt
       - name: ETM-cijfers ophalen
-        run: python scripts/bronnen/etm.py ${{ inputs.wat == 'alleen verschilmakers' && 'knoppen' || '' }}
+        run: python scripts/bronnen/etm.py ${{ inputs.wat == 'alleen verschilmakers' && 'knoppen' || inputs.wat == 'verschilmakers met combinaties' && 'paren' || '' }}
       - name: Data opnieuw bouwen en controleren
         # Op een werkbranch gaat het door als de controle nog iets vindt, zodat je met de nieuwe bestanden verder kunt.
         continue-on-error: ${{ github.ref_name != 'main' }}

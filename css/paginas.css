@@ -17,19 +17,21 @@
 @media (min-width:820px) and (max-width:1100px){.hs.hero>div{width:42%}.hs.hero h1{font-size:2.5rem}}
 .hs h1{margin-bottom:20px}.hs h2{margin-bottom:16px}
 .hs p{font-size:1.0625rem;color:var(--tekst2)}
+.hs>div>*+*{margin-top:14px}.hs>div>h2+*{margin-top:0}
 .hs .intro{font-size:1.1875rem;line-height:1.5}
 .hs .knoppen{margin-top:30px}
+.naarbouw{margin-top:18px;font-size:.9375rem}.naarbouw a{color:inherit;display:inline-flex;align-items:center;gap:8px}.naarbouw .icoon{width:18px;height:18px}
 .verhaal .knop{background:var(--tekst);color:var(--licht)}
 .verhaal .knop.stil2{background:transparent;color:inherit}
-.klok,.toelegenda{position:absolute;right:max(32px,calc(50vw - 780px));bottom:32px;width:min(320px,calc(100% - 40px));background:var(--plaat);border-radius:var(--r2);padding:16px 18px;transition:background-color .6s;z-index:3}
+.klok,.toelegenda{position:absolute;right:max(32px,calc(50vw - 780px));bottom:32px;width:min(320px,calc(100% - 40px));background:var(--plaat);border-radius:var(--r2);padding:16px 18px;transition:background-color .6s,translate .6s var(--veer);z-index:3}
+/* Bij de opening staat de proefmelding nog boven het beeld: dan valt de onderrand van het paneel anders buiten het scherm. */
+@media (min-width:820px){.verhaal:has(.hero.nu) .klok{translate:0 -34px}}
 .klok p{margin:0;max-width:none}
 .klok-kop{font-size:.9375rem;color:var(--tekst2)}
 .klok-kop .getal{font-size:2.25rem;color:var(--tekst);margin-right:4px}
 .klok-baan{position:relative;height:56px;margin:10px 0 8px}
 .klok-baan svg{width:100%;height:100%}
-.klok-baan .lijn{fill:none;stroke:#a78af7;stroke-width:2;vector-effect:non-scaling-stroke}
-.klok-baan .vlak{fill:#a78af7;opacity:.22}
-[data-licht=dag] .klok-baan .lijn{stroke:#b06f00}[data-licht=dag] .klok-baan .vlak{fill:#e0a21a}
+.klok-baan path{vector-effect:non-scaling-stroke}.klok-baan .lijn{fill:none;stroke-width:2}
 .klok-baan i{position:absolute;top:-4px;bottom:0;width:2px;margin-left:-1px;background:var(--tekst)}
 .klok-baan input{position:absolute;inset:-6px 0;width:100%;height:68px;margin:0;opacity:0;cursor:ew-resize}
 .klok-baan:focus-within{outline:3px solid var(--lila);outline-offset:4px;border-radius:4px}
@@ -39,13 +41,20 @@
 .klok-voet button .icoon{width:17px;height:17px;fill:currentColor}
 .klok-voet .weer{display:flex;align-items:center;gap:8px;margin-left:auto}
 .klok-voet .weer svg{display:none;width:18px;height:18px;fill:none;stroke:var(--tekst);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.klok[data-bron=wind] .weer svg{display:block}
-.klok[data-bron=wind] .lijn{stroke:#e9b13d}.klok[data-bron=wind] .vlak{fill:#e9b13d}
+.klok.windpijl .weer svg{display:block}
+.klok.zonderdag :is(.klok-baan,.klok-voet,.klok-leg){display:none}
+.klok-leg{display:flex;flex-wrap:wrap;gap:3px 14px;margin:0 0 8px;font-size:.8125rem;color:var(--tekst2)}.klok-leg[hidden]{display:none}
+.klok-leg li{display:flex;align-items:center;gap:6px}.klok-leg i,.klok-delen dt i{width:10px;height:10px;border-radius:3px;flex:none}.klok-leg i.streep{height:3px;width:14px;border-radius:2px}
+.klok-delen{margin:12px 0 4px}.klok-delen[hidden]{display:none}
+.klok-delen>div{display:flex;gap:2px;height:14px}.klok-delen>div i{flex:0 0 0;min-width:0;border-radius:3px;transition:flex-grow .2s linear}
+.klok-delen dl{margin:9px 0 0;display:grid;gap:3px;font-size:.875rem}.klok-delen dl div{display:flex;align-items:baseline;gap:8px}
+.klok-delen dt{display:flex;align-items:center;gap:8px;color:var(--tekst2)}.klok-delen dd{margin:0 0 0 auto;font-weight:600;color:var(--tekst)}
 .klok-keuze{display:flex;gap:2px;padding:3px;margin-bottom:12px;background:color-mix(in srgb,var(--tekst) 10%,transparent);border-radius:var(--r1)}.klok-keuze[hidden]{display:none}
-.klok-keuze button{flex:1;min-height:32px;border-radius:calc(var(--r1) - 3px);font-size:.875rem;font-weight:560;color:var(--tekst2);transition:background-color .2s,color .2s}
+.klok-keuze button{flex:1;white-space:nowrap;min-height:32px;border-radius:calc(var(--r1) - 3px);font-size:.875rem;font-weight:560;color:var(--tekst2);transition:background-color .2s,color .2s}
+.klok-keuze.veel{flex-wrap:wrap}.klok-keuze.veel button{flex:1 1 auto;padding-inline:10px}
 .klok-keuze button[aria-pressed=true]{background:color-mix(in srgb,var(--tekst) 16%,var(--plaat));color:var(--tekst)}
 .klok.zelf .klok-kop{font-size:.875rem}
-.hs p.hint{margin-top:18px;font-size:.875rem}.hs p.bij{font-size:.875rem}
+.hs p.hint{margin-top:18px;font-size:.875rem;max-width:44ch}.hs p.bij{font-size:.875rem}
 .toelegenda{width:auto;max-width:320px;font-size:.875rem}
 .toelegenda b{display:block;margin-bottom:9px;font-weight:600}
 .toelegenda ul{display:grid;gap:6px}.toelegenda li{display:flex;gap:9px;align-items:center;color:var(--tekst2)}
@@ -110,14 +119,15 @@
 }
 @media (min-width:820px){
   /* Van dichtbij loopt het landschap onder de tekst door; een zachte achtergrond houdt de letters leesbaar. */
-  .hs[data-stap="3"]>div{position:relative}
-  .hs[data-stap="3"]>div::before{content:"";position:absolute;z-index:-1;inset:-120px -140px -120px max(-50vw,-600px);background:radial-gradient(closest-side at 62% 50%,color-mix(in srgb,var(--licht) 88%,transparent) 45%,transparent)}
+  .hs:is([data-stap="3"],[data-stap="4"])>div{position:relative}
+  .hs:is([data-stap="3"],[data-stap="4"])>div::before{content:"";position:absolute;z-index:-1;inset:-120px -140px -120px max(-50vw,-600px);background:radial-gradient(closest-side at 62% 50%,color-mix(in srgb,var(--licht) 88%,transparent) 45%,transparent)}
 }
 @media (max-width:819px){
   .hs,.hs.hero{align-items:flex-end;width:calc(100% - 24px);padding-bottom:12px}
-  .hs{min-height:135svh}
+  /* Eerst een scherm vol kaart, dan schuift de tekst eroverheen. */
+  .hs{min-height:0;padding-top:86svh}
   .hs>div,.hs.hero>div{width:100%;background:var(--plaat);border-radius:var(--r2);padding:20px;transition:background-color .6s}
-  .hs.hero{min-height:calc(100svh - var(--kop) - 55px)}
+  .hs.hero{min-height:calc(100svh - var(--kop) - 55px);padding-top:0}
   .hs.hero>div{background:none;padding:0 8px 12px}
   .hs h1{margin-bottom:12px}.hs h2{margin-bottom:10px}
   .hs p{font-size:1rem}.hs .intro{font-size:1.0625rem}
@@ -151,6 +161,21 @@ body.kaartvol{overflow:hidden}
 .niveaus{display:flex;gap:2px;margin-top:11px;padding:3px;background:var(--op2);border-radius:var(--r1)}
 .niveaus button{flex:1;min-height:30px;border-radius:calc(var(--r1) - 3px);font-size:.8125rem;font-weight:540;color:var(--inkt2);padding:0 10px}
 .niveaus button[aria-pressed=true]{background:var(--op);color:var(--inkt);box-shadow:0 1px 2px #21142a26}
+
+/* Een dag afspelen op de kaart: altijd op een donkere kaart, want dan zijn de bogen goed te volgen. */
+.kaartvak.nacht{background:#170b1e}.kaartvak.nacht .legenda,.kaartvak.nacht [data-doe=reliëf]{display:none}
+.dagknop{position:absolute;left:16px;top:16px;z-index:3;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 13px;border-radius:var(--r1);background:var(--accent);color:var(--accent-op);font-weight:600;font-size:.9375rem;box-shadow:var(--schaduw);transition:background-color .2s}
+.dagknop .icoon{width:18px;height:18px}.dagknop:not([aria-pressed=true]) .icoon{fill:currentColor}
+.dagknop:hover{background:color-mix(in srgb,var(--accent) 86%,var(--inkt))}
+.dagknop[aria-pressed=true]{background:#38224a;color:#f6f1f8}.dagknop[aria-pressed=true]:hover{background:#4a2f60}
+.dagspel{--licht:#170b1e;--tekst:#f6f1f8;--tekst2:#cfc3d8;--plaat:#24132e;position:absolute;left:16px;right:16px;bottom:52px;z-index:3;max-width:1080px;margin-inline:auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 28px;align-items:center;padding:14px 20px 12px;border-radius:var(--r2);background:var(--plaat);color:var(--tekst)}
+.dagspel[hidden]{display:none}.vol .dagspel{bottom:16px}
+.dagspel .klok{display:contents}
+.dagspel-kop{margin:0;line-height:1.3}.dagspel-kop b{display:block;font-weight:600}.dagspel-kop span,.dagspel-uitleg{color:var(--tekst2);font-size:.875rem}
+.dagspel .klok-keuze{margin:0;justify-self:end}.dagspel .klok-keuze button{padding-inline:14px}
+.dagspel .klok-kop{align-self:end}.dagspel .klok-baan{margin:0;height:64px}.dagspel .klok-leg{margin:0;justify-content:flex-end}
+.dagspel .klok-voet{grid-column:1;grid-row:3}.dagspel .klok-leg{grid-column:2;grid-row:3}
+.dagspel .dagspel-uitleg{grid-column:1/-1;margin:2px 0 0;padding-top:9px;border-top:1px solid #ffffff1f;font-size:.8125rem;line-height:1.4;max-width:none}
 
 .stuur{padding:20px 0 0;display:grid;gap:14px}
 .wissel{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--op3);border-radius:var(--r2)}
@@ -231,6 +256,17 @@ body.kaartvol{overflow:hidden}
 .matrixleg{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin:14px 0 8px;font-size:.75rem;color:var(--inkt2);line-height:1.35}
 .matrixleg li{display:flex;gap:8px}.matrixleg .icoon{width:15px;height:15px;margin-top:1px}
 @media (max-width:480px){.matrix{min-width:350px;font-size:.75rem}.matrix thead td{width:104px}.matrix tbody td a{font-size:.6875rem}}
+/* Stroom over en weer: links wat buurten nodig hebben, rechts wat ze over hebben. Het volle deel gaat van buurt naar buurt. */
+.hw{margin:18px 0 12px}
+.hw>*{display:grid;grid-template-columns:20px 84px minmax(0,1.6fr) minmax(0,1fr) 60px;gap:0;align-items:center}
+.hw-kop{margin:0 0 4px;font-size:.8125rem;color:var(--inkt2)}.hw-kop span:nth-child(3){text-align:right;padding-right:8px}.hw-kop span:nth-child(4){padding-left:8px}.hw-kop span:last-child{text-align:right;white-space:nowrap}
+.hw a{min-height:38px;border-radius:var(--r1);margin-inline:-8px;padding-inline:8px;color:inherit;text-decoration:none}
+.hw a .icoon{width:14px;height:14px;fill:currentColor;color:var(--accent)}
+.hw a:hover{background:var(--op2)}.hw a:hover b{text-decoration:underline;text-underline-offset:.18em}.hw b{font-weight:560;font-size:.875rem}.hw a>.getal{text-align:right;font-size:1rem}
+.hw-balk{display:flex;height:16px}.hw-balk.nodig{justify-content:flex-end;border-right:1px solid var(--inkt2)}
+.hw-balk>span{display:flex;background:color-mix(in srgb,var(--vraag) 30%,var(--op));border-radius:3px 0 0 3px;overflow:hidden}.hw-balk.nodig>span{flex-direction:row-reverse}
+.hw-balk.over>span{background:color-mix(in srgb,var(--opwek-vlak) 34%,var(--op));border-radius:0 3px 3px 0}
+.hw-balk i{background:var(--vraag)}.hw-balk.over i{background:var(--opwek-vlak)}.hw-balk i.wind{background:var(--wind)}
 .groepkop{font-size:.9375rem;margin:20px 0 4px;color:var(--inkt2);font-weight:560;font-stretch:100%}
 .signalen details{border-bottom:1px solid var(--rand)}
 .signalen summary{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;padding:10px 0;cursor:pointer;list-style:none;font-size:.9375rem}
@@ -246,6 +282,10 @@ body.kaartvol{overflow:hidden}
   .kaartvak:not(.vol) .legenda>ul:not(.lagenleg,.naast){grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
   .paneel{padding-inline:16px}
   .vol .legenda{left:10px;bottom:10px;max-width:calc(100% - 20px)}
+  .dagspel{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 16px 14px}.kaartvak:not(.vol) .dagspel{position:static;border-radius:0}
+  .vol .dagspel{left:10px;right:10px;bottom:10px}.dagknop{left:10px;top:10px}
+  .dagspel-kop{display:flex;justify-content:space-between;gap:12px}.dagspel .klok-keuze{justify-self:stretch}.dagspel .klok-keuze button{padding-inline:6px}
+  .dagspel .klok-kop .getal{font-size:1.75rem}.dagspel .klok-baan{height:52px}.dagspel :is(.klok-voet,.klok-leg){grid-column:1;grid-row:auto}.dagspel .klok-leg{justify-content:flex-start}
   .kaartknoppen{right:10px;top:10px}.kaartknoppen button{width:40px;height:40px}
   .niveaus{margin-top:8px}.themakeuze a{min-height:62px;padding:0 5px;font-size:.75rem}
   .signalen summary{grid-template-columns:84px 1fr}.signalen details>div{padding-left:92px}

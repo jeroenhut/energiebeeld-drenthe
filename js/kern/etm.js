@@ -48,6 +48,17 @@ class Knoppen {
   pct(id, cijfer) { return (this.w(cijfer, id) / this.w(cijfer) - 1) * 100; }
   /** Zo klein dat het niets zegt: minder dan 1%, of binnen de ruis van het model zelf. */
   klein(id, cijfer) { return Math.abs(this.pct(id, cijfer)) < Math.max(1, this.ruis[cijfer] || 0); }
+  knop(id) { return this.knoppen[this.nr[id] - 1]; }
+  /** Het nummer van een paar in paar.n, of -1 als die twee niet samengaan omdat ze aan hetzelfde schuifje zitten. */
+  paarnr(a, b) { const [x, y] = [this.nr[a], this.nr[b]].sort((p, q) => p - q); return this.paar.n.findIndex(([p, q]) => p === x && q === y); }
+  /**
+   * Een cijfer als alle gekozen knoppen tegelijk anders staan: de losse verschillen opgeteld, plus wat elk paar daar samen nog aan verandert.
+   * Voor een of twee knoppen is dat wat het ETM zelf uitrekende. Vanaf drie is het een schatting, met een gewicht uit de proefcombinaties.
+   */
+  samen(cijfer, ids) {
+    const nul = this.w(cijfer), extra = this.paar.w[cijfer], g = ids.length > 2 ? this.paar.gewicht[cijfer] : 1;
+    return Math.max(0, ids.reduce((som, a, i) => ids.slice(i + 1).reduce((t, b) => t + g * (extra[this.paarnr(a, b)] || 0), som + this.w(cijfer, a) - nul), nul));
+  }
 }
 let knop;
 export const knoppen = () => knop || (knop = json('etm/knoppen').then(d => new Knoppen(d)).catch(e => { knop = null; throw e; }));

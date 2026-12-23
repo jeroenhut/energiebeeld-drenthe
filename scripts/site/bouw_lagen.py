@@ -11,6 +11,7 @@ import re
 import sys
 from collections import defaultdict
 
+import numpy as np
 import shapely
 from shapely.geometry import shape
 
@@ -212,17 +213,21 @@ def route(buren, a, b):
     raise SystemExit(f"geen verbinding tussen {a} en {b}")
 
 
-def osm():
-    """Hoogspanningsnet in en rond Drenthe en zonneparken. © OpenStreetMap-bijdragers, ODbL: blijft daarom in een eigen bestand."""
-    net_ = list(feats("osm/hoogspanning.geojson"))
-    lijn, zon = defaultdict(list), []
+def hoogspanning():
+    """De lijnen per spanning en soort, en de stations, zoals ze op de kaart van OpenStreetMap staan."""
+    net_, lijn = list(feats("osm/hoogspanning.geojson")), defaultdict(list)
     for p, g in net_:
         if p["soort"] != "station":
             for kv in {110, 220, 380}.intersection(p["kv"]):
                 lijn[kv, p["soort"]] += lijnstukken(op_kaart(g))
-    st = stations(net_)
+    return lijn, stations(net_)
+
+
+def osm():
+    """Hoogspanningsnet in en rond Drenthe en zonneparken. © OpenStreetMap-bijdragers, ODbL: blijft daarom in een eigen bestand."""
+    lijn, st = hoogspanning()
+    zon, buren = [], netwerk([l for (kv, _), v in lijn.items() if kv == 110 for l in v], [tuple(s[2:4]) for s in st])
     plek = {s[0]: tuple(s[2:4]) for s in st}
-    buren = netwerk([l for (kv, _), v in lijn.items() if kv == 110 for l in v], plek.values())
     knel = []
     for a, b in KNELPUNTEN:
         weg, lang = route(buren, plek[a], plek[b])
@@ -237,6 +242,129 @@ def osm():
                    "zonneparken": [z for z in zon if z[2]]})
 
 
+# Waar de naam van de provincie komt te staan, in kaarteenheden.
+BUURPROVINCIES = {"Groningen": (7000, 300), "Fryslân": (-500, 2300), "Overijssel": (3300, 11300)}
+# Hier komt het net van 110 kV samen met het landelijke net van 220 en 380 kV. Station Gasselte is het begin van de windstroom.
+KNOOPPUNTEN = ("Meeden", "Vierverlaten", "Zwolle")
+WINDSTATION = "GLTK"
+# Weerstand tegen het transport van vermogen (reactantie, in procenten bij 100 MVA): per kilometer lijn, en per transformator
+# op een station met twee spanningen. Gangbare waarden; die van de echte lijnen en transformatoren zijn hier niet bekend.
+REACTANTIE = {110: .33, 220: .066, 380: .019}
+TRANSFORMATOR = 3
+KORT = 400 / METER                             # knopen die dichter bij elkaar liggen, horen bij hetzelfde station of dezelfde splitsing
+
+
+def netmodel(st, lijn):
+    """Het net als rekenmodel: knopen (spanning, punt), en per paar knopen de punten van de lijn ertussen."""
+    stations_, buren = {tuple(s[2:4]) for s in st}, defaultdict(dict)
+    for kv in REACTANTIE:
+        net_ = netwerk([l for (v, _), ll in lijn.items() if v == kv for l in ll], stations_)
+        # De drukte rond een station of een kruising wordt één knoop.
+        kern = {p: p for p in net_}
+
+        def hoofd(p):
+            while kern[p] != p:
+                p = kern[p]
+            return p
+        for p, naar in net_.items():
+            for q, lang in naar.items():
+                a, b = sorted((hoofd(p), hoofd(q)), key=lambda k: k not in stations_)
+                if a != b and lang < KORT and b not in stations_:
+                    kern[b] = a
+        for p, naar in net_.items():
+            for q in naar:
+                a, b = hoofd(p), hoofd(q)
+                if a != b and ((kv, b) not in buren[kv, a] or math.dist(p, q) < lengte(buren[kv, a][kv, b])):
+                    buren[kv, a][kv, b], buren[kv, b][kv, a] = [a, p, q, b], [b, q, p, a]
+    for p in stations_:                                                  # een station met twee spanningen: transformator
+        hier = [(kv, p) for kv in REACTANTIE if (kv, p) in buren]
+        for a, b in zip(hier, hier[1:]):
+            buren[a][b] = buren[b][a] = [p, p]
+    # Losse eindjes en gewone masten eruit: alleen stations en splitsingen blijven over.
+    rij = list(buren)
+    while rij:
+        p = rij.pop()
+        if p[1] in stations_ or p not in buren or len(buren[p]) > 2:
+            continue
+        naar = list(buren.pop(p).items())
+        for q, _ in naar:
+            del buren[q][p]
+            rij.append(q)
+        if len(naar) == 2:
+            (a, heen), (b, terug) = naar
+            weg = heen[::-1] + terug[1:]
+            if b not in buren[a] or lengte(buren[a][b]) > lengte(weg):
+                buren[a][b], buren[b][a] = weg, weg[::-1]
+    return buren
+
+
+def lengte(weg):
+    return sum(math.dist(p, q) for p, q in zip(weg, weg[1:]))
+
+
+def wegen():
+    """Hoe stroom zich vanaf station Gasselte over het hoogspanningsnet verdeelt, naar elk voedingsgebied en naar het landelijke net. Ook ODbL.
+
+    Vermogen verdeelt zich over alle wegen, het meeste over de weg met de minste reactantie. Dat is een stelsel lineaire
+    vergelijkingen (DC-loadflow). Per bestemming staat er welk deel van het vermogen over elke lijn loopt; negatief is de
+    andere kant op. Hoe het net geschakeld is, is niet openbaar: hier staat alles aan."""
+    lijn, st = hoogspanning()
+    buren = netmodel(st, lijn)
+    reactantie = lambda p, q: TRANSFORMATOR if p[0] != q[0] else max(.01, lengte(buren[p][q]) * METER / 1000) * REACTANTIE[p[0]]
+    begin = next((110, tuple(s[2:4])) for s in st if s[4] == WINDSTATION)
+    nr, rij = {begin: 0}, [begin]
+    for p in rij:                                                        # alleen wat aan Gasselte vastzit
+        for q in buren[p]:
+            if q not in nr:
+                nr[q] = len(nr)
+                rij.append(q)
+    L = np.zeros((len(nr), len(nr)))
+    for p in nr:
+        for q in buren[p]:
+            L[nr[p], nr[p]] += 1 / reactantie(p, q)
+            L[nr[p], nr[q]] -= 1 / reactantie(p, q)
+    omkeer = lambda M: np.linalg.inv(M + 1 / len(nr))                    # vast vloerniveau, zodat de matrix om te keren is
+    omgekeerd = omkeer(L)
+    station = {s[4]: (110, tuple(s[2:4])) for s in st if s[4]}
+    knoop = {s[0]: (max(kv for kv in REACTANTIE if (kv, tuple(s[2:4])) in nr), tuple(s[2:4])) for s in st if s[0] in KNOOPPUNTEN}
+    weerstand = lambda a, b: omgekeerd[nr[a], nr[a]] + omgekeerd[nr[b], nr[b]] - 2 * omgekeerd[nr[a], nr[b]]
+    lijst = [(p, q) for p in nr for q in buren[p] if nr[p] < nr[q] and p[0] == q[0]]
+    gebruikt = {}
+
+    def delen(spanning):
+        """Per lijnstuk welk deel van het vermogen erover loopt, bij deze spanning per knoop."""
+        lijn_ = ((i, (spanning[nr[p]] - spanning[nr[q]]) / reactantie(p, q)) for i, (p, q) in enumerate(lijst))
+        return {gebruikt.setdefault(i, len(gebruikt)): round(float(v), 2) for i, v in lijn_ if abs(v) >= .03}
+    naar = {}
+    for d, plek in station.items():
+        if plek != begin:
+            naar[d] = [round(float(weerstand(begin, plek)), 2), delen(omgekeerd[nr[begin]] - omgekeerd[nr[plek]])]
+    # Het landelijke net is zo sterk dat de drie knooppunten er samen één punt van zijn. Elk krijgt een deel van wat Drenthe uit gaat.
+    M, k0, vast = L.copy(), nr[knoop[KNOOPPUNTEN[0]]], 1e4
+    for k in KNOOPPUNTEN[1:]:
+        for a, b in ((k0, nr[knoop[k]]), (nr[knoop[k]], k0)):
+            M[a, a] += vast
+            M[a, b] -= vast
+    samen = omkeer(M)
+    spanning = samen[nr[begin]] - samen[k0]
+    naar["landelijk"] = [0, delen(spanning)]
+    deel = {k: -sum((spanning[nr[p]] - spanning[nr[q]]) / reactantie(p, q) for q in buren[p]) for k, p in knoop.items()}
+    km = {p: {q: lengte(weg) for q, weg in naar_.items()} for p, naar_ in buren.items()}
+    dichtst = {v: min(KNOOPPUNTEN, key=lambda k: route(km, p, knoop[k])[1]) for v, p in station.items()}
+    bewaar("osm-wegen", {"bron": "© OpenStreetMap-bijdragers, Open Database License (ODbL)", "van": WINDSTATION,
+                         "stations": {v: [*p[1], dichtst[v]] for v, p in station.items()},
+                         "knopen": {k: [*p[1], round(float(deel[k]), 2)] for k, p in knoop.items()},
+                         "takken": [plat(shapely.LineString(buren[lijst[i][0]][lijst[i][1]]).simplify(DREMPEL)) for i in gebruikt],
+                         "naar": dict(sorted(naar.items(), key=lambda x: x[1][0]))})
+
+
+def buren():
+    """De drie provincies rond Drenthe, grof getekend: achtergrond voor stroom die de provinciegrens over gaat."""
+    delen = [[p["naam"], *BUURPROVINCIES[p["naam"]], vlakken(op_kaart(g), 300 / METER, 3000)]
+             for p, g in feats("cbs/provinciegrenzen-2025.geojson") if p["naam"] in BUURPROVINCIES]
+    bewaar("buren", {"p": sorted(delen)})
+
+
 def uitstoot():
     """Installaties van de NEa. De bron noemt geen adres: de plek op de kaart is het midden van de plaats of het dorp."""
     lijst = indeling()
@@ -249,6 +377,6 @@ def uitstoot():
 
 
 if __name__ == "__main__":
-    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, ruimte, net, osm, uitstoot)}
+    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, ruimte, net, osm, wegen, buren, uitstoot)}
     for naam in sys.argv[1:] or LAGEN:                               # zonder namen erachter: alle lagen
         LAGEN[naam]()

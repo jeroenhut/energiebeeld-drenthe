@@ -94,6 +94,9 @@ export class Wind {
     this.ps = maak(VS, lint, [['zaad', Array.from({ length: this.aantal * 4 }, kans), 4, 1]], ['uWeg', 'uLang', 'uSterk']);
   }
 
+  /** Plek van de as van molen i: [x, y, hoogte], om er een lijn te laten beginnen. */
+  as(i) { const [x, y, , hoog] = this.molens[i]; return [x, y, hoog * METER * GROOT * this.groei]; }
+
   /** Eén tijdstap in seconden; geeft terug of er iets beweegt. */
   stap(dt, stil) {
     const naar = (nu, doel) => Math.abs(doel - nu) < .004 ? doel : nu + (doel - nu) * (stil ? 1 : Math.min(1, dt * 3.2));

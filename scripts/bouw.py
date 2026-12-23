@@ -24,8 +24,10 @@ STAPPEN = [
     ["site/bouw_gebied.py"],             # alle cijfers per gebied
     ["site/bouw_lagen.py"],              # kaartlagen
     ["site/bouw_wind.py"],               # wind op drie dagen, en wat de windmolens leveren
+    ["site/bouw_stromen.py"],            # waar zon- en windstroom heen gaat, op een dag met veel van allebei
     ["site/bouw_etm.py"],                # nu, 2040 en 2050 volgens het Energietransitiemodel
     ["site/bouw_buren.py"],              # vergelijking met andere provincies, en de controle van de startcijfers
+    ["site/bouw_vroeger.py"],            # energiestromen van 1500 tot 2020
     ["bronnenlijst.py"],                 # de bronnentabel in README.md
     ["versie.py"],                       # kenmerken achter de bestandsnamen, altijd als laatste
 ]

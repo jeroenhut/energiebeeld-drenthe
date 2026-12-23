@@ -169,6 +169,7 @@ def start():
         g, n = r["gebied"], r["naam"]
         i = plek[n]
         uit[site["gebieden"][i][0]] = {
+            "code": g,
             "zon": [round(etm(g, "ruimte", "zon_dak_woningen_vermogen", "zon_dak_gebouwen_vermogen", "zon_land_vermogen")), round(zon[n])],
             "wind": [round(etm(g, "ruimte", "wind_groot_vermogen")), round(site["w"]["wind"][i] or 0)],
             "bedrijf": [round(etm(g, "stroomvraag", f"buildings_{v}_for_space_heating", f"buildings_{v}_excl_space_heating", f"industry_{v}_excl_ict", f"industry_{v}_ict",

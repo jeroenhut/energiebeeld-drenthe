@@ -44,13 +44,15 @@ const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 /** Alles wat te vinden is: thema's, gebieden, losse pagina's en de verdieping. */
 function vindbaar(m) {
   const soort = g => ['gemeente', 'provincie'].includes(g.soort) ? g.soort : g.soort === 'cluster' ? 'energiecluster' : `${g.soort} in ${m.gebieden[m.gemeenteVan(g.i)].naam}`;
-  return [...THEMAS.map(t => [t.naam, 'thema', '#thema/' + t.id]), ...m.gebieden.map(g => [g.naam, soort(g), '#gebied/' + g.id]), ['Van nu naar 2050', 'vooruitkijken', '#vooruit/nu'], ['Uur voor uur: tekort en overschot', 'vooruitkijken', '#vooruit/uren'], ['Drenthe en de buurprovincies', 'vooruitkijken', '#vooruit/buren'],
-    ['Verschilmakers: welke keuzes tellen in 2050', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Energiebeeld Drenthe in opbouw', 'rapport', '#uitwerken/drenthe'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
+  return [...THEMAS.map(t => [t.naam, 'thema', '#thema/' + t.id]), ...m.gebieden.map(g => [g.naam, soort(g), '#gebied/' + g.id]), ['Van nu naar 2050', 'vooruitkijken', '#vooruit/nu'], ['Uur voor uur: tekort en overschot', 'vooruitkijken', '#vooruit/uren'], ['Drenthe en de buurprovincies', 'vooruitkijken', '#vooruit/buren'], ['Vijf eeuwen energie in Drenthe', 'geschiedenis', '#vooruit/nu?j=1900&naar=eeuwen'],
+    ...[[1500, 'haardvuur en trekdieren'], [1800, 'turf uit eigen veen'], [1900, 'turf voor het hele land'], [1950, 'steenkool en olie'], [1990, 'aardgas'], [2010], [2020]].map(([j, t]) => [`Energie in ${j}${t ? ': ' + t : ''}`, 'geschiedenis', '#vooruit/nu?j=' + j]),
+    ['Bouw je eigen scenario voor 2050 (ETM)', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Energiebeeld Drenthe in opbouw', 'rapport', '#uitwerken/drenthe'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
     ...VERDIEPING.flatMap(g => g.paginas.map(p => [p.naam, 'verdieping', 'verdieping/#' + p.id]))].map(([t, s, l]) => ({ t, s, l: THUIS + l, p: plat(t) }));
 }
 
 async function zoekvak() {
-  const d = $('#zoek'), lijst = vindbaar(await laadModel());
+  const d = $('#zoek'), [m, { DIEPNAMEN }] = await Promise.all([laadModel(), import('../inhoud/dieper.js')]);
+  const lijst = [...vindbaar(m), ...DIEPNAMEN.map(([t, k]) => ({ t, s: 'vooruitkijken', l: `${THUIS}#vooruit/nu?kijk=${k}`, p: plat(t) }))];
   zet(d, html`<div class="zoek"><label class="vh" for="z-in">Zoek een thema, gemeente, wijk of buurt</label><input id="z-in" type="search" autocomplete="off" placeholder="Zoek een gemeente, dorp, buurt of thema" role="combobox" aria-expanded="true" aria-controls="z-uit"><ul id="z-uit" role="listbox" aria-label="Gevonden"></ul></div>`);
   let op = 0, uit = [];
   const teken = () => {

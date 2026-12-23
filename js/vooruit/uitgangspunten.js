@@ -5,6 +5,7 @@ import { balken } from '../kern/grafiek.js';
 import { PJ_TWH } from '../kern/etm.js';
 import { THEMA } from '../inhoud/themas.js';
 import { tipVoor, BRONCODE } from '../inhoud/etm.js';
+import { oordeel, WAARDOOR, startAdres } from '../inhoud/startcijfers.js';
 import { bronregel } from '../paginas/bronnen.js';
 import { Aannames, SCENARIO, BASIS, VERDER, vulAan, schaalWarmte, GroepFout } from './aannames.js';
 import { reken, RekenFout } from './rekenaar.js';
@@ -46,7 +47,7 @@ export async function maak(el, etm, s) {
   function lijst() {
     $$('[data-soort]', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.soort === st.soort));
     const l = schuifjes.filter(x => x.soort === st.soort);
-    zet(V('lijst'), html`<p class="stil auitleg">${SOORT[st.soort][1]}</p>${THEMAS.map(t => [t, l.filter(x => x.thema === t)]).filter(([, r]) => r.length).map(([t, r]) => html`<div class="agroep"><div class="akop"><h3>${icoon(THEMA[t].icoon)}${THEMA[t].naam}</h3><span aria-hidden="true">2023</span><span aria-hidden="true">2040</span><span aria-hidden="true">2050</span></div>
+    zet(V('lijst'), html`<p class="stil auitleg">${SOORT[st.soort][1]}</p>${THEMAS.map(t => [t, l.filter(x => x.thema === t)]).filter(([, r]) => r.length).map(([t, r]) => html`<div class="agroep" id="a-${t}"><div class="akop"><h3>${icoon(THEMA[t].icoon)}${THEMA[t].naam}</h3><span aria-hidden="true">2023</span><span aria-hidden="true">2040</span><span aria-hidden="true">2050</span></div>
       ${r.map(x => html`<details class="aanname" id="s-${x.id}" data-id="${x.id}"><summary>${kop(x)}</summary><div></div></details>`)}</div>`)}`);
     for (const id of st.open) { const d = $(`[data-id="${id}"]`, el); if (d) d.open = true; }
   }
@@ -140,17 +141,17 @@ export async function maak(el, etm, s) {
   /* ---------- klopt de basis? ---------- */
   function basis() {
     const [naam, een, bron, jaar] = start.namen[st.meet], D = start.w.drenthe, rij = Object.entries(start.w).filter(([k]) => k !== 'drenthe').map(([k, w]) => [k, w[st.meet], w]).filter(([, w]) => w[0] || w[1]);
-    const max = Math.max(...rij.flatMap(([, w]) => w)), p = v => `${(v / max * 100).toFixed(1)}%`, anders = ([e, m]) => { const d = m ? e / m - 1 : 1; return Math.abs(d) < .1 ? 'klopt ongeveer' : `${nl(Math.abs(d) * 100)}% ${d > 0 ? 'te hoog' : 'te laag'}`; };
+    const max = Math.max(...rij.flatMap(([, w]) => w)), p = v => `${(v / max * 100).toFixed(1)}%`;
     rij.sort((x, y) => Math.abs(y[1][0] - y[1][1]) - Math.abs(x[1][0] - x[1][1]));
     zet($('#basis', el), html`<h2>Klopt de basis?</h2><p class="breedtekst">Het ETM begint met cijfers over 2023. Een deel daarvan is geschat. Hier staan ze naast wat er echt is gemeten, zodat je weet waar je moet opletten.</p>
       <div class="tabs" role="group" aria-label="Welk cijfer">${Object.entries(start.namen).map(([k, [n]]) => html`<button type="button" data-meet="${k}" aria-pressed="${k === st.meet}">${n}</button>`)}</div>
       <div class="kaartje basisvak"><div class="basiskop"><h3>${naam}${een ? html` <span>${een}</span>` : ''}</h3><ul class="basisleg"><li><i class="et"></i>in het ETM, 2023</li><li><i class="me"></i>gemeten, ${jaar}</li></ul></div>
         <table class="basistabel"><thead><tr><th scope="col">Gemeente</th><th scope="col" class="lijncel"><span class="vh">In beeld</span></th><th scope="col" class="r">ETM</th><th scope="col" class="r">Gemeten</th><th scope="col">Verschil</th></tr></thead><tbody>
-          ${rij.map(([k, w]) => html`<tr><th scope="row"><a href="#gebied/${k}">${namen[k] ?? k}</a></th><td class="lijncel"><span class="halter" aria-hidden="true"><i class="lijn" style="left:${p(Math.min(...w))};width:${p(Math.abs(w[0] - w[1]))}"></i><i class="et" style="left:${p(w[0])}"></i><i class="me" style="left:${p(w[1])}"></i></span></td><td class="r">${nl(w[0])}</td><td class="r">${nl(w[1])}</td><td>${anders(w)}</td></tr>`)}
-          <tr class="nu"><th scope="row">Drenthe</th><td class="lijncel"></td><td class="r">${nl(D[st.meet][0])}</td><td class="r">${nl(D[st.meet][1])}</td><td>${anders(D[st.meet])}</td></tr></tbody></table>
-        <p class="basisuitleg">${{ zon: 'Zonneparken staan twee keer in de startwaarde: bij zon op land en nog een keer bij de daken van gebouwen. Gemeenten met grote parken wijken daardoor het meest af.', wind: 'Het verschil komt vooral door het jaar: na 2023 zijn er molens bijgekomen en vervangen.',
-          bedrijf: 'Het ETM telt gebouwen en industrie op, het CBS telt wat er aan bedrijven is geleverd. In Aa en Hunze rekent het ETM met 167 GWh voor industrie, terwijl alle bedrijven daar samen 45 GWh geleverd kregen.', woningen: 'De aantallen lopen een paar jaar uit elkaar. Voor de uitkomst maakt dat weinig uit.' }[st.meet]}</p>${bronregel(bron)}</div>
-      <p class="breedtekst">Startcijfers kun je niet met een schuifje aanpassen. Geef fouten door aan het landelijke programma of aan Quintel, die de <a href="${BRONCODE.start}" rel="noopener">startcijfers per gebied</a> openbaar bijhoudt. Voor 2040 en 2050 maakt een verkeerde startwaarde bij zon en wind niet uit, omdat het scenario daar een eigen aantal invult. Bij de stroom van bedrijven wel: daar rekent het scenario met groei vanaf de startwaarde.</p>`);
+          ${rij.map(([k, w]) => html`<tr><th scope="row"><a href="#gebied/${k}">${namen[k] ?? k}</a></th><td class="lijncel"><span class="halter" aria-hidden="true"><i class="lijn" style="left:${p(Math.min(...w))};width:${p(Math.abs(w[0] - w[1]))}"></i><i class="et" style="left:${p(w[0])}"></i><i class="me" style="left:${p(w[1])}"></i></span></td><td class="r">${nl(w[0])}</td><td class="r">${nl(w[1])}</td><td>${oordeel(w)}</td></tr>`)}
+          <tr class="nu"><th scope="row">Drenthe</th><td class="lijncel"></td><td class="r">${nl(D[st.meet][0])}</td><td class="r">${nl(D[st.meet][1])}</td><td>${oordeel(D[st.meet])}</td></tr></tbody></table>
+        <p class="basisuitleg">${WAARDOOR[st.meet]} ${{ zon: 'Gemeenten met grote parken wijken daardoor het meest af.', woningen: 'Voor de uitkomst maakt dat weinig uit.',
+          bedrijf: `In Aa en Hunze rekent het ETM met ${nl(start.w['aa-en-hunze'].industrie)} GWh voor industrie, terwijl alle bedrijven daar samen ${nl(start.w['aa-en-hunze'].bedrijf[1])} GWh geleverd kregen.` }[st.meet] ?? ''}</p>${bronregel(bron)}</div>
+      <p class="breedtekst">Startcijfers kun je niet met een schuifje aanpassen. Geef fouten door aan het landelijke programma of aan Quintel, die de <a href="${startAdres('PV22')}" rel="noopener">startcijfers per gebied</a> openbaar bijhoudt, met <a href="${BRONCODE.start}" rel="noopener">de herkomst op GitHub</a>. Voor 2040 en 2050 maakt een verkeerde startwaarde bij zon en wind niet uit, omdat het scenario daar een eigen aantal invult. Bij de stroom van bedrijven wel: daar rekent het scenario met groei vanaf de startwaarde.</p>`);
   }
 
   /* ---------- bediening ---------- */
@@ -178,7 +179,11 @@ export async function maak(el, etm, s) {
     a.zet(x.id, { [v]: /^w\d/.test(v) ? t === '' || !isFinite(+t) ? null : +t / maal(x) : t }); ververs(d);
   });
 
-  const naar = s => { const x = s.naar?.startsWith('s-') && bij.get(s.naar.slice(2)); if (x) { st.soort = x.soort; st.open.add(x.id); } };
+  /** Vanaf een andere pagina: naar=s-<schuifje> opent dat uitgangspunt, naar=a-<thema> kiest het blad waar dat thema op staat. */
+  const naar = s => {
+    const [, wat, id] = s.naar?.match(/^([as])-(.+)$/) || [], x = wat === 's' ? bij.get(id) : wat === 'a' && Object.keys(SOORT).map(k => schuifjes.find(y => y.soort === k && y.thema === id)).find(Boolean);
+    if (x) { st.soort = x.soort; if (wat === 's') st.open.add(id); }
+  };
   naar(s); lijst(); paneel(); basis();
   return { werkBij: s => { naar(s); lijst(); }, weg() { /* geen luisteraars buiten het blad */ } };
 }

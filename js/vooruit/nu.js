@@ -2,92 +2,97 @@
 import { html, zet, $, nl, icoon, begrip, datum } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { JAREN, PJ_TWH, SOORT } from '../kern/etm.js';
-import { SECTOREN, DRAGERS, OPWEK, NETTEN, KLEUR, BRONCODE } from '../inhoud/etm.js';
+import { SECTOREN, DRAGERS, OPWEK, KLEUR, BRONCODE } from '../inhoud/etm.js';
+import { DIEPER, diepId } from '../inhoud/dieper.js';
+import { jaarbalken, netbalken } from './beelden.js';
+import { VROEGER, EIGEN_SCHAAL, KOP, zeker } from '../inhoud/vroeger.js';
 import { Stroombeeld, stroomtabel } from './stroombeeld.js';
-import { naarEtm } from '../paginas/vooruit.js';
+import { Eeuwen, jaarblok, eeuwbeeld, pj as pjKlein } from './vroeger.js';
+import { adres, naarEtm } from '../paginas/vooruit.js';
 
 const pj = v => nl(v, v < 10 ? 1 : 0), twh = v => nl(v * PJ_TWH, v * PJ_TWH < 10 ? 1 : 0), pct = v => nl(v * 100) + '%';
-const anders = (nu, straks) => !nu ? '' : Math.abs(straks / nu - 1) < .005 ? 'gelijk' : `${straks > nu ? '+' : '−'}${nl(Math.abs(straks / nu - 1) * 100)}%`;
 
 export async function maak(el, etm, s) {
-  const [stromen, schuifjes] = await Promise.all([json('etm/stromen'), json('etm/schuifjes')]);
+  const [stromen, schuifjes, eeuwen] = await Promise.all([json('etm/stromen'), json('etm/schuifjes'), Eeuwen.laad()]);
   zet(el, html`<section class="stroomvak kaartje"><div class="stroomkop"><div><h2>Waar de energie vandaan komt en waar die heen gaat</h2><p class="stil middel" data-v="kop"></p></div><div class="speler"><span class="jaartal getal" aria-hidden="true"></span><button type="button" class="knop stil2 klein2" data-speel>${icoon('speel')} Speel af</button></div></div>
-      <div class="stroombeeld"></div><div data-v="geen" hidden></div><dl class="feiten vier" data-v="feiten"></dl><details class="uitklap" data-v="tabelvak"><summary>Alle stromen in een tabel</summary><div class="schuif" data-v="tabel"></div></details></section>
-    <section class="sectie" id="indicatoren"><header><h2>De negen vaste indicatoren</h2><p>De landelijke handreiking vraagt van elk energiebeeld dezelfde negen cijfers, zodat je regio’s kunt vergelijken. Zo staan ze er nu voor.</p></header><div class="indicatoren"></div>
+      <div class="schaalvak" data-v="schaal" hidden></div><div class="stroombeeld"></div><div data-v="geen" hidden></div><div data-v="feiten"></div><details class="uitklap" data-v="tabelvak"><summary>Alle stromen in een tabel</summary><div class="schuif" data-v="tabel"></div></details></section>
+    <section class="sectie" id="eeuwen" data-v="eeuwen"></section>
+    <section class="sectie" id="indicatoren"><header><h2>De negen vaste indicatoren</h2><p>De landelijke handreiking vraagt van elk energiebeeld dezelfde negen cijfers, zodat je regio’s kunt vergelijken. Klik op een sector, een energiebron of een deel van het net voor de opbouw, de uitleg en wat je eraan kunt veranderen.</p></header><div class="indicatoren"></div>
       <p class="klein stiller" style="margin-top:16px">Hoe het ETM elk cijfer uitrekent, staat open op GitHub: <a href="${BRONCODE.vragen}" rel="noopener">de vragen aan het model</a> en <a href="${BRONCODE.start}" rel="noopener">de startwaarden per regio</a>.</p></section>
     <section class="sectie" id="lezen"><header><h2>Zo lees je deze cijfers</h2></header><div data-v="uitleg"></div></section>`);
-  const V = k => $(`[data-v=${k}]`, el), beeld = new Stroombeeld($('.stroombeeld', el)), jaartal = $('.jaartal', el), speel = $('[data-speel]', el);
-  let vorig = null, klok = [];
+  const V = k => $(`[data-v=${k}]`, el), beeld = new Stroombeeld($('.stroombeeld', el), k => meer(k)), jaartal = $('.jaartal', el), speel = $('[data-speel]', el);
+  const wijsEeuw = eeuwbeeld(V('eeuwen'), eeuwen);
+  let vorig = null, klok = [], paneel = null, waar = false;          // waar: ook de oude jaren op de schaal van nu
+  /** Het adres van het paneel met meer over een sector, bron of net. */
+  const meer = k => diepId(k) ? adres('nu', vorig?.id, vorig?.j, diepId(k)) : null;
+  async function kijk(st, vanHier) {
+    if (!st.kijk && !paneel) return;
+    paneel ||= import('./dieper.js').then(m => new m.Dieper(el, etm));
+    (await paneel).volg(DIEPER[st.kijk] ? st : { ...st, kijk: null }, vanHier);
+  }
   const stop = () => { klok.forEach(clearTimeout); klok = []; speel.disabled = false; };
 
+  const jaren = st => st.id === 'drenthe' ? [...VROEGER, ...JAREN] : JAREN;
+  const lijst = (st, j) => VROEGER.includes(j) ? eeuwen.lijst(j) : stromen[st.g][SOORT[j]];
+  const bruto = l => l.filter(([a]) => !['stroom', 'net', 'h2'].includes(a)).reduce((t, x) => t + x[2], 0);
   function stroom(st, j, duur) {
-    const per = stromen[st.g], top = Math.max(...Object.values(per).map(l => l.filter(([a]) => !['stroom', 'net', 'h2'].includes(a)).reduce((t, x) => t + x[2], 0)));
+    const klein = j <= EIGEN_SCHAAL, eigen = klein && !waar, l = lijst(st, j), top = eigen ? bruto(l) : Math.max(...jaren(st).map(x => bruto(lijst(st, x))));
     jaartal.textContent = j;
-    beeld.zet(per[SOORT[j]], top, `Energiestromen in ${st.naam} in ${j}. De tabel hieronder noemt alle waarden.`, duur);
+    V('schaal').hidden = !klein;
+    if (klein) zet(V('schaal'), html`<p><b>${pjKlein(eeuwen.tot(j))} PJ</b>, ${nl(eeuwen.tot(j) / eeuwen.tot(2023) * 100, 1)}% van het gebruik in 2023</p><span class="schaalbalk" aria-hidden="true"><i style="width:${eeuwen.tot(j) / eeuwen.tot(2023) * 100}%"></i></span><button type="button" class="knop stil2 klein2" data-waar aria-pressed="${waar}">${waar ? 'Vul het beeld' : 'Op de schaal van nu'}</button>`);
+    if (st.id === 'drenthe') { zet(V('kop'), html`<b>${KOP[j]}.</b> Links de bronnen, rechts waar het voor nodig is, in petajoule per jaar. ${VROEGER.includes(j) ? zeker(eeuwen.vroeger[j].marge) + '.' : 'Klik op een naam voor meer.'}`); wijsEeuw(j); }
+    beeld.zet(l, top, `Energiestromen in ${st.naam} in ${j}. De tabel hieronder noemt alle waarden.`, duur, { open: !VROEGER.includes(j), ...(eigen ? { plaatsen: 5 } : {}) });
   }
   function werkBij(st) {
+    const eerst = vorig; vorig = st;
+    kijk(st, !!eerst && !eerst.kijk);
+    if (eerst && eerst.g === st.g && eerst.j === st.j) return;     // alleen het paneel ging open of dicht
     stop();
     const heeft = !!stromen[st.g];
     for (const k of ['.stroombeeld', '.speler', '[data-v=tabelvak]']) $(k, el).hidden = !heeft;
-    V('geen').hidden = heeft;
+    V('geen').hidden = heeft; V('eeuwen').hidden = st.id !== 'drenthe'; V('schaal').hidden = true;
     if (heeft) {
-      zet(V('kop'), html`${st.naam}, in petajoule per jaar. Links de bronnen, rechts waar het voor nodig is. Wijs een baan aan voor het getal.`);
-      if (vorig?.g !== st.g) { stroom(st, 2023, 0); if (st.j !== 2023) klok.push(setTimeout(() => stroom(st, st.j, 1600), 900)); } else stroom(st, st.j, 1200);
-      zet(V('tabel'), html`<table><thead><tr><th scope="col">Van</th><th scope="col">Naar</th>${JAREN.map(j => html`<th scope="col" class="r">${j}</th>`)}</tr></thead><tbody>${stroomtabel(JAREN.map(j => stromen[st.g][SOORT[j]]), JAREN).map(([a, b, w]) => html`<tr><td>${a}</td><td>${b}</td>${w.map(v => html`<td class="r">${nl(v, 1)}</td>`)}</tr>`)}</tbody></table>`);
+      zet(V('kop'), html`${st.naam}, in petajoule per jaar. Links de bronnen, rechts waar het voor nodig is. Wijs een baan aan voor het getal, of klik op een naam voor meer.`);
+      if (eerst?.g !== st.g) { stroom(st, 2023, 0); if (st.j !== 2023) klok.push(setTimeout(() => stroom(st, st.j, 1600), 900)); } else stroom(st, st.j, 1200);
+      zet(V('tabel'), html`<table><thead><tr><th scope="col">Van</th><th scope="col">Naar</th>${jaren(st).map(j => html`<th scope="col" class="r">${j}</th>`)}</tr></thead><tbody>${stroomtabel(jaren(st).map(j => lijst(st, j))).map(([a, b, w]) => html`<tr><td>${a}</td><td>${b}</td>${w.map(v => html`<td class="r">${v ? nl(v, v < .1 ? 2 : 1) : '–'}</td>`)}</tr>`)}</tbody></table>`);
     } else {
       zet(V('kop'), html`Heel Nederland`);
       zet(V('geen'), html`<p class="stil" style="padding:8px 0 20px">Voor Nederland tekenen we de stromen niet: raffinaderijen, chemie en brandstof voor schepen en vliegtuigen maken het beeld zo groot dat de rest wegvalt. De cijfers per sector en per bron staan hieronder.</p>`);
     }
-    feiten(st); indicatoren(st); zet(V('uitleg'), uitleg(etm, st, schuifjes));
-    vorig = st;
+    if (VROEGER.includes(st.j)) zet(V('feiten'), jaarblok(eeuwen, st.j)); else feiten(st);
+    indicatoren({ ...st, j: JAREN.includes(st.j) ? st.j : 2050 }); zet(V('uitleg'), uitleg(etm, st, schuifjes));
   }
   function feiten({ g, j }) {
     const w = (k, jaar = j) => etm.w(k, g, jaar), som = (d, jaar = j) => etm.som(d, g, jaar), kaal = j === 2023;
     const bron = (...n) => jaar => stromen[g] ? stromen[g][SOORT[jaar]].filter(x => n.includes(x[0])).reduce((t, x) => t + x[2], 0) : etm.som(['drager.natural_gas_and_derivatives', 'drager.oil_and_derivatives', 'drager.coal_and_derivatives'], g, jaar), fossiel = bron('gas', 'olie'), eigen = ['stroomaanbod.solar_pv_roof', 'stroomaanbod.solar_pv_on_land', 'stroomaanbod.wind_onshore'];
-    const rij = (naam, straks, nu, eenheid) => html`<div><dt>${naam}</dt><dd class="getal">${straks} <small>${eenheid}</small></dd>${kaal ? '' : html`<dd class="klein stil">was ${nu}</dd>`}</div>`;
-    zet(V('feiten'), html`${rij('Aardgas en olie', pj(fossiel(j)), pj(fossiel(2023)), 'PJ')}${rij('Stroomgebruik', twh(w('drager.electricity')), twh(w('drager.electricity', 2023)), 'TWh')}${rij('Eigen zon en wind op land', twh(som(eigen)), twh(som(eigen, 2023)), 'TWh')}${rij('Energie van buiten', pct(w('dashboard.import')), pct(w('dashboard.import', 2023)), '')}`);
+    const rij = (naam, straks, nu, eenheid, k) => html`<div><dt><a href="${meer(k)}">${naam}</a></dt><dd class="getal">${straks} <small>${eenheid}</small></dd>${kaal ? '' : html`<dd class="klein stil">was ${nu}</dd>`}</div>`;
+    zet(V('feiten'), html`<dl class="feiten vier">${rij('Aardgas en olie', pj(fossiel(j)), pj(fossiel(2023)), 'PJ', 'olie')}${rij('Stroomgebruik', twh(w('drager.electricity')), twh(w('drager.electricity', 2023)), 'TWh', 'stroom')}${rij('Eigen zon en wind op land', twh(som(eigen)), twh(som(eigen, 2023)), 'TWh', 'zon')}${rij('Energie van buiten', pct(w('dashboard.import')), pct(w('dashboard.import', 2023)), '', 'invoer')}</dl>`);
   }
 
   function indicatoren({ g, j, naam }) {
     const delen = (l, k = KLEUR) => jaar => etm.delen(l, g, jaar).map(d => ({ ...d, kleur: k(d.k) }));
     const b = JAREN.map(x => etm.balans[g][SOORT[x]]), energie = etm.w('dashboard.energiegebruik', g, j) / etm.w('dashboard.energiegebruik', g, 2023) - 1, imp = JAREN.map(x => etm.w('dashboard.import', g, x));
     zet($('.indicatoren', el), html`
-      ${kaart('1, 2 en 6', 'Energievraag per sector', jaarbalken(delen(SECTOREN, k => KLEUR('s-' + k)), j, 'PJ', 1), j === 2023 ? '' : html`Met verlies en omzetting mee is er in ${j} ${nl(Math.abs(energie) * 100)}% ${energie < 0 ? 'minder' : 'meer'} energie nodig dan in 2023.`)}
-      ${kaart('3', 'Energievraag per drager', jaarbalken(delen(DRAGERS), j, 'PJ', 1), html`Gas uit het net is in 2023 aardgas en in 2050 vooral groen gas.`)}
-      ${kaart('4 en 5', 'Stroom die hier wordt opgewekt', jaarbalken(delen(OPWEK), j, 'TWh', PJ_TWH), dubbel(etm, g))}
+      ${kaart('1, 2 en 6', 'Energievraag per sector', jaarbalken(delen(SECTOREN, k => KLEUR('s-' + k)), j, 'PJ', 1, true, JAREN, meer), j === 2023 ? '' : html`Met verlies en omzetting mee is er in ${j} ${nl(Math.abs(energie) * 100)}% ${energie < 0 ? 'minder' : 'meer'} energie nodig dan in 2023.`)}
+      ${kaart('3', 'Energievraag per drager', jaarbalken(delen(DRAGERS), j, 'PJ', 1, true, JAREN, meer), html`Gas uit het net is in 2023 aardgas en in 2050 vooral groen gas.`)}
+      ${kaart('4 en 5', 'Stroom die hier wordt opgewekt', jaarbalken(delen(OPWEK), j, 'TWh', PJ_TWH, true, JAREN, meer), dubbel(etm, g))}
       ${kaart('7 en 8', 'Van buiten nodig', html`<table class="kaal"><thead><tr><td></td>${JAREN.map(x => html`<th scope="col" class="${x === j ? 'nu' : ''}">${x}</th>`)}</tr></thead><tbody>
-        ${[['Energie van buiten', imp.map(v => v < 0 ? 'levert ' + pct(-v) : pct(v))], ['Uren met stroom te kort', b.map(x => nl(x[1]))], ['Uren met stroom over', b.map(x => nl(x[0]))], ['Langste tekort, in dagen', b.map(x => nl(x[4] / 24, x[4] < 240 ? 1 : 0))]].map(([t, w]) => html`<tr><th scope="row">${t}</th>${w.map((v, i) => html`<td class="${JAREN[i] === j ? 'nu' : ''}">${v}</td>`)}</tr>`)}</tbody></table>`,
+        ${[['Energie van buiten', imp.map(v => v < 0 ? 'levert ' + pct(-v) : pct(v)), 'invoer'], ['Uren met stroom te kort', b.map(x => nl(x[1])), 'invoer'], ['Uren met stroom over', b.map(x => nl(x[0])), 'uitvoer'], ['Langste tekort, in dagen', b.map(x => nl(x[4] / 24, x[4] < 240 ? 1 : 0)), 'invoer']].map(([t, w, k]) => html`<tr><th scope="row"><a href="${meer(k)}">${t}</a></th>${w.map((v, i) => html`<td class="${JAREN[i] === j ? 'nu' : ''}">${v}</td>`)}</tr>`)}</tbody></table>`,
     html`Een jaar heeft 8.760 uur. <a href="#vooruit/uren${g === 'PV22' ? '' : '?g=' + naam.toLowerCase()}">Bekijk elk uur van het jaar</a>`)}
-      ${kaart('9', 'Wat het net moet aankunnen', netbalken(etm, g, j), html`${dubbel(etm, g) ? 'De pieken van 2023 zijn waarschijnlijk te hoog, want zonneparken tellen in dat jaar dubbel. ' : ''}Het ETM rekent met één net voor heel ${naam}. Waar het plaatselijk knelt, zie je bij <a href="#thema/net">Net</a>.`)}`);
+      ${kaart('9', 'Wat het net moet aankunnen', netbalken(etm, g, j, true, meer), html`${dubbel(etm, g) ? 'De pieken van 2023 zijn waarschijnlijk te hoog, want zonneparken tellen in dat jaar dubbel. ' : ''}Het ETM rekent met één net voor heel ${naam}. Waar het plaatselijk knelt, zie je bij <a href="#thema/net">Net</a>.`)}`);
   }
+  el.addEventListener('click', e => { const d = e.target.closest('[data-naar]'); if (d) location.hash = d.dataset.naar; });
+  el.addEventListener('click', e => { if (!e.target.closest('[data-waar]')) return; waar = !waar; stroom(vorig, +jaartal.textContent, 900); $('[data-waar]', el).focus(); });
   speel.onclick = () => {
-    stop(); const st = vorig; speel.disabled = true; stroom(st, 2023, 900);
-    [2040, 2050].forEach((j, i) => klok.push(setTimeout(() => stroom(st, j, 1800), 1500 + i * 2600)));
-    klok.push(setTimeout(() => { stop(); if (st.j !== 2050) stroom(st, st.j, 1200); }, 7400));
+    stop(); const st = vorig, l = jaren(st), stap = l.length > 3 ? 2300 : 2600; speel.disabled = true; stroom(st, l[0], 900);
+    l.slice(1).forEach((j, i) => klok.push(setTimeout(() => stroom(st, j, 1500), 1700 + i * stap)));
+    klok.push(setTimeout(() => { stop(); if (st.j !== 2050) stroom(st, st.j, 1200); }, 1700 + (l.length - 1) * stap + 1200));
   };
   werkBij(s);
-  return { werkBij, weg: () => { stop(); beeld.weg(); } };
+  return { werkBij, weg: () => { stop(); beeld.weg(); paneel?.then(p => p.weg()); } };
 }
 
 const kaart = (nr, titel, inhoud, onder) => html`<article class="kaartje"><p class="nrs">Indicator ${nr}</p><h3>${titel}</h3>${inhoud}${onder ? html`<p class="klein stil onder">${onder}</p>` : ''}</article>`;
-
-/** Per jaar een gestapelde balk op dezelfde schaal, met de waarden van het gekozen jaar in de legenda. */
-function jaarbalken(delen, j, eenheid, maal) {
-  const per = JAREN.map(x => delen(x)), som = per.map(l => l.reduce((t, d) => t + d.v, 0)), top = Math.max(...som), i = JAREN.indexOf(j), f = v => nl(v * maal, v * maal < 10 ? 1 : 0);
-  const mee = per[0].map((d, k) => k).filter(k => Math.max(...per.map(l => l[k].v)) > top * .004);
-  return html`<div class="jaarbalken" role="img" aria-label="${JAREN.map((x, n) => `${x}: ${f(som[n])} ${eenheid}`).join(', ')}">${JAREN.map((x, n) => html`<div class="${x === j ? 'nu' : ''}"><span>${x}</span><span class="stapel" style="width:${(som[n] / top * 100).toFixed(1)}%">${mee.map(k => per[n][k]).filter(d => d.v > 0).map(d => html`<i style="flex:${d.v.toFixed(3)} 1 0;background:${d.kleur}"></i>`)}</span><b>${f(som[n])}</b></div>`)}</div>
-    <ul class="jaarleg">${mee.map(k => html`<li><i style="background:${per[0][k].kleur}"></i><span>${per[0][k].naam}</span><b>${f(per[i][k].v)}</b><span class="stiller">${j === 2023 ? eenheid : per[0][k].v < top * .001 ? 'nieuw' : anders(per[0][k].v, per[i][k].v)}</span></li>`)}</ul>`;
-}
-
-/** Hoogste afname en teruglevering per netvlak in 2040 en 2050. Voor 2023 geeft het ETM één piek, zonder richting. */
-function netbalken(etm, g, j) {
-  const w = (k, wat, x = j) => etm.w(`net.${k}_${wat}`, g, x) || 0, nu = j === 2023;
-  const top = Math.max(...NETTEN.flatMap(([k]) => JAREN.map(x => w(k, 'net_piek', x)))), breed = v => (v / top * 100).toFixed(1) + '%';
-  const balk = (v, soort, naam) => html`<div class="piek ${soort}"><span class="baan"><i style="width:${breed(v)}"></i></span><b>${nl(v)}</b><span>${naam}</span></div>`;
-  return html`<div class="netbalken">${NETTEN.map(([k, naam, uitleg]) => html`<div><p><b>${naam}</b> <span class="stil klein">${uitleg}</span></p><div class="baanvak" style="--start:${breed(w(k, 'net_piek', 2023))}">
-      ${nu ? balk(w(k, 'net_piek'), '', 'hoogste piek') : [balk(w(k, 'afname'), 'af', 'afname'), balk(w(k, 'terug'), 'te', 'teruglevering')]}</div></div>`)}
-    <p class="klein stil legregel">${nu ? 'In megawatt. Voor 2023 geeft het model één piek, zonder richting.' : html`In megawatt, in het drukste uur van ${j}. <span><em></em>hoogste piek in 2023</span>`}</p></div>`;
-}
 
 /** In de startcijfers van de provincies zitten zonneparken twee keer. */
 function dubbel(etm, g) {

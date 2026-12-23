@@ -1,0 +1,84 @@
+jaar,sleutel,naam,waarde,eenheid,soort,bron,uitleg
+1500,inwoners,Inwoners van Drenthe,13600,mensen,schatting,paping,Voorlopig cijfer uit onderzoek naar de bevolking tussen 1400 en 1850
+1500,brandstof,Brandstof per inwoner,10.3,GJ,schatting,cbs-energiehistorie,"Gelijk gehouden aan het landelijke gemiddelde van 1800, want over 1500 zijn geen cijfers bekend"
+1500,turf,Deel van de brandstof dat turf was,50,%,schatting,,De rest was hout en heideplaggen
+1500,nijverheid,Deel van de brandstof voor werkplaatsen,3,%,schatting,,"Smeden, bakkers en brouwers; de rest ging het haardvuur in"
+1500,dieren,Trekdieren,6500,dieren,schatting,bieleman,"Paarden en ossen: drie tot vier per boerderij, zoals in de zeventiende eeuw, op ongeveer 1.900 boerderijen"
+1500,voer,Voer per trekdier,35,GJ,schatting,gales,"Ongeveer 100 MJ verteerbaar voer per dag, het hele jaar door"
+1500,weg,Deel van het trekwerk op de weg,10,%,schatting,,De rest was werk op het land
+1500,marge,Onzekerheid van het totaal,50,%,schatting,,Het totaal kan de helft hoger of lager zijn
+1800,inwoners,Inwoners van Drenthe,40400,mensen,schatting,paping,De volkstelling van 1795 kwam uit op 39.672
+1800,nl_brandstof,"Turf, hout en steenkool in heel Nederland",21.9,PJ,landelijk,cbs-energiehistorie,Zonder molens en zeilschepen
+1800,nl_inwoners,Inwoners van Nederland,2120000,mensen,landelijk,paping,"Samen met het vorige cijfer: 10,3 GJ brandstof per inwoner"
+1800,turf,Deel van de brandstof dat turf was,80,%,schatting,,"De rest was hout. Landelijk was een vijfde steenkool, maar die kwam nauwelijks in Drenthe"
+1800,nijverheid,Deel van de brandstof voor werkplaatsen,5,%,schatting,,"Smeden, bakkers, brouwers en steenbakkers"
+1800,nl_paarden,Landbouwpaarden in Nederland,252000,paarden,landelijk,cbs-200jaar,De oudste telling is van 1851
+1800,aandeel_paarden,Deel daarvan in Drenthe,4,%,schatting,bieleman,In 1807 hadden maar 890 Drentse boeren één paard; de meeste hadden er meer
+1800,voer,Voer per trekdier,35,GJ,schatting,gales,"Ongeveer 100 MJ verteerbaar voer per dag, het hele jaar door"
+1800,weg,Deel van het trekwerk op de weg,10,%,schatting,,De rest was werk op het land
+1800,molens,Windmolens,50,molens,schatting,,"Vooral korenmolens, elk goed voor ongeveer 30.000 kWh per jaar"
+1800,marge,Onzekerheid van het totaal,35,%,schatting,,Vooral door het aantal paarden en het stookgedrag
+1900,inwoners,Inwoners van Drenthe,148544,mensen,geteld,volkstellingen,Volkstelling van 31 december 1899
+1900,woning,Energie in huis per inwoner,13.6,GJ,schatting,,"Evenveel als in 1950, want ook toen was meestal maar één kamer warm"
+1900,nl_olie,Petroleum in heel Nederland,7.258,PJ,landelijk,cbs-energiehistorie,Voor lampen en kooktoestellen; Drenthe naar inwoners
+1900,nl_inwoners,Inwoners van Nederland,5104137,mensen,landelijk,volkstellingen,Volkstelling van 31 december 1899
+1900,hout,Deel hout in huis,5,%,schatting,,
+1900,kool,Deel steenkool in huis,10,%,schatting,,"In Meppel en Assen, ook als stadsgas; de rest van de kachels brandde op turf"
+1900,gebouwen,"Scholen, kerken en winkels",10,%,schatting,,Ten opzichte van woningen; 70% turf en 30% steenkool
+1900,spoor,Kolen voor stoomtreinen,1,GJ,schatting,,Per inwoner
+1900,industrie_kool,Kolen in fabrieken,2,GJ,schatting,cbs-energiehistorie,"Per inwoner. Landelijk was het totale kolengebruik 30 GJ, maar de zware industrie stond elders"
+1900,industrie_turf,Turf in fabrieken,1,GJ,schatting,,"Per inwoner, vooral aardappelmeel- en steenfabrieken"
+1900,nl_paarden,Landbouwpaarden in Nederland,319000,paarden,landelijk,cbs-200jaar,
+1900,aandeel_paarden,Deel daarvan in Drenthe,5,%,schatting,bieleman,In 1910 telde Drenthe 5.950 boeren met één paard
+1900,voer,Voer per trekdier,35,GJ,schatting,gales,"Ongeveer 100 MJ verteerbaar voer per dag, het hele jaar door"
+1900,weg,Deel van het trekwerk op de weg en het jaagpad,15,%,schatting,,De rest was werk op het land
+1900,molens,Windmolens,60,molens,schatting,,"Vooral korenmolens, elk goed voor ongeveer 30.000 kWh per jaar"
+1900,bodem_turf,Turf uit de Drentse venen,14,PJ,schatting,gerding,"Heel Nederland gebruikte 24 PJ turf. Bijna alles kwam uit het noorden, en 72% van het veenwerk daar gebeurde in Drenthe"
+1900,marge,Onzekerheid van het totaal,30,%,schatting,,Vooral door het stookgedrag en de fabrieken
+1950,inwoners,Inwoners van Drenthe,280000,mensen,schatting,volkstellingen,Tussen de volkstellingen van 1947 (271.909) en 1960 (312.176)
+1950,nl60_woning,Energie in huis per inwoner in 1960,18.3,GJ,landelijk,cbs-energiehistorie,"209,5 PJ in alle Nederlandse woningen, voor 11,4 miljoen mensen"
+1950,groei,Energiegebruik per inwoner in 1950 ten opzichte van 1960,74,%,landelijk,cbs-energiehistorie,"59 en 80 GJ, alle sectoren samen; dat geeft 13,6 GJ in huis"
+1950,woning_stroom,Stroom in huis per inwoner,0.4,GJ,schatting,cbs-energiehistorie,"Ongeveer 110 kWh; in 1960 was het 0,9 GJ"
+1950,woning_olie,Petroleum en huisbrandolie per inwoner,1.5,GJ,schatting,cbs-energiehistorie,"In 1960 was het 5,3 GJ. Het oliegebruik van heel Nederland was in 1950 28% van dat in 1960"
+1950,turf,Deel turf in de kachels,40,%,schatting,,"De rest was steenkool; landelijk speelde turf nauwelijks meer mee, in Drenthe wel"
+1950,gebouwen,"Scholen, winkels en kantoren",20,%,schatting,,"Ten opzichte van woningen; 70% steenkool, 15% turf, 10% olie, 5% stroom"
+1950,nl55_vervoer,Vervoer in heel Nederland in 1955,58,PJ,landelijk,cbs-sectoren,"In 1950 naar verhouding van het kolen- en oliegebruik 47 PJ, dus 4,7 GJ per inwoner"
+1950,vervoer,Vervoer per inwoner,4.7,GJ,landelijk,cbs-sectoren,
+1950,trein,Deel daarvan voor stoomtreinen,25,%,schatting,,De rest was benzine en diesel
+1950,industrie,Industrie per inwoner,10,GJ,schatting,,"Drenthe had vooral aardappelmeel- en zuivelfabrieken; 75% steenkool, 10% olie, 8% turf, 7% stroom"
+1950,nl_paarden,Landbouwpaarden in Nederland,214000,paarden,landelijk,cbs-200jaar,
+1950,aandeel_paarden,Deel daarvan in Drenthe,8,%,schatting,cbs-landbouw,Gelijk aan het deel van de Nederlandse landbouwgrond dat nu in Drenthe ligt
+1950,voer,Voer per trekdier,35,GJ,schatting,gales,"Ongeveer 100 MJ verteerbaar voer per dag, het hele jaar door"
+1950,weg,Deel van het trekwerk op de weg,10,%,schatting,,De rest was werk op het land
+1950,trekkers,Diesel en petroleum voor trekkers,0.1,PJ,schatting,,De eerste trekkers
+1950,landbouw_stroom,Stroom op boerderijen,0.01,PJ,schatting,,
+1950,bodem_olie,Olie uit het veld bij Schoonebeek,30,PJ,schatting,cbs-200jaar,"Nederland won 391 PJ, waarvan 357 PJ steenkool. De rest was bijna helemaal olie, en die kwam uit Schoonebeek"
+1950,marge,Onzekerheid van het totaal,25,%,schatting,,Vooral door de industrie
+1990,inwoners,Inwoners van Drenthe,440000,mensen,schatting,estat-drenthe,Teruggerekend uit de groei van ongeveer 9% tussen 1990 en 2003
+1990,woning_gas,Gas in woningen ten opzichte van 2010,86.1,%,landelijk,cbs-sectoren,Landelijk 350 en 407 PJ. Het deel van de Nederlanders dat in Drenthe woont was in beide jaren gelijk
+1990,woning_stroom,Stroom in woningen ten opzichte van 2010,68.2,%,landelijk,cbs-sectoren,Landelijk 56 en 83 PJ
+1990,nl_woning_olie,Huisbrandolie en propaan in Nederlandse woningen,10.17,PJ,landelijk,cbs-sectoren,Drenthe naar inwoners
+1990,nl_woning_hout,Hout en ander hernieuwbaar in Nederlandse woningen,12.9,PJ,landelijk,cbs-energiehistorie,Drenthe naar inwoners
+1990,nl_inwoners,Inwoners van Nederland,14892574,mensen,geteld,cbs-bevolking,
+1990,gebouwen,Gebouwen ten opzichte van 2010,71.5,%,landelijk,pbl-1990,Landelijk 251 PJ in 1990 en 351 PJ in 2002; daarna bleef het ongeveer gelijk
+1990,vervoer,Brandstof op de weg ten opzichte van 2010,76.5,%,landelijk,cbs-sectoren,Landelijk 371 en 485 PJ
+1990,industrie_gas,Gas in de industrie ten opzichte van 2010,129.2,%,landelijk,cbs-sectoren,Landelijk 438 en 339 PJ
+1990,industrie_stroom,Stroom in de industrie ten opzichte van 2010,75,%,landelijk,cbs-sectoren,Landelijk 93 en 124 PJ
+1990,landbouw,Gas in de landbouw ten opzichte van 2010,100,%,schatting,,Gelijk gehouden
+1990,marge,Onzekerheid van het totaal,15,%,schatting,,Drenthe hoeft zich niet precies zo te hebben ontwikkeld als Nederland
+2010,inwoners,Inwoners van Drenthe,490981,mensen,geteld,cbs-bevolking,Op 1 januari
+2020,inwoners,Inwoners van Drenthe,493682,mensen,geteld,cbs-bevolking,Op 1 januari
+2010,gemeten,"Gas, stroom en motorbrandstof per sector",,,geteld,klimaatmonitor,Rechtstreeks uit de Klimaatmonitor; gas in woningen is gecorrigeerd voor het weer
+2010,wkk_stroom,Gas van energiebedrijven dat stroom wordt,40,%,schatting,,Energiebedrijven maken in Drenthe stroom en stoom uit gas
+2010,wkk_stoom,Gas van energiebedrijven dat stoom wordt,45,%,schatting,,Die stoom gaat naar fabrieken; de overige 15% gaat verloren
+2010,warmte,Hernieuwbare warmte per sector,,,schatting,etm,"Het totaal is gemeten. De verdeling is die van het Energietransitiemodel voor 2023: woningen 46%, gebouwen 22%, industrie 18%, landbouw 14%"
+2010,windmolens,Wind,2,MW,schatting,cbs-provincies-zon-wind,"Vermogen, met 1.900 vollasturen"
+2010,buiten,Stroom van buiten,,,schatting,,"Wat overblijft na zon, wind, gas en afval. Hier zit ook stroom uit kleine gascentrales en het niet-hernieuwbare deel van afval in"
+2010,marge,Onzekerheid van het totaal,5,%,schatting,,
+2020,gemeten,"Gas, stroom en motorbrandstof per sector",,,geteld,klimaatmonitor,Rechtstreeks uit de Klimaatmonitor; gas in woningen is gecorrigeerd voor het weer
+2020,wkk_stroom,Gas van energiebedrijven dat stroom wordt,40,%,schatting,,Energiebedrijven maken in Drenthe stroom en stoom uit gas
+2020,wkk_stoom,Gas van energiebedrijven dat stoom wordt,45,%,schatting,,Die stoom gaat naar fabrieken; de overige 15% gaat verloren
+2020,warmte,Hernieuwbare warmte per sector,,,schatting,etm,"Het totaal is gemeten. De verdeling is die van het Energietransitiemodel voor 2023: woningen 46%, gebouwen 22%, industrie 18%, landbouw 14%"
+2020,windmolens,Wind,36,MW,schatting,cbs-provincies-zon-wind,"Gemiddeld vermogen in 2020, met 1.900 vollasturen; het CBS geeft voor dat jaar geen opbrengst"
+2020,buiten,Stroom van buiten,,,schatting,,"Wat overblijft na zon, wind, gas en afval. Hier zit ook stroom uit kleine gascentrales en het niet-hernieuwbare deel van afval in"
+2020,marge,Onzekerheid van het totaal,5,%,schatting,,

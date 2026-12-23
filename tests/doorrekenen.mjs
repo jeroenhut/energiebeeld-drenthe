@@ -1,6 +1,8 @@
 /**
- * Controleert of 'Reken door in het ETM' werkt met het echte Energietransitiemodel. Vult de lokale cijfers in, laat ze doorrekenen
- * en vergelijkt de uitkomst voor 2050 met dezelfde berekening door scripts/bronnen/etm.py (verschilmaker 'lokaal'). Maakt twee openbare scenario's aan bij Quintel, dus alleen met de hand starten:
+ * Controleert of doorrekenen vanuit de site werkt met het echte Energietransitiemodel, op twee plekken:
+ * 1. Uitgangspunten: vult de lokale cijfers in en vergelijkt 2050 met dezelfde berekening door scripts/bronnen/etm.py (keuze 'lokaal').
+ * 2. Bouw je scenario: zet drie keuzes aan en vergelijkt met de proefcombinatie die dat script al doorrekende.
+ * Maakt drie openbare scenario's aan bij Quintel, dus alleen met de hand starten:
  * Actions > ETM-cijfers ophalen > Run workflow > doorrekenen testen.
  */
 import { createRequire } from 'node:module';
@@ -33,6 +35,17 @@ const lees = pad => JSON.parse(readFileSync(new URL('../' + pad, import.meta.url
 for (const [sleutel, rij] of Object.entries(k.q)) {
   const v = bewaard[2050]?.q?.[kern.q[sleutel]?.q], w = rij[nr];
   if (v != null && Math.abs(v - w) > Math.max(.02, (k.ruis[sleutel] ?? 0) * .015) * Math.abs(w)) fout.push(`${sleutel}: de site komt op ${v}, het script op ${w}`);
+}
+/** De eerste proefcombinatie uit het script: kolom 4, na groep, cijfer en basis. */
+const [kop, ...proef] = readFileSync(new URL('../bronnen/etm/knoppen_proef.csv', import.meta.url), 'utf8').trim().split(/\r?\n/).map(r => r.split(',')), combinatie = kop[3];
+await pagina.goto(adres + '#vooruit/verschil?k=' + combinatie.replaceAll('+', ','));
+await pagina.click('[data-doe=reken]');
+await pagina.waitForSelector('.jpacties a.knop[href*="/scenarios/"]', { timeout: 180000 }).catch(async () => fout.push('Bouw je scenario: geen uitkomst. ' + await pagina.innerText('.jpmelding').catch(() => '')));
+const gebouwd = await pagina.evaluate(() => Object.values(JSON.parse(localStorage.getItem('bouwer:berekend') || '{}'))[0]);
+console.log(combinatie, JSON.stringify(gebouwd, null, 1), await pagina.getAttribute('.jpacties a.knop', 'href').catch(() => ''));
+for (const [sleutel, v] of Object.entries(gebouwd?.q ?? {})) {
+  const w = +proef.find(r => `${r[0]}.${r[1]}` === sleutel)[3];
+  if (Math.abs(v - w) > Math.max(.02, (k.ruis[sleutel] ?? 0) * .015) * Math.abs(w)) fout.push(`Bouw je scenario, ${sleutel}: de site komt op ${v}, het script op ${w}`);
 }
 await browser.close(); stop();
 if (fout.length) { console.error('Mis:\n' + fout.join('\n')); process.exit(1); }

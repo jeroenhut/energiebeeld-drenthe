@@ -1,9 +1,11 @@
 /** Namen, kleuren en uitleg bij de cijfers uit het Energietransitiemodel (ETM). De cijfers zelf staan in data/etm/. */
 export const GEBIEDEN = [['drenthe', 'PV22', 'Drenthe'], ['groningen', 'PV20', 'Groningen'], ['friesland', 'PV21', 'Friesland'], ['overijssel', 'PV23', 'Overijssel'], ['nederland', 'NL', 'Nederland']];
-export const TABS = [['nu', 'Van nu naar 2050'], ['uren', 'Uur voor uur'], ['buren', 'Drenthe en de buren'], ['verschil', 'Verschilmakers'], ['uitgangspunten', 'Uitgangspunten']];
+/** De buurprovincies: code, naam en het teken in de grafieken. */
+export const BUREN = [['PV20', 'Groningen', 'gr'], ['PV21', 'Friesland', 'fr'], ['PV23', 'Overijssel', 'ov']];
+export const TABS = [['nu', 'Van nu naar 2050'], ['verschil', 'Bouw je scenario'], ['uren', 'Uur voor uur'], ['buren', 'Drenthe en de buren'], ['uitgangspunten', 'Uitgangspunten']];
 
 /* ---------- energiestromen: bronnen, tussenstappen en gebruik, van boven naar beneden ---------- */
-export const BRON = { zon: 'Zon', wind: 'Wind', invoer: 'Stroom van buiten', kern: 'Kernenergie', bodem: 'Bodem en omgeving', bio: 'Biomassa en afval', h2in: 'Waterstof van buiten', gas: 'Aardgas', olie: 'Olie' };
+export const BRON = { zon: 'Zon', wind: 'Wind', invoer: 'Stroom van buiten', kern: 'Kernenergie', bodem: 'Bodem en omgeving', bio: 'Biomassa en afval', dier: 'Voer voor trekdieren', hout: 'Hout en plaggen', turf: 'Turf', kool: 'Steenkool', h2in: 'Waterstof van buiten', gas: 'Aardgas', olie: 'Olie' };
 export const MIDDEN = { stroom: 'Stroom', net: 'Warmtenet', h2: 'Waterstof' };
 export const GEBRUIK = { wonen: 'Woningen', gebouwen: 'Gebouwen', vervoer: 'Vervoer', industrie: 'Industrie', ict: 'Datacenters', landbouw: 'Landbouw', grondstof: 'Grondstof', uitvoer: 'Stroom naar buiten', afgeregeld: 'Niet gebruikt', verlies: 'Verlies' };
 /** Stroomkleuren staan in css/vooruit.css als --e-<naam>, met een eigen waarde voor licht en donker. */

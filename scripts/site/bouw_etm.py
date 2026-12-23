@@ -14,6 +14,7 @@ import gzip
 import math
 from array import array
 from collections import defaultdict
+from itertools import combinations
 
 from gemeen import BRON, DATA, getal, lees, schrijf, tabel
 
@@ -292,6 +293,40 @@ KNOPCIJFERS = ["drager.electricity", "drager.natural_gas_and_derivatives", "stro
                "net.lv_afname", "net.lv_terug", "net.mv_afname", "net.mv_terug", "net.hv_afname", "net.hv_terug"]
 
 
+# De negen cijfers in de tabel met keuzes (KOLOM in js/vooruit/bouwer.js); alleen die kun je op de site combineren.
+TABELCIJFERS = ["stroomaanbod.import", "stroomvraag.curtailment", "drager.natural_gas_and_derivatives", *[f"net.{n}_{k}" for n in ("lv", "mv", "hv") for k in ("afname", "terug")]]
+
+
+def samen(namen, rijen):
+    """Hoe keuzes samen uitpakken: per paar wat er bovenop de twee losse verschillen nog verandert.
+
+    Bij drie of meer keuzes telt de site die paren op, en dat is een schatting. Een paar proefcombinaties zijn wel helemaal doorgerekend.
+    Die laten zien hoe zwaar de paren dan het beste kunnen meetellen (een piek verschuift maar één keer naar een ander uur, dus daar telt
+    optellen te zwaar) en hoe ver de schatting er in procenten naast zit."""
+    paar, proef = ({f"{r['groep']}.{r['cijfer']}": r for r in tabel(f"etm/knoppen_{x}.csv")} for x in ("paren", "proef"))
+    nr = {n: i for i, n in enumerate(namen)}
+    paren = [k for k in paar[TABELCIJFERS[0]] if "+" in k]
+    combinaties = [k.split("+") for k in proef[TABELCIJFERS[0]] if "+" in k]
+
+    def fout(c, gewicht):
+        nul, los = getal(rijen[c]["basis"]), {k: getal(rijen[c][k]) for k in namen}
+        uit = []
+        for ids in combinaties:
+            extra = sum(getal(paar[c]["+".join(p)]) for p in combinations(sorted(ids, key=nr.get), 2))
+            uit.append(abs(max(0, nul + sum(los[i] - nul for i in ids) + gewicht * extra) - getal(proef[c]["+".join(ids)])) / nul * 100 if nul else 0)
+        return uit
+
+    uit = {"n": [[nr[x] for x in p.split("+")] for p in paren], "w": {}, "gewicht": {}, "mis": {}, "proeven": len(combinaties)}
+    for soort in ("energie", "net"):
+        cijfers = [c for c in TABELCIJFERS if c.startswith("net.") == (soort == "net")]
+        g = min((x / 10 for x in range(11)), key=lambda x: sum(sum(fout(c, x)) for c in cijfers))
+        for c in cijfers:
+            nul, f = abs(getal(rijen[c]["basis"])), fout(c, g)
+            uit["w"][c] = {i: rond(getal(paar[c][p])) for i, p in enumerate(paren) if abs(getal(paar[c][p])) > .001 * nul}
+            uit["gewicht"][c], uit["mis"][c] = g, [round(sum(f) / len(f), 1), round(max(f), 1)]
+    return uit
+
+
 def knoppen(plaatselijk):
     """Per knop de cijfers, de schuifjes die anders staan en het saldo per uur; steeds eerst het scenario zelf ('basis')."""
     lijst = lees("scripts/etm_knoppen.json")["knoppen"]
@@ -323,7 +358,7 @@ def knoppen(plaatselijk):
     schrijf("etm/knoppen.json", {
         "opgehaald": dag, "q": {k: [rond(getal(rijen[k][n])) for n in namen] for k in KNOPCIJFERS},
         "ruis": {k: round(150 * ruis[k], 1) for k in KNOPCIJFERS if ruis[k] > .003},
-        "balans": [tel(saldo[n], teken(saldo[n], top)) for n in namen],
+        "balans": [tel(saldo[n], teken(saldo[n], top)) for n in namen], "paar": samen(namen, rijen),
         "delen": bewaar_saldi("etm/knoppen.gz", saldo), "knoppen": uit})
 
 

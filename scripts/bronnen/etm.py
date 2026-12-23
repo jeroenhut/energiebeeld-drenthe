@@ -1,7 +1,7 @@
 """Haalt cijfers uit het Energietransitiemodel (ETM, Quintel) op en zet ze in bronnen/etm/.
 
 Draait zonder extra pakketten in GitHub Actions (.github/workflows/etm.yml, handmatig en elke
-eerste van de maand). Lokaal:  python scripts/bronnen/etm.py [knoppen | gebied ...]
+eerste van de maand). Lokaal:  python scripts/bronnen/etm.py [knoppen | paren | gebied ...]
 
 Wat er wordt opgehaald staat in vier bestanden:
 - scripts/etm_scenarios.json   welke gebieden en welke scenario's (met hun ETM-nummer);
@@ -18,6 +18,8 @@ Per scenario vraagt het script een kopie op, zodat het gedeelde scenario niet ve
 - uren/<gebied>-<scenario>.csv.gz   elektriciteit per uur in megawatt, 8.760 uren, in groepen
 - knoppen.csv, knoppen_schuifjes.csv en uren/knoppen.csv.gz   cijfers, schuifjes en uursaldo per verschilmaker
 - knoppen_ruis.csv    dezelfde cijfers met een paar woningen meer of minder: hoe gevoelig is het model?
+- knoppen_paren.csv   alleen met `paren`: wat twee verschilmakers samen meer of minder doen dan los bij elkaar opgeteld
+- knoppen_proef.csv   alleen met `paren`: tien combinaties van drie tot vijf verschilmakers, om te zien hoe goed de schatting op de site is
 
 API: https://docs.energytransitionmodel.com/api/intro
 """
@@ -26,6 +28,7 @@ import gzip
 import io
 import json
 import os
+import random
 import re
 import sys
 import threading
@@ -278,7 +281,38 @@ def lokale_waarden():
             if s["soort"] != "landelijk" and KNOPPEN["scenario"] in s.get("lokaal", {}).get("w", {})}
 
 
-def knoppen():
+def combineerbaar(a, b):
+    """Twee knoppen gaan samen als ze niet aan hetzelfde schuifje zitten."""
+    schuif = lambda k: set(lokale_waarden() if k["waarden"] == "lokaal" else k["waarden"])
+    return not schuif(a) & schuif(b)
+
+
+def paren(reken, klaar):
+    """Rekent elk paar verschilmakers door dat samen kan, en tien grotere combinaties als proef. De site schat een combinatie als
+    de som van de losse verschillen plus wat elk paar daar samen nog aan verandert; hier komt dat laatste vandaan."""
+    lijst, nul = KNOPPEN["knoppen"], klaar[0]
+    los = {k["id"]: d for k, d in zip(lijst, klaar[1:])}
+    waarden = lambda ks: {i: w for k in ks for i, w in (lokale_waarden() if k["waarden"] == "lokaal" else k["waarden"]).items()}
+    twee = [(a, b) for n, a in enumerate(lijst) for b in lijst[n + 1:] if combineerbaar(a, b)]
+    loting, meer = random.Random(2050), []
+    while len(meer) < 10:
+        groep = loting.sample([k for k in lijst if k["waarden"] != "lokaal"], 3 + len(meer) % 3)
+        if all(combineerbaar(a, b) for n, a in enumerate(groep) for b in groep[n + 1:]):
+            meer.append(sorted(groep, key=lijst.index))
+    print(len(twee), "paren en", len(meer), "proefcombinaties")
+    with ThreadPoolExecutor(TEGELIJK) as ex:
+        uit = list(ex.map(lambda ks: reken({"id": "+".join(k["id"] for k in ks), "waarden": waarden(ks)}, nul), [*twee, *meer]))
+    cijfers = [(v["id"], k, lambda d, q=q: d["q"].get(q, (None, None))[1]) for v in VRAGEN for k, (_, q) in v["vragen"].items() if q in nul["q"]]
+    cijfers += [("net", k, lambda d, k=k: d["net"][k]) for k in sorted(nul["net"])]
+    rijen = [["groep", "cijfer", *["+".join(k["id"] for k in ks) for ks in twee]]]
+    for groep, cijfer, w in cijfers:
+        rijen.append([groep, cijfer, *[getal((w(d) or 0) - (w(los[a["id"]]) or 0) - (w(los[b["id"]]) or 0) + (w(nul) or 0), 4) for (a, b), d in zip(twee, uit)]])
+    bewaar("knoppen_paren.csv", rijen)
+    bewaar("knoppen_proef.csv", [["groep", "cijfer", "basis", *["+".join(k["id"] for k in ks) for ks in meer]]] + [
+        [groep, cijfer, getal(w(nul)), *[getal(w(d)) for d in uit[len(twee):]]] for groep, cijfer, w in cijfers])
+
+
+def knoppen(met_paren=False):
     """Verschilmakers: het scenario voor Drenthe met steeds één knop anders. Elke knop wordt een eigen, openbare kopie in het ETM.
     Daarnaast een paar keer bijna hetzelfde scenario, met een enkele woning meer of minder. Wat dan toch verschuift, is ruis van het model."""
     g, soort = KNOPPEN["gebied"], KNOPPEN["scenario"]
@@ -298,6 +332,8 @@ def knoppen():
     with ThreadPoolExecutor(TEGELIJK) as ex:
         alles = list(ex.map(lambda k: reken(k, klaar[0]), [*lijst[1:], *ruis]))
     klaar, ruizig = [klaar[0], *alles[:len(lijst) - 1]], [klaar[0], *alles[len(lijst) - 1:]]
+    if met_paren:
+        paren(reken, klaar)
     dag, namen, nul = datetime.now(timezone.utc).strftime("%Y-%m-%d"), [k["id"] for k in lijst], klaar[0]
     for naam, kop, volg in (("knoppen.csv", namen, klaar), ("knoppen_ruis.csv", ["basis", *[k["id"] for k in ruis]], ruizig)):
         bewaar(naam, [["groep", "cijfer", "gquery", "eenheid", *kop]] + [
@@ -316,8 +352,8 @@ def netrijen(volg):
 
 def main():
     alleen = set(sys.argv[1:])
-    if alleen == {"knoppen"}:
-        knoppen()
+    if alleen in ({"knoppen"}, {"paren"}):
+        knoppen(met_paren=alleen == {"paren"})
         return
     modellen = CONFIG["modellen"]
     maand = modellen["maandelijks"]["adres"]

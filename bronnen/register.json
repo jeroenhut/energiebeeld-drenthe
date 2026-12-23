@@ -26,6 +26,10 @@
    "Toekomst"
   ],
   [
+   "vroeger",
+   "Energie door de eeuwen heen"
+  ],
+  [
    "beleid",
    "Beleid en eigen berekeningen"
   ]
@@ -51,7 +55,8 @@
     "data/buurt/",
     "data/stroom.json",
     "data/koppel.json",
-    "data/kansen.json"
+    "data/kansen.json",
+    "data/stromen.json"
    ],
    "letop": "Zonder schriftelijke toestemming mag er geen link staan naar het portaal of naar netbeheerders. Kleine buurten zijn afgeschermd. Aansluitingen direct op het net van TenneT en een deel van de grote parken ontbreken."
   },
@@ -136,7 +141,8 @@
     "bronnen/osm/hoogspanning.geojson"
    ],
    "data": [
-    "data/lagen/osm.json"
+    "data/lagen/osm.json",
+    "data/lagen/osm-wegen.json"
    ],
    "letop": "Een bewerking van deze gegevens valt onder dezelfde licentie. Ze staan daarom in een eigen bestand. Vrijwilligers houden de kaart bij; hij kan onvolledig zijn."
   },
@@ -186,7 +192,8 @@
    "data": [
     "data/lagen/opwek.json",
     "data/gebied.json",
-    "data/wind.json"
+    "data/wind.json",
+    "data/stromen.json"
    ]
   },
   {
@@ -298,7 +305,8 @@
     "bronnen/cbs/zon-en-wind-provincies-2018-2025.csv"
    ],
    "data": [
-    "data/buren.json"
+    "data/buren.json",
+    "data/vroeger.json"
    ]
   },
   {
@@ -330,7 +338,8 @@
    ],
    "data": [
     "data/dagen.json",
-    "data/wind.json"
+    "data/wind.json",
+    "data/stromen.json"
    ]
   },
   {
@@ -482,7 +491,8 @@
    ],
    "data": [
     "data/trends.json",
-    "data/buren.json"
+    "data/buren.json",
+    "data/vroeger.json"
    ]
   },
   {
@@ -497,8 +507,10 @@
    "ruw": [
     "bronnen/cbs/landbouw-gemeenten.csv"
    ],
-   "data": [],
-   "letop": "Opgehaald voor groen gas en warmte; nog niet op de site."
+   "data": [
+    "data/vroeger.json"
+   ],
+   "letop": "Opgehaald voor groen gas en warmte. Op de site alleen gebruikt voor het aandeel van Drenthe in de Nederlandse landbouwgrond, bij het jaar 1950."
   },
   {
    "id": "pbl-startanalyse",
@@ -774,7 +786,8 @@
    ],
    "data": [
     "data/provincies.json",
-    "data/buren.json"
+    "data/buren.json",
+    "data/lagen/buren.json"
    ]
   },
   {
@@ -922,7 +935,8 @@
     "data/etm/schuifjes.json",
     "data/etm/saldo.gz",
     "data/etm/uren/",
-    "data/etm/start.json"
+    "data/etm/start.json",
+    "data/vroeger.json"
    ],
    "letop": "In de provinciale en gemeentelijke startcijfers zitten zonneparken twee keer: bij gebouwen en bij zon op land. In Drenthe is dat 2.268 tegen 1.342 GWh volgens het CBS."
   },
@@ -956,6 +970,185 @@
    ],
    "data": [
     "data/buren.json"
+   ]
+  },
+  {
+   "id": "paping",
+   "naam": "Bevolking van provincies en steden, 1400 tot 1850",
+   "houder": "Rijksuniversiteit Groningen (Richard Paping)",
+   "groep": "vroeger",
+   "wat": "Inwoners van Drenthe en Nederland rond 1500 en 1800",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://scispace.com/pdf/general-dutch-population-development-1400-1850-cities-and-27bmcncqi4.pdf",
+   "peil": "2014",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ],
+   "letop": "De cijfers voor 1500 zijn volgens de auteur voorlopig."
+  },
+  {
+   "id": "volkstellingen",
+   "naam": "Volkstellingen per provincie, 1795 tot 1971",
+   "houder": "Algemene geschiedenis der Nederlanden, deel 10 (E.W. Hofstee)",
+   "groep": "vroeger",
+   "wat": "Inwoners van Drenthe en Nederland in 1899, 1947 en 1960",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://edepot.wur.nl/429176",
+   "peil": "1981",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ]
+  },
+  {
+   "id": "cbs-bevolking",
+   "naam": "Bevolkingsontwikkeling per regio",
+   "houder": "CBS",
+   "groep": "vroeger",
+   "wat": "Inwoners van Nederland in 1950, 1960, 1990 en 2010, en van Drenthe in 2010 en 2020",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/cijfers/detail/37259ned",
+   "peil": "1950 tot en met 2020",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ]
+  },
+  {
+   "id": "estat-drenthe",
+   "naam": "Portret van de regio Drenthe",
+   "houder": "Eurostat",
+   "groep": "vroeger",
+   "wat": "Groei van de bevolking tussen 1990 en 2003",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://circabc.europa.eu/webdav/CircaBC/ESTAT/regportraits/Information/nl13_pop.htm",
+   "peil": "2004",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ]
+  },
+  {
+   "id": "cbs-energiehistorie",
+   "naam": "Energietransities in Nederland door twee eeuwen heen",
+   "houder": "CBS",
+   "groep": "vroeger",
+   "wat": "Gebruik van turf, hout, steenkool, olie en gas in Nederland, in totaal, per inwoner en in huis",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/longread/statistische-trends/2024/energietransities-in-nederland-door-twee-eeuwen-heen?onepage=true",
+   "peil": "1800 tot en met 2022",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ],
+   "letop": "Landelijke cijfers. Voor Drenthe omgerekend naar het aantal inwoners."
+  },
+  {
+   "id": "cbs-200jaar",
+   "naam": "Tweehonderd jaar statistiek in tijdreeksen",
+   "houder": "CBS",
+   "groep": "vroeger",
+   "wat": "Landbouwpaarden vanaf 1851, en de winning van steenkool en olie rond 1950",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/-/media/imported/documents/2000/51/200-jaar-stat-tijdreeksen.pdf?la=nl-nl",
+   "peil": "1800 tot en met 1999",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ]
+  },
+  {
+   "id": "cbs-sectoren",
+   "naam": "Energiebalans per sector",
+   "houder": "CBS",
+   "groep": "vroeger",
+   "wat": "Energiegebruik van woningen, industrie (tabel 82369NED) en vervoer (tabel 82371NED) in Nederland",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/cijfers/detail/82375NED",
+   "peil": "1955 tot en met 2010",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ],
+   "letop": "Gebruikt om 1990 terug te rekenen uit de gemeten cijfers van 2010."
+  },
+  {
+   "id": "pbl-1990",
+   "naam": "Gerealiseerde energiebesparing 1995-2002",
+   "houder": "ECN, RIVM/MNP en SenterNovem",
+   "groep": "vroeger",
+   "wat": "Energiegebruik van gebouwen in Nederland in 1990 en 2002",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://www.pbl.nl/downloads/773001027pdf",
+   "peil": "2004",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ]
+  },
+  {
+   "id": "gerding",
+   "naam": "Vier eeuwen turfwinning",
+   "houder": "Landbouwuniversiteit Wageningen (M.A.W. Gerding)",
+   "groep": "vroeger",
+   "wat": "Turfwinning in Noord-Nederland, en het deel daarvan in Drenthe",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://edepot.wur.nl/136833",
+   "peil": "1995",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ]
+  },
+  {
+   "id": "bieleman",
+   "naam": "Een veranderende landbouw in een veranderend landschap",
+   "houder": "Rijksuniversiteit Groningen (Jan Bieleman)",
+   "groep": "vroeger",
+   "wat": "Drentse boeren met één paard in 1807, 1880 en 1910, en het aantal werkpaarden per boerderij",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://books.ugp.rug.nl/ugp/catalog/download/44/43/368?inline=1",
+   "peil": "1600 tot en met 1990",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
+   ]
+  },
+  {
+   "id": "gales",
+   "naam": "North versus South: energietransitie in vier landen",
+   "houder": "Universiteit van Lund (Ben Gales en anderen)",
+   "groep": "vroeger",
+   "wat": "Energie in het voer van trekdieren",
+   "licentie": "Publicatie; alleen kentallen overgenomen",
+   "link": "https://lup.lub.lu.se/search/files/2970903/1729192.pdf",
+   "peil": "2007",
+   "ruw": [
+    "bronnen/eigen/vroeger.csv"
+   ],
+   "data": [
+    "data/vroeger.json"
    ]
   },
   {
