@@ -93,7 +93,7 @@
    "energie": "Waar grondwater voor drinkwater wordt beschermd, gelden regels voor boren. Bodemenergie en aardwarmte kunnen daar niet zomaar.",
    "gemeenten": ["hoogeveen", "midden-drenthe", "coevorden", "assen", "de-wolden", "emmen"],
    "plekken": [["Beilen", "meer drinkwater", 6.5632, 52.8625], ["Dalen", "meer drinkwater", 6.7385, 52.6970], ["Assen-Oost", "meer drinkwater", 6.6141, 52.9762], ["Holtien", "meer drinkwater", 6.5139, 52.7170]],
-   "bronnen": [["Uitvoeringsprogramma drinkwaterbronnen, provincie Drenthe", "https://socialeagenda.drenthe.nl/publish/pages/143405/w2502_020-dr-regionaal_uitvoeringsprogramma_drinkwaterbronnen_2023_2030.pdf"]]
+   "bronnen": [["Uitvoeringsprogramma drinkwaterbronnen, WMD en provincie Drenthe", "https://www.rijksoverheid.nl/documenten/2025/01/13/bijlage-19-regionaal-uitvoeringsprogramma-beschikbaarheid-drinkwaterbronnen-2023-2030-drenthe-wmd"]]
   },
   {
    "id": "bos", "groep": "natuur", "icoon": "natuur",
