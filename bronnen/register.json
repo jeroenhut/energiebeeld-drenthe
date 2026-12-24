@@ -983,10 +983,10 @@
   },
   {
    "id": "ruimtelijke-opgaven",
-   "naam": "Grote opgaven uit de Nota Ruimte en plannen van de provincie en Defensie",
-   "houder": "Rijksoverheid, provincie Drenthe, Defensie",
+   "naam": "Grote opgaven uit de Nota Ruimte en andere openbare plannen",
+   "houder": "Rijksoverheid, provincie Drenthe, waterschappen en anderen",
    "groep": "ruimte",
-   "wat": "Twaalf opgaven die in Drenthe ruimte vragen, met plek, planning en stand, door ons samengevat uit openbare stukken",
+   "wat": "Opgaven die in Drenthe ruimte vragen, met plek, planning en stand, door ons samengevat uit openbare stukken",
    "licentie": "Openbare documenten, eigen samenvatting",
    "link": "https://www.ruimtelijkeordening.nl/onderwerpen/nota-ruimte",
    "peil": "24 december 2026",
@@ -996,7 +996,7 @@
    "data": [
     "data/lagen/opgaven.json"
    ],
-   "letop": "De lijst is niet volledig. Bij elke opgave staat de link naar het stuk zelf. Wat een opgave voor energie betekent, hebben wij erbij gezet. Plekken zijn bij benadering, en stippellijnen zijn routes die nog niet gekozen zijn. De zones rond natuur zijn getekend op 500 meter; de provincie bepaalt de echte grens nog."
+   "letop": "De lijst is niet volledig. Bij elke opgave staat de link naar het stuk zelf. Wat een opgave voor energie betekent, hebben wij erbij gezet. Plekken zijn bij benadering, en stippellijnen zijn schetsen van routes die nog niet vastliggen. De zones rond natuur zijn getekend op 500 meter; de provincie bepaalt de echte grens nog."
   },
   {
    "id": "etm-km",

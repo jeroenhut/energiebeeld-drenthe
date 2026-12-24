@@ -1,5 +1,5 @@
 /**
- * Grote opgaven die in Drenthe een plek moeten krijgen, samengevat uit openbare stukken van het Rijk, de provincie en Defensie.
+ * Grote opgaven die in Drenthe een plek moeten krijgen, samengevat uit openbare stukken van het Rijk, de provincie, waterschappen en Defensie.
  * Voor de startpagina, het thema Ruimte, de gebiedspagina en het uitwerkdossier.
  */
 import { html, icoon, nl, opsom } from '../kern/basis.js';
@@ -21,7 +21,7 @@ export function opgavenHier(m, i, lijst) {
 }
 
 /** Het thema waar een opgave bij hoort, voor de punten per gebied. */
-export const opgaveThema = o => ({ wonen: 'wonen', werken: 'werken', net: 'net', leiding: 'net', trein: 'vervoer' })[o.icoon] || 'ruimte';
+export const opgaveThema = o => ({ wonen: 'wonen', werken: 'werken', net: 'net', leiding: 'net', opwek: 'opwek', flex: 'flex', trein: 'vervoer' })[o.icoon] || 'ruimte';
 
 /** Hoeveel huishoudens in deze gemeenten in een gebied met een wachtrij voor extra afname wonen, in procenten. */
 function wachtrij(m, gemeenten) {
@@ -32,7 +32,7 @@ function wachtrij(m, gemeenten) {
 
 function regel(m, i, o) {
   const eigen = gemeentenVan(m, i).filter(g => o.gem.includes(m.gebieden[g].id)), [naam, klasse] = STAND[o.stand[0]];
-  const net = o.groep !== 'natuur' && eigen.length && eigen.length <= 5 ? wachtrij(m, eigen) : null;
+  const net = o.groep !== 'natuur' && !['ondergrond', 'vliegveld'].includes(o.icoon) && eigen.length && eigen.length <= 5 ? wachtrij(m, eigen) : null;
   return html`<li><details data-opgave="${o.id}"><summary class="${o.groep}">${icoon(o.icoon)}<span><b>${o.naam}</b><span class="klein stil">${o.wanneer}</span></span><span class="staat ${klasse}">${naam}</span></summary>
     <div><p>${o.wat}</p><p><b>Voor energie:</b> ${o.energie}</p>
     ${net == null ? '' : html`<p><b>Het net nu:</b> ${nl(net)}% van de huishoudens in ${opsom(eigen.map(g => m.gebieden[g].naam))} woont in een gebied met een wachtrij voor extra afname.</p>`}
@@ -45,7 +45,7 @@ export async function opgavenblok(m, i) {
   const d = await laadOpgaven(m), hier = opgavenHier(m, i, d.lijst), g = m.gebieden[m.gemeenteVan(i) ?? i], heel = d.lijst.filter(o => !o.gem.length);
   const groep = (naam, l) => l.length ? html`<h4 class="groepkop">${naam}</h4><ul class="opgaven">${l.map(o => regel(m, i, o))}</ul>` : '';
   return html`<h3>${i ? `Grote opgaven die ${g.naam} raken` : `${d.lijst.length} grote opgaven die een plek nodig hebben`}</h3>
-    <p>In de <a href="${NOTA}">Nota Ruimte</a> kiest het Rijk welke grote opgaven waar een plek krijgen. Daarin staat ook dat overheden en netbeheerders hun energieafspraken maken op basis van energiebeelden en gebiedsuitwerkingen. De provincie en Defensie hebben daarnaast eigen plannen. Klap een opgave open om te zien waar hij ligt en wat hij voor energie betekent.</p>
+    <p>In de <a href="${NOTA}">Nota Ruimte</a> kiest het Rijk welke grote opgaven waar een plek krijgen. Daarin staat ook dat overheden en netbeheerders hun energieafspraken maken op basis van energiebeelden en gebiedsuitwerkingen. De provincie, de waterschappen, Rijkswaterstaat en Defensie hebben daarnaast eigen plannen. Klap een opgave open om te zien waar hij ligt en wat hij voor energie betekent.</p>
     ${i ? html`${groep(`In ${g.naam}`, hier)}${groep('In heel Drenthe', heel)}` : Object.entries(d.groepen).map(([id, naam]) => groep(naam, d.lijst.filter(o => o.groep === id)))}
     <p class="klein stiller opgavenvoet">Samengevat uit openbare stukken, gelezen op ${d.peil}. Wat een opgave voor energie betekent, hebben wij erbij gezet. De lijst is niet volledig en de volgorde zegt niets over belang.</p>`;
 }

@@ -101,7 +101,7 @@ export const HOOFDSTUKKEN = [
       } },
     { v: 'Wat valt op in vastgesteld beleid?', stand: 'deels', mist: 'Wat omgevingsvisies, warmteprogramma’s en de RES al vastleggen. Hier staan alleen de grote opgaven uit landelijke en provinciale stukken.', wie: 'Gemeenten, provincie en waterschappen',
       antwoord: c => [
-        ['Het kabinet stemde op 13 november 2026 in met de ', link('Nota Ruimte', NOTA), '. Daarin staat dat overheden en netbeheerders hun energieafspraken maken op basis van energiebeelden en gebiedsuitwerkingen. Uit die nota en uit stukken van de provincie en Defensie komen twaalf grote opgaven die in Drenthe een plek moeten krijgen.'],
+        ['Het kabinet stemde op 13 november 2026 in met de ', link('Nota Ruimte', NOTA), '. Daarin staat dat overheden en netbeheerders hun energieafspraken maken op basis van energiebeelden en gebiedsuitwerkingen. Uit die nota en uit andere openbare stukken komen ', vet(`${c.opgaven.lijst.length} grote opgaven`), ' die in Drenthe een plek moeten krijgen.'],
         { titel: `Grote opgaven, stand op ${c.opgaven.peil}`, kop: ['Opgave', 'Wanneer', 'Stand'], deel: [4, 3, 1.8], rijen: c.opgaven.lijst.map(o => [[vet(o.naam)], o.wanneer, OPGAVESTAND[o.stand[0]][0]]) },
         [link('Bekijk per opgave wat hij voor energie betekent', '#thema/ruimte')]] },
     { v: 'Hoe zien vraag en aanbod er nu uit, per drager en per sector?', stand: 'er', mist: 'Controle van de startcijfers per gemeente. Voor bedrijven zijn ze deels geschat.', wie: 'Gemeenten en bronhouders',

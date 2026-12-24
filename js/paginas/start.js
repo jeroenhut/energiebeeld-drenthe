@@ -83,7 +83,7 @@ const pagina = () => html`
     </div></article>
     <article class="hs" data-stap="6"><div>
       <h2>En er komt nog veel bij</h2>
-      <p>Woningen, bedrijven, hoogspanningsstations, natuur, drinkwater, spoor en defensie: ze vragen de komende jaren allemaal ruimte in Drenthe, en bijna allemaal ook stroom. De tekens komen uit de <a href="${NOTA}">Nota Ruimte</a> van het Rijk en uit stukken van de provincie en Defensie. Tik op een teken om te zien wat er speelt.</p>
+      <p>Woningen, bedrijven, hoogspanningsstations, natuur, water, spoor en defensie: ze vragen de komende jaren allemaal ruimte in Drenthe, en vaak ook stroom. De tekens komen uit de <a href="${NOTA}">Nota Ruimte</a> van het Rijk en uit stukken van onder andere de provincie, waterschappen en Defensie. Tik op een teken om te zien wat er speelt.</p>
       <p data-v="straks"></p><p data-v="straks2"></p>
       <p><a class="knop stil2 klein2" href="#thema/ruimte">Bekijk alle opgaven en wat ze voor energie betekenen ${icoon('pijl')}</a></p>
     </div></article>

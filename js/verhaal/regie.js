@@ -183,7 +183,7 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     { // Wat eraan komt: de grote opgaven samen, of alleen woningen of bedrijventerrein
       licht: 'dag', zonderDag: true, molens: false, beeld: () => beeld(.8, -.06, 1500), soort: 'opgaven',
       kop: () => ({ t: 'Wat erbij komt', ...{
-        opgaven: { s: 'Grote opgaven die een plek nodig hebben', sleutel: [['stip', OPGAVEKLEUR.wonen, 'wonen en werken'], ['stip', OPGAVEKLEUR.energie, 'energie'], ['stip', OPGAVEKLEUR.natuur, 'natuur en water'], ['stip', OPGAVEKLEUR.land, 'spoor en defensie']] },
+        opgaven: { s: 'Grote opgaven die een plek nodig hebben', sleutel: [['stip', OPGAVEKLEUR.wonen, 'wonen en werken'], ['stip', OPGAVEKLEUR.energie, 'energie'], ['stip', OPGAVEKLEUR.natuur, 'natuur en water'], ['stip', OPGAVEKLEUR.land, 'verkeer en defensie']] },
         wbn: { s: 'Woningen in plannen, per buurt', sleutel: [['trap', '#6d43dc', 'hoe hoger, hoe meer woningen']] },
         uitg: { s: 'Uitgeefbaar bedrijventerrein, per buurt', sleutel: [['trap', '#6d43dc', 'hoe hoger, hoe meer hectare']] },
       }[HOOFDSTUK[6].soort] }),
@@ -261,7 +261,8 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     if (anders || sleutel !== kopNu) kop.toon(k, ruimte().l); kopNu = sleutel;
   }
 
-  const ruimte = () => vrij(verhaal, L, paneel, Math.max(0, scene), kop);
+  let kolom = null;                                  // de tekstkolom links: daar komt geen naam overheen
+  const ruimte = () => { const r = vrij(verhaal, L, paneel, Math.max(0, scene), kop); kolom = r.l ? [0, 0, r.l - 16, L.h] : null; return r; };
   function beeld(kantel, draai, duur = 1500, vak = HEEL) { L.uitsnede = ruimte(); L.naarVak(vak, duur, { kantel, draai }); }
 
   L.perBeeld = t => {
@@ -311,9 +312,9 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     // Tonen beide hoofdstukken het net, dan blijft het staan en keert alleen de stroom om.
     if (oud?.net && nu.net) tekenNet(c, netstroom.onderweg(oud.net, nu.net, zacht(klem(over / WISSEL.groei))), 1);
     else { if (oud?.net && uit) tekenNet(c, oud.net, uit); if (nu.net && op) tekenNet(c, nu.net, op); }
-    if (uit) { laag(c, oud.hs, oud.q, uit); schrijfNamen(c, L, oud.namen, oud.nacht, [kop.vak, ...oud.vakken]); }
+    if (uit) { laag(c, oud.hs, oud.q, uit); schrijfNamen(c, L, oud.namen, oud.nacht, [kop.vak, kolom, ...oud.vakken]); }
     laag(c, nu, klok.q, op);
-    getoond = tik ? [tik] : nu.namen ? nu.namen() : []; schrijfNamen(c, L, getoond, nu.licht === 'nacht', [kop.vak, ...tik ? [] : nu.vakken?.() || []]);
+    getoond = tik ? [tik] : nu.namen ? nu.namen() : []; schrijfNamen(c, L, getoond, nu.licht === 'nacht', [kop.vak, kolom, ...tik ? [] : nu.vakken?.() || []]);
     c.globalAlpha = 1;
     if (over > Math.max(WISSEL.tot, WISSEL.groei)) oud = null;
   };

@@ -148,7 +148,7 @@ def opgaven():
         if o["id"] == "waterstof":
             lijnen = [r for _, d in lees("data/energiebeeld.json")["lijn"] for r in pad_naar_ringen(d)]
         uit.append({"id": o["id"], "groep": o["groep"], "icoon": o["icoon"], "naam": o["naam"], "wanneer": o["wanneer"], "stand": o["stand"], "wat": o["wat"], "energie": o["energie"],
-                    "gem": gem, "plek": [[naam, regel, *(round(v) for v in naar_kaart(lon, lat))] for naam, regel, lon, lat in o["plekken"]], "lijn": lijnen, "bron": o["bronnen"]})
+                    "gem": gem, "plek": [[naam, regel, *(round(v) for v in naar_kaart(lon, lat))] for naam, regel, lon, lat in o["plekken"]], "lijn": lijnen, "vast": o.get("route") == "vast", "bron": o["bronnen"]})
     bewaar("opgaven", {"peil": bron["peil"], "groepen": bron["groepen"], "natuur": vlakken(natuur, 90 / METER, 5), "lijst": uit})
 
 
