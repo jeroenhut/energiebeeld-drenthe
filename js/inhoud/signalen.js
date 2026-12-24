@@ -24,7 +24,7 @@ const KANS = {
   opsl: ['flex', 'Overschot opslaan'], laad: ['vervoer', 'Laadplein bij opwek in de buurt'], wbn: ['wonen', 'Nieuwbouw die rekening houdt met het net'],
   h2: ['werken', 'Bedrijventerrein dicht bij het waterstoftracé'], wko: ['warmte', 'Nieuwbouw met bodemenergie'], pv: ['opwek', 'Gepland zonnepark met vraag in de buurt'],
 };
-const ZONDER_PARKEN = ['aa-en-hunze', 'borger-odoorn', 'hoogeveen', 'midden-drenthe'];
+export const ZONDER_PARKEN = ['aa-en-hunze', 'borger-odoorn', 'hoogeveen', 'midden-drenthe'];
 
 /** Deel van de huishoudens (in %) waarvoor een status geldt. */
 export function aandeelStatus(m, i, kolom, status) {

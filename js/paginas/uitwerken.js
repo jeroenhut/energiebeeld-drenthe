@@ -13,6 +13,8 @@ import { signalen, samenloop, aandeelStatus, SAMENLOOP, GROEPEN } from '../inhou
 import { soortnaam, samenvatting, kernfeiten, cijfers } from '../inhoud/gebied.js';
 import { startcijfers, startblok, startWord } from '../inhoud/startcijfers.js';
 import { CHECK } from '../inhoud/proces.js';
+import { gids } from '../inhoud/gids.js';
+import { eigenGemeente } from '../inhoud/vondsten.js';
 import { bronregel, haal } from './bronnen.js';
 import { maak as energiebeeld } from './energiebeeld.js';
 import { HOOFDSTUKKEN, telling, standVan } from '../inhoud/energiebeeld.js';
@@ -56,26 +58,29 @@ function kies(el, m) {
   };
   zet(el, html`<div class="wikkel sectie"><header><h1>Van energiebeeld naar gebiedsuitwerking</h1><p>Het energiebeeld laat zien wat er speelt. In de gebiedsuitwerking zoeken gemeenten, provincie, waterschappen en netbeheerders samen uit waar dat landt en wat ervoor nodig is. Kies een gebied, dan staat alles wat nu bekend is klaar in één dossier.</p></header>
     <a class="kaartje rapportkaart" href="#uitwerken/drenthe"><span class="rapporttekst"><b>Energiebeeld Drenthe in opbouw</b><span class="stil">Het rapport van september 2027, met wat er nu al in kan staan. Per vraag uit de landelijke handreiking zie je wat er ligt, wat nog nodig is en wie dat kan leveren.</span></span>${rapportje()}${icoon('pijl')}</a>
-    <h2 class="kiestitel">Voor een gemeente of cluster</h2>
+    <div data-laat="gids"></div><h2 class="kiestitel">Voor een gemeente of cluster</h2>
     <ol class="zo">${[['Lees wat er speelt', 'Knelpunten, ontwikkelingen, kansen en wat we nog niet weten.'], ['Kies wat jullie uitwerken', 'Geef per punt aan of je het uitwerkt, navraagt of laat vallen, met een notitie.'], ['Neem het mee', 'Als Word-bestand met cijfers, kaart en bronnen, om samen verder in te schrijven.']].map(([a, b]) => html`<li><h3>${a}</h3><p class="stil middel">${b}</p></li>`)}</ol>
     <h3 class="kiestitel">Kies een gebied</h3>
     <div class="schuif"><table class="kiestabel"><thead><tr><th scope="col">Gebied</th><th scope="col" class="r">Woningen in plannen</th><th scope="col" class="r">Uitgeefbaar terrein, ha</th><th scope="col" class="r">Zon en wind in de pijplijn, GWh</th><th scope="col" class="r">Tekort voor afname</th><th scope="col" class="r">Tekort voor opwek</th><th scope="col" class="r">Koppelkansen</th></tr></thead>
       ${m.gebieden[0].kinderen.map(c => html`<tbody>${[c, ...m.gebieden[c].kinderen].map(rij)}</tbody>`)}</table></div>
     <p class="klein stiller">Tekort: deel van de huishoudens in een gebied met een tekort op het net. De volgorde is die van de energieclusters en zegt niets over belang. Een dossier voor één wijk of buurt open je vanaf de gebiedspagina.</p>
     <p class="kiesmeer"><button type="button" class="knop stil2 klein2" data-zoek>${icoon('zoek')} Zoek een wijk of buurt</button></p></div>`);
+  const eigen = eigenGemeente(m); gidsIn(el, m, eigen ? m.vind(eigen).i : 0);
   return () => {};
 }
+/** Vragen die iemand eerst zelf kan uitzoeken; de vondst kan daarna het dossier in. */
+const gidsIn = (el, m, gebied) => gids(m, { gebied }).then(h => { const v = $('[data-laat=gids]', el); if (v) zet(v, h); }).catch(console.error);
 
 /* ---------- dossier ---------- */
 function dossier(el, m, g, opnieuw) {
-  const n = new Notities(g.id), c = { m, g, n, opnieuw, lijst: [], filter: 'alles' };
+  const gem = !['provincie', 'cluster'].includes(g.soort), n = new Notities(g.id), c = { m, g, n, opnieuw, lijst: [], filter: 'alles' };
   document.title = `Uitwerken: ${g.naam} · Energiebeeld Drenthe`;
   const loop = samenloop(m, g.i), inEtm = ['gemeente', 'cluster'].includes(g.soort), delen = [['gebied', 'Het gebied'], ...(loop.length > 1 ? [['samen', 'Waar het samenkomt']] : []), ['punten', 'Wat er speelt'], ['vragen', 'Vragen per thema'], ...(inEtm ? [['etm', 'Startcijfers in het ETM']] : []), ['check', 'Klaar voor de volgende stap'], ['vrij', 'Eigen notities'], ['cijfers', 'Alle cijfers']];
   zet(el, html`<div class="wikkel dossier"><header class="dossierkop"><div><p class="stil"><a href="#uitwerken">Uitwerken</a> <i aria-hidden="true">/</i> ${soortnaam(m, g.i)}</p><h1>${g.naam}</h1></div>
       <div class="knoppen geenprint"><button type="button" class="knop" data-doe="word">${icoon('laad')} Word-bestand</button><button type="button" class="knop stil2" data-doe="print">${icoon('print')} Afdrukken</button></div><p class="middel stil geenprint">${n.kan ? 'Keuzes en notities blijven in deze browser en gaan mee in het Word-bestand.' : 'Je browser bewaart hier niets. Maak het Word-bestand voordat je de pagina sluit.'}</p><p class="alleenprint klein">Afgedrukt op ${datum(new Date().toLocaleDateString('sv-SE'))} vanaf de proefsite Energiebeeld Drenthe. De cijfers zijn indicatief en niet gecontroleerd door de partners.</p></header>
     <div class="dossierrooster"><nav class="delen geenprint" aria-label="Onderdelen van dit dossier"><ol>${delen.map(([id, naam]) => html`<li><button type="button" data-naar="${id}">${naam}<span data-tel="${id}"></span></button></li>`)}</ol><button type="button" class="wis" data-doe="wis">Wis alles van dit dossier</button></nav>
       <div class="dossierblad" data-kolom>
-        <section id="d-gebied"><h2>Het gebied</h2><dl class="feiten">${kernfeiten(m, g.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl><div class="antwoord">${samenvatting(m, g.i)}</div><div data-laat="dag"></div><div data-laat="overenweer"></div>
+        <section id="d-gebied"><h2>Het gebied</h2><dl class="feiten">${kernfeiten(m, g.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl><div class="antwoord">${samenvatting(m, g.i)}</div>${gem ? html`<div data-laat="gids" class="geenprint"></div>` : ''}<div data-laat="dag"></div><div data-laat="overenweer"></div>
           <h3 class="tussenkop">Plannen en ruimte op het net</h3><div class="kaartvak dossierkaart"></div><p class="klein stil grafuitleg">De kleur laat zien of er ruimte is voor extra afname. Daaroverheen: woningbouwplannen, bedrijventerreinen, energieprojecten en hoogspanningsstations. <a class="geenprint" href="#gebied/${g.id}?t=net">Open de grote kaart</a></p></section>
         ${loop.length > 1 ? html`<section id="d-samen"><h2>Waar het samenkomt</h2><p>Buurten waar meer thema's tegelijk spelen. Daar is het zinvol om niet per thema te kijken, maar naar de hele plek.</p>${samentabel(m, loop)}</section>` : ''}
         <section id="d-punten"><h2>Wat er speelt</h2><p>Afgeleid uit de cijfers met vaste regels. Kies per punt wat jullie ermee doen.</p><div data-laat="punten"><p class="stil">Even geduld</p></div></section>
@@ -86,6 +91,7 @@ function dossier(el, m, g, opnieuw) {
         <section id="d-cijfers"><h2>Alle cijfers</h2><details class="uitklap"><summary>Toon de cijfers per thema, naast die van Drenthe</summary><div>${cijfers(m, g.i).map(([t, l]) => html`<h3 class="groepkop">${t.naam}</h3><table><thead><tr><th scope="col">Cijfer</th><th scope="col" class="r">${g.naam}</th><th scope="col" class="r">Drenthe</th></tr></thead><tbody>${l.map(([a, b, d]) => html`<tr><td>${a}</td><td class="r">${b}</td><td class="r stil">${d}</td></tr>`)}</tbody></table>`)}</div></details></section>
       </div></div></div>`);
 
+  if (gem) gidsIn(el, m, g.i);
   const kaart = c.kaart = new Kaart($('.dossierkaart', el), m, i => { location.hash = '#gebied/' + m.gebieden[i].id; });
   kaart.zet({ kolom: 'naf', ramp: 'net', gebied: g.i, lagen: LAGEN });
   if (m.waarde('af', g.i) != null) profiel(g.i).then(p => { const v = $('[data-laat=dag]', el); if (v) zet(v, html`<h3 class="tussenkop">Een gemiddelde winterdag en zomerdag</h3>${dagprofiel(p.dag)}<ul class="stapelleg"><li><i style="background:var(--vraag)"></i>afname van het net</li><li><i style="background:var(--opwek-vlak)"></i>teruglevering</li></ul>${bronregel('netbeheerders-kwartierdata', 'okt 2025 – sep 2026')}`); }).catch(console.error);

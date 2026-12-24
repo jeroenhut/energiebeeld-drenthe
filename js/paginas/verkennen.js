@@ -16,6 +16,7 @@ import { signalen, GROEPEN } from '../inhoud/signalen.js';
 import { soortnaam, samenvatting, naast, kernfeiten } from '../inhoud/gebied.js';
 import { claimlijst, claimtabel } from '../inhoud/claims.js';
 import { effectblok, parenblok, parenlijst, themaEffect } from '../inhoud/effecten.js';
+import { gids } from '../inhoud/gids.js';
 import { bronregel } from './bronnen.js';
 import { belangen } from '../inhoud/belangen.js';
 
@@ -130,12 +131,12 @@ const vouw = (naam, open = false) => html`<details class="vouw" data-laat="${naa
 function themablad(c) {
   const { m, s, t } = c;
   if (s.claims) return html`<header class="bladkop"><h1>${t.vraag}</h1><div class="antwoord">${ruw(t.kort)}</div></header>
-    <section data-laat="belangen"><p class="stil">Even geduld</p></section>
+    <section data-laat="belangen"><p class="stil">Even geduld</p></section><section data-laat="gids"></section>
     <section class="vouwen"><h2 class="tussenkop">Meer over ruimte${s.i ? ` in ${m.gebieden[s.i].naam}` : ''}</h2>
       <details class="vouw"><summary>Hoeveel ruimte vraagt elke soort?</summary><div>${claimlijst(m, s.i)}${claimtabel(c)}</div></details>
       ${vouw('extra')}${vouw('effect')}<details class="vouw"><summary>Kleur de kaart naar een cijfer</summary><div>${opDeKaart(c)}</div></details>${vouw('straks')}${vervolg(c)}</section>`;
   return html`<header class="bladkop"><h1>${t.vraag}</h1></header>
-    <div class="antwoord kortom">${t.antwoord(m, s.i)}</div>
+    <div class="antwoord kortom">${t.antwoord(m, s.i)}</div><section data-laat="gids"></section>
     ${opDeKaart(c)}${rij(c)}
     ${t.id === 'flex' ? html`<section data-laat="overenweer"></section>` : ''}
     <section class="vouwen"><h2 class="tussenkop">Meer over ${t.naam.toLowerCase()}</h2>${vouw('extra', t.id === 'werken')}${vouw('grafiek')}${vouw('effect')}${vouw('straks')}${vervolg(c)}</section>
@@ -206,7 +207,7 @@ function gebiedsblad(c) {
   const { m, s } = c, g = m.gebieden[s.i], kind = m.onder(s.i);
   return html`<header class="bladkop"><p class="stil middel">${soortnaam(m, s.i)}</p><h1>${g.naam}</h1></header>
     <dl class="feiten">${kernfeiten(m, s.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl>
-    <div class="antwoord">${samenvatting(m, s.i)}</div>
+    <div class="antwoord">${samenvatting(m, s.i)}</div><section data-laat="gids"></section>
     <section data-laat="effect"></section><section data-laat="dag"></section><section data-laat="overenweer"></section>
     <section><h2 class="tussenkop">Acht thema's</h2><ul class="themarijen">${THEMAS.map(t => themarij(c, t))}</ul></section>
     ${kind.length ? html`<section><h2 class="tussenkop">${MEERVOUD[m.gebieden[kind[0]].soort]} naast elkaar</h2>${matrix(c, kind)}</section>` : ''}
@@ -238,6 +239,7 @@ function matrix({ m, s }, lijst) {
 function naladen({ m, s, t, link }, blad, geldig) {
   const vul = (naam, h) => { const x = $(`[data-laat=${naam}]`, blad); if (!x || !geldig()) return; if (!h) return x.remove(); if (!x.matches('.vouw')) return zet(x, h);
     const vak = x.lastElementChild; zet(vak, h); const kop = $('h2,h3', vak); $('summary', x).textContent = kop?.textContent || 'Meer'; kop?.remove(); x.hidden = false; }, mis = naam => e => { console.error(e); vul(naam, null); };
+  gids(m, { gebied: s.i, thema: s.ingang === 'thema' ? t.id : null }).then(h => vul('gids', h)).catch(mis('gids'));
   if (t) {
     t.grafiek(m, s.i).then(g => vul('grafiek', html`<h2 class="tussenkop">${g.titel}</h2>${g.beeld}${g.uitleg ? html`<p class="klein stil grafuitleg">${g.uitleg}</p>` : ''}${bronregel(g.bron)}`)).catch(mis('grafiek'));
     t.extra ? t.extra(m, s.i).then(h => { vul('extra', h && String(h) ? h : null); const x = $('[data-laat=extra]', blad); if (x && geldig()) return t.leef?.(x); }).catch(mis('extra')) : vul('extra', null);

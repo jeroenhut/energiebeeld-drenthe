@@ -25,7 +25,8 @@ export async function toon(el, r) {
   const etm = await laadEtm();
   zet(el, html`<div class="wikkel sectie vooruit"><header><h1>Vooruitkijken naar 2050</h1>
     <p>Hoeveel energie is er straks nodig, waar komt die vandaan en wanneer is er te weinig? <span class="alleenbreed">Dit is het landelijke scenario Koersvaste Middenweg, waar alle energiebeelden mee beginnen. Het is doorgerekend in het Energietransitiemodel (ETM) en nog niet door Drenthe aangepast.</span><span class="alleensmal">Volgens het landelijke scenario Koersvaste Middenweg, nog niet door Drenthe aangepast.</span></p></header>
-    <nav class="vtabs" aria-label="Onderdelen"></nav><div class="vkeuze"></div><div class="vblad"></div></div>`);
+    <nav class="vtabs" aria-label="Onderdelen"></nav><div class="vkeuze"></div><div class="vblad"></div>
+    <a class="stap" href="#ontdek/zelf"><span><b>Terug naar vandaag</b><span>Kan Drenthe nu al een dag op eigen stroom draaien? Raad het en zoek het uit.</span></span>${icoon('pijl')}</a></div>`);
   let blad = null, nu = null, beurt = 0, laatste = r;
   const spring = id => { const d = id && document.getElementById(id); if (!d) return; if (d.tagName === 'DETAILS') d.open = true; d.scrollIntoView(); };
 

@@ -15,11 +15,12 @@ Een website die laat zien waar energie in Drenthe wordt gebruikt en opgewekt, wa
 
 ## Hoe de site is opgebouwd
 
-De bezoeker gaat van begrijpen naar verkennen, vooruitkijken en uitwerken. Bij het verkennen wissel je op elk punt tussen een thema (voor heel Drenthe) en een gebied (met alle thema's).
+De bezoeker gaat van begrijpen en ontdekken naar verkennen, vooruitkijken en uitwerken. Bij het verkennen wissel je op elk punt tussen een thema (voor heel Drenthe) en een gebied (met alle thema's).
 
 | Deel | Adres | Wat je er doet |
 |---|---|---|
 | Begrijpen | `#start` | Het verhaal van stroom, zon en wind op een paar dagen, zelf een scenario bouwen, vijf eeuwen energie, waar het energiebeeld voor is en hoe ver we zijn |
+| Ontdekken | `#ontdek`, `#ontdek/warmte?p=hoogeveen` | Vijf korte speurtochten: raden, op de kaart zien wat klopt, en eindigen met een vondst over een echte plek. `p` kiest de plek: een gemeente, een voedingsgebied of een bedrijventerrein |
 | Verkennen | `#thema/ruimte?z=water`, `#thema/net`, `#gebied/emmen?dag=zomer` | Begint bij Ruimte: wie wil wat op dezelfde grond, met `z` voor één vraag op de kaart. Daarna acht thema's en 885 gebieden, met cijfers, trends en knelpunten; met `dag` speelt een dag af waarop je ziet hoe buurten elkaar aan stroom helpen |
 | Vooruitkijken | `#vooruit/nu`, `#vooruit/nu?j=1900`, `#vooruit/verschil?k=wind-dubbel,isolatie`, `#vooruit/uren?g=groningen` | Drenthe, de buurprovincies en Nederland in 2023, 2040 en 2050 volgens het Energietransitiemodel, met voor Drenthe ook zeven jaren vanaf 1500. Zelf een scenario bouwen, dat laten doorrekenen en het openen in het model, en alle uitgangspunten nalopen |
 | Uitwerken | `#uitwerken/drenthe?h=5`, `#uitwerken/emmen` | Het rapport Energiebeeld Drenthe in opbouw, per hoofdstuk en vraag uit de landelijke handreiking, en een dossier per gebied. Allebei mee te nemen als Word-bestand |
@@ -65,6 +66,7 @@ Alle bestanden gebruiken dezelfde sleutels. Een buurt is `gemeente|wijk|buurt`, 
 | Uitleg bij een klik op de kaart met ruimteclaims | `js/inhoud/claimkaart.js` |
 | Waar plannen botsen of elkaar helpen | `js/inhoud/effecten.js`; de aantallen komen uit `scripts/site/bouw_effecten.py` |
 | De tegengestelde belangen bij Ruimte | `js/inhoud/belangen.js` |
+| De vijf speurtochten van Ontdekken | `js/inhoud/vondsten.js`, en de verwijzingen op andere pagina's in `js/inhoud/gids.js` |
 | Bedrijven per sector op een terrein | `js/inhoud/sectoren.js`, en de pagina per terrein in `js/paginas/terrein.js` |
 | Cijfers en aannames voor 1500 tot 2020 | `bronnen/eigen/vroeger.csv`; de berekening staat in `scripts/site/bouw_vroeger.py`, het verhaal per jaar in `js/inhoud/vroeger.js` |
 | Lokale cijfers naast een schuifje | `scripts/site/etm_lokaal.py` |

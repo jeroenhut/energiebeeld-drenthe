@@ -7,11 +7,11 @@ import { VERDIEPING } from '../inhoud/verdieping.js';
 
 /** Pad naar de hoofdsite: leeg op de hoofdsite zelf, '../' in de verdieping (staat op <body data-thuis>). */
 const THUIS = document.body.dataset.thuis ?? '';
-const TITEL = { verkennen: 'Verkennen', vooruit: 'Vooruitkijken', uitwerken: 'Uitwerken', stand: 'Stand van zaken', bronnen: 'Bronnen', zonnepark: 'Van zonnepark naar bedrijventerrein' };
+const TITEL = { ontdek: 'Ontdekken', verkennen: 'Verkennen', vooruit: 'Vooruitkijken', uitwerken: 'Uitwerken', stand: 'Stand van zaken', bronnen: 'Bronnen', zonnepark: 'Van zonnepark naar bedrijventerrein' };
 
 export function navigatie(r) {
   const g = r.gebied || 'drenthe', hier = p => r.pagina === p ? html`aria-current="page"` : '';
-  const diep = [['start', '#start', 1, 'Begrijpen'], ['verkennen', r.pagina === 'verkennen' ? location.hash : `#thema/ruimte${g === 'drenthe' ? '' : '?g=' + g}`, 2, 'Verkennen'], ['vooruit', r.pagina === 'vooruit' ? location.hash : '#vooruit', 2, 'Vooruitkijken'], ['uitwerken', `#uitwerken${r.gebied && r.gebied !== 'drenthe' ? '/' + g : ''}`, 3, 'Uitwerken']];
+  const diep = [['start', '#start', 1, 'Begrijpen'], ['ontdek', '#ontdek', 1, 'Ontdekken'], ['verkennen', r.pagina === 'verkennen' ? location.hash : `#thema/ruimte${g === 'drenthe' ? '' : '?g=' + g}`, 2, 'Verkennen'], ['vooruit', r.pagina === 'vooruit' ? location.hash : '#vooruit', 2, 'Vooruitkijken'], ['uitwerken', `#uitwerken${r.gebied && r.gebied !== 'drenthe' ? '/' + g : ''}`, 3, 'Uitwerken']];
   zet($('#hoofdnav'), html`${diep.map(([p, h, n, t]) => html`<a href="${THUIS + h}" ${hier(p)}>${diepte(n)}${t}</a>`)}<a href="${THUIS}#stand" ${hier('stand')}>Stand van zaken</a><a href="${THUIS}#bronnen" ${hier('bronnen')}>Bronnen</a>`);
   document.title = (r.titel || TITEL[r.pagina] ? `${r.titel || TITEL[r.pagina]} · ` : '') + 'Energiebeeld Drenthe';
 }
@@ -35,7 +35,7 @@ export function schilAan() {
   const links = (kop, l) => html`<div><h4>${kop}</h4><ul>${l.map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></div>`;
   zet($('#voet'), html`<div class="wikkel">
     <div><h4>Energiebeeld Drenthe</h4><p>Proef van de Drentse Energieaanpak: gemeenten, provincie, waterschappen, netbeheerders en maatschappelijke partners werken er samen aan energie. De partners hebben deze site niet gecontroleerd.</p><p>Meetdata: Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).</p></div>
-    ${links('Op deze site', [['#start', 'Het verhaal'], ['#thema/ruimte', 'Ruimte en thema’s'], ['#gebied/drenthe', 'Per gebied'], ['#vooruit', 'Vooruitkijken naar 2050'], ['#uitwerken/drenthe', 'Energiebeeld in opbouw'], ['#uitwerken', 'Gebiedsuitwerking voorbereiden'], ['#stand', 'Stand van zaken']].map(([h, t]) => [THUIS + h, t]))}
+    ${links('Op deze site', [['#start', 'Het verhaal'], ['#ontdek', 'Ontdekken: vijf vondsten'], ['#thema/ruimte', 'Ruimte en thema’s'], ['#gebied/drenthe', 'Per gebied'], ['#vooruit', 'Vooruitkijken naar 2050'], ['#uitwerken/drenthe', 'Energiebeeld in opbouw'], ['#uitwerken', 'Gebiedsuitwerking voorbereiden'], ['#stand', 'Stand van zaken']].map(([h, t]) => [THUIS + h, t]))}
     ${links('Achtergrond', [[THUIS + 'verdieping/', 'Verdieping: alle kaarten en tabellen'], [THUIS + '#bronnen', 'Bronnen en licenties'], [THUIS + 'verdieping/#over', 'Rekenwijze en beperkingen'], [THUIS + 'verdieping/#wijzigingen', 'Wijzigingen'], ['https://github.com/jeroenhut/energiebeeld-drenthe', 'Code en data op GitHub']])}</div>`);
   document.addEventListener('click', e => { if (e.target.closest('#z-open,[data-zoek]')) zoekvak(); });
   document.addEventListener('keydown', e => { if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); zoekvak(); } });
@@ -50,7 +50,7 @@ function vindbaar(m) {
   const soort = g => ['gemeente', 'provincie'].includes(g.soort) ? g.soort : g.soort === 'cluster' ? 'energiecluster' : `${g.soort} in ${m.gebieden[m.gemeenteVan(g.i)].naam}`;
   return [...THEMAS.map(t => [t.naam, 'thema', '#thema/' + t.id]), ...m.gebieden.map(g => [g.naam, soort(g), '#gebied/' + g.id]), ['Van nu naar 2050', 'vooruitkijken', '#vooruit/nu'], ['Uur voor uur: tekort en overschot', 'vooruitkijken', '#vooruit/uren'], ['Drenthe en de buurprovincies', 'vooruitkijken', '#vooruit/buren'], ['Energie in Drenthe vanaf 1500', 'geschiedenis', '#vooruit/nu?j=1900&naar=eeuwen'],
     ...[[1500, 'haardvuur en trekdieren'], [1800, 'turf uit eigen veen'], [1900, 'turf voor het hele land'], [1950, 'steenkool en olie'], [1990, 'aardgas'], [2010], [2020]].map(([j, t]) => [`Energie in ${j}${t ? ': ' + t : ''}`, 'geschiedenis', '#vooruit/nu?j=' + j]),
-    ['Van zonnepark naar bedrijventerrein, bij Coevorden', 'voorbeeld', '#zonnepark'], ['Bouw je eigen scenario voor 2050 (ETM)', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Energiebeeld Drenthe in opbouw', 'rapport', '#uitwerken/drenthe'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
+    ...[['Vijf vondsten in de cijfers', ''], ['Genoeg stroom, verkeerd uur', '/zelf'], ['Alles wacht op één station', '/station'], ['Warmte die er al ligt', '/warmte'], ['De buur die niemand merkt', '/buur'], ['Stroom van over de sloot', '/buren']].map(([t, l]) => [t, 'ontdekken', '#ontdek' + l]), ['Van zonnepark naar bedrijventerrein, bij Coevorden', 'voorbeeld', '#zonnepark'], ['Bouw je eigen scenario voor 2050 (ETM)', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Energiebeeld Drenthe in opbouw', 'rapport', '#uitwerken/drenthe'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
     ...VERDIEPING.flatMap(g => g.paginas.map(p => [p.naam, 'verdieping', 'verdieping/#' + p.id]))].map(([t, s, l]) => ({ t, s, l: THUIS + l, p: plat(t) }));
 }
 

@@ -1,6 +1,10 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-24', regels: [
+    ['nieuw', 'Ontdekken: vijf vragen over energie in Drenthe, van de hele provincie tot één bedrijventerrein. Je raadt eerst, dan laat de kaart het antwoord zien, en je eindigt met een vondst over een echte plek. Daarna kun je dezelfde vraag stellen in je eigen gemeente. Je kunt een vondst in het dossier van dat gebied zetten.'],
+    ['nieuw', 'Op de pagina’s van thema’s, gebieden, bedrijventerreinen en dossiers staat een vraag die je daar zelf kunt uitzoeken.'],
+    ['nieuw', 'De voorpagina laat na het verhaal zien wat er allemaal op de site staat, met per onderdeel hoeveel gegevens het zijn en waar je ze vindt.'],
+    ['gewijzigd', 'De lijst met taken per rol op de voorpagina is weg. Het overzicht en de vijf vragen komen ervoor in de plaats.'],
     ['nieuw', 'Elk bedrijventerrein heeft een eigen pagina. Je ziet welke bedrijven er zitten, wanneer elke sector stroom nodig heeft, welke terreinen erop lijken en welke plannen eromheen spelen. Probeer zelf wat een nieuw bedrijf, zonnepanelen of een batterij met de piek doet.'],
     ['gewijzigd', 'Verkennen begint bij Ruimte, met de vraag wie wat wil op dezelfde grond. Kies een vraag, zoals bodemwarmte of schoon drinkwater, en de kaart laat alleen zien waar die speelt. Er staat minder tekst; meer lees je als je doorklikt.'],
     ['nieuw', 'Landschap, cultuurhistorie en bodem op de kaart met ruimteclaims: werelderfgoed Koloniën van Weldadigheid, beschermde dorpsgezichten, archeologische rijksmonumenten en veengrond.'],

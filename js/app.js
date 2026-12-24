@@ -5,7 +5,7 @@ import { schilAan, navigatie } from './kern/schil.js';
 import { THEMAS, THEMA } from './inhoud/themas.js';
 
 const PAGINAS = {
-  start: () => import('./paginas/start.js'), verkennen: () => import('./paginas/verkennen.js'), vooruit: () => import('./paginas/vooruit.js'), uitwerken: () => import('./paginas/uitwerken.js'),
+  start: () => import('./paginas/start.js'), ontdek: () => import('./paginas/ontdek.js'), verkennen: () => import('./paginas/verkennen.js'), vooruit: () => import('./paginas/vooruit.js'), uitwerken: () => import('./paginas/uitwerken.js'),
   stand: () => import('./paginas/stand.js'), zonnepark: () => import('./paginas/zonnepark.js'), terrein: () => import('./paginas/terrein.js'), bronnen: () => import('./paginas/bronnen.js'),
 };
 
@@ -18,6 +18,7 @@ export function leesAdres(hash = location.hash) {
   if (deel === 'gebied') return { pagina: 'verkennen', ingang: 'gebied', gebied: rest.join('/') || 'drenthe', thema: THEMA[q.t] ? q.t : null, q };
   if (deel === 'uitwerken') return { pagina: 'uitwerken', gebied: rest.join('/') || null, q };
   if (deel === 'vooruit' || deel === 'etm') return { pagina: 'vooruit', tab: rest[0] || 'nu', q };
+  if (deel === 'ontdek') return { pagina: 'ontdek', id: rest[0] || null, q };
   if (deel === 'proces') return { pagina: 'stand', q };
   return { pagina: PAGINAS[deel] ? deel : 'start', q };
 }

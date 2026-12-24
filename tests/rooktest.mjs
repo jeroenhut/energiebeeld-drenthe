@@ -49,10 +49,11 @@ const sleutels = new Set(gebied.gebieden.map(g => g[7])), laatste = encodeURICom
 const sectoren = Object.entries((await lees('data/sectoren/terreinen.json')).t), terreinen = new Set(sectoren.map(t => t[0]));
 const TERREINEN = [t => t.een, t => !t.piek, t => !t.een && /zwak/.test(t.zeker), t => t.kw || t.gwh].map(f => `#terrein/${sectoren.find(t => f(t[1]))[0]}`);   // van elke soort één
 
+const VONDSTEN = [...(await readFile(join(ROOT, 'js/inhoud/vondsten.js'), 'utf8')).matchAll(/^  id: '(\w+)', icoon/gm)].map(m => m[1]);
 const HOOFDSTUK = [...'123456789abce'];                              // de hoofdstukken en bijlagen van het rapport
 
 const ADRESSEN = [
-  '#start', '#start?naar=tijd', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#thema/wonen?dag=koud', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte', '#gebied/emmen?dag=zomer',
+  '#start', '#start?naar=tijd', '#ontdek', ...VONDSTEN.flatMap(v => [`#ontdek/${v}`, `#ontdek/${v}?s=vondst`]), '#ontdek/buur?p=486&s=vondst', '#ontdek/onbekend', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#thema/wonen?dag=koud', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte', '#gebied/emmen?dag=zomer',
   `#gebied/${gebieden.at(-1).split('/').slice(0, 2).join('/')}`, `#gebied/${gebieden.at(-1)}`, `#gebied/${zonderMeting}`,
   '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', ...VROEGER.map(j => `#vooruit/nu?j=${j}`), '#vooruit/nu?j=1900&naar=eeuwen', '#vooruit/nu?kijk=wonen', '#vooruit/nu?g=friesland&j=2040&kijk=zon',
   '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/verschil', '#vooruit/verschil?k=wind-dubbel,isolatie,geen-batterijen', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
@@ -102,6 +103,7 @@ function linkfout(link) {
   if (deel === 'uitwerken' && q.has('h') && !HOOFDSTUK.includes(q.get('h'))) return 'onbekend hoofdstuk';
   if (deel === 'uitwerken') return !doel || gebieden.includes(doel) ? null : 'onbekend gebied';
   if (deel === 'vooruit') return !doel || tabs.includes(doel) ? null : 'onbekend tabblad';
+  if (deel === 'ontdek') return !doel || VONDSTEN.includes(doel) ? null : 'onbekende speurtocht';
   if (deel === 'terrein') return !doel || terreinen.has(doel) ? null : 'onbekend terrein';
   return ['', 'start', 'stand', 'bronnen', 'inhoud', 'verkennen', 'zonnepark'].includes(deel) ? null : 'onbekende pagina';
 }

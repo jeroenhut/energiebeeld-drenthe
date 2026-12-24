@@ -1,5 +1,5 @@
 /** Startpagina: eerst het verhaal van een etmaal stroom, daarna waarvoor het energiebeeld is, wat je ermee kunt en hoe ver we zijn. */
-import { html, zet, $, $$, nl, icoon, energie, datum, bijna } from '../kern/basis.js';
+import { html, zet, $, nl, icoon, energie, datum, bijna } from '../kern/basis.js';
 import { json, dagen } from '../kern/data.js';
 import { laadEtm, PJ_TWH } from '../kern/etm.js';
 import { laadModel } from '../kern/model.js';
@@ -14,14 +14,10 @@ import { bouwkort, stappen } from '../vooruit/bouwpaneel.js';
 import { THEMAS } from '../inhoud/themas.js';
 import { laadOpgaven, NOTA } from '../inhoud/opgaven.js';
 import { laadEffecten, raaktzin } from '../inhoud/effecten.js';
+import { laadPlekken, kiesGemeente } from '../inhoud/vondsten.js';
+import { gemeenteveld, kaartjes } from './ontdek.js';
+import { haal } from './bronnen.js';
 import { ROUTE, STAPPEN, STAND, LAGEN, NU, PEIL } from '../inhoud/proces.js';
-
-const ROLLEN = [
-  { naam: 'Gemeente', doen: [['Bekijk wat er in je wijken en buurten speelt', '#gebied/assen'], ['Loop na of de cijfers kloppen en vul aan wat ontbreekt', '#uitwerken/assen'], ['Zie waar woningbouw en bedrijven op een vol net stuiten', '#thema/net']] },
-  { naam: 'Energiecluster of provincie', doen: [['Vergelijk gemeenten op één thema', '#thema/opwek'], ['Zoek verbanden over gemeentegrenzen heen', '#thema/flex'], ['Zet per cluster de opgaven op een rij', '#uitwerken/cluster-c']] },
-  { naam: 'Netbeheerder of waterschap', doen: [['Zie welke plannen op een voedingsgebied afkomen', '#thema/net'], ['Bekijk warmte uit rioolwater en bodem', '#thema/warmte'], ['Controleer de gegevens waarvan je bronhouder bent', '#bronnen']] },
-  { naam: 'Bestuurder of raadslid', doen: [['Lees waar het energiebeeld voor dient', '#start?naar=waarvoor'], ['Bekijk de planning en wie wat doet', '#stand'], ['Zie je eigen gemeente in één pagina', '#gebied/emmen']] },
-];
 
 export async function toon(el) {
   zet(el, pagina());
@@ -35,11 +31,11 @@ export async function toon(el) {
   opruimen.push(() => L.weg());
   const W = new Wind(L, opwek.molens), stroom = windstroom(wind, opwek.molens, W.buurt, m.aantal);
   invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, samen, stromen, molens: opwek.molens.length });
+  aanbod(el, m).catch(console.error);
   laadEffecten(m).then(e => { const p = $('[data-v=raakt]', el); if (p) p.innerHTML = String(raaktzin(e, m)); }).catch(() => {});
   opruimen.push(regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, samen, weg, buren: buren.p, zonneparken: osm.zonneparken, opgaven }));
   opruimen.push(bouwkort($('#scenario', el)));
   opruimen.push(bijna($('#tijd', el), async () => (await import('../vooruit/vroeger.js')).tijdblok($('#tijd', el))));
-  rollen(el);
   return klaar;
 }
 
@@ -54,8 +50,8 @@ const pagina = () => html`
     <article class="hs hero" data-stap="0"><div>
       <h1>Het energiebeeld van Drenthe</h1>
       <p class="intro">Waar energie wordt gebruikt en opgewekt, waar het net vol zit en wat eraan komt. Van de hele provincie tot je eigen buurt.</p>
-      <div class="knoppen"><a class="knop" href="#start?naar=verhaal">Bekijk het verhaal ${icoon('neer')}</a><a class="knop stil2" href="#gebied/drenthe">Direct naar de kaart</a></div>
-      <p class="naarbouw"><a href="#start?naar=scenario">Of bouw zelf een scenario voor 2050 en open het in het ETM ${icoon('pijl')}</a></p>
+      <div class="knoppen"><a class="knop" href="#start?naar=verhaal">Bekijk het verhaal ${icoon('neer')}</a><a class="knop stil2" href="#ontdek">Ontdek het zelf</a></div>
+      <p class="naarbouw"><a href="#start?naar=scenario">Of bouw een scenario voor 2050 en open het in het ETM ${icoon('pijl')}</a></p>
       <p class="hint klein">Een etmaal in april. De stromen zijn berekend, niet gemeten: hoe het net geschakeld staat is niet openbaar, en een deel van de grote zonneparken ontbreekt in de cijfers. Sleep de kaart opzij om te draaien, tik op een blok voor het cijfer.</p>
     </div></article>
     <article class="hs" data-stap="1" id="verhaal"><div>
@@ -98,6 +94,18 @@ const pagina = () => html`
   </div>
 </section>
 
+<section class="sectie wikkel ontdekstart" id="vondsten"><p class="stil">Even geduld</p></section>
+
+<section class="sectie wikkel" id="ermee">
+  <header><h2>Dit kun je hier allemaal vinden</h2><p>Alles hangt samen: kies je ergens een gemeente of een thema, dan gaat die keuze mee.</p></header>
+  <ul class="aanbod" data-v="aanbod"></ul>
+  <details class="uitklap nietvoor"><summary>Waar deze site niet voor is</summary><div><ul>
+    <li>Beslissen of een aansluiting kan. Dat doet de netbeheerder, per aanvraag.</li>
+    <li>Zelf vaststellen of er netcongestie is.</li>
+    <li>Locaties of projecten kiezen, of ze op volgorde zetten.</li>
+  </ul></div></details>
+</section>
+
 <section class="scenario nachtvak" id="scenario"><div class="wikkel">
   <header><h2>Bouw zelf een scenario voor 2050</h2>
   <p>Hoe het verder gaat, hangt af van keuzes. Zet er een aan en zie direct wat die in Drenthe doet, uur voor uur. Tevreden? Dan rekent het Energietransitiemodel (ETM) van Quintel jouw scenario precies door en open je het daar. Het is hetzelfde model waarmee alle provincies hun energiebeeld doorrekenen.</p></header>
@@ -111,18 +119,6 @@ const pagina = () => html`
   <header><h2>Waar is het energiebeeld voor?</h2>
   <p>Het is de gezamenlijke basis van feiten onder de energieplannen van Drenthe. Het laat zien wat er speelt en wat we nog niet weten. Keuzes maken gebeurt later, per gebied en door de besturen zelf.</p></header>
   <ol class="route">${ROUTE.map((r, i) => html`<li class="${r.hier ? 'hier' : ''}"><span class="route-nr">${i + 1}</span><h3>${r.naam}</h3><p class="route-jaar">${r.jaar}${r.hier ? html` <span class="staat nu">hier zijn we</span>` : ''}</p><p class="middel">${r.tekst}</p><p class="klein stiller">${r.wie}</p></li>`)}</ol>
-</section>
-
-<section class="sectie wikkel" id="ermee">
-  <header><h2>Wat kun je ermee?</h2></header>
-  <div class="tweeluik">
-    <div><div class="tabs" role="tablist" aria-label="Kies je rol">${ROLLEN.map((r, i) => html`<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" data-rol="${i}">${r.naam}</button>`)}</div><ul class="doen" role="tabpanel"></ul></div>
-    <div class="kaartje nietvoor"><h3>Waar het niet voor is</h3><ul>
-      <li>Beslissen of een aansluiting kan. Dat doet de netbeheerder, per aanvraag.</li>
-      <li>Zelf vaststellen of er netcongestie is.</li>
-      <li>Locaties of projecten kiezen, of ze op volgorde zetten.</li>
-    </ul><p class="klein stiller">Dit is een proef. Netbeheerders hebben de site niet gecontroleerd.</p></div>
-  </div>
 </section>
 
 <section class="sectie wikkel" id="hoever">
@@ -188,15 +184,23 @@ function invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, samen, strome
     <p style="margin-top:14px"><button type="button" class="knop stil2 klein2" data-zoek>${icoon('zoek')} Zoek je dorp of buurt</button></p>`);
 }
 
-function rollen(el) {
-  const kies = i => {
-    $$('[data-rol]', el).forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
-    zet($('.doen', el), html`${ROLLEN[i].doen.map(([t, l]) => html`<li><a href="${l}"><span>${t}</span>${icoon('pijl')}</a></li>`)}`);
-  };
-  $('.tabs', el).addEventListener('click', e => { const b = e.target.closest('[data-rol]'); if (b) kies(+b.dataset.rol); });
-  $('.tabs', el).addEventListener('keydown', e => {
-    const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], nu = +document.activeElement.dataset?.rol;
-    if (s && !Number.isNaN(nu)) { e.preventDefault(); const i = (nu + s + ROLLEN.length) % ROLLEN.length; kies(i); $(`[data-rol="${i}"]`, el).focus(); }
-  });
-  kies(0);
+/** De vijf speurtochten en het overzicht van wat er op de site te vinden is, met aantallen uit de data zelf. */
+async function aanbod(el, m) {
+  const [c, laden, { bronnen }] = await Promise.all([laadPlekken(m), json('lagen/laden'), haal()]), vak = $('#vondsten', el);
+  if (!vak) return;
+  const teken = () => { zet(vak, html`<header><h2>Nu jij: vijf vragen, vijf vondsten</h2><p>Raad eerst, kijk dan op de kaart of je gelijk hebt. Elke vraag gaat over een echte plek en duurt ongeveer 2 minuten.</p></header>${gemeenteveld(m)}${kaartjes(m, c)}`); $('[data-eigen]', vak).onchange = e => { kiesGemeente(e.target.value); teken(); $('[data-eigen]', vak).focus({ preventScroll: true }); }; };
+  teken();
+  const { e } = c, punten = laden.punten.reduce((t, x) => t + x[2], 0);
+  const lijst = [
+    [m.aantal, 'buurten', 'Zie per buurt, wijk of gemeente hoeveel stroom en gas er wordt gebruikt, wat er wordt opgewekt en of het net ruimte heeft.', '#gebied/drenthe', 'gebied'],
+    [e.wonen.length + e.opgaven.lijst.length, 'plannen die ruimte vragen', `Bekijk ${nl(e.wonen.length)} woningbouwplannen en ${nl(e.opgaven.lijst.length)} grote opgaven op de kaart, en waar ze elkaar raken.`, '#thema/ruimte', 'ruimte'],
+    [c.ter.size, 'bedrijventerreinen', 'Lees welke bedrijven er zitten, wanneer ze stroom nodig hebben en wat een nieuw bedrijf of een batterij verandert.', '#terrein', 'werken'],
+    [96, 'metingen per dag', 'Speel een zomerdag of winterdag af en zie welke buurt over heeft en welke tekortkomt.', '#gebied/drenthe?dag=zomer', 'speel'],
+    [Object.keys(e.vg).length, 'stations met hun wachtrij', 'Zoek op waar het stroomnet vol is, hoe lang de rij is en wanneer er ruimte wordt verwacht.', '#thema/net', 'net'],
+    [e.zon.filter(x => m.ligtIn(0)(...x.c)).length, 'zonneparken', 'Zie waar zonnestroom vandaan komt, met windmolens, warmtenetten en rioolwarmte erbij.', '#thema/opwek', 'opwek'],
+    [punten, 'openbare laadpunten', 'Bekijk waar auto’s, bussen en vrachtwagens straks laden.', '#thema/vervoer', 'vervoer'],
+    [550, 'jaar energie', 'Reis van turf in 1500 naar 2050, en bouw daarna je eigen scenario.', '#vooruit/nu?j=1900', 'start'],
+    [bronnen.length, 'openbare bronnen', 'Controleer elk cijfer. Bij alles staat waar het vandaan komt.', '#bronnen', 'bron'],
+  ];
+  zet($('[data-v=aanbod]', el), html`${lijst.map(([n, naam, tekst, l, i]) => html`<li><a href="${l}">${icoon(i)}<b><span class="getal">${nl(n)}</span> ${naam}</b><span>${tekst}</span></a></li>`)}`);
 }

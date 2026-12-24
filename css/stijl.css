@@ -225,6 +225,7 @@ i.vorm.molen{width:15px;height:15px;border-radius:0;clip-path:polygon(44% 0,56% 
   .kop .extra{margin-left:auto}.kop .extra .breed{display:none}
 }
 @media (min-width:1231px){.hoofdnav .smal{display:none}}
+@media (min-width:1231px) and (max-width:1380px){.kop .wikkel{gap:14px}.hoofdnav a{padding:0 8px;gap:7px}.kop .extra .breed{display:none}}
 @media (max-width:640px){
   :root{--kop:58px}
   .wikkel{width:calc(100% - 32px)}

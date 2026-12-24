@@ -53,6 +53,7 @@ export async function toon(el, r) {
     const t = sectoren[x.id], bt = koppel.bt.find(q => q.id === x.id), rij = claims.terreinen.find(q => q[8] === x.id), buurt = m.gebieden.find(g => g.sleutel === bt?.k) || null, gem = m.gebieden.find(g => g.soort === 'gemeente' && g.naam === x.gem);
     nu = { x, t, bt, rij, gem, b: buurt ? buurt.i - m.eerste : -1, r: t?.piek ? { ...reken(t, p), moment: `op een ${t.piek[1]} in de ${t.piek[0]} rond ${t.piek[2]} uur` } : null }; st = { ...BEGIN };
     zet(vak, pagina({ m, e, p, zon, claims, ibis, sectoren, koppel, ...nu }, st));
+    import('../inhoud/gids.js').then(g => g.gids(m, { terrein: x.id })).then(h => { const v = $('[data-laat=gids]', vak); if (v && nu.x === x) h ? zet(v, h) : v.remove(); }).catch(console.error);
     const plek = $('.kaartvak', vak), [cx, cy] = x.c, rand = Math.max(1.1 * KM, ...rij[7].flatMap(l => l.map((v, k) => Math.abs(v - (k % 2 ? cy : cx)) * 1.6)));
     kaart = new Kaart(plek, m, i => { location.hash = '#gebied/' + m.gebieden[i].id; });
     uitlegAan(kaart, plek, m, () => []);
@@ -81,7 +82,7 @@ function pagina(c, st) {
       <dl class="feiten">${feit('Oppervlakte', ha(x.netto), x.uit ? `${ha(x.uit)} nog uitgeefbaar` : 'niets meer uitgeefbaar')}${feit('Bedrijven gevonden', nl(t.bedrijven || 0))}${r?.kw ? feit('Stroom per jaar', `${nlv(t.gwh)} GWh`, 'geschat') : ''}${r?.kw ? feit('Hoogste piek', vermogen(r.piek), 'geschat') : ''}${r ? feit('Zekerheid', hoofdletter(t.zeker), t.gemeten ? 'vergeleken met metingen' : 'niet met metingen te vergelijken') : ''}</dl>
       ${kiezer(ibis.t, x.id)}</div><div class="kaartvak"></div></header>
     ${r && zwak(t) ? html`<p class="let">De gegevens over dit terrein zijn zwak. Gebruik deze pagina om vragen te stellen, niet om conclusies te trekken.</p>` : ''}
-    ${r ? html`${wie(c)}${wanneer(c, st)}${lab(c, st)}${waarom(c)}` : ''}${omheen(c)}${plek(c)}
+    ${r ? html`<div data-laat="gids"></div>${wie(c)}${wanneer(c, st)}${lab(c, st)}${waarom(c)}` : ''}${omheen(c)}${plek(c)}
     <footer class="terbron"><p class="klein stiller">Schatting uit openbare bronnen: bekende bedrijven, hun panden en het gemiddelde verloop per sector. Ongeveer 60% van de bedrijven die het CBS telt, is gevonden; vooral eenmanszaken ontbreken. De cijfers gaan over nu, niet over 2040 of 2050.</p>
       ${bronregel(['eigen-sectoren', 'liander-sectorprofielen', 'overture', 'ibis', 'knmi', 'eigen-effecten'])}${RECHT}</footer>`;
 }
@@ -117,7 +118,7 @@ function lab({ r, p, zon }, st) {
     <div class="labvak"><div class="labknoppen"><label class="terreinkeuze"><span>Nieuw bedrijf</span><select data-erbij><option value="">Geen</option>${soorten.map(s => html`<option value="${s}">${KORT[s]}</option>`)}</select></label>
       ${schuif('groot', 'Eigen piek van dat bedrijf', 60, 5)}${schuif('zon', 'Zonnepanelen', 200, 10)}${schuif('accu', 'Batterij', 10, .5)}</div><div data-v="proef" aria-live="polite">${uitslag(r, p, zon, st)}</div></div></section>`;
 }
-function uitslag(r, p, zon, s) {
+export function uitslag(r, p, zon, s) {
   const w = anders(r, p, zon, s), a = top(r.samen), b = top(w), van = (s.seizoen * 3 + s.dag) * 24, oud = r.samen.slice(van, van + 24), nieuw = w.slice(van, van + 24), hoog = Math.max(a.v, b.v), laag = Math.min(0, ...w), d = (b.v / a.v - 1) * 100, iets = s.erbij || s.zon || s.accu;
   const B = innerWidth < 860 ? innerWidth - 64 : 640, H = 230, Y = v => 8 + (hoog - v) / (hoog - laag) * (H - 34), pad = l => l.map((v, u) => `${u ? 'L' : 'M'}${(u / 24 * B).toFixed(1)} ${Y(v).toFixed(1)}L${((u + 1) / 24 * B).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
   const eind = Math.abs(d) < .5 ? 'De piek van het jaar blijft gelijk' : `De piek van het jaar wordt ${nl(Math.abs(d))}% ${d > 0 ? 'hoger' : 'lager'}`;
