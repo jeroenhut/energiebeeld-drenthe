@@ -7,6 +7,7 @@
  * uitwerking: vragen voor de gebiedsuitwerking. onbekend: wat deze cijfers niet laten zien.
  */
 import { html, nl, nlv, energie, opsom, begrip } from '../kern/basis.js';
+import { opgavenblok } from './opgaven.js';
 import { json, profiel, dagen } from '../kern/data.js';
 import { lijnen, balken, stapel, dagprofiel } from '../kern/grafiek.js';
 
@@ -147,7 +148,7 @@ export const THEMAS = [
   {
     id: 'opwek', naam: 'Zon en wind', icoon: 'opwek', ramp: 'opwek', kleur: 'var(--opwek-vlak)', hoofd: ['ptl'],
     vraag: 'Hoeveel zon en wind is er, en waar gaat die stroom heen?',
-    kolommen: ['tl', 'ptl', 'kwpa', 'wind', 'zon', 'resh', 'resp'], lagen: ['molens', 'zonneparken'],
+    kolommen: ['tl', 'ptl', 'pvd', 'kwpa', 'wind', 'zon', 'resh', 'resp'], lagen: ['molens', 'zonneparken'],
     antwoord(m, i) {
       const g = m.gebieden[i], j = m.metWaarde('zon', i), t = w(m, 'tl', i);
       return html`<p>${m.gebieden[j].naam} heeft ${nl(w(m, 'zon', j))} MWp aan zonnepanelen, waarvan ${nl(w(m, 'zonv', j))} op veld.${w(m, 'windn', i) ? html` In ${g.naam} staan ${nl(w(m, 'windn', i))} windmolens met samen ${nl(w(m, 'wind', i))} MW.` : html` In ${g.naam} staan geen windmolens.`}</p>
@@ -158,8 +159,15 @@ export const THEMAS = [
       return { titel: `Zonnepanelen in ${g.naam}, vermogen in MWp`, bron: 'cbs-zonnestroom', uitleg: g.i ? 'Kleine daken zijn installaties tot en met 15 kWp, grote daken alles daarboven.' : 'In zes jaar is het vermogen bijna vijf keer zo groot geworden. Sinds 2023 vlakt de groei af.',
         beeld: lijnen({ titel: 'Zonnepanelen', eenheid: 'MWp', reeksen: [{ naam: 'Zonnevelden', kleur: 'var(--opwek)', dik: true, punten: p('zonv') }, { naam: 'Kleine daken', kleur: 'var(--vraag)', punten: p('zonk') }, { naam: 'Grote daken', kleur: 'var(--net)', punten: p('zond') }] }) };
     },
+    async extra(m, i) {
+      const { w: p } = (await json('trends')).panelen, eigen = m.gebieden[m.gemeenteVan(i)]?.id || 'drenthe', namen = Object.fromEntries(m.gemeenten.map(g => [m.gebieden[g].id, m.gebieden[g].naam])), t = p[eigen];
+      const rijen = Object.entries(p).filter(([g]) => namen[g]).map(([g, v]) => ({ naam: namen[g], v: v.at(-1), was: v[0], tekst: `${nl(v[0])}% naar ${nl(v.at(-1))}%`, nu: g === eigen })).sort((a, b) => b.v - a.v);
+      return html`<h3>Steeds meer aansluitingen met zonnepanelen</h3>
+        <p>In ${namen[eigen] || 'Drenthe'} heeft nu ${pct(t.at(-1))} van de kleine aansluitingen zonnepanelen. Begin 2023 was dat ${pct(t[0])}.</p>${balken(rijen, { max: 100, kleur: 'var(--opwek)' })}
+        <p class="klein stiller">Balk: 1 juli 2026. Streepje: 1 januari 2023. Kleine aansluitingen zijn woningen en kleine bedrijven. Van Hoogeveen telt maar een klein deel mee, want in de stad beheert RENDO het stroomnet.</p>`;
+    },
     uitwerking: ['Waar kan opwek direct naast vraag komen, zodat er minder over het net hoeft?', 'Wat doen we met het overschot op zonnige middagen: opslaan, verschuiven of omzetten?', 'Welke projecten in de pijplijn hebben al een plek op het net?'],
-    onbekend: ['In Aa en Hunze, Borger-Odoorn, Hoogeveen en Midden-Drenthe ontbreken grote parken in de meetdata per buurt.', 'Vermogen en ligging per zonnepark zijn bij de provincie opgevraagd.', 'Projecten die nog geen vergunning hebben, tonen we alleen als totaal.'],
+    onbekend: ['Van de 46 grotere zonneparken zijn er 13 te herkennen in de meetdata van hun eigen buurt. De teruglevering is dus hoger dan deze cijfers laten zien.', 'Vermogen en ligging per zonnepark zijn bij de provincie opgevraagd.', 'Projecten die nog geen vergunning hebben, tonen we alleen als totaal.'],
     verdiep: [['#zonnepark', 'Voorbeeld: van zonnepark naar bedrijventerrein, van middag tot nacht'], ['tijdlijn', 'Teruglevering per kwartier'], ['energiebeeld', 'Projecten op de kaart']],
   },
   {
@@ -226,8 +234,8 @@ export const THEMAS = [
   },
   {
     id: 'ruimte', naam: 'Ruimte', icoon: 'ruimte', ramp: 'ruimte', kleur: 'var(--ruimte)', hoofd: ['wbn'],
-    vraag: 'Wat ligt er al, en welke ruimte vraagt de energie?',
-    kolommen: ['nnn', 'n2k', 'gwb', 'wbn', 'uitg'], lagen: ['natuur', 'grondwater', 'projecten'],
+    vraag: 'Wat ligt er al, en wat moet er nog een plek krijgen?',
+    kolommen: ['nnn', 'n2k', 'gwb', 'wbn', 'uitg'], lagen: ['opgaven', 'natuur', 'grondwater', 'projecten'], aan: ['opgaven'], eerst: true, extra: opgavenblok,
     antwoord(m, i) {
       const g = m.gebieden[i];
       return html`<p>${pct(w(m, 'nnn', i))} van ${g.naam} hoort bij het Natuurnetwerk en ${pct(w(m, 'n2k', i))} is Natura 2000-gebied. Op ${pct(w(m, 'gwb', i))} wordt het grondwater beschermd voor drinkwater; daar gelden regels voor boren en bodemenergie.</p>
@@ -238,7 +246,7 @@ export const THEMAS = [
       return { titel: 'Aandeel Natuurnetwerk Nederland', bron: 'provincies-natuur', beeld: balken(l, { eenheid: '%', dec: 0, kleur: 'var(--ruimte)' }), uitleg: 'Een deel van de gebieden overlapt: Natura 2000 ligt vaak ook in het Natuurnetwerk.' };
     },
     uitwerking: ['Waar botsen energieplannen met natuur, drinkwater of landschap?', 'Welke functies kunnen op één plek samen, zoals zon boven parkeren of een station bij een bedrijventerrein?', 'Is er ruimte gereserveerd voor stations, kabels en opslag?'],
-    onbekend: ['Provinciale en gemeentelijke omgevingsplannen zijn nog niet verwerkt.', 'Landschap, cultuurhistorie en bodem ontbreken.', 'De ruimte die stations, kabels en batterijen vragen, is nog niet ingetekend.'],
+    onbekend: ['Van de plannen van Rijk, provincie en gemeenten staan alleen de grootste opgaven erin.', 'Landschap, cultuurhistorie en bodem ontbreken.', 'De ruimte die stations, kabels en batterijen vragen, is nog niet ingetekend.'],
     verdiep: [['energiebeeld', 'Alle lagen over elkaar'], ['woningbouw', 'Woningbouw'], ['bedrijven', 'Bedrijventerreinen']],
   },
 ];

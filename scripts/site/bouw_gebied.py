@@ -77,6 +77,11 @@ def per_buurt(d):
     return [sum(d.get(b, 0) for b in LEDEN[i]) for i in range(N)]
 
 
+def genoeg(aantal, deel=.6):
+    """Geldt een cijfer van één netbeheerder voor een heel gebied? Alleen als de aansluitingen daar het grootste deel van de huishoudens dekken."""
+    return [a >= 10 and a >= deel * (h or 0) for a, h in zip(aantal, W["hh"])]
+
+
 def punten_per_buurt(pad):
     """Koppelt punten uit een geojson aan de buurt waarin ze liggen."""
     feats = [f for f in json.loads((BRON / pad).read_text(encoding="utf-8"))["features"]]
@@ -288,8 +293,14 @@ VER = lees("data/verrijking.json")
 kwp = {OP_SLEUTEL[k] - B0: v.get("kwp") or 0 for k, v in VER["b"].items() if k in OP_SLEUTEL}
 aansl = {OP_SLEUTEL[k] - B0: v.get("en") or 0 for k, v in VER["b"].items() if k in OP_SLEUTEL}
 kolom("kwp", "Zonnepanelen op kleine aansluitingen", "MWp", 2026, "enexis-assetdata", [v / 1000 for v in per_buurt(kwp)], 2)
+# In de stad Hoogeveen en omgeving beheert RENDO het stroomnet. Daar is dit niet bekend, dus blijft het leeg.
+bekend = genoeg(per_buurt(aansl))
 kolom("kwpa", "Zonnepanelen per kleine aansluiting", "kWp", 2026, "enexis-assetdata",
-      [a / n if n >= 10 else None for a, n in zip(per_buurt(kwp), per_buurt(aansl))], 2)
+      [a / n if ok else None for a, n, ok in zip(per_buurt(kwp), per_buurt(aansl), bekend)], 2)
+met = {OP_SLEUTEL[k] - B0: v.get("kvpv") or 0 for k, v in VER["b"].items() if k in OP_SLEUTEL}
+van = {OP_SLEUTEL[k] - B0: v.get("kva") or 0 for k, v in VER["b"].items() if k in OP_SLEUTEL}
+kolom("pvd", "Kleine aansluitingen met zonnepanelen", "%", 2026, "enexis-assetdata",
+      [min(100, a / n * 100) if ok and n else None for a, n, ok in zip(per_buurt(met), per_buurt(van), bekend)])
 zon = defaultdict(dict)
 for r in tabel("cbs/zonnestroom-gemeenten-2019-2025.csv"):
     if r["Perioden"] == "2025":
@@ -320,7 +331,22 @@ kolom("cv", "Woningen met een eigen cv-ketel", "%", 2025, "cbs-hoofdverwarming",
 kolom("elv", "Woningen die vooral elektrisch verwarmen", "%", 2025, "cbs-hoofdverwarming", verwarmd("elektrisch_hoog_gas", "elektrisch_laag_gas", "elektrisch_zonder_gas"))
 kolom("gasvrij", "Woningen zonder aardgas", "%", 2025, "cbs-hoofdverwarming", verwarmd("zonder_gas"))
 gas = {OP_SLEUTEL[k] - B0: v.get("gas") or 0 for k, v in VER["b"].items() if k in OP_SLEUTEL}
-kolom("gasb", "Aardgas via kleine aansluitingen", "miljoen m³", 2026, "enexis-assetdata", [v / 1e6 for v in per_buurt(gas)], 2)
+# In het zuidwesten beheert RENDO het gasnet. Dat bestand gaat tot de gemeente; per wijk en buurt blijft het daar leeg.
+rendo = {OP_SLEUTEL[r["gemeente"]]: r for r in tabel("netbeheer/rendo-gas-gemeenten-2023.csv")}
+gn = {OP_SLEUTEL[k] - B0: v.get("gn") or 0 for k, v in VER["b"].items() if k in OP_SLEUTEL}
+gasb, dekt, zuidwest = [v / 1e6 for v in per_buurt(gas)], genoeg(per_buurt(gn)), {g for g, r in rendo.items() if getal(r["aansluitingen"]) > 1000}
+for g, r in rendo.items():
+    i = g
+    while i >= 0:                                       # het gemeentetotaal telt ook mee voor het cluster en voor Drenthe
+        gasb[i] += getal(r["m3"]) / 1e6
+        i = LIJST[i]["ouder"]
+for i, x in enumerate(LIJST):
+    g = i
+    while LIJST[g]["soort"] not in ("gemeente", "cluster", "provincie"):
+        g = LIJST[g]["ouder"]
+    if x["soort"] in ("wijk", "buurt") and g in zuidwest and not dekt[i]:
+        gasb[i] = None
+kolom("gasb", "Aardgas via kleine aansluitingen", "miljoen m³", "2023 en 2026", "enexis-assetdata", gasb, 2, ook="rendo-gas")
 WAR = lees("data/warmte.json")
 wko = [None] * N
 for soort in ("b", "w", "g"):

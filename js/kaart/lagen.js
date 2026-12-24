@@ -5,6 +5,7 @@
 import { json } from '../kern/data.js';
 import { nl, html } from '../kern/basis.js';
 import { uitCss, css } from '../kern/kleur.js';
+import { route, speld, uitgelicht } from './opgavenkaart.js';
 
 const stip = (c, [x, y], r, vul, rand = '#fff') => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = vul; c.fill(); c.lineWidth = 1.5; c.strokeStyle = rand; c.stroke(); };
 const ruit = (c, [x, y], r, vul, rand = '#fff') => { c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); c.fillStyle = vul; c.fill(); c.lineWidth = 1.5; c.strokeStyle = rand; c.stroke(); };
@@ -13,6 +14,7 @@ const pad = (c, p, r, dicht) => { for (let i = 0; i < r.length; i += 2) { const 
 const lijn = (c, p, l, kleur, dik, streep = []) => { c.beginPath(); for (const r of l) pad(c, p, r); c.setLineDash(streep); c.lineWidth = dik; c.strokeStyle = kleur; c.lineJoin = c.lineCap = 'round'; c.stroke(); c.setLineDash([]); };
 const vlak = (c, p, l, vul, rand, dik = 1) => { c.beginPath(); for (const r of l) pad(c, p, r, true); if (vul) { c.fillStyle = vul; c.fill('evenodd'); } if (rand) { c.lineWidth = dik; c.strokeStyle = rand; c.stroke(); } };
 const groei = L => Math.min(2.4, Math.max(.75, 4.2 / L.cam.afstand));      // groter bij inzoomen
+const maat = L => Math.min(1.35, Math.max(L.b < 620 ? .85 : 1.1, groei(L)));  // tekens met een icoon blijven ook op de hele kaart leesbaar
 const kl = (naam, a) => { const k = uitCss(naam); return a == null ? css(k) : `rgb(${k.map(v => Math.round(v * 255)).join(' ')} / ${a})`; };
 /** Dichtstbijzijnde punt binnen r pixels: voor de tekst bij aanwijzen. */
 const dichtbij = (lijst, plek, [mx, my], r = 13) => { let w = null, d = r * r; for (const x of lijst) { const [a, b] = plek(x), q = (a - mx) ** 2 + (b - my) ** 2; if (q < d) { d = q; w = x; } } return w; };
@@ -28,7 +30,7 @@ function streepjes(c, kleur, hoek) {
 addEventListener('kleurstand', () => { arcering = null; });
 
 /** Van onder naar boven: eerst vlakken, dan lijnen, dan punten. Stations bovenop: een project op een station steekt er als ruit achter uit. */
-const ORDE = ['natuur', 'grondwater', 'zonneparken', 'warmtenetten', 'terreinen', 'hoogspanning', 'stromen', 'woningbouw', 'laadpunten', 'warmtebronnen', 'molens', 'projecten', 'stations'];
+const ORDE = ['natuur', 'grondwater', 'zonneparken', 'warmtenetten', 'terreinen', 'hoogspanning', 'stromen', 'woningbouw', 'laadpunten', 'warmtebronnen', 'molens', 'projecten', 'stations', 'opgaven'];
 export const opVolgorde = lagen => lagen.filter(l => LAAG[l]).sort((a, b) => ORDE.indexOf(a) - ORDE.indexOf(b));
 
 /** Teken voor de legenda en de laagknoppen, in de vorm en kleur waarmee de laag op de kaart staat. */
@@ -73,6 +75,16 @@ export const LAAG = {
   projecten: { naam: 'Energieprojecten (pMIEK)', noot: 'lijn: waterstof', bron: 'pmiek', vorm: 'ruit', kleur: '--stop', haal: () => json('lagen/ruimte'),
     toon(c, p, d, L) { for (const [soort, l] of d.waterstof) { lijn(c, p, l, kl('--op', .85), 5.5); lijn(c, p, l, kl('--stop'), 2.4, soort === 'hergebruik' ? [] : [6, 5]); } const g = groei(L); for (const x of d.projecten) ruit(c, p(x[3], x[4]), 7.2 * g, kl('--stop')); },
     raak: (d, p, m) => { const x = dichtbij(d.projecten, q => p(q[3], q[4]), m); return x && html`<b>${x[0]}</b><br>${x[5] || 'Planning niet bekend'}`; } },
+  opgaven: { naam: 'Grote opgaven', noot: 'stippellijn: route nog niet gekozen', bron: 'ruimtelijke-opgaven', vorm: 'rond', kleur: '--accent', haal: () => json('lagen/opgaven'),
+    toon(c, p, d, L) {
+      const g = maat(L), kleur = o => kl({ wonen: '--accent', energie: '--net', natuur: '--ruimte', land: '--inkt' }[o.groep]), alleen = d.lijst.some(o => o.id === uitgelicht.id && (o.plek.length || o.lijn.length)) && uitgelicht.id, op = kl('--op');
+      for (const o of [...d.lijst].sort((a, b) => (a.id === alleen) - (b.id === alleen))) {
+        c.globalAlpha = alleen && o.id !== alleen ? .28 : 1; if (o.lijn.length) route(c, p, o, kleur(o), 3.2, op);
+        o.plek.forEach(([, , x, y], nr) => nr && o.id !== alleen ? stip(c, p(x, y), 5 * g, kleur(o), op) : speld(c, p(x, y), (o.id === alleen ? 14 : 11.5) * g, kleur(o), o.icoon, op));
+      }
+    },
+    vakken: (d, p, L) => d.lijst.flatMap(o => o.plek.map(([, , x, y], nr) => { const [a, b] = p(x, y), r = (nr ? 5 : 11.5) * maat(L); return [a - r, b - r, a + r, b + r]; })),
+    raak: (d, p, m) => { const x = dichtbij(d.lijst.flatMap(o => o.plek.map(q => [o, ...q])), q => p(q[3], q[4]), m, 18); return x && html`<b>${x[0].naam}</b><br>${x[1] === x[0].naam ? '' : `${x[1]}: `}${x[2]}<br><span>${x[0].wanneer}</span>`; } },
 };
 
 function binnen(ringen, x, y) {

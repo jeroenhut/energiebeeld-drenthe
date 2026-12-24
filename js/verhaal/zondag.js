@@ -116,7 +116,7 @@ export function zondag(verhaal, { L, m, z, osm, terreinen, station, knoop, stapp
   let stap = -1;
   const hs = hoofdstukken(verhaal, L, s => {
     const eerste = stap < 0, { dag: id, kwart, draai } = stappen[s]; stap = s; tik = null;
-    kies(id); klok.op(kwart, 800); klok.speel(kwart); beeld(eerste ? 0 : 1800, draai);
+    kies(id); klok.speel(kwart, 800); beeld(eerste ? 0 : 1800, draai);
   });
   draaibaar(L, { bijTik(b) {
     if (b < 0 || tik?.b === b || !lid.has(b)) { tik = null; return; }

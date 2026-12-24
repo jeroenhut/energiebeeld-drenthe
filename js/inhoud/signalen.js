@@ -7,6 +7,7 @@
 import { nl, nlv, energie, opsom } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { voedingsgebieden } from './themas.js';
+import { laadOpgaven, opgavenHier, opgaveThema } from './opgaven.js';
 
 export const GROEPEN = [
   ['knelpunten', 'Knelpunten op het net', 'Waar vraag of opwek nu al tegen een grens aanloopt.'],
@@ -62,7 +63,7 @@ export async function kansen(m, i) {
 export async function signalen(m, i) {
   const g = m.gebieden[i], W = (k, j = i) => m.waarde(k, j), D = k => m.waarde(k, 0), uit = [], voeg = (groep, soort, thema, titel, tekst, bron) => uit.push({ groep, soort, thema, titel, tekst, bron });
   const gem = m.gemeenteVan(i), namen = new Set(m.gemeenten.filter(x => m.inGebied(x, i)).map(x => m.gebieden[x].naam));
-  const [net, ruimte, warmte, trends, kk] = await Promise.all([json('lagen/net'), json('lagen/ruimte'), json('lagen/warmte'), json('trends'), kansen(m, i)]);
+  const [net, ruimte, warmte, trends, kk, opgaven] = await Promise.all([json('lagen/net'), json('lagen/ruimte'), json('lagen/warmte'), json('trends'), kansen(m, i), laadOpgaven(m)]);
 
   /* ---------- knelpunten ---------- */
   const vg = voedingsgebieden(m, i).filter(v => v.deel > (i ? .02 : 0) && net.vg[v.id]).map(v => net.vg[v.id]);
@@ -93,6 +94,9 @@ export async function signalen(m, i) {
   if (W('resp')) voeg('ontwikkelingen', 'feit', 'opwek', `${nl(W('resp'))} GWh zon en wind in de pijplijn`, `Gerealiseerd is ${nl(W('resh'))} GWh per jaar. Projecten zonder vergunning tonen we alleen opgeteld.`, 'res-projectenlijst');
   const inVak = binnenGebied(m, i), pj = ruimte.projecten.filter(p => inVak(p[3], p[4]));
   if (pj.length) voeg('ontwikkelingen', 'feit', 'net', `${pj.length} ${pj.length === 1 ? 'energieproject' : 'energieprojecten'} uit het pMIEK`, opsom(pj.slice(0, 6).map(p => p[0].replace(/ \(verkenning\)/, ', verkenning') + (/\d/.test(p[5]) ? ` (${p[5]})` : ''))) + (pj.length > 6 ? ` en nog ${pj.length - 6}.` : '.'), 'pmiek');
+  // De grote opgaven: voor Drenthe in één punt, voor een gemeente of cluster per opgave, voor een wijk of buurt alleen als hij er precies ligt.
+  if (!i) voeg('ontwikkelingen', 'feit', 'ruimte', `${opgaven.lijst.length} grote opgaven uit plannen van Rijk en provincie`, `${opsom(opgaven.lijst.map(o => o.naam))}. Bij het thema Ruimte staat per opgave wat hij voor energie betekent.`, 'ruimtelijke-opgaven');
+  else for (const o of opgavenHier(m, i, opgaven.lijst)) if (!['wijk', 'buurt'].includes(g.soort) || o.plek.some(p => inVak(p[2], p[3]))) voeg('ontwikkelingen', 'feit', opgaveThema(o), o.naam, `${o.wat} ${o.energie} Planning: ${o.wanneer}. ${o.stand[1]}.`, 'ruimtelijke-opgaven');
   const bv = trends.bevolking.w[g.id];
   if (bv) { const [a, z] = [bv[0], bv.at(-1)]; voeg('ontwikkelingen', 'feit', 'wonen', z < a ? 'Bevolking krimpt volgens de prognose' : 'Bevolking groeit volgens de prognose', `Van ${nl(a, 1)} duizend inwoners in 2023 naar ${nl(z, 1)} duizend in 2050.`, 'cbs-prognose'); }
 
@@ -114,7 +118,7 @@ export async function signalen(m, i) {
   if (gem != null && !m.waarde('wbn', gem)) voeg('blind', 'mist', 'wonen', 'Geen woningbouwplannen in de openbare bron', `${m.gebieden[gem].naam} staat niet in de Nationale Woningbouwkaart. Dat betekent niet dat er niets gebouwd wordt.`, 'woningbouwkaart');
   voeg('blind', 'mist', 'werken', 'Plannen en restwarmte van bedrijven', 'Welke bedrijven willen elektrificeren en waar restwarmte vrijkomt, staat niet in openbare bronnen.', null);
   voeg('blind', 'mist', 'net', 'Belasting per station en kabel', 'De netbeheerder weet dit wel. Voor de gebiedsuitwerking is een concrete vraag nodig.', null);
-  voeg('blind', 'mist', 'ruimte', 'Omgevingsplannen en landschap', 'Gemeentelijke en provinciale plannen, cultuurhistorie en bodem zijn nog niet verwerkt.', null);
+  voeg('blind', 'mist', 'ruimte', 'Omgevingsplannen en landschap', 'Van gemeentelijke en provinciale plannen staan alleen de grootste opgaven erin. Cultuurhistorie en bodem ontbreken nog.', null);
   return uit;
 }
 

@@ -9,9 +9,10 @@ import { Wind } from '../kaart/wind.js';
 import { Windweg } from '../kaart/windweg.js';
 import { regie } from '../verhaal/regie.js';
 import { klokTijd } from '../kaart/klok.js';
-import { windstroom } from '../verhaal/weer.js';
+import { streek, windstroom } from '../verhaal/weer.js';
 import { bouwkort, stappen } from '../vooruit/bouwpaneel.js';
 import { THEMAS } from '../inhoud/themas.js';
+import { laadOpgaven, NOTA } from '../inhoud/opgaven.js';
 import { ROUTE, STAPPEN, STAND, LAGEN, NU, PEIL } from '../inhoud/proces.js';
 
 const ROLLEN = [
@@ -27,13 +28,13 @@ export async function toon(el) {
   const verhaal = $('.verhaal', el), opruimen = [() => document.querySelector('.kop').classList.remove('nacht')];
   const klaar = () => opruimen.forEach(f => f());
   const m = await laadModel();
-  const [d, koppel, net, etm, wind, opwek, stromen, buren, samen, weg] = await Promise.all([dagen(), json('koppel'), json('lagen/net'), laadEtm(), json('wind'), json('lagen/opwek'), json('stromen'), json('lagen/buren'), Samen.maak(m), Windweg.maak()]);
+  const [d, koppel, net, etm, wind, opwek, stromen, buren, osm, samen, weg, opgaven] = await Promise.all([dagen(), json('koppel'), json('lagen/net'), laadEtm(), json('wind'), json('lagen/opwek'), json('stromen'), json('lagen/buren'), json('lagen/osm'), Samen.maak(m), Windweg.maak(), laadOpgaven(m)]);
   if (!el.contains(verhaal)) return klaar;
   const L = new Landschap($('.ls', verhaal), m.kaart, { vast: true });
   opruimen.push(() => L.weg());
   const W = new Wind(L, opwek.molens), stroom = windstroom(wind, opwek.molens, W.buurt, m.aantal);
-  invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, molens: opwek.molens.length });
-  opruimen.push(regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, samen, weg, buren: buren.p }));
+  invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, samen, stromen, molens: opwek.molens.length });
+  opruimen.push(regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, samen, weg, buren: buren.p, zonneparken: osm.zonneparken, opgaven }));
   opruimen.push(bouwkort($('#scenario', el)));
   opruimen.push(bijna($('#tijd', el), async () => (await import('../vooruit/vroeger.js')).tijdblok($('#tijd', el))));
   rollen(el);
@@ -45,7 +46,7 @@ const pagina = () => html`
   <div class="toneel">
     <div class="ls" aria-hidden="true"></div>
     <div data-klok hidden></div>
-    <div class="toelegenda" hidden></div>
+    <div class="beeldkop"></div>
   </div>
   <div class="hoofdstukken">
     <article class="hs hero" data-stap="0"><div>
@@ -53,21 +54,22 @@ const pagina = () => html`
       <p class="intro">Waar energie wordt gebruikt en opgewekt, waar het net vol zit en wat eraan komt. Van de hele provincie tot je eigen buurt.</p>
       <div class="knoppen"><a class="knop" href="#start?naar=verhaal">Bekijk het verhaal ${icoon('neer')}</a><a class="knop stil2" href="#gebied/drenthe">Direct naar de kaart</a></div>
       <p class="naarbouw"><a href="#start?naar=scenario">Of bouw zelf een scenario voor 2050 en open het in het ETM ${icoon('pijl')}</a></p>
-      <p class="hint klein">Een etmaal in april, met de stroom over het hoogspanningsnet. Goud is zon, blauw is wind en wit komt van buiten. Het is een berekening, geen meting: hoe het net geschakeld staat, is niet openbaar. Sleep de kaart opzij om te draaien, tik op een blok voor het cijfer.</p>
+      <p class="hint klein">Een etmaal in april. De stromen zijn berekend, niet gemeten: hoe het net geschakeld staat is niet openbaar, en een deel van de grote zonneparken ontbreekt in de cijfers. Sleep de kaart opzij om te draaien, tik op een blok voor het cijfer.</p>
     </div></article>
     <article class="hs" data-stap="1" id="verhaal"><div>
       <h2>Een koude winteravond</h2>
-      <p data-v="winter"></p><p data-v="winter2"></p>
+      <p data-v="winter"></p><p data-v="winter3"></p><p data-v="winter2"></p>
     </div></article>
     <article class="hs" data-stap="2"><div>
       <h2>Een zonnige lentemiddag</h2>
       <p data-v="lente"></p>
       <div data-dag="zonwind"><p data-v="lente28"></p><p>Kies in het paneel 21 april, een week eerder. Dan steken Barger-Compascuum en Coevorden er ver bovenuit.</p></div>
+      <p class="klein bij" data-v="parken"></p>
       <div data-dag="lente" hidden><p data-v="lente21"></p><p class="klein bij">Op 28 april viel de teruglevering van die parken ’s middags grotendeels weg. De stroomprijs lag toen van 10:45 tot 17:15 onder nul. Dat past bij parken die zichzelf uitschakelen, omdat terugleveren dan geld kost.</p></div>
     </div></article>
     <article class="hs" data-stap="3"><div>
       <h2>Twee keer zoveel wind, tot acht keer zoveel stroom</h2>
-      <p data-v="wind"></p><p>Kies in het paneel zelf een windsnelheid en kijk hoeveel stroom de molens dan leveren.</p>
+      <p data-v="wind"></p><p data-v="wind2"></p><p>Kies in het paneel zelf hoe hard het waait en waar de wind vandaan komt.</p>
       <p class="klein bij" data-v="wind3"></p>
     </div></article>
     <article class="hs" data-stap="4"><div>
@@ -81,7 +83,9 @@ const pagina = () => html`
     </div></article>
     <article class="hs" data-stap="6"><div>
       <h2>En er komt nog veel bij</h2>
+      <p>Woningen, bedrijven, hoogspanningsstations, natuur, drinkwater, spoor en defensie: ze vragen de komende jaren allemaal ruimte in Drenthe, en bijna allemaal ook stroom. De tekens komen uit de <a href="${NOTA}">Nota Ruimte</a> van het Rijk en uit stukken van de provincie en Defensie. Tik op een teken om te zien wat er speelt.</p>
       <p data-v="straks"></p><p data-v="straks2"></p>
+      <p><a class="knop stil2 klein2" href="#thema/ruimte">Bekijk alle opgaven en wat ze voor energie betekenen ${icoon('pijl')}</a></p>
     </div></article>
     <article class="hs" data-stap="7"><div>
       <h2>Buurten kunnen elkaar helpen</h2>
@@ -138,7 +142,7 @@ const pagina = () => html`
 </section>`;
 
 /** Zet de cijfers in de teksten; ze komen uit dezelfde bestanden als de kaart. */
-function invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, molens }) {
+function invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, samen, stromen, molens }) {
   const v = (k, h) => zet($(`[data-v=${k}]`, el), h), W = (k, i = 0) => m.waarde(k, i);
   const NR = { winter: 0, lente: 1, zonwind: 2 };
   /** De grootste buurten op een halfuur, en uit hoeveel buurten de helft komt. */
@@ -151,12 +155,15 @@ function invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, molens }) {
   const wi = piek('winter', 0), a28 = piek('zonwind', 1), a21 = piek('lente', 1);
   v('winter', html`Op ${datum(d.dagen.winter.datum)} om ${klokTijd(wi.q)} vroeg Drenthe het meeste stroom van het jaar: ${nl(wi.mw)} megawatt. Het vroor ${nl(Math.abs(d.dagen.winter.temp[Math.floor(wi.q / 4)]))} graden en de zon was onder.`);
   v('winter2', html`Elk blok is een buurt; hoe hoger, hoe meer stroom. Het hoogste blok is ${wi.eerste.naam} in ${m.gebieden[m.gemeenteVan(wi.eerste.i)].naam}, met ${nl(wi.deel)}% van het totaal. De helft van de vraag kwam uit ${wi.n} van de ${m.aantal} buurten.`);
+  const park = stromen.wind[d.dagen.winter.datum].reduce((t, p) => t + p[Math.floor(wi.q / 4)], 0), buiten = samen.netto('koud', wi.q).reduce((a, b) => a + b, 0) - park;
+  v('winter3', html`Volgens onze berekening kwam ${nl(park / wi.mw * 100)}% daarvan van de twee grote windparken en ${nl(buiten / wi.mw * 100)}% van buiten Drenthe. De rest leverden kleinere bronnen in de provincie zelf.`);
   v('lente', html`Op zo’n middag stroomt het de andere kant op. Op ${datum(d.dagen.zonwind.datum)} leverde Drenthe om ${klokTijd(a28.q)} ${nl(a28.mw)} megawatt terug, vooral van zonnepanelen. Dat is meer dan de hoogste winterpiek.`);
   v('lente28', html`Die stroom kwam uit de hele provincie: de helft uit ${a28.n} buurten, en ${rond(a28.eerste.naam)} was met ${nl(a28.deel, 1)}% de grootste. Het net moet dus overal ook de andere kant op groot genoeg zijn.`);
   v('lente21', html`Op ${datum(d.dagen.lente.datum)} leverde ${rond(a21.eerste.naam)} ${nl(a21.van(a21.eerste.naam), 1)} megawatt terug en dat rond Coevorden ${nl(a21.van('Verspreide huizen Coevorden'), 1)}. Daar liggen grote zonneparken: De Lange Runde en Pitrus, en De Hulteweg en Coevorderkanaal. Eén gemiddeld Drents zonnepark heeft evenveel vermogen als de panelen op 2.000 woningen.`);
-  const wd = wind.dagen.zonwind, jr = i => wind.maand.reduce((t, x) => t + x[i], 0), half = i => wind.maand.slice(0, 6).reduce((t, x) => t + x[i], 0) / jr(i) * 100, tien = x => nl(Math.round(x / 10) * 10);
+  const wd = wind.dagen.draai, jr = i => wind.maand.reduce((t, x) => t + x[i], 0), half = i => wind.maand.slice(0, 6).reduce((t, x) => t + x[i], 0) / jr(i) * 100, tien = x => nl(Math.round(x / 10) * 10);
   const kalm = Math.min(...wd.ms), hard = Math.max(...wd.ms);
-  v('wind', html`Er staan ${nl(molens)} windmolens in Drenthe. Op dezelfde ${datum(wd.datum).replace(/ \d{4}$/, '')} woei het ’s nachts ${nl(kalm, 1)} meter per seconde, goed voor ongeveer ${tien(stroom.mw(kalm))} megawatt. Overdag werd dat ${nl(hard, 1)} meter per seconde: ruim twee keer zoveel wind, en ${tien(stroom.mw(hard))} megawatt.`);
+  v('wind', html`Er staan ${nl(molens)} windmolens in Drenthe. Op ${datum(wd.datum)} woei het vroeg in de ochtend ${nl(kalm, 1)} meter per seconde, goed voor ongeveer ${tien(stroom.mw(kalm))} megawatt. In de middag werd dat ${nl(hard, 1)} meter per seconde: ruim twee keer zoveel wind, en ${tien(stroom.mw(hard))} megawatt.`);
+  v('wind2', html`De wind draaide die dag van ${streek(wd.ri[0])} naar ${streek(wd.ri[12])}. De molens draaien mee, want ze vangen het meest als ze recht in de wind staan.`);
   v('wind3', html`Wind vult de zon aan: ${nl(half(0))}% ervan komt in oktober tot en met maart, tegen ${nl(half(1))}% van de zon. De wind is gemeten door het KNMI; de stroom is per molen berekend en afgestemd op het CBS-jaarcijfer van ${wind.ijk.jaar}. De molens zijn vergroot.`);
   const dagdeel = Array.from({ length: 24 }, (_, u) => weg.verdeel(u * 4 + 2)), som24 = k => dagdeel.reduce((t, x) => t + x[k], 0), deel = k => nl(som24(k) / som24('mw') * 100);
   v('weg', html`Windpark De Drentse Monden en Oostermoer is met ${nl(weg.park[3].length)} molens het grootste van Drenthe. Het zit via station Gasselte op het net. Vandaar lopen twee hoogspanningslijnen, en allebei gaan ze eerst Groningen in: naar Veendam en Meeden, en naar de stad Groningen.`);
@@ -165,9 +172,9 @@ function invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, molens }) {
   for (let i = m.eerste; i < m.gebieden.length; i++) { hh[W('naf', i)] += W('hh', i) || 0; huis += W('hh', i) || 0; }
   const vg = Object.values(net.vg), waf = vg.reduce((s, x) => s + (x.waf || 0), 0), win = vg.reduce((s, x) => s + (x.win || 0), 0);
   v('net', html`Ruim ${nl(Math.floor(hh[3] / huis * 100))}% van de huishoudens woont in een gebied met een tekort aan capaciteit. Wie daar een nieuwe of zwaardere aansluiting wil, komt op een wachtlijst.`);
-  v('net2', html`In de ${vg.length} voedingsgebieden die Drenthe raken staat ${nl(waf)} megawatt aan extra afname in de wachtrij, en ${nl(win)} megawatt aan opwek. Niet elke aanvraag wordt een project, maar het laat zien hoe groot de vraag is.`);
+  v('net2', html`In de ${vg.length} voedingsgebieden die Drenthe raken staat ${nl(waf)} megawatt aan extra afname in de wachtrij, en ${nl(win)} megawatt aan opwek. Niet elke aanvraag wordt een project, maar het laat zien hoe groot de vraag is. Kies in het paneel of het om stroom afnemen of terugleveren gaat.`);
   const vraag = j => nl(etm.w('drager.electricity', 'PV22', j) * PJ_TWH, 1);
-  v('straks', html`Er liggen plannen voor ${nl(W('wbn'))} extra woningen en er is ${nl(W('uitg'))} hectare bedrijventerrein uitgeefbaar. Hoe hoger het blok, hoe meer woningen in de plannen.`);
+  v('straks', html`Er liggen plannen voor ${nl(W('wbn'))} extra woningen en er is ${nl(W('uitg'))} hectare bedrijventerrein uitgeefbaar. Kies in het paneel om te zien in welke buurten.`);
   v('straks2', html`Ook het bestaande gebruik verandert: auto’s, verwarming en fabrieken gaan over op stroom. In het landelijke scenario voor het energiebeeld groeit het stroomgebruik in Drenthe van ${vraag(2023)} naar ${vraag(2050)} terawattuur in 2050.`);
   v('kansen', html`Soms heeft de ene buurt stroom over op het moment dat een buurt verderop die nodig heeft. Volgens onze berekening gaat het om ${energie(koppel.flows.reduce((s, f) => s + f[2], 0))} per jaar, binnen enkele kilometers.`);
   const n = k => LAGEN.filter(l => l[2] === k).length;

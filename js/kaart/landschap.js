@@ -126,7 +126,8 @@ export class Landschap {
     this.van = new Float32Array(this.n * 4); this.naar = new Float32Array(this.n * 4); this.nu = new Float32Array(this.n * 4);
     this.tBegin = 0; this.tDuur = 0; this.golf = 0;
     this.cam = { x: 0, y: 0, afstand: 5.2, kantel: 0, draai: 0 }; this.camVan = null;
-    this.uitsnede = { l: 0, r: 0, o: 0, b: 0 };
+    this.uitsnede = { l: 0, r: 0, o: 0, b: 0 };      // hoeveel van het beeld tekst en panelen innemen
+    this.rand = { ...this.uitsnede };                 // hetzelfde, zoals het nu getekend is: schuift mee met de camera
     this.lijnKleur = [1, 1, 1]; this.lijnSterk = .28;
     this.tekenLagen = null; this.luister = { klik: [], zweef: [], camera: [] };
     this.vuil = true; this.loopt = false; this.zichtbaar = true;
@@ -227,7 +228,7 @@ export class Landschap {
   camera(doel, duur = 1100) {
     const d = { ...(this.camNaar || this.cam), ...doel };
     d.kantel = Math.max(0, Math.min(1.12, d.kantel)); d.afstand = Math.max(.28, Math.min(9, d.afstand));
-    if (!duur || rustig()) { this.cam = d; this.camVan = this.camNaar = null; } else { this.camVan = { ...this.cam }; this.camNaar = d; this.camT = performance.now(); this.camDuur = duur; }
+    if (!duur || rustig()) { this.cam = d; this.camVan = this.camNaar = null; } else { this.camVan = { ...this.cam }; this.randVan = { ...this.rand }; this.camNaar = d; this.camT = performance.now(); this.camDuur = duur; }
     this.vraag();
   }
 
@@ -250,7 +251,8 @@ export class Landschap {
   }
 
   matrix() {
-    const { x, y, afstand, kantel, draai } = this.cam, u = this.uitsnede, a = this.b / this.h, f = 1 / Math.tan(BEELD / 2);
+    if (!this.camVan) Object.assign(this.rand, this.uitsnede);
+    const { x, y, afstand, kantel, draai } = this.cam, u = this.rand, a = this.b / this.h, f = 1 / Math.tan(BEELD / 2);
     const near = Math.max(.02, afstand * .05), far = afstand + 6;
     const P = new Float32Array([f / a, 0, 0, 0, 0, f, 0, 0, (u.r - u.l) / this.b, (u.b - u.o) / this.h, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
     const ck = Math.cos(kantel), sk = Math.sin(kantel), cd = Math.cos(draai), sd = Math.sin(draai);
@@ -331,6 +333,7 @@ export class Landschap {
     if (this.camVan) {
       const k = Math.min(1, (t - this.camT) / this.camDuur), e = inuit(k);
       for (const s of Object.keys(this.cam)) this.cam[s] = s === 'afstand' ? Math.exp(Math.log(this.camVan[s]) * (1 - e) + Math.log(this.camNaar[s]) * e) : this.camVan[s] + (this.camNaar[s] - this.camVan[s]) * e;
+      for (const s of Object.keys(this.rand)) this.rand[s] = this.randVan[s] + (this.uitsnede[s] - this.randVan[s]) * e;
       if (k >= 1) { this.cam = this.camNaar; this.camVan = this.camNaar = null; }
       door = true;
       for (const f of this.luister.camera) f(this.cam);

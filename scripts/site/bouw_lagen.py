@@ -128,6 +128,30 @@ def ruimte():
     bewaar("ruimte", {"woningbouw": wb, "terreinen": ibis, "projecten": pj, "waterstof": waterstof})
 
 
+def opgaven():
+    """Grote opgaven uit openbare stukken (bronnen/eigen/opgaven.json), met hun plek op de kaart en de gemeenten die ze raken."""
+    bron, lijst = lees("bronnen/eigen/opgaven.json"), indeling()
+    vormen = defaultdict(list)
+    for b in lijst:
+        if b["soort"] == "buurt":
+            vormen[lijst[lijst[b["ouder"]]["ouder"]]["id"]].append(op_kaart(b["vorm"]))
+    # Deze twee gebieden zijn voor vogels aangewezen en niet gevoelig voor stikstof; daar komt geen zone omheen.
+    natuur = shapely.union_all([op_kaart(g) for p, g in feats("rvo/natura2000.geojson") if not p["naam"].startswith(("Leekstermeer", "Zuidlaardermeer"))])
+    zone = natuur.buffer(500 / METER)
+    bij_natuur = sorted(g for g, v in vormen.items() if shapely.union_all(v).intersection(zone).area * METER ** 2 > 200_000)
+    uit = []
+    for o in bron["opgaven"]:
+        gem = bij_natuur if o["gemeenten"] == "natuur" else o["gemeenten"]
+        if set(gem) - set(vormen):
+            raise SystemExit(f"opgave {o['id']}: onbekende gemeente {set(gem) - set(vormen)}")
+        lijnen = [[round(v) for i in range(0, len(r), 2) for v in naar_kaart(r[i], r[i + 1])] for r in o.get("lijn", [])]
+        if o["id"] == "waterstof":
+            lijnen = [r for _, d in lees("data/energiebeeld.json")["lijn"] for r in pad_naar_ringen(d)]
+        uit.append({"id": o["id"], "groep": o["groep"], "icoon": o["icoon"], "naam": o["naam"], "wanneer": o["wanneer"], "stand": o["stand"], "wat": o["wat"], "energie": o["energie"],
+                    "gem": gem, "plek": [[naam, regel, *(round(v) for v in naar_kaart(lon, lat))] for naam, regel, lon, lat in o["plekken"]], "lijn": lijnen, "bron": o["bronnen"]})
+    bewaar("opgaven", {"peil": bron["peil"], "groepen": bron["groepen"], "natuur": vlakken(natuur, 90 / METER, 5), "lijst": uit})
+
+
 def net():
     bron = lees("data/net.json")
     velden = ["aaf", "baf", "ain", "bin", "waf", "win", "vaf", "vin", "oaf", "oin"]
@@ -382,6 +406,6 @@ def uitstoot():
 
 
 if __name__ == "__main__":
-    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, ruimte, net, osm, wegen, buren, uitstoot)}
+    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, ruimte, opgaven, net, osm, wegen, buren, uitstoot)}
     for naam in sys.argv[1:] or LAGEN:                               # zonder namen erachter: alle lagen
         LAGEN[naam]()

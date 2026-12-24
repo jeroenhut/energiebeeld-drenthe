@@ -4,7 +4,7 @@ Het is een rekenwijze, geen meting: op het net mengt alle stroom. Per uur van de
 buurt met stroom over eerst aan buurten in hetzelfde voedingsgebied. Daarna volgen de twee grote windparken, aan de dichtstbijzijnde
 buurten die nog iets nodig hebben. Hoe de stroom op de voorpagina over de hoogspanningslijnen loopt, rekent js/kaart/netstroom.js uit.
 De windmolens bij Coevorden leveren via een meter die in de buurtcijfers zit. De twee grote parken doen dat niet en zijn berekend
-zoals in bouw_wind.py.
+zoals in bouw_wind.py, voor alle drie de gemeten dagen: de voorpagina laat ze over het hoogspanningsnet lopen.
 
 Voor windpark De Drentse Monden en Oostermoer volgt de site ook de weg over het net, van station Gasselte naar de gebieden die
 op dat uur stroom nodig hebben (js/kaart/windweg.js). Daarvoor staat hier per voedingsgebied wat het na zijn eigen zon en na
@@ -99,6 +99,7 @@ def main():
         "parken": [[naam, *map(round, midden), nrs, [round(float(x), 1) for x in mw]] for naam, midden, nrs, mw in parken],
         "bogen": [[*k, *kort(bogen[k])] for k in zichtbaar(bogen)],
         "nodig": {v: kort(r) for v, r in nodig_vg.items() if r.max() >= .05},
+        "wind": {d: [[round(float(x), 1) for x in p[3]] for p in windparken(d)] for d in bouw_profielen.DAGEN.values()},
     })
     zien = zichtbaar(bogen)
     print("  stromen te zien per uur:", [sum(1 for k in zien if bogen[k][u] >= KLEIN) for u in range(24)])

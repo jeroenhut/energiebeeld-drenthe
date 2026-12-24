@@ -1,6 +1,13 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-24', regels: [
+    ['nieuw', 'Twaalf grote opgaven die in Drenthe een plek moeten krijgen, uit de Nota Ruimte en uit stukken van de provincie en Defensie: van woningen in Assen en ruimte voor stroomstations tot drinkwater, natuur en de Nedersaksenlijn. Ze staan op de voorpagina, bij het thema Ruimte, per gemeente, in het dossier en in het rapport. Per opgave staat er hoe ver het is, waar het vandaan komt en wat het voor energie betekent.'],
+    ['verbeterd', 'De beelden op de voorpagina gaan vloeiend in elkaar over. Het hoogspanningsnet blijft staan, de stroom keert om en de blokken groeien mee.'],
+    ['verbeterd', 'Elk beeld op de voorpagina zegt boven de kaart wat je ziet, zoals afname op een winteravond of teruglevering op een lentemiddag, met de betekenis van de kleuren erbij.'],
+    ['nieuw', 'Op de zonnige lentemiddag staan 46 zonneparken en het hoogspanningsnet op de kaart. Je ziet waar de zonnestroom het net op gaat en waar die heen loopt.'],
+    ['nieuw', 'De windmolens op de voorpagina draaien mee met de windrichting, op een dag waarop de wind van zuidoost naar west draaide. Met een windroos kies je zelf een richting en een windsnelheid.'],
+    ['verbeterd', 'Het gasgebruik van Zuidwest-Drenthe is aangevuld met gegevens van RENDO, die in de cijfers van Enexis ontbreken. Voor heel Drenthe gaat het kleinverbruik daarmee van 203 naar 322 miljoen kubieke meter.'],
+    ['nieuw', 'Hoeveel aansluitingen zonnepanelen hebben, staat bij het thema Zon en wind per gebied op de kaart, met de groei sinds januari 2023 (Enexis).'],
     ['gewijzigd', 'De stromen op de voorpagina lopen nu over de hoogspanningslijnen, van en naar de knooppunten Vierverlaten, Meeden en Zwolle. De kleur laat zien of de stroom van zon, van wind of van buiten Drenthe komt. Dit is een berekening met een eenvoudig netmodel. De lijnen tussen buurt en station zijn recht getekend, en voor windpark Pottendijk is het dichtstbijzijnde station aangenomen.'],
     ['nieuw', 'Stroom en gas voor bedrijven staan nu per wijk op de kaart bij het thema Werken, met het verloop sinds 2017. Ook staat er hoeveel grote energiegebruikers een gemeente telt. De cijfers komen van het CBS.'],
     ['nieuw', 'Laden op de eigen aansluiting, bij het thema Vervoer: bij hoeveel bedrijven de stroomaansluiting te krap wordt als een deel van het wagenpark elektrisch gaat rijden, per gemeente (CBS).'],

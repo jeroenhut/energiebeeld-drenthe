@@ -185,6 +185,7 @@ i.vorm.molen{width:15px;height:15px;border-radius:0;clip-path:polygon(44% 0,56% 
 .balken li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:.875rem}
 .balken .b{height:14px;border-radius:0 3px 3px 0;background:var(--k,var(--accent));min-width:2px}
 .balken .uit .b{background:var(--op3)}
+.balken li>span:nth-child(2){position:relative}.balken .was{position:absolute;top:50%;width:2px;height:20px;margin:-10px 0 0 -1px;background:var(--inkt)}
 .balken a{color:inherit;text-decoration-color:var(--rand2)}
 .balken .w{text-align:right;color:var(--inkt2)}
 .balken .nu{font-weight:620}.balken .nu .w{color:var(--inkt)}

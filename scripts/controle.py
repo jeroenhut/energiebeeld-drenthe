@@ -98,8 +98,8 @@ def bronnen_bestaan():
         for i in sorted(genoemd - ids):
             yield f"{p}: onbekende bron {i}"
     for naam, k in laad("data/gebied.json")["kolommen"].items():
-        if k["bron"] not in ids:
-            yield f"data/gebied.json, kolom {naam}: onbekende bron {k['bron']}"
+        for i in {k["bron"], k.get("ook", k["bron"])} - ids:
+            yield f"data/gebied.json, kolom {naam}: onbekende bron {i}"
 
 
 def geen_verboden_links():

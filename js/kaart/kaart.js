@@ -154,8 +154,9 @@ export class Kaart {
     this.spel?.teken(c, this.t);
     if (this.hang >= 0) omlijn(this.hang, inkt, 2, L.nu[m.gebieden[this.hang].leden[0] * 4 + 3]);
     // Namen: één niveau onder het gekozen gebied, grootste eerst, zonder overlap. Een gemeentenaam mag daarvoor verder opschuiven dan een wijknaam.
-    const kind = soort === 'buurt' ? m.gebieden[m.gebieden[s.gebied].ouder].kinderen : m.onder(s.gebied), geweest = [];
-    const schuif = soort === 'provincie' || soort === 'cluster' ? [0, 9, -9, 17, -17, 25, -25] : [0, 7, -7];
+    const kind = soort === 'buurt' ? m.gebieden[m.gebieden[s.gebied].ouder].kinderen : m.onder(s.gebied);
+    const geweest = (s.lagen || []).flatMap(l => this.data.get(l) && LAAG[l].vakken?.(this.data.get(l), p, L) || []);       // tekens waar geen naam overheen mag
+    const schuif = soort === 'provincie' || soort === 'cluster' || geweest.length ? [0, 9, -9, 17, -17, 25, -25] : [0, 7, -7];
     c.font = `600 ${L.b < 480 ? 12 : 13}px Archivo, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     for (const i of [...kind].sort((a, b) => (b === s.gebied) - (a === s.gebied) || (m.waarde('inw', b) || 0) - (m.waarde('inw', a) || 0)).slice(0, s.dag && soort !== 'provincie' ? 9 : 99)) {   // bij het afspelen minder namen, zodat de bogen vrij blijven
       const g = m.gebieden[i], [x, y0] = p(g.x, g.y, s.relief || s.dag ? L.nu[(g.leden[0]) * 4 + 3] * (g.leden.length > 1 ? 0 : 1) : 0), b = c.measureText(g.naam).width / 2 + 4;

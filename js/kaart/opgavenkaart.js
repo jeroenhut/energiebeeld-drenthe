@@ -1,0 +1,72 @@
+/**
+ * Grote opgaven op de kaart: kwetsbare natuur met de zone eromheen, lijnen voor spoor, waterstof en stroom, en een teken per plek.
+ * Het verhaal op de startpagina gebruikt de hele kaart, de laag bij de thema's alleen de lijnen en de tekens.
+ */
+import { paden } from '../kern/basis.js';
+
+/** Kleur per groep opgaven op een lichte kaart. */
+export const OPGAVEKLEUR = { wonen: '#6238d0', energie: '#1f6f78', natuur: '#54682a', land: '#45304f' };
+/** De opgave die in de lijst open staat: die valt op de kaart op, de rest wordt fletser. */
+export const uitgelicht = { id: null };
+const ZONE = 500 / 6.532, HOOG = .012;              // 500 meter in kaarteenheden, en hoe hoog de tekens boven de grond staan
+const iconen = new Map(), icoon = n => iconen.get(n) || iconen.set(n, paden(n)).get(n);
+
+/** Een rond teken met een icoon erin. */
+export function speld(c, [x, y], r, kleur, naam, rand = '#fff') {
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = kleur; c.fill(); c.lineWidth = 2; c.strokeStyle = rand; c.stroke();
+  const s = r / 13.5; c.save(); c.translate(x - 10 * s, y - 10 * s); c.scale(s, s); c.lineWidth = 1.8; c.lineCap = c.lineJoin = 'round';
+  for (const p of icoon(naam)) c.stroke(p);
+  c.restore();
+}
+
+/** De lijnen van een opgave. Een route die nog niet vaststaat, krijgt stippen. */
+export function route(c, p, o, kleur, dik, rand) {
+  const vast = o.id === 'waterstof';
+  c.lineCap = c.lineJoin = 'round';
+  c.beginPath(); for (const l of o.lijn) for (let i = 0; i < l.length; i += 2) { const q = p(l[i], l[i + 1]); i ? c.lineTo(...q) : c.moveTo(...q); }
+  if (vast) { c.setLineDash([]); c.lineWidth = dik + 2.4; c.strokeStyle = rand; c.stroke(); } else c.setLineDash([.1, dik * 2.4]);
+  c.lineWidth = dik; c.strokeStyle = kleur; c.stroke(); c.setLineDash([]);
+}
+
+export class Opgavenkaart {
+  /** @param {{ natuur:number[][], lijst:object[] }} d  data/lagen/opgaven.json */
+  constructor(L, d) {
+    this.L = L; this.d = d; this.aan = 0; this.doel = 0; this.gekozen = null;
+    this.plekken = d.lijst.flatMap(o => o.plek.map(([t, s, x, y], nr) => ({ o, t, s, x, y, hoofd: !nr })));
+  }
+  /** Laat de kaart opkomen of verdwijnen; geeft terug of er nog iets beweegt. */
+  stap(dt, rustig) {
+    if (this.aan === this.doel) return false;
+    this.aan = rustig ? this.doel : this.doel > this.aan ? Math.min(1, this.aan + dt * 2) : Math.max(0, this.aan - dt * 3.4);
+    return true;
+  }
+  straal() { return this.L.b < 820 ? 10 : 13; }
+
+  teken(c, sterk) {
+    if (!this.aan) return;
+    const { L, d } = this, p = (x, y) => L.punt(x, y, HOOG), r = this.straal(), [ax, ay] = p(5000, 5000), [bx, by] = p(5000 + ZONE, 5000);
+    c.save(); c.globalAlpha = sterk * this.aan;
+    c.beginPath(); for (const ring of d.natuur) { for (let i = 0; i < ring.length; i += 2) { const q = p(ring[i], ring[i + 1]); i ? c.lineTo(...q) : c.moveTo(...q); } c.closePath(); }
+    c.lineJoin = 'round'; c.lineWidth = 2 * Math.hypot(bx - ax, by - ay); c.strokeStyle = 'rgba(116,146,58,.26)'; c.stroke();
+    c.fillStyle = 'rgba(116,146,58,.5)'; c.fill('evenodd'); c.lineWidth = 1; c.strokeStyle = 'rgba(84,104,42,.8)'; c.stroke();
+    const k = this.gekozen?.o, flets = o => { c.globalAlpha = sterk * this.aan * (k && o !== k ? .3 : 1); };
+    for (const o of d.lijst) if (o.lijn.length) { flets(o); route(c, p, o, OPGAVEKLEUR[o.groep], L.b < 820 ? 2.4 : 3.4, 'rgba(255,255,255,.85)'); }
+    for (const v of [...this.plekken].sort((a, b) => a.hoofd - b.hoofd || (a.o === k) - (b.o === k))) {
+      flets(v.o); if (v.hoofd || v.o === k) { speld(c, p(v.x, v.y), v === this.gekozen ? r * 1.2 : r, OPGAVEKLEUR[v.o.groep], v.o.icoon); continue; }
+      c.beginPath(); c.arc(...p(v.x, v.y), r * .42, 0, 7); c.fillStyle = OPGAVEKLEUR[v.o.groep]; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke();
+    }
+    c.restore();
+  }
+
+  /** De namen bij de grote tekens, energie eerst; op een smal scherm zonder de regel eronder. */
+  namen() { return this.aan < .6 ? [] : this.plekken.filter(v => v.hoofd).sort((a, b) => (b.o.groep === 'energie') - (a.o.groep === 'energie')).map(v => ({ ...this.naam(v), ...this.L.b < 820 && { s: '' } })); }
+  /** De ruimte die de tekens innemen: daar komt geen naam overheen. */
+  vakken() { return this.aan ? this.plekken.map(v => { const [x, y] = this.L.punt(v.x, v.y, HOOG), r = v.hoofd ? this.straal() : 5; return [x - r, y - r, x + r, y + r]; }) : []; }
+  naam(v) { return { x: v.x, y: v.y, z: HOOG, t: v.t, s: v.s, r: this.straal() * (v.hoofd ? 1 : 1.2) + 1, plek: v }; }
+  /** De plek onder een punt op het scherm, of niets. */
+  raak(x, y) {
+    let beste = null, d = 24 ** 2;
+    for (const v of this.plekken) { const [a, b] = this.L.punt(v.x, v.y, HOOG), q = (a - x) ** 2 + (b - y) ** 2; if (q < d) { d = q; beste = v; } }
+    return beste;
+  }
+}

@@ -23,12 +23,13 @@
 .naarbouw{margin-top:18px;font-size:.9375rem}.naarbouw a{color:inherit;display:inline-flex;align-items:center;gap:8px}.naarbouw .icoon{width:18px;height:18px}
 .verhaal .knop{background:var(--tekst);color:var(--licht)}
 .verhaal .knop.stil2{background:transparent;color:inherit}
-.klok,.toelegenda{position:absolute;right:max(32px,calc(50vw - 780px));bottom:32px;width:min(320px,calc(100% - 40px));background:var(--plaat);border-radius:var(--r2);padding:16px 18px;transition:background-color .6s,translate .6s var(--veer);z-index:3}
+.klok{position:absolute;right:max(32px,calc(50vw - 780px));bottom:32px;width:min(320px,calc(100% - 40px));background:var(--plaat);border-radius:var(--r2);padding:16px 18px;transition:background-color .6s,translate .6s var(--veer);z-index:3}
 /* Bij de opening staat de proefmelding nog boven het beeld: dan valt de onderrand van het paneel anders buiten het scherm. */
 @media (min-width:820px){.verhaal:has(.hero.nu) .klok{translate:0 -34px}}
 .klok p{margin:0;max-width:none}
 .klok-kop{font-size:.9375rem;color:var(--tekst2)}
-.klok-kop .getal{font-size:2.25rem;color:var(--tekst);margin-right:4px}
+.klok-kop .getal{font-size:2.25rem;color:var(--tekst);margin-right:4px}.klok-kop [data-k=soort]{white-space:pre-line}
+.klok-kop:has(.getal.naam){line-height:1.45}.klok-kop .getal.naam{display:block;font-size:1.25rem;line-height:1.3}
 .klok-baan{position:relative;height:56px;margin:10px 0 8px}
 .klok-baan svg{width:100%;height:100%}
 .klok-baan path{vector-effect:non-scaling-stroke}.klok-baan .lijn{fill:none;stroke-width:2}
@@ -55,10 +56,21 @@
 .klok-keuze button[aria-pressed=true]{background:color-mix(in srgb,var(--tekst) 16%,var(--plaat));color:var(--tekst)}
 .klok.zelf .klok-kop{font-size:.875rem}
 .hs p.hint{margin-top:18px;font-size:.875rem;max-width:44ch}.hs p.bij{font-size:.875rem}
-.toelegenda{width:auto;max-width:320px;font-size:.875rem}
-.toelegenda b{display:block;margin-bottom:9px;font-weight:600}
-.toelegenda ul{display:grid;gap:6px}.toelegenda li{display:flex;gap:9px;align-items:center;color:var(--tekst2)}
-.toelegenda i{width:14px;height:14px;border-radius:3px;flex:none}
+/* De kop in het beeld zegt waar de kaart over gaat. Hij staat links boven de kaart, waar Drenthe een lege hoek laat. */
+.beeldkop{position:absolute;top:26px;left:calc(var(--links,0px) + 6px);z-index:2;display:grid;pointer-events:none}
+.beeldkop>div{grid-area:1/1;width:max-content;max-width:300px}
+.beeldkop p{margin:0;max-width:none}
+.beeldkop-t{font-size:1.375rem;font-weight:640;line-height:1.2;color:var(--tekst)}
+.beeldkop-s{font-size:.9375rem;line-height:1.35;color:var(--tekst2)}
+.beeldkop ul{display:grid;gap:5px;margin-top:11px;font-size:.875rem;color:var(--tekst2)}
+.beeldkop li{display:grid;grid-template-columns:22px auto;gap:9px;align-items:center;line-height:1.25}
+.trapje,.paneeltje{width:20px;height:14px}.lijntje{width:20px;height:3px;border-radius:2px}.vlakje{width:14px;height:14px;border-radius:3px;margin-inline:3px}.vlakje.stipje{border-radius:50%;corner-shape:round}
+.paneeltje{fill:none;stroke:#8f8ab8;stroke-width:1.1}.paneeltje .vel{fill:#292154;stroke:none}.paneeltje.aan{stroke:#9b6200}.paneeltje.aan .vel{fill:#f5b21c}.paneeltje.open{stroke:#292154}.paneeltje.open .vel{fill:#ffffff80}
+.windroos{position:relative;width:92px;height:92px;touch-action:none;cursor:grab}.windroos:active{cursor:grabbing}
+.windkeus{display:flex;align-items:center;gap:16px;margin-top:14px}.windkeus p{font-size:.875rem;line-height:1.4;color:var(--tekst2)}.windkeus .windroos{flex:none}.klok:not(.zelf) .windkeus{display:none}
+.windroos svg{width:100%;height:100%;overflow:visible}.windroos circle{fill:color-mix(in srgb,var(--tekst) 9%,transparent)}.windroos .streepje{stroke:var(--tekst2);stroke-width:2;opacity:.6}
+.windroos text{fill:var(--tekst2);font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:central}.windroos .naald{fill:none;stroke:var(--lucht,#66c8ff);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.windroos .knop{fill:#66c8ff}
+.windroos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.windroos:focus-within{outline:3px solid var(--lila);outline-offset:3px;border-radius:50%;corner-shape:round}
 
 /* ---------- 2. Startpagina ---------- */
 .route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:r}
@@ -139,7 +151,7 @@
   .hs p{font-size:1rem}.hs .intro{font-size:1.0625rem}
   .hs .knoppen{margin-top:16px;gap:8px}.hs.hero .knop{padding-inline:14px;font-size:.9375rem}
   /* Het paneel is een lage strook onder aan de kaart: afspelen, het cijfer, de tijd en de dag als grafiek. */
-  .toneel :is(.klok,.toelegenda){inset:auto 0 0;width:auto;max-width:none;border-radius:0;padding:10px 16px 12px;translate:none;background:color-mix(in srgb,var(--plaat) 96%,transparent)}
+  .toneel .klok{inset:auto 0 0;width:auto;max-width:none;border-radius:0;padding:10px 16px 12px;translate:none;background:color-mix(in srgb,var(--plaat) 96%,transparent)}
   .toneel .klok:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 12px;grid-template-areas:"keuze keuze keuze" "speel kop tijd" "speel kop weer" "delen delen delen" "baan baan baan" "leg leg leg"}
   .toneel .klok-keuze{grid-area:keuze;margin-bottom:8px}.toneel .klok-keuze button{min-height:36px}
   .toneel .klok-kop{grid-area:kop;font-size:.8125rem;line-height:1.25}.toneel .klok-kop .getal{display:block;font-size:1.5rem;line-height:1.1}
@@ -151,7 +163,12 @@
   .toneel .klok-delen{grid-area:delen;margin:8px 0 0}.toneel .klok-delen>div{height:8px}
   .toneel .klok-delen dl{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin-top:6px;font-size:.75rem;line-height:1.3}
   .toneel .klok-delen dl div{display:block}.toneel .klok-delen dt{gap:5px}.toneel .klok-delen dd{margin:0}
-  .toelegenda ul{grid-template-columns:repeat(2,auto);justify-content:start;gap:5px 18px}
+  .toneel .klok.zonderdag:not([hidden]){column-gap:0}
+  .toneel .windkeus{position:absolute;left:14px;bottom:calc(100% + 12px);margin:0}.toneel .windkeus p{display:none}
+  .beeldkop{top:9px;left:16px;right:16px}.beeldkop>div{width:auto;max-width:none}
+  .beeldkop-t{font-size:1.0625rem}.beeldkop-s{font-size:.8125rem}
+  .beeldkop ul{display:flex;flex-wrap:wrap;gap:3px 13px;margin-top:4px;font-size:.75rem}.beeldkop li{display:flex;gap:6px}
+  .trapje,.paneeltje{width:15px;height:10.5px}.lijntje{width:14px}.vlakje{width:10px;height:10px;margin:0}
 }
 @media (max-width:480px){.clusters{gap:18px 16px}}
 
@@ -286,6 +303,18 @@ body.kaartvol{overflow:hidden}
 .hw-balk.over>span{background:color-mix(in srgb,var(--opwek-vlak) 34%,var(--op));border-radius:0 3px 3px 0}
 .hw-balk i{background:var(--vraag)}.hw-balk.over i{background:var(--opwek-vlak)}.hw-balk i.wind{background:var(--wind)}
 .groepkop{font-size:.9375rem;margin:20px 0 4px;color:var(--inkt2);font-weight:560;font-stretch:100%}
+.opgaven{list-style:none;padding:0;margin:0}.opgaven details{border-bottom:1px solid var(--rand)}
+.opgaven summary{display:grid;grid-template-columns:32px minmax(0,1fr) auto 14px;gap:4px 12px;align-items:center;padding:11px 0;cursor:pointer;list-style:none}
+.opgaven summary::-webkit-details-marker{display:none}.opgaven summary:hover b{text-decoration:underline;text-underline-offset:.18em}
+.opgaven summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--inkt3);border-bottom:2px solid var(--inkt3);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.opgaven details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.opgaven summary>.icoon{box-sizing:content-box;width:18px;height:18px;padding:7px;border-radius:50%;corner-shape:round;color:var(--op);background:var(--k,var(--inkt))}
+.opgaven .wonen{--k:var(--accent)}.opgaven .energie{--k:var(--net)}.opgaven .natuur{--k:var(--ruimte)}
+.opgavenvoet{margin-top:14px}
+.opgaven summary>span:not(.staat){display:grid;line-height:1.35}.opgaven summary b{font-weight:580}
+.opgaven details>div{padding:0 0 14px 44px;font-size:.9375rem;color:var(--inkt2)}.opgaven details>div p{margin:0 0 8px;max-width:none}
+@media (min-width:861px){.naarkaart{display:none}}
+@media (max-width:640px){.opgaven summary{grid-template-columns:32px minmax(0,1fr) 14px}.opgaven summary .staat{grid-area:2/2;justify-self:start}}
 .signalen details{border-bottom:1px solid var(--rand)}
 .signalen summary{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;padding:10px 0;cursor:pointer;list-style:none;font-size:.9375rem}
 .signalen summary::-webkit-details-marker{display:none}.signalen summary:hover span:last-child{text-decoration:underline;text-underline-offset:.18em}

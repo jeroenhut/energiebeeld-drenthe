@@ -28,6 +28,9 @@ def links():
     for b in json.loads((ROOT / "bronnen/register.json").read_text(encoding="utf-8"))["bronnen"]:
         if b.get("link"):
             uit.setdefault(b["link"], set()).add("bron " + b["id"])
+    for o in json.loads((ROOT / "bronnen/eigen/opgaven.json").read_text(encoding="utf-8"))["opgaven"]:
+        for _, link in o["bronnen"]:
+            uit.setdefault(link, set()).add("opgave " + o["id"])
     paginas = [ROOT / "index.html", ROOT / "404.html", ROOT / "verdieping/index.html", ROOT / "README.md", *(ROOT / "js").rglob("*.js"), *(ROOT / "verdieping/js").glob("*.js")]
     for p in paginas:
         for link in re.findall(r"https?://[^\s\"'`<>)\\]+", p.read_text(encoding="utf-8")):

@@ -44,7 +44,7 @@ export class Dagspel {
     if (eerste) klok.keuzes(Object.entries(DAGEN).map(([id, d]) => [id, d.naam]), dag); else klok.kies(dag);
     klok.grafiek([{ naam: 'over', kleur: KLEUR.goud, vol: .75, v: kwart(x => x.over) }, ...dag === samen.wind.dag && uren.some(x => x.wind) ? [{ naam: 'windstroom', kleur: KLEUR.blauw, v: kwart(x => x.wind) }] : []], { naam: 'nodig', kleur: KLEUR.paars, v: kwart(x => x.nodig) });
     klok.stel({ duur: 24000 });
-    if (eerste || andereDag) { klok.op(eerste || !liep ? BEGIN[dag] : klok.q, 900); klok.speel(klok.q); } else { klok.op(klok.q, 900); if (liep) klok.speel(klok.q); }
+    if (eerste || andereDag) klok.speel(eerste || !liep ? BEGIN[dag] : klok.q, 900); else if (liep) klok.speel(klok.q, 900); else klok.op(klok.q, 900);
   }
   raakt(s) { return this.leden.has(s.naar) || (s.soort === 'zon' && this.leden.has(s.van)); }
 

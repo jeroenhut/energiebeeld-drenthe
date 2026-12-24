@@ -83,14 +83,34 @@
    "wat": "Aansluitingen, zonnepanelen en gasgebruik van kleine aansluitingen, middenspanningsstations",
    "licentie": "CC0 1.0",
    "link": null,
-   "peil": "2025 en 1 jul 2026",
-   "ruw": [],
+   "peil": "1 januari 2023, 1 juli 2023, 2025 en 1 juli 2026",
+   "ruw": [
+    "bronnen/netbeheer/enexis-zonnepanelen-gemeenten-2023.csv"
+   ],
    "data": [
     "data/gebied.json",
-    "data/verrijking.json",
+    "data/kansen.json",
     "data/net.json",
-    "data/kansen.json"
+    "data/trends.json",
+    "data/verrijking.json"
    ]
+  },
+  {
+   "id": "rendo-gas",
+   "naam": "Kleinverbruiksgegevens",
+   "houder": "RENDO 2023",
+   "groep": "energie",
+   "wat": "Aansluitingen en gasgebruik van kleine aansluitingen in het zuidwesten van Drenthe, opgeteld per gemeente",
+   "licentie": "Hergebruik toegestaan met vermelding van RENDO en het jaar",
+   "link": null,
+   "peil": "1 januari 2023",
+   "ruw": [
+    "bronnen/netbeheer/rendo-gas-gemeenten-2023.csv"
+   ],
+   "data": [
+    "data/gebied.json"
+   ],
+   "letop": "Zonder schriftelijke toestemming mag er geen link naar RENDO staan. Het bestand kent woonplaatsen, geen buurten. Het gasgebruik is sinds 2023 waarschijnlijk gedaald, dus deze gemeenten zijn niet precies te vergelijken met de rest, waar het cijfer van juli 2026 is."
   },
   {
    "id": "capaciteitskaart",
@@ -960,6 +980,23 @@
     "data/lagen/natuur.json",
     "data/gebied.json"
    ]
+  },
+  {
+   "id": "ruimtelijke-opgaven",
+   "naam": "Grote opgaven uit de Nota Ruimte en plannen van de provincie en Defensie",
+   "houder": "Rijksoverheid, provincie Drenthe, Defensie",
+   "groep": "ruimte",
+   "wat": "Twaalf opgaven die in Drenthe ruimte vragen, met plek, planning en stand, door ons samengevat uit openbare stukken",
+   "licentie": "Openbare documenten, eigen samenvatting",
+   "link": "https://www.ruimtelijkeordening.nl/onderwerpen/nota-ruimte",
+   "peil": "24 december 2026",
+   "ruw": [
+    "bronnen/eigen/opgaven.json"
+   ],
+   "data": [
+    "data/lagen/opgaven.json"
+   ],
+   "letop": "De lijst is niet volledig. Bij elke opgave staat de link naar het stuk zelf. Wat een opgave voor energie betekent, hebben wij erbij gezet. Plekken zijn bij benadering, en stippellijnen zijn routes die nog niet gekozen zijn. De zones rond natuur zijn getekend op 500 meter; de provincie bepaalt de echte grens nog."
   },
   {
    "id": "etm-km",

@@ -9,6 +9,7 @@ import { DAGEN } from '../kern/samen.js';
 import { balken, strook, stapel, dagprofiel } from '../kern/grafiek.js';
 import { Kaart } from '../kaart/kaart.js';
 import { LAAG, teken } from '../kaart/lagen.js';
+import { uitgelicht } from '../kaart/opgavenkaart.js';
 import { THEMAS, THEMA, STATUS_KORT, hoofdcijfer } from '../inhoud/themas.js';
 import { signalen, GROEPEN } from '../inhoud/signalen.js';
 import { soortnaam, samenvatting, naast, kernfeiten } from '../inhoud/gebied.js';
@@ -42,7 +43,8 @@ export async function toon(el, r) {
     const g = m.vind(r.gebied), t = r.thema ? THEMA[r.thema] : null, eigen = m.kolommen[r.q.k] ? r.q.k : null;
     const nieuw = { ingang: r.ingang, thema: t?.id, gebied: g.id, i: g.i, eigen, kolom: eigen || t?.kolommen[0] || 'paf', dag: DAGEN[r.q.dag] ? r.q.dag : null }, oud = s;
     s = nieuw; const mijn = ++beurt, sprong = !oud || oud.ingang !== s.ingang || oud.gebied !== s.gebied || (s.ingang === 'thema' && oud.thema !== s.thema);
-    if (oud?.thema !== s.thema) { lagen.clear(); }
+    if (oud?.thema !== s.thema) { lagen.clear(); for (const l of s.ingang === 'thema' && t.aan || []) lagen.add(l); }
+    uitgelicht.id = null;
     const focus = document.activeElement?.dataset?.f, ctx = { m, s, lagen, t, 
       // Een ander gebied kiezen laat de dag doorspelen; een ander cijfer kiezen stopt hem, want dat komt dan op de kaart.
       link: d => adres({ ingang: s.ingang, thema: s.thema, gebied: s.gebied, kolom: s.eigen, dag: 'kolom' in d ? null : s.dag, ...d }) };
@@ -58,8 +60,16 @@ export async function toon(el, r) {
   blad.addEventListener('click', e => {
     const l = e.target.closest('[data-laag]');
     if (l) { const k = l.dataset.laag; lagen.has(k) ? lagen.delete(k) : lagen.add(k); $$(`[data-laag="${k}"]`, blad).forEach(b => b.setAttribute('aria-pressed', lagen.has(k))); kaart.zet({ lagen: [...lagen] }); }
+    if (e.target.closest('[data-naarkaart]')) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });   // op een telefoon staat de kaart bovenaan
     const meer = e.target.closest('[data-meer]'); if (meer) { meer.previousElementSibling.classList.remove('kort'); meer.remove(); }
   });
+  // Een opgave openklappen licht hem op de kaart uit.
+  blad.addEventListener('toggle', e => {
+    const id = e.target.dataset?.opgave; if (!id) return;
+    if (e.target.open) uitgelicht.id = id; else if (uitgelicht.id === id) uitgelicht.id = null; else return;
+    if (e.target.open && !lagen.has('opgaven')) { lagen.add('opgaven'); $$('[data-laag="opgaven"]', blad).forEach(b => b.setAttribute('aria-pressed', true)); }
+    kaart.zet({ lagen: [...lagen] });
+  }, true);
   werkBij(r);
   return { werkBij, weg: () => kaart.weg() };
 }
@@ -79,9 +89,9 @@ function besturing({ m, s, link }) {
 function themablad(c) {
   const { m, s, t } = c, n = THEMAS.indexOf(t), volgende = THEMAS[(n + 1) % THEMAS.length], g = m.gebieden[s.i];
   return html`<header class="bladkop"><h1>${t.vraag}</h1></header>
-    <div class="antwoord">${t.antwoord(m, s.i)}</div>
+    <div class="antwoord">${t.antwoord(m, s.i)}</div>${t.eerst ? html`<section data-laat="extra"></section>` : ''}
     ${opDeKaart(c)}${rij(c)}
-    <section data-laat="grafiek"></section><section data-laat="extra"></section>${t.id === 'flex' ? html`<section data-laat="overenweer"></section>` : ''}<section class="straks" data-laat="straks"></section>
+    <section data-laat="grafiek"></section>${t.eerst ? '' : html`<section data-laat="extra"></section>`}${t.id === 'flex' ? html`<section data-laat="overenweer"></section>` : ''}<section class="straks" data-laat="straks"></section>
     ${vervolg(c)}
     <nav class="verder" aria-label="Verder"><a href="${adres({ ingang: 'thema', thema: volgende.id, gebied: s.gebied })}"><span>Volgend thema</span><b>${volgende.naam}</b>${icoon('pijl')}</a>
       <a href="${adres({ ingang: 'gebied', gebied: s.gebied, thema: s.thema })}"><span>Alle thema's in</span><b>${g.naam}</b>${icoon('pijl')}</a></nav>`;
@@ -95,7 +105,7 @@ function opDeKaart(c) {
     <div class="keuzes" role="group" aria-label="Cijfer op de kaart">${t.kolommen.map(x => html`<a data-f="k-${x}" href="${link({ thema: t.id, kolom: x })}" ${x === s.kolom ? html`aria-current="true"` : ''}>${m.kolommen[x].naam}</a>`)}</div>
     <div class="waarde">${v == null ? html`<p class="stil">Voor ${m.gebieden[s.i].naam} is dit cijfer niet bekend.</p>` : k.klassen ? html`<p class="klein stil">${s.kolom.startsWith('pbl') ? 'Aandeel van de woningen' : 'Aandeel van de huishoudens'} in ${m.gebieden[s.i].naam}</p>${verdeeld(m, s.i, s.kolom)}`
       : html`<p><b class="getal">${m.tekst(s.kolom, v)}</b> <span class="stil">${eigen ? '' : `in ${m.gebieden[j].naam} als geheel. `}${naast(m, s.kolom, j)}</span></p>${m.isSom(s.kolom) || !eigen ? '' : html`${strook(m.gelijken(j).filter(x => x !== j).map(x => m.waarde(s.kolom, x)), v, m.waarde(s.kolom, 0), { kleur: t.kleur, eenheid: k.eenheid, naam: m.gebieden[j].naam })}<p class="klein stiller strookuitleg">Stip: ${m.gebieden[j].naam}. ${j ? 'Dikke streep: Drenthe. ' : ''}Dunne streepjes: ${j ? 'andere ' : ''}${MEERVOUD[m.gebieden[m.gelijken(j)[0]].soort].toLowerCase()}${m.gebieden[j].soort === 'wijk' || m.gebieden[j].soort === 'buurt' ? ' in deze gemeente' : ''}.</p>`}`}
-      ${bronregel(k.bron, k.jaar)}</div>
+      ${bronregel(k.ook ? [k.bron, k.ook] : k.bron, k.jaar)}</div>
     <div class="lagenkeuze" role="group" aria-label="Extra lagen op de kaart"><span>Ook tonen</span>${t.lagen.map(knop)}<details><summary>Andere lagen</summary><div>${ander.map(knop)}</div></details></div></section>`;
 }
 function tel(m, i, k) {

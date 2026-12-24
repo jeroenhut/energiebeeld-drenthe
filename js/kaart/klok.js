@@ -77,12 +77,13 @@ export class Klok {
   /** Leest voor waar de schuif staat. */
   spreek(tekst, naam = 'Tijdstip') { this.schuif.setAttribute('aria-valuetext', tekst); this.schuif.setAttribute('aria-label', naam); }
 
-  speel(van = this.q) {
-    this.stilTot = 0; this.gehad = -1; this.vorig = 0;
+  /** Speelt af vanaf een kwartier. In `aanloop` ms beweegt de kaart eerst naar dat moment toe; pas daarna gaat de tijd lopen. */
+  speel(van = this.q, aanloop = 0) {
+    this.stilTot = 0; this.vorig = 0;
     if (rustig()) { this.op(this.opties.stil[0]?.[0] ?? van); return; }
-    this.loopt = true; this.knop(); this.op(van); this.af.bijSpeel?.();
+    this.loopt = true; this.knop(); this.op(van, aanloop); this.wacht = aanloop && performance.now() + aanloop;
   }
-  stop() { this.loopt = false; this.knop(); }
+  stop() { this.loopt = false; this.wacht = 0; this.knop(); }
   knop() { zet(this.k('speel'), icoon(this.loopt ? 'pauze' : 'speel')); this.k('speel').setAttribute('aria-label', this.loopt ? 'Pauze' : 'Afspelen'); }
   /** Staat de klok nu even stil op een piek? Dan is er tijd om namen te lezen. */
   get staatStil() { return !this.loopt || this.stilTot > 0; }
@@ -90,6 +91,7 @@ export class Klok {
   /** Eén beeld verder; geeft terug of de klok loopt. */
   stap(t) {
     if (!this.loopt) return false;
+    if (this.wacht) { if (t < this.wacht) return true; this.wacht = 0; }
     const dt = this.vorig ? Math.min(60, t - this.vorig) : 0; this.vorig = t;
     if (this.stilTot) { if (t < this.stilTot) return true; this.stilTot = 0; }
     const oud = this.q, nieuw = oud + dt * KWARTIEREN / this.opties.duur;

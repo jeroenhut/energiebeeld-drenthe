@@ -1,4 +1,4 @@
-"""Bouwt data/wind.json: de gemeten wind op drie dagen, en hoeveel stroom elk soort windmolen levert bij elke windsnelheid.
+"""Bouwt data/wind.json: de gemeten wind op vier dagen, en hoeveel stroom elk soort windmolen levert bij elke windsnelheid.
 
 De levering is een berekening, geen meting. Per molen:
   1. de gemeten wind op 10 meter (gemiddelde van Eelde en Hoogeveen) omrekenen naar de ashoogte, met het logaritmisch windprofiel;
@@ -14,7 +14,8 @@ import numpy as np
 from gemeen import getal, lees, schrijf, tabel
 
 HIER = ZoneInfo("Europe/Amsterdam")
-DAGEN = {"winter": "2026-02-03", "lente": "2026-04-21", "zonwind": "2026-04-28"}
+# De drie gemeten dagen uit bouw_profielen.py, en een dag waarop de wind aantrekt en van zuidoost naar west draait.
+DAGEN = {"winter": "2026-02-03", "lente": "2026-04-21", "zonwind": "2026-04-28", "draai": "2026-06-12"}
 MAANDEN = [f"2025-{m}" for m in (10, 11, 12)] + [f"2026-{m:02d}" for m in range(1, 10)]
 LUCHT, RENDEMENT, BESCHIKBAAR = 1.225, .42, .95       # kg/m³; deel van de wind dat stroom wordt; deel van de tijd in bedrijf
 STAP, HOOGSTE = .5, 14                                # windsnelheden in de tabel: 0, 0,5, 1 ... 14 m/s op 10 meter

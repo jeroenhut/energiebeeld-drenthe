@@ -5,7 +5,7 @@ gaat (2040 en 2050) staat in data/etm/, gemaakt door bouw_etm.py.
 """
 from collections import defaultdict
 
-from gemeen import getal, indeling, schrijf, tabel
+from gemeen import getal, indeling, lees, schrijf, tabel
 
 GEBIED = {x["naam"]: x["id"] for x in indeling() if x["soort"] == "gemeente"} | {"Drenthe (PV)": "drenthe", "Drenthe": "drenthe", "Nederland": "nederland"}
 TAKKEN = [("Landbouw", "A"), ("Industrie, winning en afval", "BCE"), ("Energiebedrijven", "D"), ("Bouw", "F"), ("Handel, vervoer en horeca", "GHI"),
@@ -88,6 +88,18 @@ def main():
         g = GEBIED.get(r["RegioIndeling2021"].strip())
         if g and g != "nederland":
             bev[g].append(getal(r["TotaleBevolking_1"]))
+    # Aandeel kleine aansluitingen met zonnepanelen: begin en midden 2023 uit oudere bestanden, daarna het nieuwste bestand.
+    panelen, nu = defaultdict(list), lees("data/verrijking.json")["g"]
+    oud = tabel("netbeheer/enexis-zonnepanelen-gemeenten-2023.csv")
+    peilen = sorted({r["peil"] for r in oud})
+    for p in peilen:
+        d = {r["gemeente"]: (getal(r["met_zonnepanelen"]), getal(r["aansluitingen"])) for r in oud if r["peil"] == p}
+        for naam, (a, b) in d.items():
+            panelen[GEBIED[naam]].append(round(a / b * 100, 1))
+        panelen["drenthe"].append(round(sum(a for a, _ in d.values()) / sum(b for _, b in d.values()) * 100, 1))
+    for naam, v in nu.items():
+        panelen[GEBIED[naam]].append(round(v["kvpv"] / v["kva"] * 100, 1))
+    panelen["drenthe"].append(round(sum(v["kvpv"] for v in nu.values()) / sum(v["kva"] for v in nu.values()) * 100, 1))
     wind = [r for r in tabel("cbs/wind-op-land-provincies-1990-2025.csv") if r["RegioS"].startswith("Drenthe") and int(r["Perioden"][:4]) >= 2010]
     hv = "Totaal bekend energieverbruik "
     sect = klimaatmonitor(hv + "Gebouwde omgeving", hv + "Verkeer en vervoer (incl. auto(snel)wegen, excl. elektr. verkeer)",
@@ -102,6 +114,7 @@ def main():
                for k, n, p in (("zonk", "Kleine daken", "Paneelvermogen: klein"), ("zond", "Grote daken", "Paneelvermogen: groot op dak"), ("zonv", "Zonnevelden", "Paneelvermogen: groot op veld"))}},
         "takken": {"namen": [n for n, _ in TAKKEN] + ["Niet uitgesplitst door het CBS"], "jaar": 2025, "elek": takken("GeleverdeElektriciteit_2", 1000, 1), "gas": takken("GeleverdAardgas_1", 1000, 1)},
         "wind": {"van": 2010, "mw": [getal(r["OpgesteldVermogenEindeJaar_9"]) for r in wind], "gwh": [getal(r["NietGenormaliseerdeProductie_11"]) for r in wind]},
+        "panelen": {"naam": "Kleine aansluitingen met zonnepanelen", "eenheid": "%", "bron": "enexis-assetdata", "peil": [*peilen, "2026-07-01"], "w": dict(panelen)},
         "bevolking": {"van": 2023, "eenheid": "x 1.000", "w": dict(bev)},
         "klimaatmonitor": {"van": 2010, "sectoren": ["Gebouwen en woningen", "Vervoer", "Industrie", "Landbouw"], "tj": sect,
                            "totaal": klimaatmonitor(hv + "(aardgas, elektriciteit, stadswarmte, verkeer en vervoer)", eenheid="TJ")[0],
