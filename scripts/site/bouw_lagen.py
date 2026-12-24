@@ -121,7 +121,7 @@ def pad_naar_ringen(d):
 
 def ruimte():
     wb = [[p["n"], p["gem"], p["netto"], int(p["hz"] == "Hard"), *p["c"], p["lv"]] for p in lees("data/woningbouw.json")["t"] if p.get("c") and p["netto"] > 0]
-    ibis = [[t["n"], t["gem"], t["netto"], t["uit"], int(t["mc"] or 0) if str(t["mc"]).isdigit() else 0, *t["c"], pad_naar_ringen(t["p"])] for t in lees("data/ibis.json")["t"]]
+    ibis = [[t["n"], t["gem"], t["netto"], t["uit"], int(t["mc"] or 0) if str(t["mc"]).isdigit() else 0, *t["c"], pad_naar_ringen(t["p"]), t["id"]] for t in lees("data/ibis.json")["t"]]
     eb = lees("data/energiebeeld.json")
     pj = [[p[0], p[2], p[3], *p[5], p[6], p[7], p[8], p[9]] for p in eb["pj"] if p[5]]
     waterstof = [[soort, pad_naar_ringen(d)] for soort, d in eb["lijn"]]
@@ -147,7 +147,7 @@ def opgaven():
         lijnen = [[round(v) for i in range(0, len(r), 2) for v in naar_kaart(r[i], r[i + 1])] for r in o.get("lijn", [])]
         if o["id"] == "waterstof":
             lijnen = [r for _, d in lees("data/energiebeeld.json")["lijn"] for r in pad_naar_ringen(d)]
-        uit.append({"id": o["id"], "groep": o["groep"], "icoon": o["icoon"], "naam": o["naam"], "wanneer": o["wanneer"], "stand": o["stand"], "wat": o["wat"], "energie": o["energie"],
+        uit.append({"id": o["id"], "groep": o["groep"], "icoon": o["icoon"], "naam": o["naam"], "wanneer": o["wanneer"], "stand": o["stand"], "wat": o["wat"], "energie": o["energie"], "hindert": o["hindert"], "helpt": o["helpt"], **({"raakt": o["raakt"]} if "raakt" in o else {}),
                     "gem": gem, "plek": [[naam, regel, *(round(v) for v in naar_kaart(lon, lat))] for naam, regel, lon, lat in o["plekken"]], "lijn": lijnen, "vast": o.get("route") == "vast", "bron": o["bronnen"]})
     bewaar("opgaven", {"peil": bron["peil"], "groepen": bron["groepen"], "natuur": vlakken(natuur, 90 / METER, 5), "lijst": uit})
 

@@ -21,10 +21,4 @@ export function streepjes(c, kleur, hoek) {
   if (hoek) { x.moveTo(-2, 6); x.lineTo(6, -2); x.moveTo(2, 10); x.lineTo(10, 2); } else { x.moveTo(-2, 2); x.lineTo(6, 10); x.moveTo(2, -2); x.lineTo(10, 6); }
   x.stroke(); return c.createPattern(d, 'repeat');
 }
-
-/** Ligt een kaartpunt binnen deze ringen? */
-export function binnen(ringen, x, y) {
-  let in_ = false;
-  for (const r of ringen) for (let a = 0, b = r.length - 2; a < r.length; b = a, a += 2) if ((r[a + 1] > y) !== (r[b + 1] > y) && x < (r[b] - r[a]) * (y - r[a + 1]) / (r[b + 1] - r[a + 1]) + r[a]) in_ = !in_;
-  return in_;
-}
+export { binnen } from '../kern/basis.js';

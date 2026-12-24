@@ -67,20 +67,48 @@ export function dagprofiel(p, seizoenen = ['Winter', 'Zomer'], b = kolom(), h = 
   return ruw(`<svg class="graf" viewBox="0 0 ${b} ${h}" role="img" aria-label="Gemiddelde dag. ${esc(seizoenen.map(top).join('. '))}">${s}</svg>`);
 }
 
-/** Aanwijzer voor lijngrafieken: toont alle waarden van het jaar onder de muis of vinger. */
+/** Kolommen per uur van een dag, gestapeld. delen: [{ naam, kleur, w: [24 waarden] }], de onderste eerst. Met legenda en waarden bij aanwijzen. */
+export function dagstapel({ delen, eenheid = 'MW', titel, b = kolom(), h = 214 }) {
+  const som = Array.from({ length: 24 }, (_, u) => delen.reduce((s, d) => s + d.w[u], 0)), hoog = Math.max(...som), macht = 10 ** Math.floor(Math.log10(hoog || 1)), top = [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 6, 8, 10].find(x => x * macht >= hoog * 1.01) * macht || macht * 12;
+  const dec = top / 4 % 1 < 1e-9 ? 0 : top / 4 * 10 % 1 < 1e-9 ? 1 : 2;
+  const L = 44, R = 4, T = 10, B = 26, br = (b - L - R) / 24, Y = v => h - B - v / top * (h - T - B), u1 = som.indexOf(hoog);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = top / 4 * i; g += `<line class="as${i ? '' : ' nul'}" x1="${L}" x2="${b - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${nl(v, dec)}</text>`; }
+  for (let u = 0; u < 24; u++) {
+    let y = 0;
+    for (const d of delen) { const v = d.w[u], hg = Y(y) - Y(y + v); if (hg > .2) g += `<rect x="${(L + u * br + 1).toFixed(1)}" y="${Y(y + v).toFixed(1)}" width="${(br - 2).toFixed(1)}" height="${Math.max(.6, hg - (y ? 1 : 0)).toFixed(1)}" style="fill:${d.kleur}"/>`; y += v; }
+    if (u % 6 === 0) g += `<text x="${(L + u * br).toFixed(1)}" y="${h - 7}">${u} uur</text>`;
+  }
+  const data = JSON.stringify({ L, br, delen: delen.map(d => ({ n: d.naam, k: d.kleur, w: d.w.map(v => +v.toPrecision(4)) })), e: eenheid });
+  const alt = `${titel ? titel + '. ' : ''}De hoogste waarde is ${nlv(hoog)} ${eenheid} rond ${u1} uur${delen.length > 1 ? ': ' + delen.map(d => `${d.naam} ${nlv(d.w[u1])}`).join(', ') : ''}.`;
+  return html`${ruw(`<svg class="graf" viewBox="0 0 ${b} ${h}" role="img" aria-label="${esc(alt)}" data-uren='${esc(data)}'><rect width="${b}" height="${h}" fill="transparent"/>${g}</svg>`)}
+  <ul class="stapelleg">${[...delen].reverse().map(d => html`<li><i style="background:${d.kleur}"></i>${d.naam}</li>`)}</ul>`;
+}
+
+/** Aanwijzer voor lijngrafieken en dagen per uur: toont alle waarden van het jaar onder de muis of vinger. */
 export function grafiekenAan(el = document) {
   let tip;
   const weg = () => { tip?.remove(); tip = null; el.querySelectorAll('.graf .wijzer').forEach(w => { w.innerHTML = ''; }); };
+  const maakTip = () => { if (!tip) { tip = document.body.appendChild(document.createElement('div')); tip.className = 'zweefvak'; } };
+  const zetTip = e => { const t = tip.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - t.width - 12, e.clientX + 14) + 'px'; tip.style.top = Math.max(8, e.clientY - t.height - 14) + 'px'; };
+  const perUur = (s, e) => {
+    const d = s._d || (s._d = JSON.parse(s.dataset.uren)), r = s.getBoundingClientRect(), u = Math.floor(((e.clientX - r.left) / r.width * s.viewBox.baseVal.width - d.L) / d.br);
+    if (u < 0 || u > 23) return tip && weg();
+    maakTip();
+    tip.innerHTML = `<b>${u} tot ${u + 1} uur</b>` + [...d.delen].reverse().map(q => `<div style="display:flex;gap:8px;align-items:center"><i style="width:9px;height:9px;border-radius:2px;background:${q.k}"></i>${esc(q.n)} <b style="margin-left:auto;padding-left:12px">${nlv(q.w[u])} ${esc(d.e)}</b></div>`).join('') + (d.delen.length > 1 ? `<div style="display:flex">Samen <b style="margin-left:auto">${nlv(d.delen.reduce((a, q) => a + q.w[u], 0))} ${esc(d.e)}</b></div>` : '');
+    zetTip(e);
+  };
   el.addEventListener('pointermove', e => {
+    const dag = e.target.closest?.('svg[data-uren]'); if (dag) return perUur(dag, e);
     const s = e.target.closest?.('svg[data-lijn]');
     if (!s) { if (tip) weg(); return; }
     const d = s._d || (s._d = JSON.parse(s.dataset.lijn)), r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * d.b;
     const jaar = Math.round(d.x0 + (Math.max(d.L, Math.min(d.b - d.R, x)) - d.L) / (d.b - d.L - d.R) * (d.x1 - d.x0)), px = d.L + (jaar - d.x0) / (d.x1 - d.x0 || 1) * (d.b - d.L - d.R);
     s.querySelector('.wijzer').removeAttribute('hidden');
     s.querySelector('.wijzer').innerHTML = `<line x1="${px}" x2="${px}" y1="8" y2="${s.viewBox.baseVal.height - 26}" style="stroke:var(--inkt3);stroke-width:1"/>`;
-    if (!tip) { tip = document.body.appendChild(document.createElement('div')); tip.className = 'zweefvak'; }
+    maakTip();
     tip.innerHTML = `<b>${jaar}</b>` + d.reeksen.filter(q => q.p[jaar] != null).map(q => `<div style="display:flex;gap:8px;align-items:center"><i style="width:9px;height:9px;border-radius:2px;background:${q.k}"></i>${esc(q.n)} <b style="margin-left:auto">${nl(q.p[jaar], d.d)} ${esc(d.e)}</b></div>`).join('');
-    const t = tip.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - t.width - 12, e.clientX + 14) + 'px'; tip.style.top = Math.max(8, e.clientY - t.height - 14) + 'px';
+    zetTip(e);
   });
   el.addEventListener('pointerleave', weg); addEventListener('scroll', () => tip && weg(), { passive: true });
 }

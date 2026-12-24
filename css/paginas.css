@@ -246,6 +246,42 @@ body.kaartvol{overflow:hidden}
 .claimlijst{display:grid;margin-top:14px}.claimlijst li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 12px;padding:11px 0;border-top:1px solid var(--rand)}
 .claimlijst li:first-child{border-top:0}.claimlijst p{margin:0;grid-column:2}.claimlijst .claimteken{grid-row:1}.claimlijst a{color:inherit;text-decoration-color:var(--rand2)}
 .claimtabel td,.claimtabel th{padding-inline:6px}.claimtabel tr>:first-child{padding-left:0}.claimtabel tr>:last-child{padding-right:0}@media (max-width:480px){.claimtabel{font-size:.8125rem}.claimtabel td,.claimtabel th{padding-inline:4px}}.claimtabel .g{text-align:right;font-variant-numeric:tabular-nums}
+/* Waar plannen elkaar raken: twee lijsten, met per punt de soorten claims waar het over gaat. */
+.kantkop{display:flex;gap:9px;align-items:center;margin:26px 0 4px;font-size:1rem}.kantkop .icoon{width:19px;height:19px;flex:none}
+.kantkop.weg .icoon,.botst>.icoon,.weg>.icoon{color:var(--ernst)}.kantkop.help .icoon,.helpt>.icoon,.help>.icoon{color:var(--goed)}
+.rest>summary{padding:12px 0;color:var(--accent);font-size:.9375rem;cursor:pointer;width:max-content}
+.raakt details{border-bottom:1px solid var(--rand)}
+.raakt summary{display:grid;grid-template-columns:auto minmax(0,1fr) 14px;gap:12px;align-items:center;padding:11px 0;cursor:pointer;list-style:none;font-size:.9375rem;line-height:1.35}
+.raakt summary::-webkit-details-marker{display:none}.raakt summary b{font-weight:580}.raakt summary:hover b{text-decoration:underline;text-underline-offset:.18em}
+.raakt summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--inkt3);border-bottom:2px solid var(--inkt3);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.raakt details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.raakt details>div{padding:0 0 14px;font-size:.9375rem;color:var(--inkt2)}.raakt details>div p{max-width:none;margin:0}
+.soortjes{display:flex}.soortjes .claimteken+.claimteken{margin-left:-6px;box-shadow:0 0 0 2px var(--vlak)}
+[data-laat=effect]>*+h3:not(.kantkop){margin-top:32px}[data-laat=effect] h3+*,[data-laat=effect] h2+p{margin-top:0}[data-laat=effect] .graf{margin-top:12px}[data-laat=effect] .stapelleg+p{margin-top:14px}[data-laat=effect] p+p{margin-top:10px}[data-laat=effect] ul+.middel,[data-laat=effect] ul+.klein{margin-top:14px}
+.paren{margin-top:16px}.paren ul{display:grid}.paren li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--rand);font-size:.9375rem}
+.paren li>div>p,.opgaven .botst,.opgaven .helpt,.claimkaart :is(.botst,.helpt){display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;margin:6px 0 0;max-width:none;color:var(--inkt2)}
+.paren p .icoon,.opgaven p .icoon,.claimkaart p .icoon{width:17px;height:17px;margin-top:3px}.paarkop{margin-bottom:12px}
+/* Uitleg bij een claim op de kaart */
+.claimkaart{position:absolute;left:16px;top:16px;z-index:6;width:min(384px,calc(100% - 90px));max-height:calc(100% - 84px);overflow:auto;overscroll-behavior:contain;background:var(--op);border:1px solid var(--rand2);border-radius:var(--r2);box-shadow:var(--schaduw);font-size:.9375rem;line-height:1.5}
+.claimkaart[hidden]{display:none}.claimkaart.rechts{left:auto;right:76px}.kaartvak:has(>.claimkaart:not([hidden],.rechts)) .dagknop{visibility:hidden}
+.claimkaart header{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:28px minmax(0,1fr) 40px;gap:12px;align-items:start;padding:16px 12px 12px 18px;background:var(--op);border-bottom:1px solid var(--rand)}
+.claimkaart header .claimteken{width:28px;height:28px}.claimkaart header .claimteken .icoon{width:17px;height:17px}
+.claimkaart h2{font-size:1.125rem;line-height:1.25;outline:0;overflow-wrap:anywhere}.claimkaart header p{margin:4px 0 0;line-height:1.4}.claimkaart header .staat{height:20px;margin-left:4px}
+.claimkaart header button{width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r1);margin-top:-6px}.claimkaart header button:hover{background:var(--op2)}
+.ck-inhoud{padding:14px 18px 18px;color:var(--inkt2)}.ck-inhoud b{color:var(--inkt);font-weight:580}.ck-inhoud h3{font-size:.9375rem;color:var(--inkt);margin:18px 0 4px}.ck-inhoud>:first-child{margin-top:0}
+.ck-inhoud p{max-width:none;margin:0}.ck-inhoud p+p{margin-top:8px}.ck-inhoud>.klein{margin-top:14px}
+.planlijst{display:grid;gap:4px}.planlijst li{display:flex;justify-content:space-between;gap:14px}.planlijst b{font-variant-numeric:tabular-nums}
+.ck-samen li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;padding:8px 0;border-top:1px solid var(--rand)}.ck-samen li:first-child{border-top:0}.ck-samen b{display:block}.ck-samen summary{cursor:pointer;color:var(--accent);font-size:.875rem;padding:4px 0}
+.ck-links{display:grid;gap:8px;margin-top:18px!important;padding-top:14px;border-top:1px solid var(--rand)}
+/* Bedrijventerrein per sector: elke sector zijn eigen regel, met de uren onder elkaar */
+.terreinkeuze{display:grid;gap:6px;margin-top:18px;font-size:.875rem;color:var(--inkt2)}.terreinkeuze select{width:100%;min-height:44px;font-size:1rem}
+.terreinkop{margin:22px 0 6px;font-size:1.0625rem}.terreinblad>p{margin-top:8px}.dagkeuze{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 12px}
+.keuzes button{min-height:36px;padding:4px 12px;border-radius:var(--r1);background:var(--op2);color:var(--inkt2);font-size:.875rem;font-weight:520}.keuzes button:hover{background:var(--op3);color:var(--inkt)}.keuzes button[aria-pressed=true]{background:var(--accent);color:var(--accent-op)}
+.orkest{display:grid;gap:3px;margin:14px 0 8px}.orkest li{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr) 42px;gap:12px;align-items:end;font-size:.8125rem;line-height:1.25}
+.orkest .baan{position:relative;height:26px;border-bottom:1px solid var(--rand2)}.orkest .samen .baan{height:58px}.orkest .samen{font-weight:620;margin-bottom:6px}
+.orkest svg{display:block;width:100%;height:100%}.orkest path{fill:var(--vraag)}.orkest .samen path{fill:var(--inkt2)}.orkest .grijs path{fill:var(--rust)}.orkest .grijs span:first-child{color:var(--inkt2)}
+.orkest li:not(.uren) .baan::after{content:"";position:absolute;left:var(--piek);top:0;bottom:-4px;width:1.5px;margin-left:-.75px;background:var(--goud,var(--opwek))}
+.orkest b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.orkest .uren .baan{height:16px;border:0}.orkest .uren i{position:absolute;font-style:normal;font-size:.75rem;color:var(--inkt3);transform:translateX(-50%);white-space:nowrap}.orkest .uren i:first-child{transform:none}.orkest .uren i:last-child{transform:translateX(-100%)}
 .lagenkeuze{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--rand);font-size:.875rem}
 .lagenkeuze>span{color:var(--inkt2);margin-right:4px}
 .lagenkeuze button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 13px 4px 11px;border-radius:var(--r1);box-shadow:inset 0 0 0 1px var(--rand2);font-weight:520}
@@ -337,6 +373,7 @@ body.kaartvol{overflow:hidden}
   .dagspel-kop{display:flex;justify-content:space-between;gap:12px}.dagspel .klok-keuze{justify-self:stretch}.dagspel .klok-keuze button{padding-inline:6px}
   .dagspel .klok-kop .getal{font-size:1.75rem}.dagspel .klok-baan{height:52px}.dagspel :is(.klok-voet,.klok-leg){grid-column:1;grid-row:auto}.dagspel .klok-leg{justify-content:flex-start}
   .kaartknoppen{right:10px;top:10px}.kaartknoppen button{width:40px;height:40px}
+  .claimkaart{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;width:auto;max-height:min(58svh,520px);border-radius:var(--r2) var(--r2) 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
   .niveaus{margin-top:8px}.themakeuze a{min-height:62px;padding:0 5px;font-size:.75rem}
   .signalen summary{grid-template-columns:84px 1fr}.signalen details>div{padding-left:92px}
 }
@@ -433,6 +470,8 @@ body.kaartvol{overflow:hidden}
 
 /* Het energiebeeld van heel Drenthe als rapport: elk hoofdstuk een blaadje, elke vraag een regel van twee streepjes. */
 .blaadje{--d:3px;display:grid;align-content:start;gap:calc(var(--d)*2.6);padding:9px 10px 12px;aspect-ratio:1/1.46;border-radius:6px;background:var(--op);border:1px solid var(--rand2)}
+/* Zes vragen of meer passen alleen met kleinere streepjes op een blaadje van dezelfde hoogte. */
+.bladen .blaadje:has(i:nth-of-type(6)){--d:2.4px}
 .blaadje b{margin-bottom:2px;font-size:.9375rem;font-weight:640;font-stretch:108%;line-height:1;color:var(--inkt2)}
 .blaadje i{--vol:linear-gradient(var(--accent) 0 0);--leeg:repeating-linear-gradient(90deg,var(--inkt3) 0 var(--d),transparent 0 calc(var(--d)*2));height:calc(var(--d)*3);background:var(--boven) 0 0/100% var(--d) no-repeat,var(--onder) 0 100%/62% var(--d) no-repeat}
 .blaadje i.er{--boven:var(--vol);--onder:var(--vol)}.blaadje i.deels{--boven:var(--vol);--onder:var(--leeg)}.blaadje i.mist{--boven:var(--leeg);--onder:var(--leeg)}

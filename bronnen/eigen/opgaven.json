@@ -1,5 +1,5 @@
 {
- "toelichting": "Grote opgaven die in Drenthe een plek moeten krijgen, samengevat uit openbare stukken van het Rijk, de provincie, waterschappen, Rijkswaterstaat en Defensie. Gelezen op 24 december 2026. Per opgave: wat er komt, hoe ver het is (vast, bezig of idee), wat het voor energie betekent (door ons afgeleid) en de bron. Plekken zijn bij benadering, in lengte- en breedtegraad. Een lijn is een schets; alleen met \"route\": \"vast\" ligt de route er al. 'gemeenten' leeg betekent heel Drenthe.",
+ "toelichting": "Grote opgaven die in Drenthe een plek moeten krijgen, samengevat uit openbare stukken van het Rijk, de provincie, waterschappen, Rijkswaterstaat en Defensie. Gelezen op 24 december 2026. Per opgave: wat er komt, hoe ver het is (vast, bezig of idee), wat het voor energie betekent, waar het andere plannen kan hinderen of juist helpen (door ons afgeleid) en de bron. 'raakt' beperkt die laatste twee op de gebiedspagina's tot de gemeenten waar ze echt over gaan. 'woningen' telt mee in de grafiek van die gemeente als de landelijke kaart daar geen plannen heeft. Plekken zijn bij benadering, in lengte- en breedtegraad. Een lijn is een schets; alleen met \"route\": \"vast\" ligt de route er al. 'gemeenten' leeg betekent heel Drenthe.",
  "peil": "24 december 2026",
  "groepen": {
   "wonen": "Wonen en werken",
@@ -15,6 +15,8 @@
    "stand": ["bezig", "Ontwerp van de provincie, lag tot 19 november 2026 ter inzage"],
    "wat": "Zoveel huishoudens komen er volgens de provincie bij. Omdat plannen kunnen afvallen, wil ze plannen voor 25.800 woningen. In de openbare woningbouwkaart staan er nu {wbn}.",
    "energie": "Nieuwe woningen krijgen geen aardgas. Ze vragen dus stroom of een warmtenet, en een plek op het net.",
+   "hindert": "Veel plannen liggen waar een wachtrij is voor extra stroom. Komt de uitbreiding van het net later dan de woningen, dan schuift de bouw op of moet de wijk met minder stroom toe.",
+   "helpt": "Nieuwe woningen zijn goed geïsoleerd. Met een warmtebron in de wijk en auto's die buiten de spits laden, blijft de avondpiek laag.",
    "gemeenten": [],
    "plekken": [],
    "bronnen": [["Ontwerp Volkshuisvestingsprogramma, provincie Drenthe", "https://zoek.officielebekendmakingen.nl/prb-2026-17154.pdf"]]
@@ -26,6 +28,8 @@
    "stand": ["vast", "Door het Rijk aangewezen in november 2026"],
    "wat": "Assen is de eerste nationale grootschalige woningbouwlocatie van Drenthe. De woningen komen in Kloosterveen, het Stadskwartier en op plekken die een nieuwe functie krijgen.",
    "energie": "Zo veel woningen bij elkaar maken een warmtenet of een gezamenlijke bron het onderzoeken waard. Station Marsdijk wordt uitgebreid; voor een tweede station bij Zeijerveen loopt een studie.",
+   "hindert": "Station Zeijerveen wordt nu zo ver mogelijk uitgebreid. Een tweede station komt volgens de planning pas na 2035, terwijl een groot deel van deze woningen er voor 2036 moet staan.",
+   "helpt": "De rioolwaterzuivering van Assen kan in theorie warmte leveren, en er wordt gekeken naar restwarmte uit Wijster. Grote aantallen dicht bij elkaar maken een warmtenet kansrijker.",
    "gemeenten": ["assen"],
    "plekken": [["Assen", "5.000 tot 6.000 woningen", 6.5215, 53.0003]],
    "bronnen": [["Provincie Drenthe, november 2026", "https://www.provincie.drenthe.nl/actueel/nieuwsberichten/2026/november/assen-eerste-grootschalige/"]]
@@ -37,6 +41,9 @@
    "stand": ["bezig", "In de Nota Ruimte, nog zonder aantallen"],
    "wat": "Het Rijk ziet hier kansen voor meer werk en grootschalige woningbouw, samen met de aanleg van de Nedersaksenlijn. Het gaat om Emmen, Coevorden, Borger-Odoorn en Hoogeveen.",
    "energie": "Dit komt bovenop de industrie die van aardgas af wil. Nieuwe stations rond Emmen staan pas na 2030 op de planning.",
+   "hindert": "Industrie, woningen en een spoorlijn vragen dan tegelijk stroom van stations die al vollopen.",
+   "helpt": "Bedrijven die op waterstof overstappen in plaats van op stroom, laten ruimte op het net voor woningen. Kassen en industrie kunnen warmte uitwisselen.",
+   "raakt": ["emmen", "coevorden", "borger-odoorn"],
    "gemeenten": ["emmen", "coevorden", "borger-odoorn", "hoogeveen"],
    "plekken": [["Regio Emmen", "meer werk en woningen", 6.8985, 52.7868]],
    "bronnen": [["Provincie Drenthe, juni 2026", "https://www.provincie.drenthe.nl/actueel/nieuwsberichten/2026/juni/regio-emmen-definitief-initieerregio/"], ["Nota Ruimte, Rijksoverheid", "https://www.ruimtelijkeordening.nl/onderwerpen/nota-ruimte"]]
@@ -48,9 +55,25 @@
    "stand": ["bezig", "Op de lijst van het Rijk in de Nota Ruimte"],
    "wat": "Het Rijk noemt vijf plekken waar per plek minstens 400 woningen komen: Emmen Centrum, Emmen Delftlanden, het stationsgebied en centrum van Hoogeveen, en in Meppel Nieuwveense Landen met Noordpoort en het stationsgebied.",
    "energie": "Drie van de vijf liggen midden in de stad. Daar kun je warmte voor nieuwe en bestaande woningen in één keer bekijken.",
+   "hindert": "In Hoogeveen en Meppel is nu een tekort voor extra afname. Midden in de stad is ook weinig plek voor een transformator, een warmtebron of opslag.",
+   "helpt": "In Meppel vallen woningen, spoor en stroomkabels in dezelfde jaren. In Hoogeveen ligt al een warmtenet bij het centrum.",
    "gemeenten": ["emmen", "hoogeveen", "meppel"],
    "plekken": [["Hoogeveen", "minstens 400 woningen bij station en centrum", 6.4738, 52.7337], ["Emmen Centrum", "minstens 400 woningen", 6.897, 52.785], ["Emmen Delftlanden", "minstens 400 woningen", 6.872, 52.765], ["Nieuwveense Landen", "minstens 400 woningen", 6.173, 52.708], ["Meppel, stationsgebied", "minstens 400 woningen", 6.1975, 52.6917]],
    "bronnen": [["Nota Ruimte, Rijksoverheid", "https://www.ruimtelijkeordening.nl/onderwerpen/nota-ruimte"]]
+  },
+  {
+   "id": "aaenhunze", "groep": "wonen", "icoon": "wonen",
+   "naam": "Aa en Hunze: 34 woningbouwprojecten",
+   "woningen": 929,
+   "wanneer": "binnen tien jaar",
+   "stand": ["bezig", "Voorlopige lijst van de gemeente, zomer 2026"],
+   "wat": "De gemeente vraagt voor deze projecten vroeg ruimte op het stroomnet aan. Samen gaat het om 929 woningen, van 1 tot 180 per project. Daarnaast wil de gemeente aan de westkant van Annen 250 tot 350 woningen bouwen. Of die ook in de lijst zitten, staat er niet bij.",
+   "energie": "Met warmtepompen vragen 929 woningen op een koude avond samen ongeveer 1,7 megawatt. In delen van de gemeente is nu niet genoeg ruimte op het net. Scholen staan boven aan de lijst, daarna komen woningen.",
+   "hindert": "De projecten vragen dezelfde ruimte op het net als bedrijven en scholen in de buurt.",
+   "helpt": "Annen-West staat nog aan het begin. Een gezamenlijke warmtebron, zonnepanelen en laadplekken kunnen er vanaf de eerste schets in.",
+   "gemeenten": ["aa-en-hunze"],
+   "plekken": [["Annen-West", "250 tot 350 woningen, 20 hectare", 6.709, 53.06]],
+   "bronnen": [["Gemeente Aa en Hunze, transportcapaciteit", "https://www.aaenhunze.nl/Alle_onderwerpen/Bouwen_en_Verbouwen/Alle_onderwerpen_bouwen_en_vergunningen/Transportcapaciteit"], ["Gemeente Aa en Hunze, westzijde Annen", "https://www.aaenhunze.nl/Alle_onderwerpen/wonen/Woningbouw_in_Aa_en_Hunze/Westzijde_Annen"]]
   },
   {
    "id": "bedrijven", "groep": "wonen", "icoon": "werken",
@@ -59,6 +82,8 @@
    "stand": ["idee", "Raming voor de provincie, juni 2026"],
    "wat": "Zoveel ruimte vragen bedrijven erbij, en daar komt nog ruimte voor vervanging en nieuwe stations bovenop. In vastgestelde plannen zit 239 hectare. In het hoogste scenario is dat ongeveer 180 hectare te weinig.",
    "energie": "Een terrein is pas bruikbaar als er ook ruimte op het net is.",
+   "hindert": "Een hectare bedrijventerrein vraagt in Drenthe naar schatting 30 kilowatt op het drukste uur. Waar het net vol is, blijft nieuwe grond leeg.",
+   "helpt": "Naast een zonnepark of station kan een terrein stroom direct gebruiken. Bedrijven die 's nachts draaien of laden, vullen stille uren.",
    "gemeenten": [],
    "plekken": [],
    "bronnen": [["Behoefteraming bedrijventerreinen, Stec Groep", "https://www.provincie.drenthe.nl/publish/pages/147711/update_behoefteraming_bedrijventerreinen_en_scenarioverkenning_provincie_drenthe.pdf"]]
@@ -70,6 +95,8 @@
    "stand": ["idee", "In de ontwerp-omgevingsvisie van april 2026"],
    "wat": "De provincie wil verkennen of kassen op het bedrijventerrein bij Wijster wenselijk en haalbaar zijn. Nu staan de meeste Drentse kassen bij Emmen.",
    "energie": "Kassen vragen veel warmte. Bij Wijster komt restwarmte vrij uit de afvalverwerking.",
+   "hindert": "Kassen met lampen vragen in de winter veel stroom, precies als het net het drukst is. In Wijster zoekt ook het nieuwe station 15 hectare.",
+   "helpt": "Warmte uit de afvalverwerking is dichtbij. Kassen met een eigen warmtekrachtcentrale of opslag kunnen op drukke uren juist stroom leveren.",
    "gemeenten": ["midden-drenthe"],
    "plekken": [["Kassen bij Wijster", "wordt nog verkend", 6.535, 52.803]],
    "bronnen": [["Ontwerp-omgevingsvisie, provincie Drenthe, april 2026", "https://zoek.officielebekendmakingen.nl/prb-2026-6126.pdf"], ["Besluit over de omgevingsvisie uitgesteld, september 2026", "https://www.provincie.drenthe.nl/nieuweomgevingsvisie/algemene-onderdelen/nieuws/besluitvorming-omgevingsvisie-uitgesteld/"]]
@@ -81,6 +108,9 @@
    "stand": ["bezig", "Voorkeursroute voor de kabels gekozen in december 2025, besluit gepland in 2027"],
    "wat": "Ongeveer 15 hectare bij Wijster, 10 bij Emmen en 4 bij zowel Hoogeveen als Meppel. Tussen Hoogeveen en Wijster komt een ondergrondse verbinding van 110 kilovolt.",
    "energie": "Zonder deze stations blijft het net te krap voor nieuwe woningen, bedrijven en opwek.",
+   "hindert": "Een station vraagt 4 tot 15 hectare, plus een strook voor de kabels. Die grond is dan niet meer vrij voor woningen, bedrijven of natuur.",
+   "helpt": "Bij een station mag een grote batterij staan, en een bedrijventerrein ernaast heeft korte kabels nodig.",
+   "raakt": [],
    "gemeenten": ["midden-drenthe", "emmen", "hoogeveen", "meppel"],
    "plekken": [["Wijster", "15 hectare voor een station", 6.5021, 52.7846], ["Hoogeveen", "4 hectare voor een station", 6.5205, 52.696], ["Meppel", "4 hectare voor een station", 6.1895, 52.6837], ["Emmen, Bargermeer", "10 hectare voor een station", 6.9207, 52.759]],
    "lijn": [[6.5205, 52.696, 6.5021, 52.7846]],
@@ -93,6 +123,8 @@
    "stand": ["bezig", "Voorkeursroute gekozen in maart 2026"],
    "wat": "Op bedrijventerrein Meppel Noord komt een nieuw hoogspanningsstation. Vandaar lopen straks ondergrondse kabels van 110 kilovolt naar Steenwijk, ongeveer 9 kilometer, en naar Zwolle, ongeveer 33 kilometer.",
    "energie": "Dit geeft Zuidwest-Drenthe meer ruimte op het net. Boven de kabels kan niet gebouwd worden.",
+   "hindert": "Woningen, bedrijven en nieuw bos moeten om de strook met kabels heen.",
+   "helpt": "Het graafwerk kan samen met het werk aan het spoor in Meppel en met maatregelen langs de Wold Aa.",
    "gemeenten": ["meppel", "de-wolden"],
    "plekken": [["Kabels via Meppel", "van Steenwijk naar Zwolle", 6.172, 52.742], ["Meppel Noord", "nieuw hoogspanningsstation", 6.205, 52.712]],
    "lijn": [[6.137, 52.773, 6.172, 52.742, 6.205, 52.712, 6.203, 52.64]],
@@ -105,6 +137,8 @@
    "stand": ["bezig", "Ontwerpbesluiten lagen tot 10 december 2026 ter inzage"],
    "wat": "De leiding loopt door Borger-Odoorn, Midden-Drenthe, Hoogeveen en Coevorden, met een aftakking naar Emmen. Waar het kan, worden bestaande gasleidingen opnieuw gebruikt.",
    "energie": "Grote bedrijven in Emmen kunnen daarmee van aardgas op waterstof overstappen, in plaats van op stroom.",
+   "hindert": "Langs een gasleiding onder hoge druk gelden regels voor bouwen. Dat telt mee bij woningen en stations langs de route.",
+   "helpt": "Bedrijventerreinen vlak bij de route kunnen een aansluiting onderzoeken. Een fabriek die waterstof maakt, kan zonnestroom gebruiken die anders blijft liggen.",
    "gemeenten": ["borger-odoorn", "midden-drenthe", "hoogeveen", "coevorden", "emmen"],
    "plekken": [["Waterstofleiding", "Stadskanaal naar Ommen", 6.701, 52.864]],
    "bronnen": [["Waterstofnetwerk Drenthe Overijssel, Rijksoverheid", "https://energietransitie.nl/energieprojecten/waterstofnetwerk-drenthe-overijssel"]]
@@ -116,6 +150,8 @@
    "stand": ["bezig", "Ongeveer 60% staat er, volgens de provincie in juni 2026"],
    "wat": "Drenthe sprak af om 3,45 terawattuur per jaar op te wekken met zon en wind op land. Daarvan moet nog ongeveer 1,4 terawattuur een plek krijgen. Voor een deel lopen er al plannen.",
    "energie": "Dit is zelf een energieopgave. Waar de opwek komt, bepaalt hoeveel extra net ervoor nodig is.",
+   "hindert": "Veel opwek bij elkaar vult het net op zonnige middagen. Natuur, vliegveld Eelde en oefenterreinen beperken waar het kan.",
+   "helpt": "Opwek naast een bedrijventerrein of laadplein hoeft minder over het net. Zon en wind samen op één aansluiting vullen elkaar aan.",
    "gemeenten": [],
    "plekken": [],
    "bronnen": [["Bestuursrapportage 2026, provincie Drenthe", "https://www.provincie.drenthe.nl/publish/pages/147807/w2606_135-dbo-bestuursrapportage_2026_web.pdf"]]
@@ -127,6 +163,8 @@
    "stand": ["bezig", "Rijkswaterstaat laat in 2026 vangrails plaatsen"],
    "wat": "In de bermen en knooppunten tussen Hoogeveen en de Duitse grens komen zonnepanelen. Samen moeten ze ongeveer 170 gigawattuur per jaar opwekken, genoeg voor ongeveer 50.000 huishoudens.",
    "energie": "Langs de snelweg kost opwek weinig landbouwgrond. Bedrijventerreinen aan de A37 kunnen een deel van de stroom direct gebruiken.",
+   "hindert": "De panelen leveren op dezelfde middagen als de zonneparken bij Klazienaveen en Coevorden. Zonder afnemers in de buurt komt er vooral teruglevering bij.",
+   "helpt": "Langs de weg liggen bedrijventerreinen die overdag stroom gebruiken, en vrachtwagens kunnen er laden.",
    "gemeenten": ["hoogeveen", "coevorden", "emmen"],
    "plekken": [["Zonneroute A37", "42 kilometer zonnepanelen", 6.752, 52.7285]],
    "lijn": [[6.545, 52.712, 6.6, 52.7165, 6.67, 52.7215, 6.752, 52.7285, 6.8, 52.7345, 6.87, 52.7325, 6.945, 52.7298, 7.01, 52.7245, 7.062, 52.722]],
@@ -139,6 +177,8 @@
    "stand": ["vast", "In de omgevingsverordening van juli 2026"],
    "wat": "In het landelijk gebied mag een grote batterij voor het net, van meer dan 1 megawatt, alleen bij een hoog- of middenspanningsstation, een bestaand bedrijf of een zonne- of windpark. Bij een park mag hij hoogstens half zo veel vermogen hebben als het park.",
    "energie": "Batterijen helpen om stroom van de middag naar de avond te schuiven. De regels bepalen dus mee waar dat kan.",
+   "hindert": "Een batterij die op het verkeerde moment laadt, maakt de piek hoger. Dicht bij woningen spelen ook geluid en brandveiligheid.",
+   "helpt": "Een batterij bij een zonnepark deelt de aansluiting en bewaart middagstroom voor de avondpiek van woningen.",
    "gemeenten": [],
    "plekken": [],
    "bronnen": [["Omgevingsverordening, provincie Drenthe", "https://zoek.officielebekendmakingen.nl/prb-2026-12007.pdf"]]
@@ -150,6 +190,8 @@
    "stand": ["bezig", "Plan van de NAM ligt bij het Rijk"],
    "wat": "Onder de grond bij Langelo kan tot 6 miljard kubieke meter gas worden opgeslagen. De NAM wil met de opslag stoppen en het laatste gas winnen. Toezichthouder ACM kijkt eerst of er dan genoeg gas beschikbaar blijft.",
    "energie": "Zolang woningen op aardgas draaien, helpt de opslag de winter door. Stopt de opslag, dan is de vraag wat er met het terrein en de leidingen gebeurt.",
+   "hindert": "Zolang het Rijk niet besluit, blijft onduidelijk wat er met deze grond kan.",
+   "helpt": "Er liggen al gasleidingen naar het terrein. Die zijn misschien te gebruiken voor groen gas of waterstof.",
    "gemeenten": ["noordenveld"],
    "plekken": [["Gasopslag Norg", "toekomst nog niet besloten", 6.437, 53.098]],
    "bronnen": [["Gasopslag Norg, Rijksoverheid", "https://energietransitie.nl/energieprojecten/norg"], ["Brief aan de Tweede Kamer", "https://zoek.officielebekendmakingen.nl/kst-33529-1341.html"]]
@@ -161,6 +203,8 @@
    "stand": ["vast", "Vergund; tegen de vergunningen liep nog beroep"],
    "wat": "De NAM haalt weer olie op bij Schoonebeek. Het water dat meekomt, gaat daar terug de grond in. Er zijn vergunningen voor vier putten op twee plekken.",
    "energie": "De ondergrond is hier al in gebruik. Plannen voor aardwarmte of opslag moeten daar rekening mee houden.",
+   "hindert": "Aardwarmte, waterterugvoer en opslag kunnen niet zomaar op dezelfde diepte naast elkaar.",
+   "helpt": "Er is veel bekend over de ondergrond hier. Dat maakt onderzoek naar aardwarmte in de buurt makkelijker.",
    "gemeenten": ["emmen", "coevorden"],
    "plekken": [["Schoonebeek", "oliewinning", 6.885, 52.662]],
    "bronnen": [["NAM, 2026", "https://www.nam.nl/nieuws/2026/olieproductie-schoonebeek-succesvol-hervat.html"], ["Bijlage bij brief aan de Tweede Kamer", "https://zoek.officielebekendmakingen.nl/blg-1233454.pdf"]]
@@ -172,6 +216,8 @@
    "stand": ["bezig", "In de Nota Ruimte; Drenthe wil een eigen gebiedsaanpak"],
    "wat": "Rond natuur die gevoelig is voor stikstof komen zones van ongeveer 500 meter, en waar nodig 1 kilometer. De landbouw wordt daar extensiever.",
    "energie": "Andere plannen in die zones, zoals een zonnepark, moeten passen bij de natuur. Plannen waar een gemeente al over besloot, mogen doorgaan. Minder vee betekent ook minder mest voor groen gas.",
+   "hindert": "Een station, kabel of zonnepark in de zone moet laten zien dat het de natuur niet schaadt.",
+   "helpt": "Elektrisch vervoer, elektrisch bouwen en verwarmen zonder gas stoten minder stikstof uit. Dat helpt de natuur en geeft andere plannen ruimte.",
    "gemeenten": "natuur",
    "plekken": [["Dwingelderveld", "zone rond kwetsbare natuur", 6.4086, 52.8081]],
    "bronnen": [["Nota Ruimte, Rijksoverheid", "https://www.ruimtelijkeordening.nl/onderwerpen/nota-ruimte"], ["Drentse aanpak stikstof, provincie Drenthe", "https://www.provincie.drenthe.nl/actueel/nieuwsberichten/2026/november/ruimte-drentse-aanpak-stikstof"]]
@@ -183,6 +229,8 @@
    "stand": ["vast", "Vastgesteld door Provinciale Staten in juli 2026"],
    "wat": "In beekdalen moet het water langer blijven staan en het grondwater omhoog. In heel Drenthe moet de landbouw in 2035 43% minder ammoniak uitstoten dan in 2019. De provincie begint in zeven gebieden.",
    "energie": "Een zonnepark, station of kabel in een beekdal moet tegen nat land kunnen. Boeren die omschakelen, kunnen energie als extra inkomen gebruiken.",
+   "hindert": "Zware fundamenten en bodemlussen passen slecht in nat land. Dat verkleint de keuze voor stations en zonneparken.",
+   "helpt": "Water dat blijft staan, vult ook het grondwater aan. Dat helpt de winning van drinkwater.",
    "gemeenten": ["aa-en-hunze", "tynaarlo", "assen", "midden-drenthe", "westerveld", "de-wolden", "hoogeveen", "emmen"],
    "plekken": [["Drentsche Aa", "beekdal, water vasthouden", 6.63, 53.045], ["Elperstroomgebied", "beekdal, water vasthouden", 6.655, 52.878], ["Zure Venen", "natter gebied bij het Dwingelderveld", 6.325, 52.775], ["Vledder Aa en Wapserveensche Aa", "beekdalen, water vasthouden", 6.195, 52.845], ["Oude Diep", "beekdal, water vasthouden", 6.545, 52.775], ["Noordbargeres", "gebied met een eigen opgave", 6.855, 52.803], ["Grote Masloot", "gebied met een eigen opgave", 6.56, 53.09]],
    "bronnen": [["Programma Toekomstgericht Landelijk Gebied, provincie Drenthe", "https://zoek.officielebekendmakingen.nl/prb-2026-11604.pdf"], ["Realisatiestrategie, mei 2026", "https://www.provincie.drenthe.nl/publish/pages/135213/realisatiestrategie_tlgd_mei_2026_1.pdf"]]
@@ -194,6 +242,8 @@
    "stand": ["bezig", "Stand van de provincie, 2026"],
    "wat": "Zoveel grond moet nog worden gekocht of van functie veranderen om de aangesloten natuurgebieden van Drenthe af te maken.",
    "energie": "Natuur in dit netwerk is beschermd. Voor een zonnepark, windmolen of station liggen deze gronden dus niet voor de hand.",
+   "hindert": "Kabels moeten om deze gronden heen of eronderdoor. Dat maakt een route langer.",
+   "helpt": "Een zonnepark met brede groene randen kan natuurgebieden met elkaar verbinden.",
    "gemeenten": [],
    "plekken": [],
    "bronnen": [["Bestuursrapportage 2026, provincie Drenthe", "https://www.provincie.drenthe.nl/publish/pages/147807/w2606_135-dbo-bestuursrapportage_2026_web.pdf"]]
@@ -204,10 +254,12 @@
    "wanneer": "tot 2030",
    "stand": ["vast", "In uitvoering"],
    "wat": "De winningen bij Hoogeveen, Beilen, Dalen en Assen kunnen meer leveren. Voor na 2030 worden extra plekken onderzocht, onder andere bij Ruinerwold en het Valtherbos. In het ontwerp van de nieuwe omgevingsvisie staan ook het Hunzedal, als drinkwaterlandschap, en zoekgebieden in de Darperweiden en tussen Leek en Roden. Het besluit over die visie is uitgesteld.",
-   "energie": "Waar grondwater voor drinkwater wordt beschermd, gelden regels voor boren. Bodemenergie en aardwarmte kunnen daar niet zomaar.",
+   "energie": "Waar grondwater voor drinkwater wordt beschermd, zijn boringen aan regels gebonden. Dat raakt bodemenergie bij nieuwe woningen en bedrijven, en aardwarmte.",
+   "hindert": "In een grondwaterbeschermingsgebied mag geen bodemenergiesysteem dieper dan 3 meter de grond in. Nieuwe woningen krijgen daar sneller een luchtwarmtepomp, en die vraagt op koude dagen meer stroom.",
+   "helpt": "Een zonnepark heeft geen mest nodig. Dat kan het grondwater eronder schoner houden, als er niet diep wordt geheid.",
    "gemeenten": ["hoogeveen", "midden-drenthe", "coevorden", "assen", "de-wolden", "emmen", "aa-en-hunze", "tynaarlo", "noordenveld", "westerveld"],
    "plekken": [["Beilen", "meer drinkwater", 6.5632, 52.8625], ["Dalen", "meer drinkwater", 6.7385, 52.697], ["Assen-Oost", "meer drinkwater", 6.6141, 52.9762], ["Holtien", "meer drinkwater", 6.5139, 52.717]],
-   "bronnen": [["Uitvoeringsprogramma drinkwaterbronnen, WMD en provincie Drenthe", "https://www.rijksoverheid.nl/documenten/2025/01/13/bijlage-19-regionaal-uitvoeringsprogramma-beschikbaarheid-drinkwaterbronnen-2023-2030-drenthe-wmd"], ["Ontwerp-omgevingsvisie, provincie Drenthe, april 2026", "https://zoek.officielebekendmakingen.nl/prb-2026-6126.pdf"], ["Besluit over de omgevingsvisie uitgesteld, september 2026", "https://www.provincie.drenthe.nl/nieuweomgevingsvisie/algemene-onderdelen/nieuws/besluitvorming-omgevingsvisie-uitgesteld/"]]
+   "bronnen": [["Omgevingsverordening Drenthe, artikel 6.6", "https://zoek.officielebekendmakingen.nl/prb-2025-2668.pdf"], ["Uitvoeringsprogramma drinkwaterbronnen, WMD en provincie Drenthe", "https://www.rijksoverheid.nl/documenten/2025/01/13/bijlage-19-regionaal-uitvoeringsprogramma-beschikbaarheid-drinkwaterbronnen-2023-2030-drenthe-wmd"], ["Ontwerp-omgevingsvisie, provincie Drenthe, april 2026", "https://zoek.officielebekendmakingen.nl/prb-2026-6126.pdf"], ["Besluit over de omgevingsvisie uitgesteld, september 2026", "https://www.provincie.drenthe.nl/nieuweomgevingsvisie/algemene-onderdelen/nieuws/besluitvorming-omgevingsvisie-uitgesteld/"]]
   },
   {
    "id": "onlanden", "groep": "natuur", "icoon": "water",
@@ -216,6 +268,8 @@
    "stand": ["vast", "Besluit van de provincie in augustus 2025"],
    "wat": "Dit natuurgebied vangt bij veel regen water op, zodat Groningen en omgeving droog blijven. De ruimte daarvoor groeit van 7,5 naar 12,7 miljoen kubieke meter.",
    "energie": "Het gebied loopt soms onder. Voor stations, batterijen en zonneparken is het daarmee geen logische plek.",
+   "hindert": "Een kabel of leiding naar Groningen moet door of om dit natte gebied.",
+   "helpt": "Minder wateroverlast beschermt ook de stations en kabels in lager gelegen dorpen en wijken.",
    "gemeenten": ["noordenveld", "tynaarlo"],
    "plekken": [["De Onlanden", "meer ruimte voor water", 6.51, 53.165]],
    "bronnen": [["Projectbesluit, provincie Drenthe", "https://zoek.officielebekendmakingen.nl/prb-2025-13565.pdf"], ["Waterschap Noorderzijlvest", "https://en.noorderzijlvest.nl/extra-waterberging-onlanden"]]
@@ -227,6 +281,8 @@
    "stand": ["idee", "Verkenning van het waterschap, tot augustus 2028"],
    "wat": "De beek stroomt van Ruinen naar Meppel. Het waterschap zoekt uit welke maatregelen nodig zijn en waar. Voorstellen indienen kan tot 1 maart 2027.",
    "energie": "Voor Zuidwest-Drenthe is dit een moment om plannen voor water en energie naast elkaar te leggen, voordat de ruimte is verdeeld.",
+   "hindert": "Ruimte voor water kan rond Meppel botsen met woningen, kabels en opwek.",
+   "helpt": "De nieuwe kabels vanaf Meppel lopen door hetzelfde gebied. Eén ontwerp voor beide scheelt grond en graafwerk.",
    "gemeenten": ["de-wolden", "meppel"],
    "plekken": [["Wold Aa", "waterschap zoekt ruimte voor water", 6.285, 52.72]],
    "bronnen": [["Waterschap Drents Overijsselse Delta, 2026", "https://zoek.officielebekendmakingen.nl/wsb-2026-22799.html"]]
@@ -238,6 +294,8 @@
    "stand": ["vast", "Vastgesteld door Provinciale Staten in september 2022"],
    "wat": "Ruim de helft komt in natuurgebieden, 1.700 hectare daarbuiten.",
    "energie": "Dit vraagt grond die ook in beeld kan zijn voor woningen, zonneparken of landbouw.",
+   "hindert": "Op deze grond kan geen zonnepark meer, en boven een kabel kan geen bos.",
+   "helpt": "Nieuw bos kan een station, zonnepark of bedrijventerrein uit het zicht houden.",
    "gemeenten": [],
    "plekken": [],
    "bronnen": [["Drentse bomen- en bossenstrategie", "https://zoek.officielebekendmakingen.nl/prb-2022-13858.pdf"]]
@@ -249,6 +307,8 @@
    "stand": ["bezig", "Doel van de provincie uit 2023; Staatsbosbeheer legt sinds 2025 al houtwallen en poelen aan"],
    "wat": "In 2050 moet 10% van het landelijk gebied bestaan uit heggen, bomenrijen, poelen en andere groene of natte randen. Dat gaat om grond buiten de dorpen en buiten het natuurnetwerk.",
    "energie": "Dit is te combineren met zonneparken. Brede groene randen eromheen kunnen meehelpen en houden het park uit het zicht.",
+   "hindert": "Hoge bomen geven schaduw op zonnepanelen en breken de wind.",
+   "helpt": "De randen kunnen meetellen als natuur, terwijl het midden stroom levert.",
    "gemeenten": [],
    "plekken": [],
    "bronnen": [["Vergelijking van provinciale programma’s, juni 2023", "https://vernieuwingnatuurbeleid.nl/wp-content/uploads/2024/02/Quick-scan-GBDA-in-PPLGs_def.pdf"], ["Staatsbosbeheer", "https://www.staatsbosbeheer.nl/wat-we-doen/werk-in-uitvoering/drenthe-blauwgroene-dooradering"]]
@@ -260,6 +320,8 @@
    "stand": ["bezig", "Ruim 2 miljard euro beschikbaar, keuze van de route gepland in 2028"],
    "wat": "Tussen Veendam en Emmen ontbreekt 44 kilometer spoor. Waar dat komt en welke stations er komen, wordt nu onderzocht.",
    "energie": "Rond stations komen woningen en bedrijven bij. Ook de treinen zelf vragen straks stroom.",
+   "hindert": "Zolang de route niet vastligt, is ook niet zeker waar stations en kabels langs de lijn kunnen komen. De grond wordt twee keer gevraagd.",
+   "helpt": "Spoor en kabels kunnen in één strook. Wonen bij een station scheelt autoritten, en dus stroom om te laden.",
    "gemeenten": ["emmen", "borger-odoorn", "coevorden"],
    "plekken": [["Nedersaksenlijn", "route nog niet gekozen", 7.01, 52.932]],
    "lijn": [[6.873, 53.103, 6.953, 52.989, 7.06, 52.876, 6.899, 52.79]],
@@ -272,6 +334,8 @@
    "stand": ["vast", "175 miljoen euro beschikbaar, maart 2026"],
    "wat": "De treinen naar Groningen en Leeuwarden komen hier samen op één spoor. Station Meppel krijgt een extra perron, een overweg wordt een fietstunnel en treinen hoeven tussen Zwolle en Meppel minder af te remmen.",
    "energie": "Het werk valt samen met woningbouw bij het station en nieuwe stroomkabels. Samen plannen voorkomt dat de grond twee keer open moet.",
+   "hindert": "Spoor, kabels en woningen willen in dezelfde jaren dezelfde grond gebruiken.",
+   "helpt": "Rond het station kan één warmteplan gelden voor nieuwe woningen en bestaande gebouwen.",
    "gemeenten": ["meppel"],
    "plekken": [["Spoor bij Meppel", "extra perron en fietstunnel", 6.1975, 52.6917]],
    "bronnen": [["NOS, 25 maart 2026", "https://nos.nl/l/2607738"], ["Bestuursrapportage 2026, provincie Drenthe", "https://www.provincie.drenthe.nl/publish/pages/147807/w2606_135-dbo-bestuursrapportage_2026_web.pdf"]]
@@ -283,6 +347,8 @@
    "stand": ["vast", "Luchthavenbesluit van het Rijk"],
    "wat": "Rond de start- en landingsbaan gelden zones met regels voor hoge bouwwerken, voor woningen en voor nieuwe natuur of water van meer dan 3 hectare. De luchtmacht blijft er ook vliegen.",
    "energie": "Voor windmolens en hoge masten is hier weinig ruimte. Bij zonneparken is schittering voor piloten een punt om vooraf te bespreken.",
+   "hindert": "Ook nieuw water of nieuwe natuur van meer dan 3 hectare valt onder de regels. Een zonnepark met natuur of water erin vraagt hier dus extra overleg.",
+   "helpt": "Op gebouwen en parkeerplaatsen van het vliegveld kan zon, na overleg over schittering.",
    "gemeenten": ["tynaarlo"],
    "plekken": [["Vliegveld Eelde", "regels voor hoge bouwwerken", 6.5833, 53.125]],
    "bronnen": [["Luchthavenbesluit, Rijksoverheid", "https://www.rijksoverheid.nl/actueel/nieuws/2025/10/28/luchthavenbesluit-groningen-airport-eelde-gepubliceerd"], ["Regels van gemeente Tynaarlo", "https://lokaleregelgeving.overheid.nl/CVDR757022/1"], ["Luchtmacht op Eelde, Rijksoverheid", "https://www.rijksoverheid.nl/actueel/nieuws/2025/10/31/luchtmacht-blijft-vliegen-vanaf-groningen-airport-eelde"]]
@@ -294,6 +360,8 @@
    "stand": ["bezig", "Defensie werkt aan de plannen"],
    "wat": "Landbouwgrond ten zuiden van Assen krijgt een militaire functie. Voor een deel ervan mag de overheid als eerste kopen.",
    "energie": "De grond valt daarmee waarschijnlijk af als plek voor zon, wind of een station.",
+   "hindert": "Geluid van een oefenterrein kan de keuze voor woningen in de buurt verkleinen.",
+   "helpt": "Defensie kan zelf stroom opwekken en opslaan. Dat is een onderwerp om vroeg in het gesprek mee te nemen.",
    "gemeenten": ["midden-drenthe"],
    "plekken": [["De Haar", "292 hectare oefenterrein erbij", 6.54, 52.942]],
    "bronnen": [["Defensie", "https://www.defensie.nl/locaties/groter-oefengebied-bij-assen"]]
@@ -305,6 +373,9 @@
    "stand": ["idee", "Voorstel van Drentse overheden"],
    "wat": "De kazernes in Assen en Havelte worden vernieuwd. Drenthe vraagt het Rijk om samen te kijken of het Rundedal bij Emmen, ongeveer 150 hectare, een terrein voor de defensie-industrie kan worden.",
    "energie": "Een terrein van die omvang vraagt een zware aansluiting. Het Rundedal kan volgens het voorstel op termijn ook op de waterstofleiding aansluiten.",
+   "hindert": "Rond Emmen komen de nieuwe stroomstations pas na 2030. Een zware aansluiting voor het Rundedal komt daar bovenop.",
+   "helpt": "Het Rundedal ligt bij kassen die warmte nodig hebben. Warmte, waterstof en opslag zijn daar in één keer te bekijken.",
+   "raakt": ["emmen"],
    "gemeenten": ["assen", "westerveld", "emmen"],
    "plekken": [["Rundedal", "150 hectare, nog een voorstel", 6.99, 52.768], ["Havelte", "kazerne wordt vernieuwd", 6.213, 52.786]],
    "bronnen": [["Drentse Defensie Agenda", "https://www.provincie.drenthe.nl/publish/pages/145181/drentse_defensie_agenda_online_versie.pdf"]]

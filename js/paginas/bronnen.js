@@ -2,14 +2,14 @@
 import { html, zet, $, $$, ruw, esc } from '../kern/basis.js';
 import { link } from '../kern/data.js';
 
-let register;
-export const haal = () => register || (register = fetch(link('bronnen/register.json')).then(r => { if (!r.ok) throw new Error('register.json: ' + r.status); return r.json(); }).catch(e => { register = null; throw e; }));
+let register, boek = new Map();
+export const haal = () => register || (register = fetch(link('bronnen/register.json')).then(r => { if (!r.ok) throw new Error('register.json: ' + r.status); return r.json(); }).then(d => { boek = new Map(d.bronnen.map(b => [b.id, `${b.houder}, ${b.naam}`])); return d; }).catch(e => { register = null; throw e; }));
 
 /** Bronregel onder een cijfer of grafiek, voor één bron of een lijst. De naam wordt ingevuld zodra het register binnen is. */
 export function bronregel(id, peil) {
   const lijst = [id].flat();
-  haal().then(d => { for (const i of lijst) { const b = d.bronnen.find(x => x.id === i); $$(`[data-bron="${i}"]`).forEach(e => { e.textContent = b ? `${b.houder}, ${b.naam}` : i; e.removeAttribute('data-bron'); }); } }).catch(() => {});
-  return html`<p class="bronregel">${lijst.length > 1 ? 'Bronnen' : 'Bron'}: ${lijst.map((i, nr) => html`${nr ? ' en ' : ''}<a href="#bronnen?b=${i}" data-bron="${i}">${i}</a>`)}${peil ? `, ${peil}` : ''}</p>`;
+  haal().then(d => { for (const i of lijst) { $$(`[data-bron="${i}"]`).forEach(e => { e.textContent = boek.get(i) || i; e.removeAttribute('data-bron'); }); } }).catch(() => {});
+  return html`<p class="bronregel">${lijst.length > 1 ? 'Bronnen' : 'Bron'}: ${lijst.map((i, nr) => html`${nr ? (lijst.length > 2 ? '; ' : ' en ') : ''}<a href="#bronnen?b=${i}"${boek.has(i) ? '' : html` data-bron="${i}"`}>${boek.get(i) || i}</a>`)}${peil ? `, ${peil}` : ''}</p>`;
 }
 
 export async function toon(el, r) {

@@ -1,6 +1,6 @@
 /** De gebieden van Drenthe met hun cijfers, van provincie tot buurt. Eén model voor de kaart, de thema's en de dossiers. */
 import { json } from './data.js';
-import { nl, nlv, energie } from './basis.js';
+import { nl, nlv, energie, binnen } from './basis.js';
 
 /** Cijfers die je bij elkaar mag optellen; de rest is een gemiddelde, een aandeel of een piek. */
 const SOM = new Set('inw hh won land af tl over bataf battl wbn wbh bedr belec bgas bgroot ets ter uitg auto laad snel rust kwp zon zonv zond wind windn resh resp gasb bio kk deel'.split(' '));
@@ -44,6 +44,8 @@ class Model {
   pad(i) { const p = []; for (let j = i; j >= 0; j = this.gebieden[j].ouder) p.unshift(j); return p; }
   inGebied(i, van) { for (let j = i; j >= 0; j = this.gebieden[j].ouder) if (j === van) return true; return false; }
   gemeenteVan(i) { return this.pad(i).find(j => this.gebieden[j].soort === 'gemeente') ?? null; }
+  /** Een functie die zegt of een kaartpunt (x, y) binnen gebied i ligt. */
+  ligtIn(i) { return (x, y) => this.gebieden[i].leden.some(b => { const v = this.vakken[b]; return x >= v[0] && x <= v[2] && y >= v[1] && y <= v[3] && binnen(this.kaart.ringen[b], x, y); }); }
   /** De buurt (nummer 0..678) als gebied. */
   buurt(b) { return this.gebieden[this.eerste + b]; }
 

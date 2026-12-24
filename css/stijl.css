@@ -10,7 +10,7 @@
   --inkt:#21142a; --inkt2:#574a61; --inkt3:#74677f; --rand:#21142a1c; --rand2:#21142a38;
   --accent:#6238d0; --accent-op:#fff; --accent-zacht:#ece5fc;
   --vraag:#6d43dc; --opwek:#b06f00; --opwek-vlak:#e0a21a; --warmte:#b8432b; --net:#1f6f78; --ruimte:#54682a; --wind:#1f8fd6;
-  --feit:#1f6f78; --signaal:#9a5b00; --mist:#74677f;
+  --feit:#1f6f78; --signaal:#9a5b00; --mist:#74677f; --rust:#cbc4d2;
   --c-wonen:#6238d0; --c-werken:#d6408f; --c-energie:#c98500; --c-water:#1f8fd6; --c-natuur:#2f7a33; --c-land:#45304f; --kaartrand:#f7f5fa;
   --goed:#2f7a3f; --let:#875300; --ernst:#c14a1e; --stop:#b3261e;
   --schaduw:0 1px 2px #21142a14,0 8px 28px -12px #21142a2e;
@@ -26,7 +26,7 @@
   --inkt:#f4eff7; --inkt2:#c3b7cc; --inkt3:#9d90a8; --rand:#ffffff1a; --rand2:#ffffff38;
   --accent:#b49bfb; --accent-op:#1b0f22; --accent-zacht:#33224d;
   --vraag:#a78af7; --opwek:#e9b13d; --opwek-vlak:#e9b13d; --warmte:#f08a70; --net:#63bdc7; --ruimte:#a9c06f; --wind:#57c7ff;
-  --feit:#63bdc7; --signaal:#e9b13d; --mist:#9d90a8;
+  --feit:#63bdc7; --signaal:#e9b13d; --mist:#9d90a8; --rust:#584a63;
   --c-wonen:#8a63f0; --c-werken:#e0609a; --c-energie:#c98a12; --c-water:#36a0e6; --c-natuur:#3b8a3b; --c-land:#cbbdd4; --kaartrand:#1d1224;
   --goed:#79c98a; --let:#e9b13d; --ernst:#f29163; --stop:#ff8a80;
   --schaduw:0 1px 2px #0006,0 12px 32px -12px #000a;

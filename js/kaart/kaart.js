@@ -1,6 +1,7 @@
 /** De verkenkaart: het landschap met een cijfer als kleur en hoogte, het gekozen gebied, namen, extra lagen en een legenda. */
 import { Landschap } from './landschap.js';
 import { LAAG, teken, opVolgorde } from './lagen.js';
+import { uitgelicht } from './opgavenkaart.js';
 import { claimlegenda, laadClaims, ondergrond, Ruimteclaims, SOORTEN } from './ruimteclaims.js';
 import { html, zet, $, $$, nl, icoon } from '../kern/basis.js';
 import { schaal, klassen, uitCss, css, donker, LEEG, NUL } from '../kern/kleur.js';
@@ -200,6 +201,8 @@ export class Kaart {
     let tekst = null;
     const claims = s.claims && !s.dag && this.claims;
     const raak = !p ? [] : [...claims ? claims.raak(p, this.L.terug(...p), (x, y) => this.L.punt(x, y)) : [], ...opVolgorde(s.lagen || []).reverse().map(l => this.data.get(l) && LAAG[l].raak?.(this.data.get(l), (x, y) => this.L.punt(x, y), p, this.L.terug(...p)))].filter(Boolean);
+    const top = claims?.gekozen && raak.length ? claims.onder(p, this.L.terug(...p), (x, y) => this.L.punt(x, y))[0] : null;
+    if (top && top.type === claims.gekozen.type && top.naam === claims.gekozen.naam) { this.tip.hidden = true; return; }          // de uitleg staat al open
     if (raak.length) tekst = html`${raak.slice(0, claims ? 5 : 3).map(t => html`<div>${t}</div>`)}`;
     if (!tekst && i >= 0) { const g = m.gebieden[i], gem = m.gemeenteVan(i); tekst = html`<b>${g.naam}</b>${gem !== i ? html`<br><span>${m.gebieden[gem].naam}</span>` : ''}${claims ? '' : html`<br>${this.spel ? this.spel.uitleg(b) : m.tekst(s.kolom, m.waarde(s.kolom, i))}`}`; }
     $('.ls', this.el).classList.toggle('wijst', i >= 0);
@@ -208,18 +211,23 @@ export class Kaart {
     if (i !== this.hang) { this.hang = i; this.L.vraag(); }
   }
 
-  /** Klik: één niveau dieper als je binnen het gekozen gebied klikt, anders naar het buurgebied op hetzelfde niveau. */
+  /** Klik: één niveau dieper als je binnen het gekozen gebied klikt, anders naar het buurgebied op hetzelfde niveau. Op een ruimteclaim: de uitleg. */
   klik(b, p) {
-    const pin = this.s.claims && !this.s.dag && this.claims?.pin(p);
-    if (pin) { this.wijs(b, p); this.opOpgave?.(pin.v.o.id); return; }
+    const claims = this.s.claims && !this.s.dag && this.claims, open = claims?.gekozen, items = claims ? claims.onder(p, this.L.terug(...p), (x, y) => this.L.punt(x, y)) : [];
+    if (claims && (items.length || open)) { this.tip.hidden = true; this.kies(items[0] || null); this.opClaim?.(items, b, p); return; }
     if (b < 0) return;
+    const doel = this.doel(b);
+    this.tip.hidden = true; this.hang = -1;
+    if (doel !== this.s.gebied) this.opGebied(doel);
+  }
+  /** Het gebied waar een klik op buurt b heen gaat. */
+  doel(b) {
     const { m, s } = this, pad = m.pad(m.eerste + b);
     let i = s.gebied;
     while (!pad.includes(i)) i = m.gebieden[i].ouder;
-    const k = pad.indexOf(i);
-    let doel = pad[Math.min(pad.length - 1, k + 1)];
-    if (m.gebieden[doel].soort === 'cluster') doel = pad[k + 2];
-    this.tip.hidden = true; this.hang = -1;
-    if (doel !== s.gebied) this.opGebied(doel);
+    const k = pad.indexOf(i), doel = pad[Math.min(pad.length - 1, k + 1)];
+    return m.gebieden[doel].soort === 'cluster' ? pad[k + 2] : doel;
   }
+  /** Zet een rand om de gekozen claim; een opgave licht op zoals wanneer hij in de lijst openstaat. */
+  kies(item) { if (this.claims) this.claims.gekozen = item; uitgelicht.id = item?.type === 'opgave' ? item.d.o.id : null; this.L.vraag(); }
 }

@@ -26,13 +26,13 @@ const midden = r => { let a = 0, b = 0; for (let i = 0; i < r.length; i += 2) { 
 export async function laadClaims() {
   const [r, n, o, osm] = await Promise.all(['lagen/ruimte', 'lagen/natuur', 'lagen/opgaven', 'lagen/osm'].map(f => json(f)));
   const plekken = opVoorrang(o.lijst).flatMap(q => q.plek.map(([naam, regel, x, y], k) => ({ o: q, soort: soortVan(q), naam, regel, x, y, hoofd: !k, ha: +(/(\d+) hectare/.exec(regel)?.[1] || 0) })));
-  return { woningen: [...r.woningbouw].sort((a, b) => b[2] - a[2]), terreinen: r.terreinen, projecten: r.projecten, natuur: n, zones: o.natuur, lijst: o.lijst, zon: osm.zonneparken.map(z => [...z, midden(z[2][0])]),
+  return { woningen: r.woningbouw.map((w, k) => [...w, k]).sort((a, b) => b[2] - a[2]), terreinen: r.terreinen, projecten: r.projecten, natuur: n, zones: o.natuur, lijst: o.lijst, zon: osm.zonneparken.map(z => [...z, midden(z[2][0])]),
     plekken: plekken.sort((a, b) => b.hoofd - a.hoofd) };
 }
 
 export class Ruimteclaims {
   /** @param {Set<string>} aan  welke soorten zichtbaar zijn */
-  constructor(L, d, aan) { this.L = L; this.d = d; this.aan = aan; this.vakken = []; this.pinnen = []; this.bollen = []; this.patroon = {}; }
+  constructor(L, d, aan) { this.L = L; this.d = d; this.aan = aan; this.gekozen = null; this.vakken = []; this.pinnen = []; this.bollen = []; this.patroon = {}; }
   vergeet() { this.patroon = {}; }
 
   /** Voegt woningbouwplannen samen die op dit zoomniveau tegen elkaar aan liggen; de bol staat op het zwaartepunt. */
@@ -97,7 +97,7 @@ export class Ruimteclaims {
       const t = nl(b.n); c.font = `600 ${b.r > 17 ? 12 : 11}px Archivo, sans-serif`; if (c.measureText(t).width < b.r * 2 - 4) { c.fillStyle = '#fff'; c.fillText(t, b.x, b.y + .5); }
     }
     for (const { v, plek } of this.pinnen) if (plek) { sterk(v); idee(v) ? speld(c, plek, r, op, v.o.icoon, kleur(v)) : speld(c, plek, r, kleur(v), v.o.icoon, op); }
-    c.globalAlpha = 1;
+    c.globalAlpha = 1; this.kring(c, p);
     this.vakken = [...this.pinnen.map(q => { const [a, b] = q.plek || [q.x, q.y]; return [a - q.r, b - q.r, a + q.r, b + q.r]; }), ...this.bollen.filter(b => b.r > 7).map(b => [b.x - b.r, b.y - b.r, b.x + b.r, b.y + b.r])];
     if (g > 1.55) this.namen(c);
   }
@@ -116,19 +116,46 @@ export class Ruimteclaims {
   /** Het icoon onder een punt op het scherm, of niets. */
   pin([mx, my]) { return dichtbij(this.pinnen, q => q.plek || [q.x, q.y], [mx, my], 16); }
 
-  /** Alle claims onder een punt, van boven naar onder: overlap laat dus zien waar claims elkaar raken. */
-  raak(m, [kx, ky], p) {
-    const { d, aan } = this, uit = [], bij = (id, naam, t) => uit.push(html`<span class="claimnaam">${teken(id)}<b>${naam}</b></span>${t}`), pin = this.pin(m);
-    if (pin) { const { v } = pin; bij(v.soort, v.o.naam, html`${v.naam === v.o.naam ? '' : `${v.naam}: `}${v.regel}<br><span>${v.o.wanneer}</span>`); }
-    if (aan.has('energie')) { const x = dichtbij(d.projecten.filter(q => /station/i.test(q[0]) || /^Nieuwbouw/.test(q[0])), q => p(q[3], q[4]), m, 9); if (x) bij('energie', x[0], x[5] || 'Planning niet bekend'); }
+  /** De gekozen claim, waar de uitleg bij openstaat, krijgt een donkere rand. */
+  kring(c, p) {
+    const x = this.gekozen; if (!x) return;
+    c.lineWidth = 2.5; c.strokeStyle = kl('--inkt'); c.setLineDash([]);
+    const rond = (a, b, r) => { c.beginPath(); c.arc(a, b, r + 3, 0, 7); c.stroke(); };
+    if (x.type === 'werken') vlak(c, p, x.d[7], null, kl('--inkt'), 2.5);
+    else if (x.type === 'zon') vlak(c, p, x.d[2], null, kl('--inkt'), 2.5);
+    else if (x.type === 'project') rond(...p(x.d[3], x.d[4]), 6);
+    else if (x.type === 'wonen') { const b = this.bollen.find(b => b.plannen.includes(x.d.plannen[0])); if (b) rond(b.x, b.y, b.r); }
+    else if (x.type === 'opgave') { const q = this.pinnen.find(q => q.v === x.d); if (q) rond(...(q.plek || [q.x, q.y]), q.r); }
+  }
+
+  /**
+   * Alle claims onder een punt, van boven naar onder: overlap laat dus zien waar claims elkaar raken.
+   * Elk item: { soort, type, naam, regel, kort, d }, met in d de gegevens voor de uitleg (inhoud/claimkaart.js).
+   */
+  onder(m, [kx, ky], p) {
+    const { d, aan } = this, uit = [], bij = (soort, type, naam, x, regel, kort) => uit.push({ soort, type, naam, regel, kort: kort ?? regel, d: x }), pin = this.pin(m);
+    if (pin) { const { v } = pin; bij(v.soort, 'opgave', v.o.naam, v, html`${v.naam === v.o.naam ? '' : `${v.naam}: `}${v.regel}<br><span>${v.o.wanneer}</span>`, v.o.wanneer); }
+    if (aan.has('energie')) { const x = dichtbij(d.projecten.filter(q => /station/i.test(q[0]) || /^Nieuwbouw/.test(q[0])), q => p(q[3], q[4]), m, 9); if (x) bij('energie', 'project', x[0], x, x[5] || 'Planning niet bekend'); }
     const bol = this.bollen.find(b => Math.hypot(b.x - m[0], b.y - m[1]) < Math.max(8, b.r));
-    if (bol && !pin) bol.plannen.length > 1 ? bij('wonen', `${nl(bol.n)} woningen in ${bol.plannen.length} plannen`, html`waarvan ${nl(bol.hard)} in harde plannen<br><span>${bol.plannen.slice(0, 3).map(w => w[0]).join(', ')}${bol.plannen.length > 3 ? ' en meer' : ''}</span>`) : bij('wonen', bol.plannen[0][0], `${nl(bol.n)} woningen extra, ${bol.hard ? 'hard plan' : 'zacht plan'}`);
-    if (aan.has('werken')) { const x = d.terreinen.find(q => binnen(q[7], kx, ky)); if (x) bij('werken', x[0], `${nl(x[2], 1)} hectare, ${x[3] ? `waarvan ${nl(x[3], 1)} nog uitgeefbaar` : 'niets meer uitgeefbaar'}`); }
-    if (aan.has('energie')) { const x = d.zon.find(q => binnen(q[2], kx, ky)); if (x) bij('energie', x[0] || 'Zonnepark', `Bestaand zonnepark, ${nl(x[1], 1)} hectare`); }
-    if (aan.has('water') && binnen(d.natuur.gwb, kx, ky)) bij('water', 'Grondwaterbeschermingsgebied', 'Regels voor boren en bodemenergie');
-    if (aan.has('natuur')) { const x = d.natuur.n2k.find(q => binnen(q[1], kx, ky)); if (x) bij('natuur', x[0], 'Natura 2000-gebied'); else if (binnen(d.natuur.nnn, kx, ky)) bij('natuur', 'Natuurnetwerk Nederland', ''); }
+    if (bol && !pin) bol.plannen.length > 1 ? bij('wonen', 'wonen', `${nl(bol.n)} woningen in ${bol.plannen.length} plannen`, bol, html`waarvan ${nl(bol.hard)} in harde plannen<br><span>${bol.plannen.slice(0, 3).map(w => w[0]).join(', ')}${bol.plannen.length > 3 ? ' en meer' : ''}</span>`, '') : bij('wonen', 'wonen', bol.plannen[0][0], bol, `${nl(bol.n)} woningen extra, ${bol.hard ? 'hard plan' : 'zacht plan'}`);
+    if (!pin) for (const o of d.lijst) if (o.lijn.length && aan.has(soortVan(o)) && langs(o.lijn, p, m) < 7) bij(soortVan(o), 'opgave', o.naam, { o, soort: soortVan(o), naam: o.naam, regel: '' }, html`<span>${o.wanneer}</span>`, o.wanneer);
+    if (aan.has('werken')) { const x = d.terreinen.find(q => binnen(q[7], kx, ky)); if (x) bij('werken', 'werken', x[0], x, `${nl(x[2], 1)} hectare, ${x[3] ? `waarvan ${nl(x[3], 1)} nog uitgeefbaar` : 'niets meer uitgeefbaar'}`); }
+    if (aan.has('energie')) { const x = d.zon.find(q => binnen(q[2], kx, ky)); if (x) bij('energie', 'zon', x[0] || 'Zonnepark', x, `Bestaand zonnepark, ${nl(x[1], 1)} hectare`); }
+    if (aan.has('water') && binnen(d.natuur.gwb, kx, ky)) bij('water', 'gwb', 'Grondwaterbeschermingsgebied', null, 'Regels voor boren en bodemenergie');
+    if (aan.has('natuur')) { const x = d.natuur.n2k.find(q => binnen(q[1], kx, ky)); if (x) bij('natuur', 'natuur', x[0], { naam: x[0], regel: 'Natura 2000-gebied' }, 'Natura 2000-gebied'); else if (binnen(d.natuur.nnn, kx, ky)) bij('natuur', 'natuur', 'Natuurnetwerk Nederland', { naam: 'Natuurnetwerk Nederland', regel: 'Beschermde natuur, met verbindingen ertussen' }, ''); }
     return uit;
   }
+  /** Hetzelfde als korte tekst bij aanwijzen. */
+  raak(m, k, p) { return this.onder(m, k, p).map(x => html`<span class="claimnaam">${teken(x.soort)}<b>${x.naam}</b></span>${x.regel}`); }
+}
+/** Kleinste afstand in pixels van een punt op het scherm tot een lijn op de kaart. */
+function langs(lijnen, p, [mx, my]) {
+  let d = 1e9;
+  for (const l of lijnen) for (let i = 2, [ax, ay] = p(l[0], l[1]); i < l.length; i += 2) {
+    const [bx, by] = p(l[i], l[i + 1]), dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((mx - ax) * dx + (my - ay) * dy) / (dx * dx + dy * dy || 1)));
+    d = Math.min(d, Math.hypot(ax + dx * t - mx, ay + dy * t - my)); ax = bx; ay = by;
+  }
+  return d;
 }
 
 /** Het icoon van een soort claim in zijn eigen kleur, zoals op de kaart. */

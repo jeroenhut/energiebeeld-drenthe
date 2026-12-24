@@ -241,6 +241,12 @@ export class Landschap {
     this.camera({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, afstand, ...extra }, duur);
   }
 
+  /** Schuift de kaart zo dat wat nu op schermpunt `van` staat, op schermpunt `naar` komt. */
+  verschuif(van, naar, duur = 500) {
+    const a = naarWereld(...this.terug(...van)), b = naarWereld(...this.terug(...naar)), c = this.camNaar || this.cam;
+    this.camera({ x: c.x + a[0] - b[0], y: c.y + a[1] - b[1] }, duur);
+  }
+
   maat() {
     const r = this.el.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     if (!r.width || !r.height) return;

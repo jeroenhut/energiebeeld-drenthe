@@ -17,6 +17,7 @@ import { etmfeiten, zonneparken } from './straks.js';
 import { voedingsgebieden } from './themas.js';
 import { signalen, aandeelStatus } from './signalen.js';
 import { laadOpgaven, NOTA, STAND as OPGAVESTAND } from './opgaven.js';
+import { laadEffecten, raakvlakken, plannen, extraPiek, mw } from './effecten.js';
 import { ROUTE, STAPPEN, STAND, PLANNING, ROLLEN, LAGEN } from './proces.js';
 import { Aannames, SCENARIO } from '../vooruit/aannames.js';
 
@@ -30,9 +31,9 @@ const wanneer = d => (+d.slice(8) >= 28 ? 'eind ' : '') + datum(d.slice(0, 7));
 
 /** Alles waar de antwoorden uit putten: het model van Drenthe, het ETM en wat er openbaar bekend is. */
 export async function feitenbasis(m, register) {
-  const [c, trends, ruimte, net, punten, opgaven] = await Promise.all([etmfeiten(), json('trends'), json('lagen/ruimte'), json('lagen/net'), signalen(m, 0), laadOpgaven(m)]), reeksen = trends.reeksen;
+  const [c, trends, ruimte, net, punten, opgaven, effect] = await Promise.all([etmfeiten(), json('trends'), json('lagen/ruimte'), json('lagen/net'), signalen(m, 0), laadOpgaven(m), laadEffecten(m)]), reeksen = trends.reeksen;
   return {
-    ...c, m, punten, register, opgaven, projecten: ruimte.projecten, aannames: new Aannames(), W: k => m.waarde(k, 0), vg: voedingsgebieden(m, 0).map(v => net.vg[v.id]).filter(Boolean),
+    ...c, m, punten, register, opgaven, effect, projecten: ruimte.projecten, aannames: new Aannames(), W: k => m.waarde(k, 0), vg: voedingsgebieden(m, 0).map(v => net.vg[v.id]).filter(Boolean),
     reeks: k => { const { van, w } = reeksen[k], l = w.drenthe.filter(v => v != null); return { eerst: l[0], laatst: l.at(-1), van: van + w.drenthe.findIndex(v => v != null), tot: van + w.drenthe.length - 1 }; },
   };
 }
@@ -111,6 +112,13 @@ export const HOOFDSTUKKEN = [
         return [{ titel: 'Energiegebruik in 2023 volgens het ETM, in petajoule', kop: ['', ...DRG.map(d => d[1]), 'Samen'], deel: [2.2, 1, 1, 1, 1.2, 1.2, 1], getal: true, rijen: [...rijen.map(r => [r[0], ...r.slice(1).map(cel)]), [[vet('Samen')], ...som.map(v => [vet(cel(v))])]] },
           ['Zonnepanelen leverden in 2023 ', `${nl(c.gemeten.zon * PJ_TWH, 2)} TWh stroom en windmolens ${nl(c.gemeten.wind * PJ_TWH, 2)} TWh, volgens het CBS. In het ETM tellen zonneparken in 2023 dubbel, daarom staat hier het cijfer van het CBS. `, link('Vergelijk de startcijfers per gemeente', '#vooruit/uitgangspunten?naar=basis')]];
       } },
+    { v: 'Welke bedrijven bepalen de stroomvraag op bedrijventerreinen?', stand: 'deels', mist: 'Kwartiergegevens van bedrijven zelf, en de bedrijven die in openbare bronnen ontbreken.', wie: 'Gemeenten, bedrijven en netbeheerders',
+      antwoord: c => {
+        const l = Object.values(c.effect.sectoren), n = o => l.filter(t => t.oordeel === o).length, met = l.filter(t => t.piek);
+        return [`Van ${nl(met.length)} van de ${nl(l.length)} bedrijventerreinen is geschat welke sectoren er stroom gebruiken en wanneer. Op ${nl(n('piekt tegelijk'))} terreinen pieken de sectoren vrijwel tegelijk. Op ${nl(n('vult elkaar deels aan'))} vullen ze elkaar deels aan en op ${nl(n('vrij vlak'))} is het gebruik vrij vlak. Voor ${nl(n('gemengd'))} is er geen duidelijk beeld.`,
+          `De piek valt op ${nl(met.filter(t => t.piek[0] === 'winter').length)} van deze terreinen in de winter. Verschillende sectoren bij elkaar zetten verlaagt de piek meestal maar 1%. Bedrijven die dag en nacht draaien, of ’s nachts laden, maken meer verschil.`,
+          ['Het zijn schattingen met gemiddelden per sector. ', link('Bekijk het verloop per terrein', '#thema/werken')]];
+      } },
     { v: 'Welke infrastructuur, omzetting en opslag is er nu?', stand: 'deels', mist: 'De belasting per station, het gasnet, de tracés van warmtenetten en de grote batterijen.', wie: 'Netbeheerders, TenneT en Gasunie',
       antwoord: c => [{ punten: [
         [vet('Stroomnet: '), `Drenthe krijgt stroom uit ${c.vg.length} voedingsgebieden. In ${nl(c.vg.filter(v => v.af === 3).length)} daarvan is er een tekort voor extra afname, in ${nl(c.vg.filter(v => v.op === 3).length)} voor extra opwek.`],
@@ -171,9 +179,16 @@ export const HOOFDSTUKKEN = [
       } },
     { v: 'Waar komen opslag en infrastructuur?', stand: 'deels', mist: 'Plekken voor batterijen en warmtenetten, en de verbindingen bij nieuwe stations.', wie: 'Netbeheerders, TenneT en gemeenten',
       antwoord: c => [`De nieuwe stations uit hoofdstuk 5 en het tracé voor waterstof staan op de kaart, vaak nog als zoekgebied. Voor de losse batterijen in het scenario is geen plek bekend.`, [link('Bekijk de projecten op de kaart', '#gebied/drenthe?t=net')]] },
+    { v: 'Waar zitten plannen elkaar in de weg, en waar helpen ze elkaar?', stand: 'deels', mist: 'De plannen van gemeenten die niet in landelijke bronnen staan, en de ruimte per station.', wie: 'Gemeenten, provincie, waterschappen en netbeheerders',
+      antwoord: c => {
+        const l = raakvlakken(c.effect, c.m, 0), { won, ha } = plannen(c.effect, c.m, 0), zet = k => l.filter(x => x.kant === k).map(x => [vet(x.titel + '. '), x.tekst]);
+        return [`Staan alle ${nl(won)} woningen er en is de ${nl(ha)} hectare bedrijventerrein bebouwd, dan vraagt dat op een koude dag ongeveer ${mw(extraPiek(c.effect, c.m, 0))} extra. Belangrijker is waar en wanneer: veel plannen liggen bij stations die nu al vol zijn.`,
+          { titel: 'Kan elkaar in de weg zitten', punten: zet('weg') }, { titel: 'Kan elkaar helpen', punten: zet('help') },
+          ['Dit is afgeleid met vaste regels uit openbare gegevens. ', link('Bekijk alle ruimteclaims op de kaart', '#thema/ruimte')]];
+      } },
     { v: 'Hoe ziet dat er per energiecluster uit?', stand: 'er',
-      antwoord: c => [{ kop: ['', 'Woningen in plannen', 'Uitgeef\u00adbaar terrein, ha', 'Zon en wind in de pijplijn, GWh', 'Huishoudens met tekort voor afname', 'Huishoudens met tekort voor opwek'], deel: [2.4, 1.3, 1.3, 1.4, 1.5, 1.5], getal: true,
-        rijen: c.m.gebieden[0].kinderen.map(i => { const g = c.m.gebieden[i], W = k => c.m.waarde(k, i) || 0; return [[link(g.naam, '#uitwerken/' + g.id)], nl(W('wbn')), nl(W('uitg')), nl(W('resp')), pct(aandeelStatus(c.m, i, 'naf', 3)), pct(aandeelStatus(c.m, i, 'nop', 3))]; }) },
+      antwoord: c => [{ kop: ['', 'Woningen in plannen', 'Uitgeef\u00adbaar terrein, ha', 'Extra vraag door die plannen, MW', 'Zon en wind in de pijplijn, GWh', 'Huishoudens met tekort voor afname', 'Huishoudens met tekort voor opwek'], deel: [2.4, 1.3, 1.3, 1.3, 1.4, 1.5, 1.5], getal: true,
+        rijen: c.m.gebieden[0].kinderen.map(i => { const g = c.m.gebieden[i], W = k => c.m.waarde(k, i) || 0; return [[link(g.naam, '#uitwerken/' + g.id)], nl(W('wbn')), nl(W('uitg')), nl(extraPiek(c.effect, c.m, i), 1), nl(W('resp')), pct(aandeelStatus(c.m, i, 'naf', 3)), pct(aandeelStatus(c.m, i, 'nop', 3))]; }) },
       'Per cluster en per gemeente staat er een eigen dossier klaar.'] },
   ] },
 

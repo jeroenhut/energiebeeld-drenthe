@@ -13,6 +13,7 @@ import { streek, windstroom } from '../verhaal/weer.js';
 import { bouwkort, stappen } from '../vooruit/bouwpaneel.js';
 import { THEMAS } from '../inhoud/themas.js';
 import { laadOpgaven, NOTA } from '../inhoud/opgaven.js';
+import { laadEffecten, raaktzin } from '../inhoud/effecten.js';
 import { ROUTE, STAPPEN, STAND, LAGEN, NU, PEIL } from '../inhoud/proces.js';
 
 const ROLLEN = [
@@ -34,6 +35,7 @@ export async function toon(el) {
   opruimen.push(() => L.weg());
   const W = new Wind(L, opwek.molens), stroom = windstroom(wind, opwek.molens, W.buurt, m.aantal);
   invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, samen, stromen, molens: opwek.molens.length });
+  laadEffecten(m).then(e => { const p = $('[data-v=raakt]', el); if (p) p.innerHTML = String(raaktzin(e, m)); }).catch(() => {});
   opruimen.push(regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, samen, weg, buren: buren.p, zonneparken: osm.zonneparken, opgaven }));
   opruimen.push(bouwkort($('#scenario', el)));
   opruimen.push(bijna($('#tijd', el), async () => (await import('../vooruit/vroeger.js')).tijdblok($('#tijd', el))));
@@ -84,8 +86,8 @@ const pagina = () => html`
     <article class="hs" data-stap="6"><div>
       <h2>En er komt nog veel bij</h2>
       <p>Woningen, bedrijven, hoogspanningsstations, natuur, water, spoor en defensie: ze vragen de komende jaren allemaal ruimte in Drenthe, en vaak ook stroom. De tekens komen uit de <a href="${NOTA}">Nota Ruimte</a> van het Rijk en uit stukken van onder andere de provincie, waterschappen en Defensie. Tik op een teken om te zien wat er speelt.</p>
-      <p data-v="straks"></p><p data-v="straks2"></p>
-      <p><a class="knop stil2 klein2" href="#thema/ruimte">Bekijk alle opgaven en wat ze voor energie betekenen ${icoon('pijl')}</a></p>
+      <p data-v="straks"></p><p data-v="straks2"></p><p data-v="raakt"></p>
+      <p><a class="knop stil2 klein2" href="#thema/ruimte">Bekijk waar plannen botsen of elkaar helpen ${icoon('pijl')}</a></p>
     </div></article>
     <article class="hs" data-stap="7"><div>
       <h2>Buurten kunnen elkaar helpen</h2>

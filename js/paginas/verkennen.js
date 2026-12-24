@@ -14,6 +14,7 @@ import { THEMAS, THEMA, STATUS_KORT, hoofdcijfer } from '../inhoud/themas.js';
 import { signalen, GROEPEN } from '../inhoud/signalen.js';
 import { soortnaam, samenvatting, naast, kernfeiten } from '../inhoud/gebied.js';
 import { claimlijst, claimtabel } from '../inhoud/claims.js';
+import { effectblok, parenblok, parenlijst, themaEffect } from '../inhoud/effecten.js';
 import { bronregel } from './bronnen.js';
 
 const MEERVOUD = { gemeente: 'Gemeenten', wijk: 'Wijken', buurt: 'Buurten', cluster: 'Energieclusters' };
@@ -36,16 +37,33 @@ export async function toon(el, r) {
   const m = await laadModel();
   if (!el.isConnected) return () => {};
   const lagen = new Set(), blad = $('.blad', el), stuur = $('.stuur', el);
-  let s = null, beurt = 0;
+  let s = null, beurt = 0, keuze = 0;
   const kaart = new Kaart($('.kaartvak', el), m, i => { location.hash = adres({ ...s, gebied: m.gebieden[i].id, kolom: s.eigen }); },
     dag => { location.hash = adres({ ...s, kolom: s.eigen, dag }); });
 
+  // Een ruimteclaim kiezen opent de uitleg: op de kaart, of op een telefoon onderaan het scherm.
+  const uitleg = document.createElement('aside'); uitleg.className = 'claimkaart'; uitleg.hidden = true; uitleg.setAttribute('aria-label', 'Uitleg bij deze ruimteclaim'); $('.kaartvak', el).append(uitleg);
+  function sluit() { keuze++; if (uitleg.hidden) return; const was = uitleg.contains(document.activeElement); uitleg.hidden = true; kaart.kies(null); if (was) $('.kaartvak [data-doe=in]', el)?.focus({ preventScroll: true }); }
+  kaart.opClaim = async (items, b, p) => {
+    if (!items.length) return sluit();
+    const mijn = ++keuze, doel = b < 0 ? null : m.gebieden[kaart.doel(b)], naar = doel ? [...doel.i !== s.i ? [[adres({ ingang: 'thema', thema: s.thema, gebied: doel.id }), `Alle ruimteclaims in ${doel.naam}`]] : [], [adres({ ingang: 'gebied', gebied: doel.id }), `Energie in ${doel.naam}`]] : [];
+    const h = await import('../inhoud/claimkaart.js').then(x => x.claimkaart(m, items, b, naar));
+    if (mijn !== keuze) return;
+    zet(uitleg, h); uitleg.hidden = false; uitleg.scrollTop = 0; $('h2', uitleg).focus({ preventScroll: true });
+    // De uitleg mag niet op de gekozen plek liggen: op een breed scherm wisselt hij van kant, op een telefoon schuift de kaart omhoog.
+    const vak = $('.kaartvak', el).getBoundingClientRect(), smal = getComputedStyle(uitleg).position === 'fixed', boven = Math.max(vak.top, 0);
+    uitleg.classList.toggle('rechts', !smal && p[0] < 430);
+    const rand = uitleg.getBoundingClientRect().top; if (smal && vak.top + p[1] > rand - 36) kaart.L.verschuif(p, [p[0], (boven + rand) / 2 - vak.top]);
+  };
+  uitleg.addEventListener('click', e => { if (e.target.closest('[data-doe=sluitkaart]')) sluit(); });
+  const toets = e => { if (e.key === 'Escape') sluit(); }; addEventListener('keydown', toets);
+
   function werkBij(r) {
     const g = m.vind(r.gebied), t = r.thema ? THEMA[r.thema] : null, eigen = m.kolommen[r.q.k] ? r.q.k : null;
-    const nieuw = { ingang: r.ingang, thema: t?.id, gebied: g.id, i: g.i, eigen, kolom: eigen || t?.kolommen[0] || 'paf', claims: r.ingang === 'thema' && !!t?.claims && !eigen, dag: DAGEN[r.q.dag] ? r.q.dag : null }, oud = s;
+    const nieuw = { ingang: r.ingang, thema: t?.id, gebied: g.id, i: g.i, eigen, kolom: eigen || t?.kolommen[0] || 'paf', claims: r.ingang === 'thema' && !!t?.claims && !eigen, dag: DAGEN[r.q.dag] ? r.q.dag : null, terrein: r.q.terrein }, oud = s;
     s = nieuw; const mijn = ++beurt, sprong = !oud || oud.ingang !== s.ingang || oud.gebied !== s.gebied || (s.ingang === 'thema' && oud.thema !== s.thema);
     if (oud?.thema !== s.thema || oud?.claims !== s.claims) { lagen.clear(); for (const l of s.ingang === 'thema' && !s.claims && t.aan || []) lagen.add(l); }
-    uitgelicht.id = null;
+    uitgelicht.id = null; sluit();
     const focus = document.activeElement?.dataset?.f, ctx = { m, s, lagen, t, 
       // Een ander gebied kiezen laat de dag doorspelen; een ander cijfer kiezen stopt hem, want dat komt dan op de kaart.
       link: d => adres({ ingang: s.ingang, thema: s.thema, gebied: s.gebied, kolom: s.eigen, dag: 'kolom' in d ? null : s.dag, ...d }) };
@@ -62,6 +80,7 @@ export async function toon(el, r) {
     const l = e.target.closest('[data-laag]');
     if (l) { const k = l.dataset.laag; lagen.has(k) ? lagen.delete(k) : lagen.add(k); $$(`[data-laag="${k}"]`, blad).forEach(b => b.setAttribute('aria-pressed', lagen.has(k))); kaart.zet({ lagen: [...lagen] }); }
     if (e.target.closest('[data-naarkaart]')) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });   // op een telefoon staat de kaart bovenaan
+    const p = e.target.closest('[data-paar]'); if (p) { $$('[data-paar]', blad).forEach(b => b.setAttribute('aria-pressed', b === p)); zet($('.paren', blad), parenlijst(p.dataset.paar)); }
     const meer = e.target.closest('[data-meer]'); if (meer) { meer.previousElementSibling.classList.remove('kort'); meer.remove(); }
   });
   // Een opgave openklappen licht hem op de kaart uit.
@@ -71,10 +90,8 @@ export async function toon(el, r) {
     if (e.target.open && !s.claims && !lagen.has('opgaven')) { lagen.add('opgaven'); $$('[data-laag="opgaven"]', blad).forEach(b => b.setAttribute('aria-pressed', true)); }
     kaart.zet({ lagen: [...lagen] });
   }, true);
-  // Een icoon op de kaart kiezen klapt de opgave ernaast open. Op een telefoon blijft de kaart in beeld.
-  kaart.opOpgave = id => { const d = $(`[data-opgave="${id}"]`, blad); if (!d) return; $$('[data-opgave][open]', blad).forEach(x => { if (x !== d) x.open = false; }); d.open = true; if (innerWidth > 860) d.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
   werkBij(r);
-  return { werkBij, weg: () => kaart.weg() };
+  return { werkBij, weg: () => { removeEventListener('keydown', toets); kaart.weg(); } };
 }
 
 /* ---------- keuze bovenaan ---------- */
@@ -93,7 +110,7 @@ function themablad(c) {
   const { m, s, t } = c, n = THEMAS.indexOf(t), volgende = THEMAS[(n + 1) % THEMAS.length], g = m.gebieden[s.i];
   return html`<header class="bladkop"><h1>${t.vraag}</h1></header>
     <div class="antwoord">${s.claims ? ruw(t.kort) : t.antwoord(m, s.i)}</div>
-    ${opDeKaart(c)}${s.claims ? html`<section data-laat="extra"></section>${claimtabel(c)}` : html`${rij(c)}<section data-laat="grafiek"></section><section data-laat="extra"></section>`}${t.id === 'flex' ? html`<section data-laat="overenweer"></section>` : ''}<section class="straks" data-laat="straks"></section>
+    ${opDeKaart(c)}${s.claims ? html`<section data-laat="effect"></section><section data-laat="extra"></section>${claimtabel(c)}` : html`${rij(c)}<section data-laat="grafiek"></section><section data-laat="extra"></section><section data-laat="effect"></section>`}${t.id === 'flex' ? html`<section data-laat="overenweer"></section>` : ''}<section class="straks" data-laat="straks"></section>
     ${vervolg(c)}
     <nav class="verder" aria-label="Verder"><a href="${adres({ ingang: 'thema', thema: volgende.id, gebied: s.gebied })}"><span>Volgend thema</span><b>${volgende.naam}</b>${icoon('pijl')}</a>
       <a href="${adres({ ingang: 'gebied', gebied: s.gebied, thema: s.thema })}"><span>Alle thema's in</span><b>${g.naam}</b>${icoon('pijl')}</a></nav>`;
@@ -163,7 +180,7 @@ function gebiedsblad(c) {
   return html`<header class="bladkop"><p class="stil middel">${soortnaam(m, s.i)}</p><h1>${g.naam}</h1></header>
     <dl class="feiten">${kernfeiten(m, s.i).map(([a, b]) => html`<div><dt>${a}</dt><dd class="getal">${b}</dd></div>`)}</dl>
     <div class="antwoord">${samenvatting(m, s.i)}</div>
-    <section data-laat="dag"></section><section data-laat="overenweer"></section>
+    <section data-laat="effect"></section><section data-laat="dag"></section><section data-laat="overenweer"></section>
     <section><h2 class="tussenkop">Acht thema's</h2><ul class="themarijen">${THEMAS.map(t => themarij(c, t))}</ul></section>
     ${kind.length ? html`<section><h2 class="tussenkop">${MEERVOUD[m.gebieden[kind[0]].soort]} naast elkaar</h2>${matrix(c, kind)}</section>` : ''}
     <section data-laat="signalen"><h2 class="tussenkop">Wat valt op</h2><p class="stil">Even geduld</p></section>
@@ -195,14 +212,15 @@ function naladen({ m, s, t, link }, blad, geldig) {
   const vul = (naam, h) => { const x = $(`[data-laat=${naam}]`, blad); if (x && geldig()) h ? zet(x, h) : x.remove(); }, mis = naam => e => { console.error(e); vul(naam, null); };
   if (t) {
     t.grafiek(m, s.i).then(g => vul('grafiek', html`<h2 class="tussenkop">${g.titel}</h2>${g.beeld}${g.uitleg ? html`<p class="klein stil grafuitleg">${g.uitleg}</p>` : ''}${bronregel(g.bron)}`)).catch(mis('grafiek'));
-    t.extra ? t.extra(m, s.i).then(h => vul('extra', h && String(h) ? h : null)).catch(mis('extra')) : vul('extra', null);
+    t.extra ? t.extra(m, s.i, s.terrein).then(h => { vul('extra', h && String(h) ? h : null); const x = $('[data-laat=extra]', blad); if (x && geldig()) return t.leef?.(x, m, s.i, s.terrein); }).catch(mis('extra')) : vul('extra', null);
   }
+  (s.ingang === 'gebied' ? effectblok(m, s.i) : t.id === 'ruimte' ? effectblok(m, s.i).then(h => html`${h}${parenblok()}`) : themaEffect(m, s.i, t.id)).then(h => vul('effect', h && String(h) ? h : null)).catch(mis('effect'));
   if (s.ingang === 'gebied' || t.id === 'flex') import('../inhoud/overenweer.js').then(x => Promise.all([x.overenweer(m, s.i, dag => link({ dag })), x.gemeentenNaastElkaar(m, s.i, gebied => link({ gebied, dag: 'zomer' }))])).then(([h, per]) => vul('overenweer', h && html`${h}${per}${bronregel('netbeheerders-kwartierdata', 'okt 2025 – sep 2026')}`)).catch(mis('overenweer'));
   if (s.ingang !== 'gebied') return import('../inhoud/straks.js').then(x => x.straks(t.id, m)).then(h => vul('straks', html`${h}${bronregel('etm-km')}`)).catch(mis('straks'));
   if (m.waarde('af', s.i) == null) vul('dag', null);
   else profiel(s.i).then(p => vul('dag', html`<h2 class="tussenkop">Een gemiddelde winterdag en zomerdag</h2>${dagprofiel(p.dag)}<ul class="stapelleg"><li><i style="background:var(--vraag)"></i>afname van het net</li><li><i style="background:var(--opwek-vlak)"></i>teruglevering</li></ul>${bronregel('netbeheerders-kwartierdata', 'okt 2025 – sep 2026')}`)).catch(mis('dag'));
   signalen(m, s.i).then(l => {
-    const per = GROEPEN.map(([id, naam]) => [naam, l.filter(x => x.groep === id)]).filter(([, x]) => x.length);
+    const per = GROEPEN.filter(([id]) => id !== 'weg' && id !== 'help').map(([id, naam]) => [naam, l.filter(x => x.groep === id)]).filter(([, x]) => x.length);
     vul('signalen', html`<h2 class="tussenkop">Wat valt op</h2>${per.map(([naam, x]) => html`<h3 class="groepkop">${naam}</h3><ul class="signalen">${x.map(p => html`<li><details><summary>${soort(p.soort)}<span>${p.titel}</span></summary><div><p>${p.tekst}</p>${p.bron ? bronregel(p.bron) : ''}</div></details></li>`)}</ul>`)}<p class="klein stiller">Feit: komt direct uit een bron. Signaal: door ons berekend of gecombineerd, om samen na te lopen. De volgorde zegt niets over belang.</p>`);
   }).catch(mis('signalen'));
 }

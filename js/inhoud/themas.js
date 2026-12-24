@@ -8,6 +8,7 @@
  */
 import { html, nl, nlv, energie, opsom, begrip } from '../kern/basis.js';
 import { opgavenblok } from './opgaven.js';
+import { sectorenblok, sectorenLeef } from './sectoren.js';
 import { json, profiel, dagen } from '../kern/data.js';
 import { lijnen, balken, stapel, dagprofiel } from '../kern/grafiek.js';
 
@@ -97,7 +98,7 @@ export const THEMAS = [
     antwoord(m, i) {
       const g = m.gebieden[i], gas = w(m, 'gasw', i), pl = w(m, 'wbn', i);
       return html`<p>${g.naam} telt ${nl(w(m, 'won', i))} woningen. ${gas == null ? 'Het gemiddelde gebruik is hier niet openbaar, omdat er te weinig woningen zijn.' : html`Een woning gebruikt gemiddeld ${nl(gas)} m³ gas en ${nl(w(m, 'elw', i))} kWh stroom van het net per jaar${i ? html`; het gas is ${vergelijk(gas, w(m, 'gasw', 0))}` : ''}.`}</p>
-      <p>${w(m, 'oud', i) == null ? '' : html`${pct(w(m, 'oud', i))} van de woningen is van vóór 1976. `}${pl ? html`Er zijn plannen voor ${nl(pl)} extra woningen, waarvan ${nl(w(m, 'wbh', i))} in harde plannen.` : 'Er staan hier geen woningbouwplannen in de openbare gegevens.'}</p>`;
+      <p>${w(m, 'oud', i) == null ? '' : html`${pct(w(m, 'oud', i))} van de woningen is van vóór 1976. `}${pl ? html`Er zijn plannen voor ${nl(pl)} extra woningen, waarvan ${nl(w(m, 'wbh', i))} in harde plannen.` : m.gebieden[m.gemeenteVan(i) ?? i].id === 'aa-en-hunze' ? 'De woningbouwplannen van Aa en Hunze staan niet in de landelijke bron. De gemeente noemt zelf 34 projecten met 929 woningen, zonder plek.' : 'Er staan hier geen woningbouwplannen in de openbare gegevens.'}</p>`;
     },
     grafiek: (m, i) => trend(m, i, 'gasw', { titel: 'Gas per woning, 2010 tot 2025', kleur: 'var(--vraag)', nederland: true, uitleg: 'Sinds 2021 is het gebruik sterk gedaald. Koude jaren zoals 2010 en 2013 springen eruit, want de cijfers zijn niet voor het weer gecorrigeerd.' }),
     uitwerking: ['Waar vallen hoog gasgebruik, slechte labels en energiearmoede samen? Daar levert isoleren het meeste op.', 'Past de aansluiting van nieuwe woningen op het net van die plek, en op welk moment?', 'Hoe sluit de isolatie-aanpak aan op de warmteoptie van de buurt?'],
@@ -118,10 +119,11 @@ export const THEMAS = [
       return { titel: `Stroom voor bedrijven in ${g.naam}, 2025`, bron: 'cbs-bedrijven-energie', uitleg: g.i ? 'Het CBS houdt een branche geheim als daar een enkel bedrijf in te herkennen is.' : 'Van het deel Industrie, winning en afval gaat ruim een derde naar delfstoffenwinning, zoals gas en olie.',
         beeld: balken(t.namen.map((naam, k) => ({ naam, v: v[k], uit: k === t.namen.length - 1 })).filter(r => r.v > .05).sort((a, b) => a.uit - b.uit || b.v - a.v), { eenheid: 'GWh', kleur: 'var(--vraag)' }) };
     },
-    async extra(m, i) {
-      const [u, bedrijf] = await Promise.all([json('lagen/uitstoot'), json('bedrijven')]), van = m.gemeenteVan(i) ?? i, namen = new Set(m.gemeenten.filter(g => m.inGebied(g, van)).map(g => m.gebieden[g].naam));
+    leef: sectorenLeef,
+    async extra(m, i, terrein) {
+      const [sectoren, u, bedrijf] = await Promise.all([sectorenblok(m, i, terrein), json('lagen/uitstoot'), json('bedrijven')]), van = m.gemeenteVan(i) ?? i, namen = new Set(m.gemeenten.filter(g => m.inGebied(g, van)).map(g => m.gebieden[g].naam));
       const l = u.installaties.filter(x => x[3].at(-1) && namen.has(x[2]));
-      return html`${perWijk(m, i, bedrijf)}${groteGebruikers(m, i, bedrijf)}${l.length ? html`<h3>Grootste uitstoters</h3><ul class="lijst">${l.slice(0, 6).map(x => html`<li><span>${x[0]}<br><span class="klein stiller">${x[1]}</span></span><b>${nl(x[3].at(-1) / 1000, 1)} kton</b></li>`)}</ul><p class="klein stiller">Industriële uitstoot onder de CO₂-heffing in 2025 (NEa). De plaats per installatie is door ons toegevoegd.</p>` : ''}`;
+      return html`${sectoren}${perWijk(m, i, bedrijf)}${groteGebruikers(m, i, bedrijf)}${l.length ? html`<h3>Grootste uitstoters</h3><ul class="lijst">${l.slice(0, 6).map(x => html`<li><span>${x[0]}<br><span class="klein stiller">${x[1]}</span></span><b>${nl(x[3].at(-1) / 1000, 1)} kton</b></li>`)}</ul><p class="klein stiller">Industriële uitstoot onder de CO₂-heffing in 2025 (NEa). De plaats per installatie is door ons toegevoegd.</p>` : ''}`;
     },
     uitwerking: ['Welke bedrijven willen elektrificeren, en wat doet dat met de piek op het net?', 'Welke terreinen kunnen samen een energiehub vormen, met opwek, opslag en afspraken over het net?', 'Is er restwarmte, of juist vraag naar waterstof of groen gas?'],
     onbekend: ['Bedrijven met een aansluiting direct op het landelijke net ontbreken in de meetdata per buurt.', 'Restwarmte en plannen van bedrijven zijn niet openbaar.', 'Nieuwe bedrijventerreinen staan nog niet in de landelijke lijst.'],
@@ -236,7 +238,7 @@ export const THEMAS = [
     id: 'ruimte', naam: 'Ruimte', icoon: 'ruimte', ramp: 'ruimte', kleur: 'var(--ruimte)', hoofd: ['wbn'],
     vraag: 'Wat ligt er al, en wat moet er nog een plek krijgen?',
     kolommen: ['nnn', 'n2k', 'gwb', 'wbn', 'uitg'], lagen: ['opgaven', 'natuur', 'grondwater', 'projecten'], aan: ['opgaven'], claims: true, claimlagen: ['hoogspanning', 'molens'], extra: opgavenblok,
-    kort: '<p>Wonen, werken, energie, water, natuur, spoor en Defensie willen allemaal ruimte, vaak op dezelfde plek. Op de kaart staan ze over elkaar. Zoom in voor losse plannen en namen, wijs iets aan om te zien wat het is, of zet soorten uit in de legenda.</p>',
+    kort: '<p>Wonen, werken, energie, water, natuur, spoor en Defensie willen allemaal ruimte, vaak op dezelfde plek. Op de kaart staan ze over elkaar. Kies iets op de kaart en lees wat het voor het energiebeeld betekent, wat het in de weg kan zitten en waar het kan helpen.</p>',
     antwoord(m, i) {
       const g = m.gebieden[i];
       return html`<p>${pct(w(m, 'nnn', i))} van ${g.naam} hoort bij het Natuurnetwerk en ${pct(w(m, 'n2k', i))} is Natura 2000-gebied. Op ${pct(w(m, 'gwb', i))} wordt het grondwater beschermd voor drinkwater; daar gelden regels voor boren en bodemenergie.</p>

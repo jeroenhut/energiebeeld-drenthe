@@ -128,7 +128,8 @@
     "data/lagen/net.json",
     "data/gebied.json",
     "data/kansen.json",
-    "data/buren.json"
+    "data/buren.json",
+    "data/effecten.json"
    ],
    "letop": "Indicatief en een momentopname. De netbeheerder beslist per aanvraag."
   },
@@ -484,7 +485,8 @@
     "bronnen/eigen/sectoren/sectorprofielen.csv"
    ],
    "data": [
-    "data/sectoren/profielen.json"
+    "data/sectoren/profielen.json",
+    "data/effecten.json"
    ],
    "letop": "Gemeten in het gebied van Liander, dus buiten Drenthe. Zonder schriftelijke toestemming mag er geen link staan naar de site van Liander."
   },
@@ -673,7 +675,8 @@
     "bronnen/rvo/aquathermie-effluentleidingen.geojson"
    ],
    "data": [
-    "data/lagen/warmte.json"
+    "data/lagen/warmte.json",
+    "data/effecten.json"
    ],
    "letop": "Theoretische hoeveelheden. Hoeveel ervan bruikbaar is, hangt af van afstand en vraag."
   },
@@ -691,7 +694,8 @@
     "bronnen/rvo/warmtenetten-in-ontwikkeling.geojson"
    ],
    "data": [
-    "data/lagen/warmte.json"
+    "data/lagen/warmte.json",
+    "data/effecten.json"
    ]
   },
   {
@@ -944,9 +948,10 @@
    "data": [
     "data/woningbouw.json",
     "data/lagen/ruimte.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/effecten.json"
    ],
-   "letop": "Vertrouwelijke plannen ontbreken en van Aa en Hunze staat er geen enkel plan in. 113 van de 299 plannen hebben geen plangrens; die staan op buurt-, wijk- of gemeenteniveau."
+   "letop": "Vertrouwelijke plannen ontbreken en van Aa en Hunze staat er geen enkel plan in. Voor die gemeente gebruiken we haar eigen lijst: 34 projecten, 929 woningen, zonder plek. 113 van de 299 plannen hebben geen plangrens; die staan op buurt-, wijk- of gemeenteniveau."
   },
   {
    "id": "ibis",
@@ -962,7 +967,8 @@
     "data/ibis.json",
     "data/lagen/ruimte.json",
     "data/gebied.json",
-    "data/sectoren/terreinen.json"
+    "data/sectoren/terreinen.json",
+    "data/effecten.json"
    ]
   },
   {
@@ -998,7 +1004,8 @@
    ],
    "data": [
     "data/lagen/natuur.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/effecten.json"
    ]
   },
   {
@@ -1015,7 +1022,8 @@
    ],
    "data": [
     "data/lagen/natuur.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/effecten.json"
    ]
   },
   {
@@ -1031,7 +1039,8 @@
     "bronnen/eigen/opgaven.json"
    ],
    "data": [
-    "data/lagen/opgaven.json"
+    "data/lagen/opgaven.json",
+    "data/effecten.json"
    ],
    "letop": "De lijst is niet volledig. Bij elke opgave staat de link naar het stuk zelf. Wat een opgave voor energie betekent, hebben wij erbij gezet. Plekken zijn bij benadering, en stippellijnen zijn schetsen van routes die nog niet vastliggen. De zones rond natuur zijn getekend op 500 meter; de provincie bepaalt de echte grens nog."
   },
@@ -1292,7 +1301,8 @@
     "data/energiebeeld.json",
     "data/lagen/ruimte.json",
     "data/gebied.json",
-    "js/inhoud/proces.js"
+    "js/inhoud/proces.js",
+    "data/effecten.json"
    ]
   },
   {
@@ -1399,9 +1409,55 @@
     "bronnen/eigen/sectoren/"
    ],
    "data": [
-    "data/sectoren/"
+    "data/sectoren/",
+    "data/effecten.json"
    ],
    "letop": "Een schatting op basis van sectorgemiddelden, geen meting van bedrijven."
+  },
+  {
+   "id": "omgevingsverordening",
+   "naam": "Omgevingsverordening Drenthe",
+   "houder": "Provincie Drenthe",
+   "groep": "ruimte",
+   "wat": "Regels voor grondwaterbeschermingsgebieden: geen bodemenergiesysteem dieper dan 3 meter (artikel 6.6)",
+   "licentie": "Officiële publicatie, vrij te gebruiken",
+   "link": "https://zoek.officielebekendmakingen.nl/prb-2025-2668.pdf",
+   "peil": "2025",
+   "ruw": [],
+   "data": [
+    "data/effecten.json"
+   ],
+   "letop": "Alleen de regel voor bodemenergie is gebruikt. Wat in een plan mag, bepaalt de provincie of de gemeente."
+  },
+  {
+   "id": "kentallen-warmtepomp",
+   "naam": "Netbelasting van individuele warmtepompen",
+   "houder": "Merosch",
+   "groep": "warmte",
+   "wat": "Hoeveel vermogen een warmtepomp op een koude dag gemiddeld per woning vraagt: 1,8 kilowatt gemeten in verbouwde huurwoningen, 0,4 (bodem) en 0,7 (lucht) voor nieuwbouw",
+   "licentie": "Openbaar rapport, cijfers met bronvermelding",
+   "link": "https://www.merosch.nl/media/pages/onderwerpen/energie/d4d77775db-1770042531/rapportage-netbelasting-individuele-warmtepomp.pdf",
+   "peil": "november 2024",
+   "ruw": [],
+   "data": [
+    "data/effecten.json"
+   ],
+   "letop": "Gemiddelden over veel woningen tegelijk. Voor één woning ligt de piek een stuk hoger."
+  },
+  {
+   "id": "eigen-effecten",
+   "naam": "Hoe plannen elkaar en het net raken",
+   "houder": "Drentse Energieaanpak, eigen berekening",
+   "groep": "beleid",
+   "wat": "Welke plannen voor woningen, bedrijven en stations samenvallen met vol net, beschermd grondwater, natuur, warmtebronnen en snelweg, en wat ze samen van het net vragen",
+   "licentie": "ODbL 1.0, © OpenStreetMap-bijdragers en Overture Maps Foundation",
+   "link": "https://github.com/jeroenhut/energiebeeld-drenthe/blob/main/scripts/site/bouw_effecten.py",
+   "peil": "december 2026",
+   "ruw": [],
+   "data": [
+    "data/effecten.json"
+   ],
+   "letop": "Een schatting met vaste regels en afstanden. Punten om samen na te lopen, geen conclusies."
   }
  ],
  "niet": [
