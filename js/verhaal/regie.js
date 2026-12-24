@@ -4,6 +4,7 @@ import { tussen } from '../kern/samen.js';
 import { bogen } from '../kaart/bogen.js';
 import { Klok, klokTijd } from '../kaart/klok.js';
 import { NACHT, GOUD, KLEUR, overKleur } from '../kaart/nacht.js';
+import { draaibaar, hoofdstukken, ruimte as vrij, schrijfNamen, smalBeeld } from './toneel.js';
 import { streek, windkracht, zonnestand } from './weer.js';
 
 const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,8 +24,8 @@ const kwartieren = uren => Array.from({ length: 96 }, (_, i) => { const [a, b, f
  */
 export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, samen, weg, buren }) {
   const n = m.aantal, kl = new Float32Array(n * 3), ho = new Float32Array(n), leg = $('.toelegenda', verhaal), paneel = $('[data-klok]', verhaal);
-  const smal = () => L.b < 820;
-  let scene = -1, nu = null, labels = [], tik = null, pak = null, zweef = 0, zonAan = 0, zonUur = 15, gezien = 0, vorigT = 0, breed = L.b;
+  const smal = () => smalBeeld(L);
+  let scene = -1, nu = null, labels = [], tik = null, zweef = 0, zonAan = 0, zonUur = 15, gezien = 0, vorigT = 0, breed = L.b;
 
   /* ---------- blokken ---------- */
   /** Zet hoogte en kleur per buurt; f geeft [hoogte, kleur, hoeveel kleur]. */
@@ -110,7 +111,7 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
       namen(lijst) {
         const som = {};
         for (const s of lijst) { if (s.soort.endsWith('uit')) som[s.b] = (som[s.b] || 0) + s.mw; if (s.soort === 'in') som[s.a] = (som[s.a] || 0) - s.mw; }
-        return Object.entries(som).filter(([, v]) => Math.abs(v) > 4).map(([k, v]) => ({ x: knopen[k][0], y: knopen[k][1], z: .012, t: k, s: `${nl(Math.abs(v))} MW ${v > 0 ? 'eruit' : 'erin'}`, kern: true, onder: k === 'Zwolle' }));
+        return Object.entries(som).filter(([, v]) => Math.abs(v) > 4).map(([k, v]) => ({ x: knopen[k][0], y: knopen[k][1], z: .012, t: k, s: `${nl(Math.abs(v))} MW ${v > 0 ? 'eruit' : 'erin'}`, kern: true, onder: k === 'Zwolle' && !smal() }));
       },
     },
     { // De hoogste winterpiek
@@ -208,7 +209,7 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     licht(nu.licht); paneel.classList.toggle('windpijl', !!nu.pijl);
     const metKlok = 'tijd' in nu || 'keuze' in nu || KLOK.has(s);
     paneel.hidden = !metKlok; leg.hidden = metKlok;
-    nu.begin(); nu.beeld(); $$('.hs', verhaal).forEach(h => h.classList.toggle('nu', +h.dataset.stap === s));
+    nu.begin(); nu.beeld();
   }
   const KLOK = new Set([0, 1, 2, 3, 4, 7]);
   function licht(s) {
@@ -219,19 +220,7 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
   }
   function legenda(titel, r) { zet(leg, html`<b>${titel}</b><ul>${r.map(([k, t]) => html`<li><i style="background:${k}"></i>${t}</li>`)}</ul>`); }
 
-  /** De kaart krijgt de ruimte die het tekstvak en het paneel overlaten. */
-  function ruimte() {
-    const hs = $(`.hs[data-stap="${Math.max(0, scene)}"]`, verhaal), vak = paneel.hidden ? leg : paneel, tekst = hs.firstElementChild;
-    if (smal()) {
-      // Op een telefoon staat de kaart bij de opening boven de tekst. Daarna heeft ze het hele scherm, tot de tekst eroverheen schuift.
-      const onder = scene > 0 ? 24 : tekst.offsetHeight + 24 + Math.max(0, L.h - hs.offsetHeight);
-      return { l: 0, r: 0, o: Math.min(onder, L.h * .52), b: Math.min(vak.offsetHeight + 24, L.h * .4) };
-    }
-    const links = tekst.getBoundingClientRect().right - verhaal.getBoundingClientRect().left + 24, rechts = L.b - vak.offsetLeft;
-    // Is er rechts van de tekst veel ruimte, dan schuift de kaart naast het paneel; anders staat ze erboven.
-    const naast = L.b - links - rechts > L.h * .95;
-    return { l: Math.min(links, L.b * .5), r: naast ? rechts * .6 : 30, o: naast ? 30 : Math.min(vak.offsetHeight + 30, L.h * .24), b: 40 };
-  }
+  const ruimte = () => vrij(verhaal, L, paneel.hidden ? leg : paneel, Math.max(0, scene));
   function beeld(kantel, draai, duur = 1500, vak = HEEL) { L.uitsnede = ruimte(); L.naarVak(vak, duur, { kantel, draai }); }
 
   L.perBeeld = t => {
@@ -250,7 +239,7 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
       L.zon = [x * f, y * f, laag, zonAan * (paneel.hidden ? .4 : 1) * Math.max(0, Math.min(1, z * 9 + .3))];
     }
     // Van dichtbij schuift de camera langzaam om de molens heen.
-    if (nu.slierten && !rustig && !pak && !L.camVan && zweef > 0) { const s = dt * Math.min(.022, zweef); L.cam.draai += s; zweef -= s; wijs(); door = true; }
+    if (nu.slierten && !rustig && !gepakt() && !L.camVan && zweef > 0) { const s = dt * Math.min(.022, zweef); L.cam.draai += s; zweef -= s; wijs(); door = true; }
     if (nu.bogen && !rustig) door ||= 'rustig';
     return door;
   };
@@ -261,25 +250,9 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     for (const [naam, x, y, ringen] of buren) {
       c.beginPath(); for (const r of ringen) { for (let i = 0; i < r.length; i += 2) { const p = L.punt(r[i], r[i + 1]); i ? c.lineTo(...p) : c.moveTo(...p); } c.closePath(); }
       c.fillStyle = 'rgba(255,255,255,.028)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.16)'; c.stroke();
-      if (scene === 0 && smal()) continue;         // daar staat de tekst over de buurprovincies heen
       c.fillStyle = 'rgba(207,195,216,.6)'; c.fillText(naam, ...L.punt(x, y));
     }
     c.restore();
-  }
-  function schrijf(c, namen) {
-    const nacht = verhaal.dataset.licht === 'nacht', geweest = [];
-    c.textBaseline = 'middle'; c.lineJoin = 'round';
-    for (const p of namen) {
-      c.font = '600 13px Archivo, sans-serif';
-      const [x, y] = L.punt(p.x, p.y, p.b == null ? p.z ?? .012 : L.nu[p.b * 4 + 3]), b = Math.max(c.measureText(p.t).width, c.measureText(p.s).width), yy = p.onder ? y + 34 : y - 34;
-      const tx = Math.max(8, Math.min(x, L.b - b - 10)), vak = [tx - 4, yy - 20, tx + b + 4, yy + 18];
-      if (x < 0 || x > L.b || y > L.h || geweest.some(g => vak[0] < g[2] && vak[2] > g[0] && vak[1] < g[3] && vak[3] > g[1])) continue;
-      geweest.push(vak);
-      c.strokeStyle = nacht ? '#ffffff80' : '#21142a80'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x, p.onder ? yy - 17 : yy + 14); c.stroke();
-      if (p.kern) { c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fillStyle = '#fff'; c.fill(); }
-      c.fillStyle = nacht ? '#fff' : '#21142a'; c.strokeStyle = nacht ? '#170b1e' : '#e6e9f2'; c.lineWidth = 4;
-      c.strokeText(p.t, tx, yy - 8); c.fillText(p.t, tx, yy - 8); c.font = '400 12px Archivo, sans-serif'; c.strokeText(p.s, tx, yy + 7); c.fillText(p.s, tx, yy + 7);
-    }
   }
   L.tekenLagen = c => {
     if (!nu) return;
@@ -287,34 +260,17 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     nu.onder?.(c, gezien);
     const lijst = nu.bogen?.();
     if (lijst) bogen(c, L, lijst, gezien, { hoogste: nu.schaal, stil: rustig, hoog: nu.hoog });
-    schrijf(c, tik ? [tik] : nu.namen ? nu.namen(lijst) : klok.staatStil ? labels : []);
+    schrijfNamen(c, L, tik ? [tik] : nu.namen ? nu.namen(lijst) : klok.staatStil ? labels : [], verhaal.dataset.licht === 'nacht');
   };
 
   /* ---------- bediening ---------- */
-  // Opzij slepen draait de kaart, tikken noemt de buurt. Omhoog en omlaag vegen blijft gewoon scrollen.
-  const vak = L.el;
-  vak.addEventListener('pointerdown', e => { if (e.button) return; pak = { id: e.pointerId, x: e.clientX, y: e.clientY, draai: L.cam.draai, los: false }; zweef = 0; });
-  vak.addEventListener('pointermove', e => {
-    if (!pak || e.pointerId !== pak.id) return;
-    const dx = e.clientX - pak.x;
-    if (!pak.los && Math.abs(dx) < 7) return;
-    if (!pak.los) { pak.los = true; vak.setPointerCapture(e.pointerId); vak.classList.add('sleept'); }
-    L.camera({ draai: pak.draai + dx * .006 }, 0); wijs();
+  const gepakt = draaibaar(L, {
+    bijPak: () => { zweef = 0; }, bijDraai: wijs,
+    bijTik(b) { if (b < 0 || tik?.b === b) { tik = null; return; } const g = m.buurt(b); tik = { b, x: g.x, y: g.y, t: g.naam, get s() { return nu.uitleg ? nu.uitleg(b) : nettoUitleg(b); } }; },
   });
-  const los = e => {
-    if (!pak || e.pointerId !== pak.id) return;
-    const was = pak; pak = null; vak.classList.remove('sleept');
-    if (e.type !== 'pointerup' || was.los || Math.hypot(e.clientX - was.x, e.clientY - was.y) > 9) return;
-    const v = vak.getBoundingClientRect(), b = L.kies(e.clientX - v.left, e.clientY - v.top);
-    if (b < 0 || tik?.b === b) tik = null; else { const g = m.buurt(b); tik = { b, x: g.x, y: g.y, t: g.naam, get s() { return nu.uitleg ? nu.uitleg(b) : nettoUitleg(b); } }; }
-    L.vraag();
-  };
-  vak.addEventListener('pointerup', los); vak.addEventListener('pointercancel', los);
-
-  const kijk = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting && +e.target.dataset.stap !== scene) naar(+e.target.dataset.stap); }, { rootMargin: '-50% 0px -50% 0px' });
-  $$('.hs', verhaal).forEach(h => kijk.observe(h));
+  const hs = hoofdstukken(verhaal, L, naar);
   const einde = new IntersectionObserver(([e]) => { const k = document.querySelector('.kop'); if (!e.isIntersecting && e.boundingClientRect.top < 0) k.classList.remove('nacht'); else k.classList.toggle('nacht', verhaal.dataset.licht === 'nacht'); }, { rootMargin: '0px 0px -92% 0px' });
   einde.observe(verhaal);
-  L.herpas = () => { if (nu && Math.abs(L.b - breed) > 40) { breed = L.b; const c = L.camNaar || L.cam; L.uitsnede = ruimte(); nu.beeld(); L.camera({ kantel: c.kantel, draai: c.draai }, 0); } };
-  return () => { kijk.disconnect(); einde.disconnect(); };
+  L.herpas = () => { if (nu && Math.abs(L.b - breed) > 40) { hs.herpas(); breed = L.b; const c = L.camNaar || L.cam; L.uitsnede = ruimte(); nu.beeld(); L.camera({ kantel: c.kantel, draai: c.draai }, 0); } };
+  return () => { hs.weg(); einde.disconnect(); };
 }

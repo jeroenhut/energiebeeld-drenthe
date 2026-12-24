@@ -2,7 +2,7 @@
  * Het klokpaneel bij een kaart die een dag afspeelt: het cijfer van dit moment, een grafiek van de hele dag met een schuif,
  * een knop om af te spelen en een regel met het weer. De dag begint na middernacht vanzelf opnieuw.
  */
-import { html, zet, $, $$, icoon } from '../kern/basis.js';
+import { html, zet, $, $$, nl, icoon } from '../kern/basis.js';
 
 const B = 288, H = 56, KWARTIEREN = 96;
 export const klokTijd = q => { const k = Math.floor(q) % KWARTIEREN; return `${String(Math.floor(k / 4)).padStart(2, '0')}:${String(k % 4 * 15).padStart(2, '0')}`; };
@@ -57,11 +57,11 @@ export class Klok {
   }
 
   /** Een verdeling van dit moment als balk met de getallen eronder: [{ naam, kleur, v }]. */
-  delen(lijst, eenheid = 'MW') {
+  delen(lijst, eenheid = 'MW', dec = 0) {
     const el = this.k('delen'); el.hidden = !lijst;
     if (!lijst) { el.replaceChildren(); return; }
     if (el.childElementCount !== 2 || el.lastElementChild.childElementCount !== lijst.length) zet(el, html`<div>${lijst.map(l => html`<i style="background:${l.kleur}"></i>`)}</div><dl>${lijst.map(l => html`<div><dt><i style="background:${l.kleur}"></i>${l.naam}</dt><dd></dd></div>`)}</dl>`);
-    lijst.forEach((l, i) => { el.firstElementChild.children[i].style.flexGrow = Math.max(0, l.v); const t = `${Math.round(l.v)} ${eenheid}`, dd = el.lastElementChild.children[i].lastElementChild; if (dd.textContent !== t) dd.textContent = t; });
+    lijst.forEach((l, i) => { el.firstElementChild.children[i].style.flexGrow = Math.max(0, l.v); const t = `${nl(l.v, dec)} ${eenheid}`, dd = el.lastElementChild.children[i].lastElementChild; if (dd.textContent !== t) dd.textContent = t; });
   }
 
   /** Stelt in hoe de dag loopt: `duur` in ms voor een etmaal, `stil`: [kwartier, ms] waar de klok even blijft staan. */

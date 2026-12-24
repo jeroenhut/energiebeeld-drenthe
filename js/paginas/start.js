@@ -87,6 +87,7 @@ const pagina = () => html`
       <h2>Buurten kunnen elkaar helpen</h2>
       <p data-v="kansen"></p><p>In de zomer kan dat overdag bijna overal, in de winter nauwelijks: dan heeft bijna elke buurt tegelijk stroom nodig. Kies in het paneel een dag om het verschil te zien.</p>
       <p><a class="knop stil2 klein2" href="#gebied/drenthe?dag=zomer">Bekijk dit voor je eigen gemeente ${icoon('pijl')}</a></p>
+      <p><a class="knop stil2 klein2" href="#zonnepark">Volg de stroom van zonnepark naar bedrijventerrein ${icoon('pijl')}</a></p>
     </div></article>
   </div>
 </section>
@@ -94,7 +95,7 @@ const pagina = () => html`
 <section class="scenario nachtvak" id="scenario"><div class="wikkel">
   <header><h2>Bouw zelf een scenario voor 2050</h2>
   <p>Hoe het verder gaat, hangt af van keuzes. Zet er een aan en zie direct wat die in Drenthe doet, uur voor uur. Tevreden? Dan rekent het Energietransitiemodel (ETM) van Quintel jouw scenario precies door en open je het daar. Het is hetzelfde model waarmee alle provincies hun energiebeeld doorrekenen.</p></header>
-  <div class="bouw"><div><ul class="bkeuzes"></ul><div class="bmini" aria-hidden="true"></div></div><div class="jaarpaneel"></div></div>
+  <div class="bouw"><div><div class="bmini" aria-hidden="true"></div><ul class="bkeuzes"></ul></div><div class="jaarpaneel"></div></div>
   ${stappen()}
 </div></section>
 

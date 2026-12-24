@@ -7,7 +7,7 @@ import { DIEPER, diepId } from '../inhoud/dieper.js';
 import { jaarbalken, netbalken } from './beelden.js';
 import { VROEGER, EIGEN_SCHAAL, KOP, zeker } from '../inhoud/vroeger.js';
 import { Stroombeeld, stroomtabel } from './stroombeeld.js';
-import { Eeuwen, jaarblok, eeuwbeeld, pj as pjKlein } from './vroeger.js';
+import { Eeuwen, jaarblok, eeuwbeeld, jarenlijst, pj as pjKlein } from './vroeger.js';
 import { adres, naarEtm } from '../paginas/vooruit.js';
 
 const pj = v => nl(v, v < 10 ? 1 : 0), twh = v => nl(v * PJ_TWH, v * PJ_TWH < 10 ? 1 : 0), pct = v => nl(v * 100) + '%';
@@ -32,7 +32,7 @@ export async function maak(el, etm, s) {
   }
   const stop = () => { klok.forEach(clearTimeout); klok = []; speel.disabled = false; };
 
-  const jaren = st => st.id === 'drenthe' ? [...VROEGER, ...JAREN] : JAREN;
+  const jaren = st => st.id === 'drenthe' ? jarenlijst(st.alle) : JAREN;
   const lijst = (st, j) => VROEGER.includes(j) ? eeuwen.lijst(j) : stromen[st.g][SOORT[j]];
   const bruto = l => l.filter(([a]) => !['stroom', 'net', 'h2'].includes(a)).reduce((t, x) => t + x[2], 0);
   function stroom(st, j, duur) {
@@ -40,13 +40,13 @@ export async function maak(el, etm, s) {
     jaartal.textContent = j;
     V('schaal').hidden = !klein;
     if (klein) zet(V('schaal'), html`<p><b>${pjKlein(eeuwen.tot(j))} PJ</b>, ${nl(eeuwen.tot(j) / eeuwen.tot(2023) * 100, 1)}% van het gebruik in 2023</p><span class="schaalbalk" aria-hidden="true"><i style="width:${eeuwen.tot(j) / eeuwen.tot(2023) * 100}%"></i></span><button type="button" class="knop stil2 klein2" data-waar aria-pressed="${waar}">${waar ? 'Vul het beeld' : 'Op de schaal van nu'}</button>`);
-    if (st.id === 'drenthe') { zet(V('kop'), html`<b>${KOP[j]}.</b> Links de bronnen, rechts waar het voor nodig is, in petajoule per jaar. ${VROEGER.includes(j) ? zeker(eeuwen.vroeger[j].marge) + '.' : 'Klik op een naam voor meer.'}`); wijsEeuw(j); }
+    if (st.id === 'drenthe') { zet(V('kop'), html`<b>${KOP[j]}.</b> Links de bronnen, rechts waar het voor nodig is, in petajoule per jaar. ${VROEGER.includes(j) ? zeker(eeuwen.vroeger[j].marge) + '.' : 'Klik op een naam voor meer.'}`); wijsEeuw(j, jaren(st)); }
     beeld.zet(l, top, `Energiestromen in ${st.naam} in ${j}. De tabel hieronder noemt alle waarden.`, duur, { open: !VROEGER.includes(j), ...(eigen ? { plaatsen: 5 } : {}) });
   }
   function werkBij(st) {
     const eerst = vorig; vorig = st;
     kijk(st, !!eerst && !eerst.kijk);
-    if (eerst && eerst.g === st.g && eerst.j === st.j) return;     // alleen het paneel ging open of dicht
+    if (eerst && eerst.g === st.g && eerst.j === st.j && eerst.alle === st.alle) return;     // alleen het paneel ging open of dicht
     stop();
     const heeft = !!stromen[st.g];
     for (const k of ['.stroombeeld', '.speler', '[data-v=tabelvak]']) $(k, el).hidden = !heeft;

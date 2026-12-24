@@ -1,6 +1,9 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-24', regels: [
+    ['nieuw', 'Van zonnepark naar bedrijventerrein: een voorbeeld bij Coevorden dat een zomerdag en een winterdag afspeelt. Overdag komt de stroom van zonneparken in de buurt, na zonsondergang van buiten. Het is een berekening op gemeten cijfers per buurt.'],
+    ['verbeterd', 'De site werkt beter op een telefoon: in het verhaal blijft de kaart boven in beeld en schuift de tekst eronder door, en tabbladen, gebieden en jaren staan op één schuifrij.'],
+    ['gewijzigd', 'Energie door de eeuwen heen toont eerst zes jaren: 1800, 1900, 1950, 2010, 2023 en 2050. Met Alle jaren zie je ook 1500, 1990, 2020 en 2040.'],
     ['nieuw', 'Bouw je scenario: zet keuzes aan en uit, zoals geen nieuwe zonneparken, twee keer zoveel wind of betere isolatie, en zie direct wat ze in 2050 doen met de stroom van buiten, de stroom die blijft liggen, het gas en de pieken op het net. Ook voor elk uur van het jaar. Het staat op de voorpagina en op het tabblad dat eerst Verschilmakers heette.'],
     ['nieuw', 'Je eigen scenario gaat rechtstreeks naar het Energietransitiemodel (ETM) van Quintel. Dat rekent het vanaf de site precies door, en daarna open je het in het model zelf. Met een link deel je het met anderen.'],
     ['nieuw', 'Energie in Drenthe vanaf 1500: het stroombeeld laat nu ook 1500, 1800, 1900, 1950, 1990, 2010 en 2020 zien, met een grafiek over vijf eeuwen. 2010 en 2020 zijn gemeten, 1990 is teruggerekend en alles daarvoor is een reconstructie. Per jaar staat erbij welke aannames en bronnen we hebben gebruikt.'],

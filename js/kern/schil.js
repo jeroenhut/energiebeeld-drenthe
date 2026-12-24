@@ -6,7 +6,7 @@ import { VERDIEPING } from '../inhoud/verdieping.js';
 
 /** Pad naar de hoofdsite: leeg op de hoofdsite zelf, '../' in de verdieping (staat op <body data-thuis>). */
 const THUIS = document.body.dataset.thuis ?? '';
-const TITEL = { verkennen: 'Verkennen', vooruit: 'Vooruitkijken', uitwerken: 'Uitwerken', stand: 'Stand van zaken', bronnen: 'Bronnen' };
+const TITEL = { verkennen: 'Verkennen', vooruit: 'Vooruitkijken', uitwerken: 'Uitwerken', stand: 'Stand van zaken', bronnen: 'Bronnen', zonnepark: 'Van zonnepark naar bedrijventerrein' };
 
 export function navigatie(r) {
   const g = r.gebied || 'drenthe', hier = p => r.pagina === p ? html`aria-current="page"` : '';
@@ -24,6 +24,9 @@ export function schilAan() {
     try { localStorage.setItem('kleur', k); } catch { /* opslag staat uit */ }
     dispatchEvent(new CustomEvent('kleurstand'));
   };
+  // De rand van de browser op een telefoon krijgt de kleur van de pagina: donker bij het verhaal, licht op een lichte pagina.
+  const rand = $('meta[name=theme-color]'), kop = $('.kop'), kleurRand = () => { rand.content = kop.classList.contains('nacht') ? '#170b1e' : document.documentElement.dataset.kleur === 'donker' ? '#130a18' : '#f5f3f7'; };
+  const meekijken = new MutationObserver(kleurRand); meekijken.observe(kop, { attributeFilter: ['class'] }); meekijken.observe(document.documentElement, { attributeFilter: ['data-kleur'] }); kleurRand();
   // Papier is wit: afdrukken gaat altijd met de lichte kleuren.
   const d = document.documentElement.dataset; let scherm;
   addEventListener('beforeprint', () => { scherm = d.kleur; delete d.kleur; });
@@ -44,9 +47,9 @@ const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 /** Alles wat te vinden is: thema's, gebieden, losse pagina's en de verdieping. */
 function vindbaar(m) {
   const soort = g => ['gemeente', 'provincie'].includes(g.soort) ? g.soort : g.soort === 'cluster' ? 'energiecluster' : `${g.soort} in ${m.gebieden[m.gemeenteVan(g.i)].naam}`;
-  return [...THEMAS.map(t => [t.naam, 'thema', '#thema/' + t.id]), ...m.gebieden.map(g => [g.naam, soort(g), '#gebied/' + g.id]), ['Van nu naar 2050', 'vooruitkijken', '#vooruit/nu'], ['Uur voor uur: tekort en overschot', 'vooruitkijken', '#vooruit/uren'], ['Drenthe en de buurprovincies', 'vooruitkijken', '#vooruit/buren'], ['Vijf eeuwen energie in Drenthe', 'geschiedenis', '#vooruit/nu?j=1900&naar=eeuwen'],
+  return [...THEMAS.map(t => [t.naam, 'thema', '#thema/' + t.id]), ...m.gebieden.map(g => [g.naam, soort(g), '#gebied/' + g.id]), ['Van nu naar 2050', 'vooruitkijken', '#vooruit/nu'], ['Uur voor uur: tekort en overschot', 'vooruitkijken', '#vooruit/uren'], ['Drenthe en de buurprovincies', 'vooruitkijken', '#vooruit/buren'], ['Energie in Drenthe vanaf 1500', 'geschiedenis', '#vooruit/nu?j=1900&naar=eeuwen'],
     ...[[1500, 'haardvuur en trekdieren'], [1800, 'turf uit eigen veen'], [1900, 'turf voor het hele land'], [1950, 'steenkool en olie'], [1990, 'aardgas'], [2010], [2020]].map(([j, t]) => [`Energie in ${j}${t ? ': ' + t : ''}`, 'geschiedenis', '#vooruit/nu?j=' + j]),
-    ['Bouw je eigen scenario voor 2050 (ETM)', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Energiebeeld Drenthe in opbouw', 'rapport', '#uitwerken/drenthe'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
+    ['Van zonnepark naar bedrijventerrein, bij Coevorden', 'voorbeeld', '#zonnepark'], ['Bouw je eigen scenario voor 2050 (ETM)', 'vooruitkijken', '#vooruit/verschil'], ['Uitgangspunten voor 2040 en 2050 (ETM)', 'vooruitkijken', '#vooruit/uitgangspunten'], ['Energiebeeld Drenthe in opbouw', 'rapport', '#uitwerken/drenthe'], ['Stand van zaken', 'planning en rollen', '#stand'], ['Bronnen', 'data en licenties', '#bronnen'],
     ...VERDIEPING.flatMap(g => g.paginas.map(p => [p.naam, 'verdieping', 'verdieping/#' + p.id]))].map(([t, s, l]) => ({ t, s, l: THUIS + l, p: plat(t) }));
 }
 

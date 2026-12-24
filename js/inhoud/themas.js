@@ -87,7 +87,7 @@ export const THEMAS = [
     },
     uitwerking: ['Welke bedrijven willen elektrificeren, en wat doet dat met de piek op het net?', 'Welke terreinen kunnen samen een energiehub vormen, met opwek, opslag en afspraken over het net?', 'Is er restwarmte, of juist vraag naar waterstof of groen gas?'],
     onbekend: ['Bedrijven met een aansluiting direct op het landelijke net ontbreken in de meetdata per buurt.', 'Restwarmte en plannen van bedrijven zijn niet openbaar.', 'Nieuwe bedrijventerreinen staan nog niet in de landelijke lijst.'],
-    verdiep: [['bedrijven', 'Bedrijventerreinen en hun netruimte']],
+    verdiep: [['#zonnepark', 'Voorbeeld: een bedrijventerrein op stroom van zonneparken in de buurt'], ['bedrijven', 'Bedrijventerreinen en hun netruimte']],
   },
   {
     id: 'vervoer', naam: 'Vervoer', icoon: 'vervoer', ramp: 'vraag', kleur: 'var(--vraag)', hoofd: ['autohh'],
@@ -122,7 +122,7 @@ export const THEMAS = [
     },
     uitwerking: ['Waar kan opwek direct naast vraag komen, zodat er minder over het net hoeft?', 'Wat doen we met het overschot op zonnige middagen: opslaan, verschuiven of omzetten?', 'Welke projecten in de pijplijn hebben al een plek op het net?'],
     onbekend: ['In Aa en Hunze, Borger-Odoorn, Hoogeveen en Midden-Drenthe ontbreken grote parken in de meetdata per buurt.', 'Vermogen en ligging per zonnepark zijn bij de provincie opgevraagd.', 'Projecten die nog geen vergunning hebben, tonen we alleen als totaal.'],
-    verdiep: [['tijdlijn', 'Teruglevering per kwartier'], ['energiebeeld', 'Projecten op de kaart']],
+    verdiep: [['#zonnepark', 'Voorbeeld: van zonnepark naar bedrijventerrein, van middag tot nacht'], ['tijdlijn', 'Teruglevering per kwartier'], ['energiebeeld', 'Projecten op de kaart']],
   },
   {
     id: 'warmte', naam: 'Warmte en gas', icoon: 'warmte', ramp: 'warmte', kleur: 'var(--warmte)', hoofd: ['cv'],
@@ -184,7 +184,7 @@ export const THEMAS = [
     },
     uitwerking: ['Welke bedrijven kunnen hun gebruik verschuiven, en wat hebben ze daarvoor nodig?', 'Waar helpt een batterij het net, en waar maakt die het juist drukker?', 'Kunnen buren met een overschot en buren met een tekort afspraken maken?'],
     onbekend: ['De berekening kijkt naar aansluitingen, niet naar de kabels ertussen.', 'Grote batterijen zijn alleen als landelijk totaal bekend.', 'Contracten met flexibele tarieven of tijden zijn niet openbaar.'],
-    verdiep: [['oplossingen', 'Oplossingen per gebied'], ['kansen', 'Rekenhulp: wat bespaart het op de piek?'], ['energiebeeld', 'Koppelkansen op de kaart']],
+    verdiep: [['#zonnepark', 'Voorbeeld: van zonnepark naar bedrijventerrein, van middag tot nacht'], ['oplossingen', 'Oplossingen per gebied'], ['kansen', 'Rekenhulp: wat bespaart het op de piek?'], ['energiebeeld', 'Koppelkansen op de kaart']],
   },
   {
     id: 'ruimte', naam: 'Ruimte', icoon: 'ruimte', ramp: 'ruimte', kleur: 'var(--ruimte)', hoofd: ['wbn'],

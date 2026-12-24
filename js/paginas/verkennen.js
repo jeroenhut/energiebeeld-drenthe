@@ -122,7 +122,7 @@ function rij(c) {
 function vervolg({ m, s, t }) {
   return html`<section class="vervolg"><details class="uitklap" open><summary>Vragen voor de gebiedsuitwerking</summary><div><ul class="vragen">${t.uitwerking.map(x => html`<li>${x}</li>`)}</ul></div></details>
     <details class="uitklap"><summary>Wat deze cijfers niet laten zien</summary><div><ul class="vragen mist">${t.onbekend.map(x => html`<li>${x}</li>`)}</ul></div></details>
-    ${t.verdiep.length ? html`<details class="uitklap"><summary>Verdieping</summary><div><ul class="linklijst">${t.verdiep.map(([r, n]) => html`<li><a href="verdieping/#${r}">${n}</a></li>`)}</ul></div></details>` : ''}</section>`;
+    ${t.verdiep.length ? html`<details class="uitklap"><summary>Verdieping</summary><div><ul class="linklijst">${t.verdiep.map(([r, n]) => html`<li><a href="${r[0] === '#' ? r : 'verdieping/#' + r}">${n}</a></li>`)}</ul></div></details>` : ''}</section>`;
 }
 
 /* ---------- per gebied ---------- */
@@ -135,6 +135,7 @@ function dieper({ m, s }) {
     ? [[met('gebied', g.sleutel), `Dagprofiel, pieken en netbelasting van ${g.naam}`], [met('energiebeeld', naam), `Kaart met koppelkansen en projecten in ${naam}`], [met('woningbouw', naam), `Woningbouwplannen in ${naam}`],
       [met('bedrijven', naam), `Bedrijventerreinen in ${naam}`], [met('laden', naam), `Laden van vracht- en bestelauto’s in ${naam}`], ['#vooruit/uitgangspunten?naar=basis', 'Startcijfers van het Energietransitiemodel naast de metingen']]
     : [['vergelijken', 'Alle gemeenten, wijken en buurten vergelijken'], ['energiebeeld', 'Kaart met koppelkansen, projecten en planning'], ['tijdlijn', 'Een jaar elektriciteit per kwartier'], ['net', 'Netcapaciteit en wachtrij per voedingsgebied'], ['#vooruit', 'Vooruitkijken naar 2040 en 2050'], ['#vooruit/uitgangspunten?naar=basis', 'Startcijfers van het Energietransitiemodel naast de metingen']];
+  if (naam === 'Coevorden') l.unshift(['#zonnepark', 'Voorbeeld: van zonnepark naar bedrijventerrein, van middag tot nacht']);
   return html`<section><h2 class="tussenkop">Meer detail</h2><ul class="linklijst">${l.map(([r, n]) => html`<li><a href="${r[0] === '#' ? r : 'verdieping/#' + r}">${n}</a></li>`)}</ul></section>`;
 }
 function gebiedsblad(c) {

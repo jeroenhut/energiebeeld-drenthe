@@ -6,7 +6,7 @@ import { THEMAS, THEMA } from './inhoud/themas.js';
 
 const PAGINAS = {
   start: () => import('./paginas/start.js'), verkennen: () => import('./paginas/verkennen.js'), vooruit: () => import('./paginas/vooruit.js'), uitwerken: () => import('./paginas/uitwerken.js'),
-  stand: () => import('./paginas/stand.js'), bronnen: () => import('./paginas/bronnen.js'),
+  stand: () => import('./paginas/stand.js'), zonnepark: () => import('./paginas/zonnepark.js'), bronnen: () => import('./paginas/bronnen.js'),
 };
 
 /** '#thema/warmte?g=emmen' wordt { pagina, ingang, thema, gebied, vraag }. */

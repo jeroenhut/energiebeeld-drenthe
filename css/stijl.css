@@ -78,12 +78,13 @@ main:focus{outline:0}
 .diepte i{height:3px;background:currentColor;opacity:.24;border-radius:.5px}
 .diepte[data-n="1"] i:nth-child(n+3),.diepte[data-n="2"] i:nth-child(n+2),.diepte[data-n="3"] i{opacity:1;background:var(--lila)}
 .kop.nacht{--inkt:#f4eff7;--inkt2:#c9bdd2;--op2:#ffffff1f;--rand:#ffffff1f;background:#170b1e;color:#f4eff7}
-body[data-pagina=start] .proef{background:#170b1e;border-color:#ffffff1f;color:#c9bdd2}
-body[data-pagina=start] .proef u{color:#c4b1fb}
+body:is([data-pagina=start],[data-pagina=zonnepark]) .proef{background:#170b1e;border-color:#ffffff1f;color:#c9bdd2}
+body:is([data-pagina=start],[data-pagina=zonnepark]) .proef u{color:#c4b1fb}
 .proef{background:var(--op2);border-bottom:1px solid var(--rand);font-size:.8125rem;line-height:1.45;color:var(--inkt2)}
 .proef summary{list-style:none;cursor:pointer;padding:8px 0;display:flex;gap:10px;align-items:baseline;justify-content:center}
 .proef summary::-webkit-details-marker{display:none}
 .proef summary u{color:var(--accent);text-underline-offset:.18em;white-space:nowrap}
+.proef .kort,.alleensmal{display:none}
 .proef div{padding:0 0 14px;max-width:86ch;margin-inline:auto}
 .voet{margin-top:96px;border-top:1px solid var(--rand);padding:40px 0 56px;color:var(--inkt2);font-size:.875rem}
 .voet .wikkel{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px 48px}
@@ -206,15 +207,18 @@ i.vorm.molen{width:15px;height:15px;border-radius:0;clip-path:polygon(44% 0,56% 
   .wikkel{width:calc(100% - 32px)}
   .merk{gap:10px;font-size:.9375rem}.merk img{height:30px}
   .kop .wikkel{gap:8px}.kop .extra button{padding:0 10px}
-  .sectie{padding-top:56px}
+  .sectie{padding-top:56px}main>.sectie:first-child{padding-top:28px}
+  .alleensmal{display:inline}.alleenbreed{display:none}
   .kaartje{padding:18px}
   .voet .wikkel{grid-template-columns:1fr}
-  .proef summary{justify-content:flex-start;padding-inline:16px}
+  .proef summary{justify-content:space-between;padding-inline:16px;min-height:36px;align-items:center}.proef .kort{display:inline}.proef .lang{display:none}
 }
 @media (max-width:380px){
   .merk{gap:7px;font-size:.8125rem}
   .kop .wikkel{gap:4px}.kop .extra button{padding:0 8px}
 }
+/* Met een vinger is een knop van 36 pixels lastig te raken. */
+@media (pointer:coarse){.keuzes a,.lagenkeuze button,.niveaus button,.klok-keuze button{min-height:42px}.meer,.uitklap>summary{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* ---------- 7. Afdrukken ---------- */

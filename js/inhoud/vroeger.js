@@ -2,6 +2,11 @@
 import { nl } from '../kern/basis.js';
 
 export const VROEGER = [1500, 1800, 1900, 1950, 1990, 2010, 2020];
+/**
+ * De jaren die standaard in beeld staan. Elk jaar laat een ander Drenthe zien: trekdieren en turf (1800), turf voor het hele land (1900),
+ * steenkool en de eerste olie (1950), aardgas en het hoogste gebruik (2010), nu (2023) en het scenario (2050). De rest staat achter "Alle jaren".
+ */
+export const KERNJAREN = [1800, 1900, 1950, 2010, 2023, 2050];
 /** Tot en met dit jaar is het gebruik zo klein dat het stroombeeld een eigen schaal krijgt. */
 export const EIGEN_SCHAAL = 1950;
 
@@ -12,7 +17,7 @@ export const zeker = marge => marge <= 5 ? 'Gemeten' : marge <= 15 ? `Teruggerek
 /** Eén regel per jaar, ook tijdens het afspelen. */
 export const KOP = {
   1500: 'Haardvuur en trekdieren', 1800: 'Turf uit het eigen veen', 1900: 'Drenthe levert turf aan het hele land', 1950: 'Kolen in de kachel, olie in de grond',
-  1990: 'Aardgas en de auto', 2010: 'Het hoogste gebruik van deze tien jaren', 2020: 'Zonnepanelen op het dak en in het veld',
+  1990: 'Aardgas en de auto', 2010: 'Aardgas op het hoogtepunt', 2020: 'Zonnepanelen op het dak en in het veld',
   2023: 'Nu nog vooral gas en olie', 2040: 'Minder gas, meer stroom', 2050: 'Vooral stroom, van zon en van buiten',
 };
 const keer = (a, b) => nl(a / b);
@@ -32,8 +37,8 @@ export const EEUWDELEN = [
   ['oud', 'Turf, hout en voer', ['dier', 'hout', 'turf'], 'turf'], ['kool', 'Steenkool', ['kool'], 'kool'], ['olie', 'Olie', ['olie'], 'olie'], ['gas', 'Aardgas', ['gas'], 'gas'],
   ['buiten', 'Stroom en waterstof van buiten', ['invoer', 'h2in', 'kern'], 'stroom'], ['bio', 'Biomassa, afval en bodem', ['bio', 'bodem'], 'bio'], ['zon', 'Zon en wind', ['zon', 'wind'], 'zon'],
 ];
-/** Onder de kolommen: hoe de jaren aan hun cijfers komen, met het aantal kolommen. */
-export const EEUWSOORT = [['Reconstructie', 5], ['Gemeten', 2], ['Model', 3]];
+/** Onder de kolommen: hoe een jaar aan zijn cijfers komt. */
+export const herkomst = j => j < 2000 ? 'Reconstructie' : j < 2023 ? 'Gemeten' : 'Model';
 /** Wat er in vijf eeuwen opvalt. */
 export const OPVALT = [
   c => ['Tot 1900 draait Drenthe op eigen grond', `Turf, hout en voer leveren in 1500 en 1800 ${nl(Math.min(...[1500, 1800].map(j => c.groep(j, 'oud'))) * 100)}% of meer van alle energie. In 1900 is dat nog ${nl(c.groep(1900, 'oud') * 100)}%.`],

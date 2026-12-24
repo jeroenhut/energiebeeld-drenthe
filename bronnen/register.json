@@ -56,7 +56,8 @@
     "data/stroom.json",
     "data/koppel.json",
     "data/kansen.json",
-    "data/stromen.json"
+    "data/stromen.json",
+    "data/zonnepark.json"
    ],
    "letop": "Zonder schriftelijke toestemming mag er geen link staan naar het portaal of naar netbeheerders. Kleine buurten zijn afgeschermd. Aansluitingen direct op het net van TenneT en een deel van de grote parken ontbreken."
   },
@@ -339,7 +340,8 @@
    "data": [
     "data/dagen.json",
     "data/wind.json",
-    "data/stromen.json"
+    "data/stromen.json",
+    "data/zonnepark.json"
    ]
   },
   {
