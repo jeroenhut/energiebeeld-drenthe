@@ -66,13 +66,13 @@
   {
    "id": "kassen", "groep": "wonen", "icoon": "werken",
    "naam": "Misschien een nieuw kassengebied bij Wijster",
-   "wanneer": "nog geen planning",
+   "wanneer": "besluit uitgesteld tot de nieuwe bestuursperiode",
    "stand": ["idee", "In de ontwerp-omgevingsvisie van april 2026"],
    "wat": "De provincie wil verkennen of kassen op het bedrijventerrein bij Wijster wenselijk en haalbaar zijn. Nu staan de meeste Drentse kassen bij Emmen.",
    "energie": "Kassen vragen veel warmte. Bij Wijster komt restwarmte vrij uit de afvalverwerking.",
    "gemeenten": ["midden-drenthe"],
    "plekken": [["Kassen bij Wijster", "wordt nog verkend", 6.535, 52.803]],
-   "bronnen": [["Ontwerp-omgevingsvisie, provincie Drenthe, april 2026", "https://zoek.officielebekendmakingen.nl/prb-2026-6126.pdf"]]
+   "bronnen": [["Ontwerp-omgevingsvisie, provincie Drenthe, april 2026", "https://zoek.officielebekendmakingen.nl/prb-2026-6126.pdf"], ["Besluit over de omgevingsvisie uitgesteld, september 2026", "https://www.provincie.drenthe.nl/nieuweomgevingsvisie/algemene-onderdelen/nieuws/besluitvorming-omgevingsvisie-uitgesteld/"]]
   },
   {
    "id": "stations", "groep": "energie", "icoon": "net",
@@ -185,7 +185,7 @@
    "energie": "Een zonnepark, station of kabel in een beekdal moet tegen nat land kunnen. Boeren die omschakelen, kunnen energie als extra inkomen gebruiken.",
    "gemeenten": ["aa-en-hunze", "tynaarlo", "assen", "midden-drenthe", "westerveld", "de-wolden", "hoogeveen", "emmen"],
    "plekken": [["Drentsche Aa", "beekdal, water vasthouden", 6.63, 53.045], ["Elperstroomgebied", "beekdal, water vasthouden", 6.655, 52.878], ["Zure Venen", "natter gebied bij het Dwingelderveld", 6.325, 52.775], ["Vledder Aa en Wapserveensche Aa", "beekdalen, water vasthouden", 6.195, 52.845], ["Oude Diep", "beekdal, water vasthouden", 6.545, 52.775], ["Noordbargeres", "gebied met een eigen opgave", 6.855, 52.803], ["Grote Masloot", "gebied met een eigen opgave", 6.56, 53.09]],
-   "bronnen": [["Programma Toekomstgericht Landelijk Gebied, provincie Drenthe", "https://zoek.officielebekendmakingen.nl/prb-2026-11604.pdf"], ["Realisatiestrategie, mei 2026", "https://www.provincie.drenthe.nl/publish/pages/135213/realisatiestrategie_tlgd_mei_2026.pdf"]]
+   "bronnen": [["Programma Toekomstgericht Landelijk Gebied, provincie Drenthe", "https://zoek.officielebekendmakingen.nl/prb-2026-11604.pdf"], ["Realisatiestrategie, mei 2026", "https://www.provincie.drenthe.nl/publish/pages/135213/realisatiestrategie_tlgd_mei_2026_1.pdf"]]
   },
   {
    "id": "natuurnetwerk", "groep": "natuur", "icoon": "natuur",
@@ -203,11 +203,11 @@
    "naam": "4,3 miljoen kubieke meter drinkwater per jaar erbij",
    "wanneer": "tot 2030",
    "stand": ["vast", "In uitvoering"],
-   "wat": "De winningen bij Hoogeveen, Beilen, Dalen en Assen kunnen meer leveren. Voor na 2030 worden extra plekken onderzocht, onder andere bij Ruinerwold en het Valtherbos. De provincie wil het Hunzedal inrichten als drinkwaterlandschap en zoekt ook in de Darperweiden en tussen Leek en Roden.",
+   "wat": "De winningen bij Hoogeveen, Beilen, Dalen en Assen kunnen meer leveren. Voor na 2030 worden extra plekken onderzocht, onder andere bij Ruinerwold en het Valtherbos. In het ontwerp van de nieuwe omgevingsvisie staan ook het Hunzedal, als drinkwaterlandschap, en zoekgebieden in de Darperweiden en tussen Leek en Roden. Het besluit over die visie is uitgesteld.",
    "energie": "Waar grondwater voor drinkwater wordt beschermd, gelden regels voor boren. Bodemenergie en aardwarmte kunnen daar niet zomaar.",
    "gemeenten": ["hoogeveen", "midden-drenthe", "coevorden", "assen", "de-wolden", "emmen", "aa-en-hunze", "tynaarlo", "noordenveld", "westerveld"],
    "plekken": [["Beilen", "meer drinkwater", 6.5632, 52.8625], ["Dalen", "meer drinkwater", 6.7385, 52.697], ["Assen-Oost", "meer drinkwater", 6.6141, 52.9762], ["Holtien", "meer drinkwater", 6.5139, 52.717]],
-   "bronnen": [["Uitvoeringsprogramma drinkwaterbronnen, WMD en provincie Drenthe", "https://www.rijksoverheid.nl/documenten/2025/01/13/bijlage-19-regionaal-uitvoeringsprogramma-beschikbaarheid-drinkwaterbronnen-2023-2030-drenthe-wmd"], ["Ontwerp-omgevingsvisie, provincie Drenthe, april 2026", "https://zoek.officielebekendmakingen.nl/prb-2026-6126.pdf"]]
+   "bronnen": [["Uitvoeringsprogramma drinkwaterbronnen, WMD en provincie Drenthe", "https://www.rijksoverheid.nl/documenten/2025/01/13/bijlage-19-regionaal-uitvoeringsprogramma-beschikbaarheid-drinkwaterbronnen-2023-2030-drenthe-wmd"], ["Ontwerp-omgevingsvisie, provincie Drenthe, april 2026", "https://zoek.officielebekendmakingen.nl/prb-2026-6126.pdf"], ["Besluit over de omgevingsvisie uitgesteld, september 2026", "https://www.provincie.drenthe.nl/nieuweomgevingsvisie/algemene-onderdelen/nieuws/besluitvorming-omgevingsvisie-uitgesteld/"]]
   },
   {
    "id": "onlanden", "groep": "natuur", "icoon": "water",
@@ -245,13 +245,13 @@
   {
    "id": "dooradering", "groep": "natuur", "icoon": "natuur",
    "naam": "Meer heggen, bomenrijen en slootkanten",
-   "wanneer": "5% in 2030, 10% in 2050",
-   "stand": ["idee", "In het Ruimtelijk Voorstel van januari 2024"],
-   "wat": "Nu bestaat 2 tot 3% van het landelijk gebied uit heggen, bomenrijen, poelen en kruidenrijke randen. Voor 10% is ongeveer 140 vierkante kilometer extra nodig.",
+   "wanneer": "de helft in 2030, alles in 2050",
+   "stand": ["bezig", "Doel van de provincie uit 2023; Staatsbosbeheer legt sinds 2025 al houtwallen en poelen aan"],
+   "wat": "In 2050 moet 10% van het landelijk gebied bestaan uit heggen, bomenrijen, poelen en andere groene of natte randen. Dat gaat om grond buiten de dorpen en buiten het natuurnetwerk.",
    "energie": "Dit is te combineren met zonneparken. Brede groene randen eromheen kunnen meehelpen en houden het park uit het zicht.",
    "gemeenten": [],
    "plekken": [],
-   "bronnen": [["Ruimtelijk Voorstel Drenthe, januari 2024", "https://www.provincie.drenthe.nl/publish/pages/138353/w2311_159-dm-novex_ruimtelijk_voorstel_jan2024-boekje_incl_brief_lr.pdf"]]
+   "bronnen": [["Vergelijking van provinciale programma’s, juni 2023", "https://vernieuwingnatuurbeleid.nl/wp-content/uploads/2024/02/Quick-scan-GBDA-in-PPLGs_def.pdf"], ["Staatsbosbeheer", "https://www.staatsbosbeheer.nl/wat-we-doen/werk-in-uitvoering/drenthe-blauwgroene-dooradering"]]
   },
   {
    "id": "nedersaksenlijn", "groep": "land", "icoon": "trein",
