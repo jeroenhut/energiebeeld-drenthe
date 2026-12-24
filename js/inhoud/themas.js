@@ -51,6 +51,43 @@ export function voedingsgebieden(m, i) {
   return [...t].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, deel: n / som }));
 }
 
+/** Wat bedrijven per wijk geleverd kregen: een reeks voor een wijk of buurt, de grootste wijken voor een groter gebied. */
+function perWijk(m, i, { jaren, wijk }) {
+  const g = m.gebieden[i], eigen = g.soort === 'wijk' ? g : g.soort === 'buurt' ? m.gebieden[g.ouder] : null;
+  const bron = html`<p class="klein stiller">CBS, energieleveringen aan bedrijven en instellingen per wijk, om het jaar van 2017 tot en met 2025. Waar een bedrijf te herkennen zou zijn, geeft het CBS geen cijfer.</p>`;
+  if (eigen) {
+    const [stroom] = wijk[eigen.id], punten = jaren.map((j, k) => [j, stroom[k]]).filter(p => p[1] != null);
+    if (punten.length < 2) return '';
+    const [van, tot] = [punten[0], punten.at(-1)], p = van[1] ? Math.round((tot[1] / van[1] - 1) * 100) : null;
+    return html`<h3>Stroom voor bedrijven in de wijk ${eigen.naam}</h3>${lijnen({ titel: `Stroom geleverd aan bedrijven in ${eigen.naam}`, eenheid: 'GWh', dec: tot[1] < 10 ? 1 : 0, reeksen: [{ naam: eigen.naam, kleur: 'var(--vraag)', dik: true, punten }] })}
+      ${p == null ? '' : html`<p class="klein">In ${tot[0]} was dat ${nlv(tot[1])} GWh, ${Math.abs(p) < 3 ? `ongeveer evenveel als in ${van[0]}` : `${nl(Math.abs(p))}% ${p > 0 ? 'meer' : 'minder'} dan in ${van[0]}`}.</p>`}${bron}`;
+  }
+  const r = m.gebieden.filter(x => x.soort === 'wijk' && m.inGebied(x.i, i) && w(m, 'belec', x.i) != null).sort((a, b) => w(m, 'belec', b.i) - w(m, 'belec', a.i)).slice(0, 6);
+  return r.length < 2 ? '' : html`<h3>Wijken waar bedrijven de meeste stroom gebruiken</h3>${balken(r.map(x => ({ naam: g.soort === 'gemeente' || x.naam === m.gebieden[m.gemeenteVan(x.i)].naam ? x.naam : `${x.naam} (${m.gebieden[m.gemeenteVan(x.i)].naam})`, v: w(m, 'belec', x.i) })), { eenheid: 'GWh', kleur: 'var(--vraag)' })}${bron}`;
+}
+
+/** Hoeveel adressen middelgroot, groot en zeer groot in energiegebruik zijn. Bestaat per gemeente. */
+function groteGebruikers(m, i, { groot }) {
+  const g = reeksgebied(m, i), r = groot.w[g.id], [oud, nu] = [r[0], r.at(-1)], rij = (naam, uitleg, k) => html`<tr><th scope="row">${naam}<br><span class="klein stil licht">${uitleg}</span></th><td>${nl(oud[k])}</td><td>${nl(nu[k])}</td></tr>`;
+  return html`<h3>Grote energiegebruikers in ${g.naam}</h3><table><thead><tr><th scope="col">Adressen van bedrijven en instellingen</th><th scope="col">${groot.van}</th><th scope="col">2025</th></tr></thead><tbody>
+    ${rij('Middelgroot', 'vanaf 50.000 kWh stroom of 25.000 m³ gas per jaar', 0)}${rij('Groot', 'vanaf 200.000 kWh of 75.000 m³', 1)}${rij('Zeer groot', 'vanaf 10 miljoen kWh of 170.000 m³', 2)}</tbody></table>
+    <p class="klein stiller">CBS, energieleveringen naar verbruiksklasse. Per gemeente afgerond op vijf adressen. Bedrijven vanaf middelgroot moeten energie besparen als een maatregel zich binnen vijf jaar terugverdient.</p>`;
+}
+
+/** Of bedrijven met een wagenpark straks op hun eigen stroomaansluiting kunnen laden. */
+function ladenOpEigenTerrein(m, i, park) {
+  const g = reeksgebied(m, i), [n, tekort, klein] = park[g.id] || [], bekend = m.gemeenten.map(j => m.gebieden[j]).filter(x => park[x.id][1] != null);
+  const deel = x => park[x][1] / park[x][0] * 100, som = k => bekend.reduce((t, x) => t + park[x.id][k], 0), uitg = w(m, 'uitg', i);
+  const eigen = g.soort === 'gemeente' ? (tekort == null ? html`In ${g.naam} zijn ${nl(n)} van zulke aansluitingen; hoeveel er te krap worden, geeft het CBS hier niet vrij.` : html`In ${g.naam} zijn er ${nl(n)}; op ${nl(tekort)} daarvan ontstaat een flink tekort en op ${nl(klein)} een klein tekort.`)
+    : html`In de elf gemeenten waarvoor het CBS een cijfer geeft, ontstaat op ${nl(som(1))} van de ${nl(som(0))} aansluitingen een flink tekort: ${nl(som(1) / som(0) * 100)}%, tegen ${nl(deel('nederland'))}% landelijk.`;
+  return html`<h3>Laden op de eigen aansluiting</h3>
+    <p>Bedrijven met minstens zes bestelauto's of twee vrachtauto's gaan vaak op hun eigen terrein laden. Het CBS rekende uit wat er gebeurt als 28% van de bestelauto's en 17% van de vrachtauto's elektrisch is, met minstens één voertuig per bedrijf. ${eigen}</p>
+    ${balken(bekend.map(x => ({ naam: x.naam, v: deel(x.id), nu: x.i === g.i })).sort((a, b) => b.v - a.v), { eenheid: '%', dec: 0, kleur: 'var(--vraag)' })}
+    <p class="klein stil grafuitleg">Aandeel van de aansluitingen met een flink tekort. In kleine gemeenten gaat het om enkele tientallen aansluitingen. Worden alle voertuigen elektrisch, dan is het contract in Drenthe op twee van de drie aansluitingen te krap, en met slim laden op ruim de helft.</p>
+    ${uitg ? html`<p>Nieuwe terreinen trekken ook verkeer aan. Landelijk rijden er per hectare bedrijventerrein ruim vijf vrachtritten per werkdag van of naar het terrein. Voor de ${nlv(uitg)} hectare die in ${m.gebieden[i].naam} direct uitgeefbaar is, komt dat neer op ongeveer ${nl(Math.round(uitg * 5.4 / (uitg > 50 ? 100 : 10)) * (uitg > 50 ? 100 : 10))} ritten per werkdag.</p>` : ''}
+    <p class="klein stiller">CBS, elektriciteit op bedrijfsadressen met bedrijfsvoertuigen, 2022 (voorlopige cijfers), en ritten van en naar bedrijventerreinen, 2022 tot en met 2024. Bij een flink tekort vraagt het laden minstens anderhalf keer zoveel als het contract toelaat, en bij een grote aansluiting minstens 1,25 keer.</p>`;
+}
+
 export const THEMAS = [
   {
     id: 'wonen', naam: 'Wonen', icoon: 'wonen', ramp: 'vraag', kleur: 'var(--vraag)', hoofd: ['gasw'],
@@ -69,10 +106,10 @@ export const THEMAS = [
   {
     id: 'werken', naam: 'Werken', icoon: 'werken', ramp: 'vraag', kleur: 'var(--vraag)', hoofd: ['belec', 'ter'],
     vraag: 'Waar zit de energievraag van bedrijven?',
-    kolommen: ['bedr', 'ter', 'uitg', 'belec', 'bgas', 'ets'], lagen: ['terreinen'],
+    kolommen: ['bedr', 'ter', 'uitg', 'belec', 'bgas', 'bgroot', 'ets'], lagen: ['terreinen'],
     antwoord(m, i) {
-      const g = m.gebieden[i], j = m.metWaarde('belec', i), naam = m.gebieden[j].naam, ets = w(m, 'ets', j);
-      return html`<p>Bedrijven in ${naam} kregen in 2025 ${nl(w(m, 'belec', j))} GWh stroom en ${nlv(w(m, 'bgas', j))} miljoen m³ gas geleverd.${ets ? html` Grote industrie onder de CO₂-heffing stootte er ${nl(ets / 1000)} kiloton CO₂ uit.` : ''}</p>
+      const g = m.gebieden[i], j = m.metWaarde('belec', i), naam = m.gebieden[j].naam, gas = w(m, 'bgas', j), ets = w(m, 'ets', j);
+      return html`<p>Bedrijven in ${naam} kregen in 2025 ${nl(w(m, 'belec', j))} GWh stroom${gas == null ? '' : html` en ${nlv(gas)} miljoen m³ gas`} geleverd.${ets ? html` Grote industrie onder de CO₂-heffing stootte er ${nl(ets / 1000)} kiloton CO₂ uit.` : ''}</p>
       <p>${w(m, 'ter', i) ? html`${g.naam} heeft ${nl(w(m, 'ter', i))} hectare bedrijventerrein; ${nl(w(m, 'uitg', i))} hectare is direct uitgeefbaar.` : html`In ${g.naam} ligt geen bedrijventerrein uit de landelijke lijst.`}</p>`;
     },
     async grafiek(m, i) {
@@ -81,9 +118,9 @@ export const THEMAS = [
         beeld: balken(t.namen.map((naam, k) => ({ naam, v: v[k], uit: k === t.namen.length - 1 })).filter(r => r.v > .05).sort((a, b) => a.uit - b.uit || b.v - a.v), { eenheid: 'GWh', kleur: 'var(--vraag)' }) };
     },
     async extra(m, i) {
-      const u = await json('lagen/uitstoot'), van = m.gemeenteVan(i) ?? i, namen = new Set(m.gemeenten.filter(g => m.inGebied(g, van)).map(g => m.gebieden[g].naam));
+      const [u, bedrijf] = await Promise.all([json('lagen/uitstoot'), json('bedrijven')]), van = m.gemeenteVan(i) ?? i, namen = new Set(m.gemeenten.filter(g => m.inGebied(g, van)).map(g => m.gebieden[g].naam));
       const l = u.installaties.filter(x => x[3].at(-1) && namen.has(x[2]));
-      return l.length ? html`<h3>Grootste uitstoters</h3><ul class="lijst">${l.slice(0, 6).map(x => html`<li><span>${x[0]}<br><span class="klein stiller">${x[1]}</span></span><b>${nl(x[3].at(-1) / 1000, 1)} kton</b></li>`)}</ul><p class="klein stiller">Industriële uitstoot onder de CO₂-heffing in 2025 (NEa). De plaats per installatie is door ons toegevoegd.</p>` : '';
+      return html`${perWijk(m, i, bedrijf)}${groteGebruikers(m, i, bedrijf)}${l.length ? html`<h3>Grootste uitstoters</h3><ul class="lijst">${l.slice(0, 6).map(x => html`<li><span>${x[0]}<br><span class="klein stiller">${x[1]}</span></span><b>${nl(x[3].at(-1) / 1000, 1)} kton</b></li>`)}</ul><p class="klein stiller">Industriële uitstoot onder de CO₂-heffing in 2025 (NEa). De plaats per installatie is door ons toegevoegd.</p>` : ''}`;
     },
     uitwerking: ['Welke bedrijven willen elektrificeren, en wat doet dat met de piek op het net?', 'Welke terreinen kunnen samen een energiehub vormen, met opwek, opslag en afspraken over het net?', 'Is er restwarmte, of juist vraag naar waterstof of groen gas?'],
     onbekend: ['Bedrijven met een aansluiting direct op het landelijke net ontbreken in de meetdata per buurt.', 'Restwarmte en plannen van bedrijven zijn niet openbaar.', 'Nieuwe bedrijventerreinen staan nog niet in de landelijke lijst.'],
@@ -102,6 +139,7 @@ export const THEMAS = [
       const r = m.gemeenten.map(g => ({ naam: m.gebieden[g].naam, v: w(m, 'laad', g) / w(m, 'auto', g) * 1000, nu: g === m.gemeenteVan(i) })).sort((a, b) => b.v - a.v);
       return { titel: 'Openbare laadpunten per 1.000 auto’s', bron: 'ndw-laadpunten', beeld: balken(r, { dec: 1, kleur: 'var(--vraag)' }), uitleg: 'Gemeenten met veel eigen opritten hebben minder openbare laadpunten nodig; een laag cijfer is dus niet vanzelf een tekort.' };
     },
+    extra: async (m, i) => ladenOpEigenTerrein(m, i, (await json('bedrijven')).wagenpark),
     uitwerking: ['Waar komen laadpleinen voor vracht- en bestelauto’s, en is daar ruimte op het net?', 'Kan laden verschuiven naar uren met veel zon of weinig vraag?', 'Kunnen laadpleinen samen met een bedrijventerrein of zonnepark één aansluiting delen?'],
     onbekend: ['Laden thuis en op het werk is niet te zien.', 'Het aantal elektrische auto’s is niet per gemeente openbaar.', 'Laden van bussen en walstroom voor schepen ontbreekt.'],
     verdiep: [['laden', 'Laden van vracht- en bestelauto’s']],
@@ -127,10 +165,10 @@ export const THEMAS = [
   {
     id: 'warmte', naam: 'Warmte en gas', icoon: 'warmte', ramp: 'warmte', kleur: 'var(--warmte)', hoofd: ['cv'],
     vraag: 'Waarmee verwarmen we onze gebouwen straks?',
-    kolommen: ['pbl', 'pblz', 'gasb', 'cv', 'wko', 'bio'], lagen: ['warmtebronnen', 'warmtenetten'],
+    kolommen: ['pbl', 'pblz', 'gasb', 'cv', 'elv', 'gasvrij', 'wko', 'bio'], lagen: ['warmtebronnen', 'warmtenetten'],
     antwoord(m, i) {
       const g = m.gebieden[i], a = pblVerdeling(m, i, 'pbl'), top = a.t.indexOf(Math.max(...a.t));
-      return html`<p>${w(m, 'cv', i) == null ? '' : html`${pct(w(m, 'cv', i))} van de woningen in ${g.naam} heeft een eigen cv-ketel. `}${a.som ? html`Volgens de landelijke Startanalyse heeft ${PBL_KORT[top]} voor ${nl(a.t[top] / a.som * 100)}% van de woningen de laagste nationale kosten.` : 'Voor dit gebied is geen warmteoptie doorgerekend.'}</p>
+      return html`<p>${w(m, 'cv', i) == null ? '' : html`${pct(w(m, 'cv', i))} van de woningen in ${g.naam} heeft een eigen cv-ketel${w(m, 'elv', i) == null ? '' : html`, ${pct(w(m, 'elv', i))} verwarmt vooral elektrisch`}. `}${a.som ? html`Volgens de landelijke Startanalyse heeft ${PBL_KORT[top]} voor ${nl(a.t[top] / a.som * 100)}% van de woningen de laagste nationale kosten.` : 'Voor dit gebied is geen warmteoptie doorgerekend.'}</p>
       <p>Dat is een startpunt, geen keuze. Vaak liggen de kosten dicht bij elkaar, en lokale plannen en bronnen zitten er niet in. De gemeente beslist.</p>`;
     },
     async grafiek(m, i) {

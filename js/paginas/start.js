@@ -53,7 +53,7 @@ const pagina = () => html`
       <p class="intro">Waar energie wordt gebruikt en opgewekt, waar het net vol zit en wat eraan komt. Van de hele provincie tot je eigen buurt.</p>
       <div class="knoppen"><a class="knop" href="#start?naar=verhaal">Bekijk het verhaal ${icoon('neer')}</a><a class="knop stil2" href="#gebied/drenthe">Direct naar de kaart</a></div>
       <p class="naarbouw"><a href="#start?naar=scenario">Of bouw zelf een scenario voor 2050 en open het in het ETM ${icoon('pijl')}</a></p>
-      <p class="hint klein">Een etmaal in april. Elke boog is stroom op weg van een buurt of windpark met overschot naar een plek die stroom nodig heeft. Sleep de kaart opzij om te draaien, tik op een blok voor het cijfer.</p>
+      <p class="hint klein">Een etmaal in april, met de stroom over het hoogspanningsnet. Goud is zon, blauw is wind en wit komt van buiten. Het is een berekening, geen meting: hoe het net geschakeld staat, is niet openbaar. Sleep de kaart opzij om te draaien, tik op een blok voor het cijfer.</p>
     </div></article>
     <article class="hs" data-stap="1" id="verhaal"><div>
       <h2>Een koude winteravond</h2>

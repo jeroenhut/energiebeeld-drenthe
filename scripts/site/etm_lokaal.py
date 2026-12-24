@@ -59,7 +59,7 @@ def lokaal():
         f"Volledig elektrisch is in de Startanalyse 2026 de goedkoopste optie voor buurten met {nl(met[0])}% van de woningen, en {nl(zonder[0])}% als er geen klimaatneutraal gas komt.")
     zet("households_heater_hybrid_heatpump_air_water_electricity_share", "pbl-startanalyse",
         f"Hybride met klimaatneutraal gas is in de Startanalyse 2026 de goedkoopste optie voor buurten met {nl(met[3])}% van de woningen.", km50=round(met[3], 1))
-    zet("households_heater_combined_network_gas_share", "cbs-hoofdverwarming", f"In 2022 had {nl(drenthe['cv'])}% van de woningen een eigen cv-ketel.", nu=drenthe["cv"])
+    zet("households_heater_combined_network_gas_share", "cbs-hoofdverwarming", f"In 2025 had {nl(drenthe['cv'])}% van de woningen een eigen cv-ketel.", nu=drenthe["cv"])
     rwzi = lees("bronnen/rvo/aquathermie-rwzi.geojson")["features"]
     zet("capacity_of_energy_heat_heatpump_waste_water_water_ts_mt_electricity", "rvo-aquathermie", f"In en om Drenthe staan {len(rwzi)} rioolwaterzuiveringen op de kaart waar warmte uit het gezuiverde water te halen is.")
 

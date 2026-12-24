@@ -2,6 +2,7 @@
 import { html, zet, $, $$, nl, energie, datum } from '../kern/basis.js';
 import { tussen } from '../kern/samen.js';
 import { bogen } from '../kaart/bogen.js';
+import { Netstroom } from '../kaart/netstroom.js';
 import { Klok, klokTijd } from '../kaart/klok.js';
 import { NACHT, GOUD, KLEUR, overKleur } from '../kaart/nacht.js';
 import { draaibaar, hoofdstukken, ruimte as vrij, schrijfNamen, smalBeeld } from './toneel.js';
@@ -53,23 +54,9 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
 
   /* ---------- stromen van 28 april ---------- */
   const { stations, knopen } = weg.wegen, molen = (park, nr) => stromen.parken[park][3][nr * 7 % stromen.parken[park][3].length];
-  const bij = i => { const g = m.buurt(i); return () => [g.x, g.y, L.nu[i * 4 + 3]]; }, vast = ([x, y], z = .012) => () => [x, y, z], bovenop = i => () => W.as(i);
-  const PLEK = {
-    zon: (a, b) => [bij(a), bij(b)], wind: (a, b, nr) => [bovenop(molen(a, nr)), bij(b)], 'wind-uit': (a, b, nr) => [bovenop(molen(a, nr)), vast(knopen[b])],
-    'zon-uit': (a, b) => [vast(stations[a]), vast(knopen[b])], in: (a, b) => [vast(knopen[a]), vast(stations[b])],
-  };
-  /** Wat een windpark de provincie uit stuurt, vertrekt van een aantal molens tegelijk, en gaat verdeeld naar de knooppunten met het landelijke net. */
-  const VANAF = 14, uitgang = Array.from({ length: VANAF }, (_, i) => { let deel = 0; return Object.keys(knopen).find(k => (deel += knopen[k][2]) > (i + .5) / VANAF) || Object.keys(knopen)[0]; });
-  const etmaal = stromen.bogen.flatMap(([soort, a, b, eerste, mw], nr) => Array.from({ length: soort === 'wind-uit' ? VANAF : 1 }, (_, i) => {
-    const uit = soort === 'wind-uit', doel = uit ? uitgang[i] : b, [van, naar] = PLEK[soort](a, doel, nr + i), deel = uit ? 1 / VANAF : 1;
-    return { soort, a, b: doel, nr: nr + i, van, naar, bij: u => (mw[u - eerste] || 0) * deel };
-  }));
-  function etmaalBogen(kwart) {
-    const [a, b, f] = tussen(kwart), uit = [], minst = smal() ? .4 : .15;
-    for (const s of etmaal) { const mw = mix(s.bij(a), s.bij(b), f); if (mw >= minst) uit.push({ soort: s.soort, nr: s.nr, mw, van: s.van(), naar: s.naar(), b: s.b, a: s.a }); }
-    return uit;
-  }
-  const buurtBogen = lijst => lijst.map(s => ({ ...s, van: s.soort === 'wind' ? W.as(molen(s.van, s.nr)) : bij(s.van)(), naar: bij(s.naar)() }));
+  const bij = i => { const g = m.buurt(i); return [g.x, g.y, L.nu[i * 4 + 3]]; };
+  const netstroom = new Netstroom(weg.wegen, stromen, samen, Array.from({ length: n }, (_, i) => m.waarde('vg', m.eerste + i))), NETHOOG = .03;
+  const buurtBogen = lijst => lijst.map(s => ({ ...s, van: s.soort === 'wind' ? W.as(molen(s.van, s.nr)) : bij(s.van), naar: bij(s.naar) }));
 
   /* ---------- klok ---------- */
   const klok = new Klok(paneel, { bijTijd: (kwart, duur) => { nu.tijd?.(kwart, duur); wijs(); }, bijKeuze: id => nu.keuze(id) });
@@ -101,17 +88,15 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
         klok.stel({ duur: 30000 });
         this.tijd = (kwart, duur) => {
           waai('zonwind', kwart / 4); netto('zonwind', kwart, duur, hoog);
-          const [a, b, f] = tussen(kwart), over = mix(stromen.uit[a] - stromen.in[a], stromen.uit[b] - stromen.in[b], f);
+          const { over } = this.nu = netstroom.nu(kwart);
           kop(nl(Math.abs(over)), over >= 0 ? 'MW over, gaat Drenthe uit' : 'MW tekort, komt van buiten');
           voet(kwart, `${dagnaam(g.datum)}, ${wijst()}`, `${nl(Math.abs(over))} megawatt ${over >= 0 ? 'over' : 'tekort'}`);
         };
         klok.speel(rustig ? 32 : 18);
       },
-      bogen: () => etmaalBogen(klok.q), schaal: 14,
-      namen(lijst) {
-        const som = {};
-        for (const s of lijst) { if (s.soort.endsWith('uit')) som[s.b] = (som[s.b] || 0) + s.mw; if (s.soort === 'in') som[s.a] = (som[s.a] || 0) - s.mw; }
-        return Object.entries(som).filter(([, v]) => Math.abs(v) > 4).map(([k, v]) => ({ x: knopen[k][0], y: knopen[k][1], z: .012, t: k, s: `${nl(Math.abs(v))} MW ${v > 0 ? 'eruit' : 'erin'}`, kern: true, onder: k === 'Zwolle' && !smal() }));
+      onder(c, t) { netstroom.teken(c, L, this.nu, t, { hoog: NETHOOG, stil: rustig, minst: smal() ? 1.2 : .5, molen: nr => W.as(nr), vrij: smal() ? 0 : Math.min(620, L.b * .4) }); }, loopt: true,
+      namen() {
+        return Object.entries(this.nu.uit).filter(([, v]) => Math.abs(v) > 4).map(([k, v]) => ({ x: knopen[k][0], y: knopen[k][1], z: NETHOOG, t: k, s: `${nl(Math.abs(v))} MW ${v > 0 ? 'eruit' : 'erin'}`, kern: true, onder: k === 'Zwolle' && !smal() }));
       },
     },
     { // De hoogste winterpiek
@@ -240,7 +225,7 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     }
     // Van dichtbij schuift de camera langzaam om de molens heen.
     if (nu.slierten && !rustig && !gepakt() && !L.camVan && zweef > 0) { const s = dt * Math.min(.022, zweef); L.cam.draai += s; zweef -= s; wijs(); door = true; }
-    if (nu.bogen && !rustig) door ||= 'rustig';
+    if ((nu.bogen || nu.loopt) && !rustig) door ||= 'rustig';
     return door;
   };
 

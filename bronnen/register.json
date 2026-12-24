@@ -398,6 +398,41 @@
    "letop": "Het CBS houdt een branche geheim als er een enkel bedrijf in te herkennen is."
   },
   {
+   "id": "cbs-bedrijven-wijken",
+   "naam": "Levering aan bedrijven per wijk",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Stroom en gas voor bedrijven en instellingen, per wijk",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/maatwerk/2026/52/energieleveringen-aan-bedrijven-en-instellingen-per-wijk",
+   "peil": "2017 tot en met 2025, om het jaar",
+   "ruw": [
+    "bronnen/cbs/levering-bedrijven-wijken-2017-2025.csv"
+   ],
+   "data": [
+    "data/gebied.json",
+    "data/bedrijven.json"
+   ],
+   "letop": "In een aantal wijken houdt het CBS het cijfer geheim."
+  },
+  {
+   "id": "cbs-verbruiksklassen",
+   "naam": "Bedrijven naar energiegebruik",
+   "houder": "CBS",
+   "groep": "vraag",
+   "wat": "Aantal middelgrote, grote en zeer grote energiegebruikers per gemeente",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/maatwerk/2026/52/energieleveringen-bedrijven-en-instellingen-naar-verbruiksklasse",
+   "peil": "2021 tot en met 2025",
+   "ruw": [
+    "bronnen/cbs/verbruiksklassen-bedrijven-gemeenten-2021-2025.csv"
+   ],
+   "data": [
+    "data/gebied.json",
+    "data/bedrijven.json"
+   ]
+  },
+  {
    "id": "cbs-provincies-woningen",
    "naam": "Energieverbruik van woningen per provincie",
    "houder": "CBS",
@@ -537,16 +572,18 @@
    "naam": "Hoofdverwarming van woningen",
    "houder": "CBS",
    "groep": "warmte",
-   "wat": "Cv-ketel, stadswarmte of elektrisch per buurt",
+   "wat": "Cv-ketel, warmtenet of elektrisch per buurt",
    "licentie": "CC BY 4.0",
-   "link": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85677NED/table",
-   "peil": "2022",
+   "link": "https://www.cbs.nl/nl-nl/maatwerk/2026/30/hoofdverwarmingsinstallaties-woningen-2025",
+   "peil": "2025",
    "ruw": [
+    "bronnen/cbs/hoofdverwarming-buurten-2025.csv",
     "bronnen/cbs/hoofdverwarming-buurten-2022.csv"
    ],
    "data": [
     "data/gebied.json"
-   ]
+   ],
+   "letop": "Voorlopige cijfers met een nieuwe methode. Niet te vergelijken met de tabel over 2022, die er ter naslag bij staat."
   },
   {
    "id": "rvo-potentie",
@@ -695,6 +732,36 @@
     "data/logistiek.json",
     "data/gebied.json"
    ]
+  },
+  {
+   "id": "cbs-wagenpark",
+   "naam": "Elektriciteit op bedrijfsadressen met bedrijfsvoertuigen",
+   "houder": "CBS, in opdracht van IenW",
+   "groep": "vervoer",
+   "wat": "Hoeveel stroomaansluitingen te krap worden als bedrijven elektrisch gaan rijden",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/maatwerk/2026/04/elektriciteit-op-bedrijfsadressen-met-bedrijfsvoertuigen-deel-1-2022",
+   "peil": "2022",
+   "ruw": [
+    "bronnen/cbs/wagenpark-aansluitingen-gemeenten-2022.csv"
+   ],
+   "data": [
+    "data/bedrijven.json"
+   ],
+   "letop": "Voorlopige cijfers. De totalen per gemeente komen uit deel 2; het Drentse aandeel als alles elektrisch wordt komt uit de tabel van november 2024."
+  },
+  {
+   "id": "cbs-ritten",
+   "naam": "Ritten van en naar bedrijventerreinen",
+   "houder": "CBS",
+   "groep": "vervoer",
+   "wat": "Gemiddeld aantal vrachtritten per hectare per werkdag, landelijk",
+   "licentie": "CC BY 4.0",
+   "link": "https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/publicaties/verkeer-en-vervoer",
+   "peil": "2022 tot en met 2024",
+   "ruw": [],
+   "data": [],
+   "letop": "Maatwerk dat we op aanvraag kregen. Alleen het landelijke gemiddelde staat op de site."
   },
   {
    "id": "tudelft-dc",

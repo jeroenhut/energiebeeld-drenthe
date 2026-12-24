@@ -3,7 +3,7 @@ import { json } from './data.js';
 import { nl, nlv, energie } from './basis.js';
 
 /** Cijfers die je bij elkaar mag optellen; de rest is een gemiddelde, een aandeel of een piek. */
-const SOM = new Set('inw hh won land af tl over bataf battl wbn wbh bedr belec bgas ets ter uitg auto laad snel rust kwp zon zonv zond wind windn resh resp gasb bio kk deel'.split(' '));
+const SOM = new Set('inw hh won land af tl over bataf battl wbn wbh bedr belec bgas bgroot ets ter uitg auto laad snel rust kwp zon zonv zond wind windn resh resp gasb bio kk deel'.split(' '));
 const PIEK = new Set(['paf', 'ptl']);
 
 let model;

@@ -34,10 +34,11 @@ export class Kaart {
   weg() { this.beurt++; this.spel?.weg(); removeEventListener('kleurstand', this.herkleur); removeEventListener('keydown', this.toets); document.body.classList.remove('kaartvol'); this.L.weg(); }
   vol() { const v = this.el.classList.toggle('vol'); document.body.classList.toggle('kaartvol', v); $('[data-doe=vol]', this.el).setAttribute('aria-pressed', v); }
 
-  /** Welke niveaus zijn zinvol: niet grover dan het gekozen gebied, en alleen gemeenten als er geen fijner cijfer is. */
+  /** Welke niveaus zijn zinvol: niet grover dan het gekozen gebied, en niet fijner dan het cijfer zelf. */
   niveaus(kolom, gebied) {
     if (this.m.kolommen[kolom].niveau === 'gemeente') return ['gemeente'];
     const s = this.m.gebieden[gebied].soort;
+    if (this.m.kolommen[kolom].niveau === 'wijk') return s === 'provincie' || s === 'cluster' ? ['wijk', 'gemeente'] : ['wijk'];
     return s === 'provincie' || s === 'cluster' ? ['buurt', 'wijk', 'gemeente'] : s === 'gemeente' ? ['buurt', 'wijk'] : ['buurt'];
   }
 

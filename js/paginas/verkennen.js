@@ -105,9 +105,17 @@ function tel(m, i, k) {
 }
 const verdeeld = (m, i, k) => { const t = tel(m, i, k), kl = kleurenVan(k); return stapel(m.kolommen[k].klassen.map((naam, x) => ({ naam, v: t[x], kleur: kl[x] }))); };
 
+/** Alle wijken van de gemeente, voor een cijfer dat er niet per buurt is. */
+function wijkrij({ m, s, t, link }, nu) {
+  const r = m.gelijken(nu).map(j => ({ naam: m.gebieden[j].naam, v: m.waarde(s.kolom, j), link: link({ thema: t.id, gebied: m.gebieden[j].id }), nu: j === nu })).filter(x => x.v != null).sort((a, b) => b.v - a.v);
+  return r.length ? html`<section><h2 class="tussenkop">Wijken in ${m.gebieden[m.gemeenteVan(nu)].naam}</h2><p class="klein stil">Dit cijfer is er per wijk, niet per buurt.</p>${balken(r.map(x => ({ ...x, tekst: m.tekst(s.kolom, x.v, true) })), { kleur: t.kleur })}</section>` : '';
+}
+
 /** Alle deelgebieden naast elkaar voor het gekozen cijfer. */
 function rij(c) {
-  const { m, s, t, link } = c, k = m.kolommen[s.kolom], grof = k.niveau === 'gemeente' && s.i, eind = !m.gebieden[s.i].kinderen.length;
+  const { m, s, t, link } = c, k = m.kolommen[s.kolom], soort = m.gebieden[s.i].soort, grof = k.niveau === 'gemeente' && s.i;
+  if (k.niveau === 'wijk' && ['wijk', 'buurt'].includes(soort)) return wijkrij(c, soort === 'wijk' ? s.i : m.gebieden[s.i].ouder);
+  const eind = !m.gebieden[s.i].kinderen.length;
   const lijst = grof ? m.gemeenten : eind ? m.gelijken(s.i) : m.onder(s.i), van = grof ? 'Drenthe' : eind ? m.gebieden[m.gemeenteVan(s.i)].naam : m.gebieden[s.i].naam, nu = grof ? m.gemeenteVan(s.i) : s.i;
   const titel = `${MEERVOUD[m.gebieden[lijst[0]].soort]}${van === 'Drenthe' ? '' : ' in ' + van}`, naar = j => link({ thema: t.id, gebied: m.gebieden[j].id });
   if (k.klassen) {

@@ -1,4 +1,4 @@
-"""Bouwt data/trends.json: hoe het de afgelopen jaren ging.
+"""Bouwt data/trends.json: hoe het de afgelopen jaren ging, en data/bedrijven.json: levering per wijk, grote gebruikers en aansluitingen met een wagenpark.
 
 Reeksen per gemeente en voor Drenthe uit CBS-tabellen, en reeksen voor Drenthe uit de Klimaatmonitor. Waar het heen
 gaat (2040 en 2050) staat in data/etm/, gemaakt door bouw_etm.py.
@@ -51,7 +51,26 @@ def klimaatmonitor(*indicatoren, eenheid):
     return [[v if v is None or eenheid == "%" else round(v) for v in x] for x in uit]
 
 
+def bedrijven():
+    """Levering aan bedrijven per wijk sinds 2017, grote energiegebruikers per gemeente en stroomaansluitingen van bedrijven met een wagenpark."""
+    code = {x["code"]: x["id"] for x in indeling() if x["soort"] == "wijk"}
+    jaren = [2017, 2019, 2021, 2023, 2025]
+    wijk = {i: [[None] * len(jaren), [None] * len(jaren)] for i in code.values()}
+    for r in tabel("cbs/levering-bedrijven-wijken-2017-2025.csv"):      # wijken die later zijn ingedeeld, hebben geen cijfer over eerdere jaren
+        if r["wijkcode"] in code:
+            for k, veld in enumerate(("elektriciteit_mwh", "aardgas_1000m3")):
+                v = getal(r[veld])
+                wijk[code[r["wijkcode"]]][k][jaren.index(int(r["jaar"]))] = None if v is None else round(v / 1000, 2)
+    groot = defaultdict(list)
+    for r in tabel("cbs/verbruiksklassen-bedrijven-gemeenten-2021-2025.csv"):
+        groot[GEBIED[r["gemeente"]]].append([round(getal(r["adressen_" + k])) for k in ("middelgroot", "groot", "zeer_groot")])
+    groot["drenthe"] = [[sum(g[j][k] for g in list(groot.values())) for k in range(3)] for j in range(5)]
+    park = {GEBIED[r["gebied"]]: [getal(r["aansluitingen"]), getal(r["substantieel_tekort"]), getal(r["klein_tekort"])] for r in tabel("cbs/wagenpark-aansluitingen-gemeenten-2022.csv")}
+    schrijf("bedrijven.json", {"jaren": jaren, "wijk": wijk, "groot": {"van": 2021, "w": dict(groot)}, "wagenpark": park})
+
+
 def main():
+    bedrijven()
     won = "cbs/energieverbruik-woningen-gemeenten-2010-2025.csv"
     lev = "cbs/levering-bedrijven-gemeenten-2010-2025.csv"
     zon = "cbs/zonnestroom-gemeenten-2019-2025.csv"

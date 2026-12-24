@@ -1,6 +1,10 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-24', regels: [
+    ['gewijzigd', 'De stromen op de voorpagina lopen nu over de hoogspanningslijnen, van en naar de knooppunten Vierverlaten, Meeden en Zwolle. De kleur laat zien of de stroom van zon, van wind of van buiten Drenthe komt. Dit is een berekening met een eenvoudig netmodel. De lijnen tussen buurt en station zijn recht getekend, en voor windpark Pottendijk is het dichtstbijzijnde station aangenomen.'],
+    ['nieuw', 'Stroom en gas voor bedrijven staan nu per wijk op de kaart bij het thema Werken, met het verloop sinds 2017. Ook staat er hoeveel grote energiegebruikers een gemeente telt. De cijfers komen van het CBS.'],
+    ['nieuw', 'Laden op de eigen aansluiting, bij het thema Vervoer: bij hoeveel bedrijven de stroomaansluiting te krap wordt als een deel van het wagenpark elektrisch gaat rijden, per gemeente (CBS).'],
+    ['verbeterd', 'Hoe woningen verwarmen staat er nu per buurt over 2025 in plaats van 2022, met een nieuwe kaart van woningen die vooral elektrisch verwarmen. Het CBS gebruikt een nieuwe methode, dus de cijfers zijn niet te vergelijken met die van 2022.'],
     ['nieuw', 'Van zonnepark naar bedrijventerrein: een voorbeeld bij Coevorden dat een zomerdag en een winterdag afspeelt. Overdag komt de stroom van zonneparken in de buurt, na zonsondergang van buiten. Het is een berekening op gemeten cijfers per buurt.'],
     ['verbeterd', 'De site werkt beter op een telefoon: in het verhaal blijft de kaart boven in beeld en schuift de tekst eronder door, en tabbladen, gebieden en jaren staan op één schuifrij.'],
     ['gewijzigd', 'Energie door de eeuwen heen toont eerst zes jaren: 1800, 1900, 1950, 2010, 2023 en 2050. Met Alle jaren zie je ook 1500, 1990, 2020 en 2040.'],

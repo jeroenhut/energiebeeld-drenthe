@@ -224,6 +224,7 @@ body.kaartvol{overflow:hidden}
 .waarde .strookje{margin-top:14px}.strookuitleg{margin-top:4px}
 .bronregel{font-size:.75rem;color:var(--inkt3);margin-top:12px!important}.bronregel a{color:inherit;text-decoration-color:var(--rand2)}
 .grafuitleg{margin-top:12px}
+[data-laat=extra]>*+h3{margin-top:32px}[data-laat=extra] h3+*,[data-laat=extra] p+.balken,[data-laat=extra] .balken+p,[data-laat=extra] table+p,[data-laat=extra] svg+p{margin-top:12px}[data-laat=extra] th .licht{font-weight:400}
 .lagenkeuze{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--rand);font-size:.875rem}
 .lagenkeuze>span{color:var(--inkt2);margin-right:4px}
 .lagenkeuze button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 13px 4px 11px;border-radius:var(--r1);box-shadow:inset 0 0 0 1px var(--rand2);font-weight:520}

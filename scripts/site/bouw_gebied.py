@@ -230,10 +230,17 @@ lev = {}
 for r in tabel("cbs/levering-bedrijven-gemeenten-2010-2025.csv"):
     if r["Perioden"] == "2025" and r["BedrijfstakkenBranchesSBI2008"].startswith("A-U"):
         lev[r["RegioS"]] = (getal(r["GeleverdeElektriciteit_2"]), getal(r["GeleverdAardgas_1"]))
-kolom("belec", "Stroom geleverd aan bedrijven", "GWh", 2025, "cbs-bedrijven-energie",
-      per_gemeente({LIJST[g]["naam"]: lev[LIJST[g]["naam"]][0] / 1000 for g in GEMEENTEN}), 1, niveau="gemeente")
-kolom("bgas", "Aardgas geleverd aan bedrijven", "miljoen m³", 2025, "cbs-bedrijven-energie",
-      per_gemeente({LIJST[g]["naam"]: (lev[LIJST[g]["naam"]][1] or 0) / 1000 for g in GEMEENTEN}), 1, niveau="gemeente")
+belec = per_gemeente({LIJST[g]["naam"]: lev[LIJST[g]["naam"]][0] / 1000 for g in GEMEENTEN})
+bgas = per_gemeente({LIJST[g]["naam"]: (lev[LIJST[g]["naam"]][1] or 0) / 1000 for g in GEMEENTEN})
+for r in tabel("cbs/levering-bedrijven-wijken-2017-2025.csv"):       # dezelfde levering per wijk; wat geheim is, blijft leeg
+    if r["jaar"] == "2025":
+        for kol, veld in ((belec, "elektriciteit_mwh"), (bgas, "aardgas_1000m3")):
+            v = getal(r[veld])
+            kol[OP_CODE[r["wijkcode"]]] = None if v is None else v / 1000
+kolom("belec", "Stroom geleverd aan bedrijven", "GWh", 2025, "cbs-bedrijven-wijken", belec, 1, niveau="wijk")
+kolom("bgas", "Aardgas geleverd aan bedrijven", "miljoen m³", 2025, "cbs-bedrijven-wijken", bgas, 1, niveau="wijk")
+groot = {r["gemeente"]: getal(r["adressen_groot"]) + getal(r["adressen_zeer_groot"]) for r in tabel("cbs/verbruiksklassen-bedrijven-gemeenten-2021-2025.csv") if r["jaar"] == "2025"}
+kolom("bgroot", "Adressen van grote energiegebruikers", "", 2025, "cbs-verbruiksklassen", per_gemeente(groot), niveau="gemeente")
 uitstoot = defaultdict(float)
 for r in tabel("nea/uitstoot-installaties-2021-2025.csv"):
     uitstoot[r["gemeente"]] += getal(r["2025"]) or 0
@@ -300,11 +307,18 @@ kolom("resh", "Zon en wind voor de RES, gerealiseerd", "GWh per jaar", "dec 2025
 kolom("resp", "Zon en wind voor de RES, in de pijplijn", "GWh per jaar", "dec 2025", "res-projectenlijst", per_gemeente({g: sum(v["p"]) for g, v in OPW["gm"].items()}), 1, niveau="gemeente")
 
 # ---------------------------------------------------------------- warmte en gas
-VERW = "cbs/hoofdverwarming-buurten-2022.csv"
-kolom("cv", "Woningen met een eigen cv-ketel", "%", 2022, "cbs-hoofdverwarming",
-      gemiddeld(cbs(VERW, "Woningen_5", lambda r: r["TypeVerwarmingsinstallatie"] == "Individuele cv"), woningen))
-kolom("gasvrij", "Woningen zonder aardgas", "%", 2022, "cbs-hoofdverwarming",
-      gemiddeld(cbs(VERW, "Woningen_5", lambda r: r["TypeVerwarmingsinstallatie"].startswith("Totaal zonder gas")), woningen))
+def verwarmd(*velden):
+    """Aandeel woningen per gebied; bij meer kolommen opgeteld, en leeg zodra er een ontbreekt."""
+    uit = [None] * N
+    for r in tabel("cbs/hoofdverwarming-buurten-2025.csv"):
+        v = [getal(r[k]) for k in velden]
+        uit[OP_CODE[r["code"]]] = None if None in v else sum(v)
+    return gemiddeld(uit, woningen)
+
+
+kolom("cv", "Woningen met een eigen cv-ketel", "%", 2025, "cbs-hoofdverwarming", verwarmd("cv"))
+kolom("elv", "Woningen die vooral elektrisch verwarmen", "%", 2025, "cbs-hoofdverwarming", verwarmd("elektrisch_hoog_gas", "elektrisch_laag_gas", "elektrisch_zonder_gas"))
+kolom("gasvrij", "Woningen zonder aardgas", "%", 2025, "cbs-hoofdverwarming", verwarmd("zonder_gas"))
 gas = {OP_SLEUTEL[k] - B0: v.get("gas") or 0 for k, v in VER["b"].items() if k in OP_SLEUTEL}
 kolom("gasb", "Aardgas via kleine aansluitingen", "miljoen m³", 2026, "enexis-assetdata", [v / 1e6 for v in per_buurt(gas)], 2)
 WAR = lees("data/warmte.json")

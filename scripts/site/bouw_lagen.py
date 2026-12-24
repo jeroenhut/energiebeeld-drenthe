@@ -351,10 +351,15 @@ def wegen():
     deel = {k: -sum((spanning[nr[p]] - spanning[nr[q]]) / reactantie(p, q) for q in buren[p]) for k, p in knoop.items()}
     km = {p: {q: lengte(weg) for q, weg in naar_.items()} for p, naar_ in buren.items()}
     dichtst = {v: min(KNOOPPUNTEN, key=lambda k: route(km, p, knoop[k])[1]) for v, p in station.items()}
+    # Hetzelfde net als rekenmodel voor in de browser: per lijn de knopen aan weerszijden en de reactantie, daarna de transformatoren.
+    volgorde = [lijst[i] for i in gebruikt] + [t for i, t in enumerate(lijst) if i not in gebruikt]
+    trafo = [(p, q) for p in nr for q in buren[p] if nr[p] < nr[q] and p[0] != q[0]]
     bewaar("osm-wegen", {"bron": "© OpenStreetMap-bijdragers, Open Database License (ODbL)", "van": WINDSTATION,
                          "stations": {v: [*p[1], dichtst[v]] for v, p in station.items()},
                          "knopen": {k: [*p[1], round(float(deel[k]), 2)] for k, p in knoop.items()},
-                         "takken": [plat(shapely.LineString(buren[lijst[i][0]][lijst[i][1]]).simplify(DREMPEL)) for i in gebruikt],
+                         "takken": [plat(shapely.LineString(buren[p][q]).simplify(DREMPEL)) for p, q in volgorde],
+                         "net": {"knopen": len(nr), "tak": [[nr[p], nr[q], round(reactantie(p, q), 3)] for p, q in volgorde + trafo],
+                                 "station": {v: nr[p] for v, p in station.items()}, "knoop": {k: nr[p] for k, p in knoop.items()}},
                          "naar": dict(sorted(naar.items(), key=lambda x: x[1][0]))})
 
 
