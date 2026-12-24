@@ -11,6 +11,7 @@
   --accent:#6238d0; --accent-op:#fff; --accent-zacht:#ece5fc;
   --vraag:#6d43dc; --opwek:#b06f00; --opwek-vlak:#e0a21a; --warmte:#b8432b; --net:#1f6f78; --ruimte:#54682a; --wind:#1f8fd6;
   --feit:#1f6f78; --signaal:#9a5b00; --mist:#74677f;
+  --c-wonen:#6238d0; --c-werken:#d6408f; --c-energie:#c98500; --c-water:#1f8fd6; --c-natuur:#2f7a33; --c-land:#45304f; --kaartrand:#f7f5fa;
   --goed:#2f7a3f; --let:#875300; --ernst:#c14a1e; --stop:#b3261e;
   --schaduw:0 1px 2px #21142a14,0 8px 28px -12px #21142a2e;
   --r1:8px; --r2:14px; --r3:22px; --rond:999px;
@@ -26,6 +27,7 @@
   --accent:#b49bfb; --accent-op:#1b0f22; --accent-zacht:#33224d;
   --vraag:#a78af7; --opwek:#e9b13d; --opwek-vlak:#e9b13d; --warmte:#f08a70; --net:#63bdc7; --ruimte:#a9c06f; --wind:#57c7ff;
   --feit:#63bdc7; --signaal:#e9b13d; --mist:#9d90a8;
+  --c-wonen:#8a63f0; --c-werken:#e0609a; --c-energie:#c98a12; --c-water:#36a0e6; --c-natuur:#3b8a3b; --c-land:#cbbdd4; --kaartrand:#1d1224;
   --goed:#79c98a; --let:#e9b13d; --ernst:#f29163; --stop:#ff8a80;
   --schaduw:0 1px 2px #0006,0 12px 32px -12px #000a;
 }
@@ -155,12 +157,31 @@ dialog::backdrop{background:#170b1e99;backdrop-filter:blur(3px)}
 .kaartknoppen button{width:42px;height:42px;display:grid;place-items:center;background:var(--op);border:1px solid var(--rand);border-radius:var(--r1);box-shadow:var(--schaduw);font-weight:620;font-size:.8125rem}
 .kaartknoppen button:hover{background:var(--op2)}
 .kaartknoppen button[aria-pressed=true]{background:var(--accent);color:var(--accent-op)}
+.claims .legenda{right:16px;max-width:none}
 .legenda{position:absolute;left:16px;bottom:16px;z-index:3;background:color-mix(in srgb,var(--op) 94%,transparent);border:1px solid var(--rand);border-radius:var(--r2);padding:13px 16px;font-size:.8125rem;max-width:min(330px,calc(100% - 32px));box-shadow:var(--schaduw)}
 .legenda b{display:block;font-weight:600;line-height:1.3;margin-bottom:8px}
 .legenda .loop{height:10px;border-radius:3px}
 .legenda .schaal{display:flex;justify-content:space-between;color:var(--inkt2);margin-top:5px;gap:12px}
 .legenda ul{display:grid;gap:5px}.legenda li{display:flex;gap:8px;align-items:center;color:var(--inkt2)}
 .legenda li i{width:14px;height:14px;border-radius:3px;flex:none}
+/* ruimteclaims: elke soort een kleur met een icoon, elke vorm een eigen teken */
+.claimteken{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;corner-shape:round;background:var(--c);color:var(--op);flex:none}
+.claimteken .icoon{width:14px;height:14px}
+.claimkeuze{display:flex;flex-wrap:wrap;gap:6px}
+.claimkeuze button{display:flex;align-items:center;gap:8px;min-height:36px;padding:4px 10px 4px 6px;border-radius:var(--r1);text-align:left;font-weight:540;line-height:1.2;box-shadow:inset 0 0 0 1px var(--rand2)}
+.claimkeuze button:hover{background:var(--op2)}
+.claimkeuze button[aria-pressed=false]{color:var(--inkt3);box-shadow:inset 0 0 0 1px var(--rand)}
+.claimkeuze button[aria-pressed=false] .claimteken{background:none;color:var(--inkt3);box-shadow:inset 0 0 0 1.5px var(--inkt3)}
+.legenda ul.claimvormen{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:.75rem}.claimvormen+.klein{font-size:.75rem;margin-top:6px}
+.legenda .claimvormen li{gap:5px;display:inline-flex;flex-wrap:wrap}
+.legenda .claimvormen i.cv{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.legenda .claimvormen i.bol,.legenda .claimvormen i.open{border-radius:50%;corner-shape:round}
+.legenda .claimvormen i.blok{width:9px;height:9px;border-radius:0}
+.legenda .claimvormen i.leeg{background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1px var(--c)}
+.legenda .claimvormen i.zacht{background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--c) 16%,transparent)}
+.legenda .claimvormen i.schuin{background:repeating-linear-gradient(135deg,var(--c) 0 1.5px,transparent 1.5px 4px);box-shadow:inset 0 0 0 1px var(--c)}
+.legenda .claimvormen i.open{background:none;box-shadow:inset 0 0 0 2px var(--inkt2)}
+.legenda .claimvormen i.stippel{width:18px;height:4px;border-radius:0;background:radial-gradient(circle at 2px 2px,var(--inkt2) 1.7px,transparent 2px) 0 0/6px 4px}
 i.vorm{display:inline-block;flex:none;width:12px;height:12px;background:var(--c);border-radius:3px}
 i.vorm.rond{border-radius:50%;corner-shape:round}
 i.vorm.blok{border-radius:0;width:11px;height:11px}

@@ -4,8 +4,10 @@
  */
 import { paden } from '../kern/basis.js';
 
-/** Kleur per groep opgaven op een lichte kaart. */
-export const OPGAVEKLEUR = { wonen: '#6238d0', energie: '#1f6f78', natuur: '#54682a', land: '#45304f' };
+/** De soort ruimteclaim waar een opgave bij hoort: die bepaalt overal op de site zijn kleur. */
+export const soortVan = o => ({ wonen: 'wonen', werken: 'werken', water: 'water', natuur: 'natuur', trein: 'land', vliegveld: 'land', defensie: 'land' })[o.icoon] || 'energie';
+/** Kleur per soort op een lichte kaart, gelijk aan --c-… in stijl.css. */
+export const OPGAVEKLEUR = { wonen: '#6238d0', werken: '#d6408f', energie: '#c98500', water: '#1f8fd6', natuur: '#2f7a33', land: '#45304f' };
 /** De opgave die in de lijst open staat: die valt op de kaart op, de rest wordt fletser. */
 export const uitgelicht = { id: null };
 const ZONE = 500 / 6.532, HOOG = .012;              // 500 meter in kaarteenheden, en hoe hoog de tekens boven de grond staan
@@ -57,13 +59,13 @@ export class Opgavenkaart {
     const { L, d } = this, p = (x, y) => L.punt(x, y, HOOG), r = this.straal(), [ax, ay] = p(5000, 5000), [bx, by] = p(5000 + ZONE, 5000);
     c.save(); c.globalAlpha = sterk * this.aan;
     c.beginPath(); for (const ring of d.natuur) { for (let i = 0; i < ring.length; i += 2) { const q = p(ring[i], ring[i + 1]); i ? c.lineTo(...q) : c.moveTo(...q); } c.closePath(); }
-    c.lineJoin = 'round'; c.lineWidth = 2 * Math.hypot(bx - ax, by - ay); c.strokeStyle = 'rgba(116,146,58,.26)'; c.stroke();
-    c.fillStyle = 'rgba(116,146,58,.5)'; c.fill('evenodd'); c.lineWidth = 1; c.strokeStyle = 'rgba(84,104,42,.8)'; c.stroke();
+    c.lineJoin = 'round'; c.lineWidth = 2 * Math.hypot(bx - ax, by - ay); c.strokeStyle = 'rgba(47,122,51,.2)'; c.stroke();
+    c.fillStyle = 'rgba(47,122,51,.42)'; c.fill('evenodd'); c.lineWidth = 1; c.strokeStyle = 'rgba(47,122,51,.8)'; c.stroke();
     const groot = this.groot(), k = this.gekozen?.o, flets = o => { c.globalAlpha = sterk * this.aan * (k && o !== k ? .3 : 1); };
-    for (const o of d.lijst) if (o.lijn.length) { flets(o); route(c, p, o, OPGAVEKLEUR[o.groep], L.b < 820 ? 2.4 : 3.4, 'rgba(255,255,255,.85)'); }
+    for (const o of d.lijst) if (o.lijn.length) { flets(o); route(c, p, o, OPGAVEKLEUR[soortVan(o)], L.b < 820 ? 2.4 : 3.4, 'rgba(255,255,255,.85)'); }
     for (const v of [...this.plekken].sort((a, b) => groot.has(a) - groot.has(b) || (a.o === k) - (b.o === k))) {
-      flets(v.o); if (groot.has(v) || v.o === k) { speld(c, p(v.x, v.y), v === this.gekozen ? r * 1.2 : r, OPGAVEKLEUR[v.o.groep], v.o.icoon); continue; }
-      c.beginPath(); c.arc(...p(v.x, v.y), r * .42, 0, 7); c.fillStyle = OPGAVEKLEUR[v.o.groep]; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke();
+      flets(v.o); if (groot.has(v) || v.o === k) { speld(c, p(v.x, v.y), v === this.gekozen ? r * 1.2 : r, OPGAVEKLEUR[soortVan(v.o)], v.o.icoon); continue; }
+      c.beginPath(); c.arc(...p(v.x, v.y), r * .42, 0, 7); c.fillStyle = OPGAVEKLEUR[soortVan(v.o)]; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke();
     }
     c.restore();
   }

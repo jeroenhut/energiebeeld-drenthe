@@ -183,7 +183,7 @@ export function regie(verhaal, { L, m, d, W, stroom, wind, stromen, koppel, same
     { // Wat eraan komt: de grote opgaven samen, of alleen woningen of bedrijventerrein
       licht: 'dag', zonderDag: true, molens: false, beeld: () => beeld(.8, -.06, 1500), soort: 'opgaven',
       kop: () => ({ t: 'Wat erbij komt', ...{
-        opgaven: { s: 'Grote opgaven die een plek nodig hebben', sleutel: [['stip', OPGAVEKLEUR.wonen, 'wonen en werken'], ['stip', OPGAVEKLEUR.energie, 'energie'], ['stip', OPGAVEKLEUR.natuur, 'natuur en water'], ['stip', OPGAVEKLEUR.land, 'verkeer en defensie']] },
+        opgaven: { s: 'Grote opgaven die een plek nodig hebben', sleutel: [['stip', OPGAVEKLEUR.wonen, 'wonen'], ['stip', OPGAVEKLEUR.werken, 'werken'], ['stip', OPGAVEKLEUR.energie, 'energie'], ['stip', OPGAVEKLEUR.water, 'water'], ['stip', OPGAVEKLEUR.natuur, 'natuur'], ['stip', OPGAVEKLEUR.land, 'spoor, vliegveld en defensie']] },
         wbn: { s: 'Woningen in plannen, per buurt', sleutel: [['trap', '#6d43dc', 'hoe hoger, hoe meer woningen']] },
         uitg: { s: 'Uitgeefbaar bedrijventerrein, per buurt', sleutel: [['trap', '#6d43dc', 'hoe hoger, hoe meer hectare']] },
       }[HOOFDSTUK[6].soort] }),

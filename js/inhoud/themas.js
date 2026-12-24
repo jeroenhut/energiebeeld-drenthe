@@ -235,7 +235,8 @@ export const THEMAS = [
   {
     id: 'ruimte', naam: 'Ruimte', icoon: 'ruimte', ramp: 'ruimte', kleur: 'var(--ruimte)', hoofd: ['wbn'],
     vraag: 'Wat ligt er al, en wat moet er nog een plek krijgen?',
-    kolommen: ['nnn', 'n2k', 'gwb', 'wbn', 'uitg'], lagen: ['opgaven', 'natuur', 'grondwater', 'projecten'], aan: ['opgaven'], eerst: true, extra: opgavenblok,
+    kolommen: ['nnn', 'n2k', 'gwb', 'wbn', 'uitg'], lagen: ['opgaven', 'natuur', 'grondwater', 'projecten'], aan: ['opgaven'], claims: true, claimlagen: ['hoogspanning', 'molens'], extra: opgavenblok,
+    kort: '<p>Wonen, werken, energie, water, natuur, spoor en Defensie willen allemaal ruimte, vaak op dezelfde plek. Op de kaart staan ze over elkaar. Zoom in voor losse plannen en namen, wijs iets aan om te zien wat het is, of zet soorten uit in de legenda.</p>',
     antwoord(m, i) {
       const g = m.gebieden[i];
       return html`<p>${pct(w(m, 'nnn', i))} van ${g.naam} hoort bij het Natuurnetwerk en ${pct(w(m, 'n2k', i))} is Natura 2000-gebied. Op ${pct(w(m, 'gwb', i))} wordt het grondwater beschermd voor drinkwater; daar gelden regels voor boren en bodemenergie.</p>
@@ -246,7 +247,7 @@ export const THEMAS = [
       return { titel: 'Aandeel Natuurnetwerk Nederland', bron: 'provincies-natuur', beeld: balken(l, { eenheid: '%', dec: 0, kleur: 'var(--ruimte)' }), uitleg: 'Een deel van de gebieden overlapt: Natura 2000 ligt vaak ook in het Natuurnetwerk.' };
     },
     uitwerking: ['Waar botsen energieplannen met natuur, drinkwater of landschap?', 'Welke functies kunnen op één plek samen, zoals zon boven parkeren of een station bij een bedrijventerrein?', 'Is er ruimte gereserveerd voor stations, kabels en opslag?'],
-    onbekend: ['Van de plannen van Rijk, provincie en gemeenten staan alleen de grootste opgaven erin.', 'Landschap, cultuurhistorie en bodem ontbreken.', 'De ruimte die stations, kabels en batterijen vragen, is nog niet ingetekend.'],
+    onbekend: ['Van de plannen van Rijk, provincie en gemeenten staan alleen de grootste opgaven erin.', 'Landschap, cultuurhistorie en bodem ontbreken.', 'De kaart laat zien waar stations en kabels ongeveer komen, niet het precieze terrein. Voor batterijen is nog geen plek bekend.'],
     verdiep: [['energiebeeld', 'Alle lagen over elkaar'], ['woningbouw', 'Woningbouw'], ['bedrijven', 'Bedrijventerreinen']],
   },
 ];

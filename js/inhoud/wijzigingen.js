@@ -1,6 +1,8 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-24', regels: [
+    ['nieuw', 'Het thema Ruimte opent met een nieuwe kaart van alle ruimteclaims. Wonen, werken, energie, water, natuur en spoor, vliegveld en defensie hebben elk een eigen kleur, vorm en icoon, en je zet ze in de legenda aan of uit. Op de schaal van Drenthe tellen woningbouwplannen op tot bollen; zoom je in, dan verschijnen de losse plannen en de namen.'],
+    ['verbeterd', 'Grote opgaven hebben overal dezelfde zes kleuren, ook op de voorpagina en in de lijsten.'],
     ['nieuw', 'Nog vijftien grote opgaven erbij, uit stukken van het Rijk, de provincie, waterschappen en Rijkswaterstaat. Onder andere stroomkabels via Meppel, de Zonneroute A37, de toekomst van gasopslag Norg, waterberging in De Onlanden, beekdalen en natuur, het spoor bij Meppel en de regels rond vliegveld Eelde. Op de kaart wordt een teken een stip als er te weinig ruimte is; zoom in om het te zien.'],
     ['nieuw', 'Twaalf grote opgaven die in Drenthe een plek moeten krijgen, uit de Nota Ruimte en uit stukken van de provincie en Defensie: van woningen in Assen en ruimte voor stroomstations tot drinkwater, natuur en de Nedersaksenlijn. Ze staan op de voorpagina, bij het thema Ruimte, per gemeente, in het dossier en in het rapport. Per opgave staat er hoe ver het is, waar het vandaan komt en wat het voor energie betekent.'],
     ['verbeterd', 'De beelden op de voorpagina gaan vloeiend in elkaar over. Het hoogspanningsnet blijft staan, de stroom keert om en de blokken groeien mee.'],

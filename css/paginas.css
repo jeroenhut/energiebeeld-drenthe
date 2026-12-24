@@ -242,6 +242,10 @@ body.kaartvol{overflow:hidden}
 .bronregel{font-size:.75rem;color:var(--inkt3);margin-top:12px!important}.bronregel a{color:inherit;text-decoration-color:var(--rand2)}
 .grafuitleg{margin-top:12px}
 [data-laat=extra]>*+h3{margin-top:32px}[data-laat=extra] h3+*,[data-laat=extra] p+.balken,[data-laat=extra] .balken+p,[data-laat=extra] table+p,[data-laat=extra] svg+p{margin-top:12px}[data-laat=extra] th .licht{font-weight:400}
+.claimnaam{display:flex;gap:7px;align-items:center;margin-bottom:2px}.kaarttip .claimnaam b{min-width:0;overflow-wrap:anywhere}.kaarttip .claimnaam{font-size:inherit;color:inherit}.claimnaam .claimteken{width:19px;height:19px}.claimnaam .claimteken .icoon{width:12px;height:12px}
+.claimlijst{display:grid;margin-top:14px}.claimlijst li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 12px;padding:11px 0;border-top:1px solid var(--rand)}
+.claimlijst li:first-child{border-top:0}.claimlijst p{margin:0;grid-column:2}.claimlijst .claimteken{grid-row:1}.claimlijst a{color:inherit;text-decoration-color:var(--rand2)}
+.claimtabel td,.claimtabel th{padding-inline:6px}.claimtabel tr>:first-child{padding-left:0}.claimtabel tr>:last-child{padding-right:0}@media (max-width:480px){.claimtabel{font-size:.8125rem}.claimtabel td,.claimtabel th{padding-inline:4px}}.claimtabel .g{text-align:right;font-variant-numeric:tabular-nums}
 .lagenkeuze{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--rand);font-size:.875rem}
 .lagenkeuze>span{color:var(--inkt2);margin-right:4px}
 .lagenkeuze button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 13px 4px 11px;border-radius:var(--r1);box-shadow:inset 0 0 0 1px var(--rand2);font-weight:520}
@@ -253,7 +257,7 @@ body.kaartvol{overflow:hidden}
 .stip.s0{background:var(--s0)}.stip.s1{background:var(--s1)}.stip.s2{background:var(--s2)}.stip.s3{background:var(--s3)}
 .verdelingen{display:grid;gap:8px}.verdelingen li{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:12px;align-items:center;font-size:.875rem}
 .verdelingen .stapel{height:16px}.verdelingen a{color:inherit;text-decoration-color:var(--rand2)}.verdelingen .nu{font-weight:620}
-.kort>.balken>li:nth-child(n+13),.verdelingen.kort>li:nth-child(n+13){display:none}
+.kort>.balken>li:nth-child(n+13),.kort>.claimtabel tbody tr:nth-child(n+13),.verdelingen.kort>li:nth-child(n+13){display:none}
 .meer{margin-top:14px;color:var(--accent);font-weight:560;font-size:.9375rem;text-decoration:underline;text-underline-offset:.18em}
 .blad .lijst{font-size:.9375rem}
 .vragen{display:grid;gap:12px}.vragen li{position:relative;padding-left:24px;font-size:.9375rem}
@@ -309,7 +313,6 @@ body.kaartvol{overflow:hidden}
 .opgaven summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--inkt3);border-bottom:2px solid var(--inkt3);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
 .opgaven details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .opgaven summary>.icoon{box-sizing:content-box;width:18px;height:18px;padding:7px;border-radius:50%;corner-shape:round;color:var(--op);background:var(--k,var(--inkt))}
-.opgaven .wonen{--k:var(--accent)}.opgaven .energie{--k:var(--net)}.opgaven .natuur{--k:var(--ruimte)}
 .opgavenvoet{margin-top:14px}
 .opgaven summary>span:not(.staat){display:grid;line-height:1.35}.opgaven summary b{font-weight:580}
 .opgaven details>div{padding:0 0 14px 44px;font-size:.9375rem;color:var(--inkt2)}.opgaven details>div p{margin:0 0 8px;max-width:none}

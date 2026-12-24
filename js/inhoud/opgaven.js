@@ -4,6 +4,7 @@
  */
 import { html, icoon, nl, opsom } from '../kern/basis.js';
 import { json } from '../kern/data.js';
+import { soortVan } from '../kaart/opgavenkaart.js';
 
 export const NOTA = 'https://www.ruimtelijkeordening.nl/onderwerpen/nota-ruimte';
 export const STAND = { vast: ['Besloten', 'goed'], bezig: ['In voorbereiding', 'let'], idee: ['Wordt verkend', 'leeg'] };
@@ -33,7 +34,7 @@ function wachtrij(m, gemeenten) {
 function regel(m, i, o) {
   const eigen = gemeentenVan(m, i).filter(g => o.gem.includes(m.gebieden[g].id)), [naam, klasse] = STAND[o.stand[0]];
   const net = o.groep !== 'natuur' && !['ondergrond', 'vliegveld'].includes(o.icoon) && eigen.length && eigen.length <= 5 ? wachtrij(m, eigen) : null;
-  return html`<li><details data-opgave="${o.id}"><summary class="${o.groep}">${icoon(o.icoon)}<span><b>${o.naam}</b><span class="klein stil">${o.wanneer}</span></span><span class="staat ${klasse}">${naam}</span></summary>
+  return html`<li><details data-opgave="${o.id}"><summary style="--k:var(--c-${soortVan(o)})">${icoon(o.icoon)}<span><b>${o.naam}</b><span class="klein stil">${o.wanneer}</span></span><span class="staat ${klasse}">${naam}</span></summary>
     <div><p>${o.wat}</p><p><b>Voor energie:</b> ${o.energie}</p>
     ${net == null ? '' : html`<p><b>Het net nu:</b> ${nl(net)}% van de huishoudens in ${opsom(eigen.map(g => m.gebieden[g].naam))} woont in een gebied met een wachtrij voor extra afname.</p>`}
     <p class="klein stiller">${o.stand[1]}. ${o.bron.length > 1 ? 'Bronnen' : 'Bron'}: ${o.bron.map(([n, l], k) => html`${k ? ', ' : ''}<a href="${l}">${n}</a>`)}</p>
