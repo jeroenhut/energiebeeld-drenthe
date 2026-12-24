@@ -104,11 +104,49 @@ def warmte():
     })
 
 
+def drenthe():
+    """Drenthe als één vlak op de kaart. De bronnen lopen aan de randen niet overal even ver door; hierop afgesneden
+    houden alle buurprovincies dezelfde behandeling: ze zijn leeg."""
+    if not hasattr(drenthe, "g"):
+        drenthe.g = shapely.make_valid(shapely.union_all([op_kaart(b["vorm"]) for b in indeling() if b["soort"] == "buurt"], grid_size=.01).buffer(1).buffer(-1))
+    return drenthe.g
+
+
 def natuur():
     def laag(pad, minimaal):
-        return vlakken(shapely.union_all([op_kaart(g) for _, g in feats(pad)]), minimaal=minimaal)
-    bewaar("natuur", {"n2k": [[p["naam"], vlakken(op_kaart(g), minimaal=2)] for p, g in feats("rvo/natura2000.geojson")],
+        return vlakken(shapely.union_all([op_kaart(g) for _, g in feats(pad)]).intersection(drenthe()), minimaal=minimaal)
+    bewaar("natuur", {"n2k": [[p["naam"], vlakken(op_kaart(g).intersection(drenthe()), minimaal=2)] for p, g in feats("rvo/natura2000.geojson")],
                       "nnn": laag("provincies/natuurnetwerk.geojson", 5), "gwb": laag("provincies/grondwaterbescherming.geojson", 2)})
+
+
+def erfsoort(pad, p):
+    """Soort en naam van een waardevol gebied, of None als het niet meetelt."""
+    p = {k.lower(): v for k, v in p.items()}
+    if "wereld" in pad:
+        return ("wereld" if p["waarde"] == "property" else "rand"), p["naam"]
+    if "gezichten" in pad:
+        naam = next((v for k, v in p.items() if "naam" in k and v), "")
+        return ("gezicht", naam) if any(re.match("(rijks)?beschermd", str(v), re.I) for v in p.values()) else None
+    return {"Archeologie (N)": ("archeologie", ""), "Kastelen, landhuizen en parken": ("landgoed", "")}.get(p["hoofdcategorie"])
+
+
+def waardevol():
+    """Landschap en erfgoed met een openbare grens: [naam, soort, vlak]. Grote gebieden eerst, zodat een klein gebied er bovenop ligt."""
+    uit = []
+    for pad in ("rce/werelderfgoed.geojson", "rce/gezichten.geojson", "rce/archeologie.geojson"):
+        for p, g in feats(pad):
+            v, soort = op_kaart(g).intersection(drenthe()), erfsoort(pad, p)
+            if soort and not v.is_empty and v.area * (METER / 100) ** 2 >= .3:
+                uit.append((soort[1], soort[0], v))
+    return sorted(uit, key=lambda x: -x[2].area)
+
+
+def veengrond():
+    return shapely.union_all([op_kaart(g) for p, g in feats("bro/veen.geojson") if "veen" in p["soort"].lower()], grid_size=.01).intersection(drenthe())
+
+
+def erfgoed():
+    bewaar("erfgoed", {"gebieden": [[n, s, vlakken(v, 25 / METER)] for n, s, v in waardevol()], "veen": vlakken(veengrond(), 60 / METER, 6)})
 
 
 def pad_naar_ringen(d):
@@ -149,7 +187,7 @@ def opgaven():
             lijnen = [r for _, d in lees("data/energiebeeld.json")["lijn"] for r in pad_naar_ringen(d)]
         uit.append({"id": o["id"], "groep": o["groep"], "icoon": o["icoon"], "naam": o["naam"], "wanneer": o["wanneer"], "stand": o["stand"], "wat": o["wat"], "energie": o["energie"], "hindert": o["hindert"], "helpt": o["helpt"], **({"raakt": o["raakt"]} if "raakt" in o else {}),
                     "gem": gem, "plek": [[naam, regel, *(round(v) for v in naar_kaart(lon, lat))] for naam, regel, lon, lat in o["plekken"]], "lijn": lijnen, "vast": o.get("route") == "vast", "bron": o["bronnen"]})
-    bewaar("opgaven", {"peil": bron["peil"], "groepen": bron["groepen"], "natuur": vlakken(natuur, 90 / METER, 5), "lijst": uit})
+    bewaar("opgaven", {"peil": bron["peil"], "groepen": bron["groepen"], "natuur": vlakken(zone.intersection(drenthe()), 60 / METER, 5), "lijst": uit})
 
 
 def net():
@@ -406,6 +444,6 @@ def uitstoot():
 
 
 if __name__ == "__main__":
-    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, ruimte, opgaven, net, osm, wegen, buren, uitstoot)}
+    LAGEN = {f.__name__: f for f in (opwek, laden, warmte, natuur, erfgoed, ruimte, opgaven, net, osm, wegen, buren, uitstoot)}
     for naam in sys.argv[1:] or LAGEN:                               # zonder namen erachter: alle lagen
         LAGEN[naam]()

@@ -50,7 +50,7 @@ def bewaar(naam, kop, rijen):
 
 def wijken(map_):
     rijen = []
-    for jaar in range(2017, 2026, 2):
+    for jaar in (2017, 2019, 2021, 2023, 2024, 2025):
         with open(vind(map_, rf"energieleveringen_wijken_{jaar}\.csv$"), encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f, delimiter=";"):
                 if r["regio_code"][2:6] in GEMEENTEN:

@@ -2,6 +2,7 @@
 
   wonen    per woningbouwplan met een bekende plek: aantal, planning, buurten, en wat er op of bij die plek speelt
   werken   per bedrijventerrein met uitgeefbare grond: hetzelfde, met stroom die in de buurt over is
+  zon      bestaande zonneparken, met het waardevolle landschap waar ze in liggen
   net      nieuwe en grotere stations die in of vlak bij beschermde natuur, een beekdal of beschermd grondwater liggen
   vorm     hoe de vraag van woningen en bedrijventerreinen over een koude werkdag loopt, met de piek op 1
   ken      kentallen waarmee de site aantallen omrekent naar vermogen; herkomst in bronnen/register.json
@@ -14,7 +15,7 @@ from datetime import date
 import numpy as np
 import shapely
 
-from bouw_lagen import feats, op_kaart, pad_naar_ringen, zuiveringen
+from bouw_lagen import feats, op_kaart, pad_naar_ringen, veengrond, waardevol, zuiveringen
 from gemeen import METER, indeling, kwartierdata, lees, schrijf
 
 LIJST = indeling()
@@ -47,7 +48,7 @@ def bronkaart():
     natuur = [(p["naam"], op_kaart(g)) for p, g in feats("rvo/natura2000.geojson")]
     gevoelig = shapely.union_all([g for n, g in natuur if not n.startswith(("Leekstermeer", "Zuidlaardermeer"))])
     return {
-        "zone": gevoelig.buffer(500 / METER), "n2k": natuur,
+        "zone": gevoelig.buffer(500 / METER), "n2k": natuur, "erf": waardevol(), "veen": veengrond(),
         "nnn": shapely.union_all([op_kaart(g) for _, g in feats("provincies/natuurnetwerk.geojson")]),
         "gwb": shapely.union_all([op_kaart(g) for _, g in feats("provincies/grondwaterbescherming.geojson")]),
         "warmte": [("zuivering", n[2], shapely.Point(n[0], n[1])) for n in zuiveringen() if n[5] >= 10_000]
@@ -59,6 +60,17 @@ def bronkaart():
 
 def deel(vlak, ander):
     return vlak.intersection(ander).area / vlak.area if vlak.area else 0
+
+
+def bodem_en_landschap(v, kaart):
+    """Of een vlak voor een flink deel op veen ligt, en in welk waardevol landschap of erfgoed."""
+    d = {}
+    if deel(v, kaart["veen"]) > .3:
+        d["veen"] = 1
+    raak = sorted(((deel(v, g), n or s, s) for n, s, g in kaart["erf"] if g.intersects(v)), reverse=True)
+    if raak and raak[0][0] > .2:
+        d["erf"] = [raak[0][1], raak[0][2]]
+    return d
 
 
 def wonen(kaart, terreinen):
@@ -78,6 +90,7 @@ def wonen(kaart, terreinen):
                 d["zone"] = 1
             if deel(v, kaart["nnn"]) > .1:
                 d["nnn"] = 1
+            d |= bodem_en_landschap(v, kaart)
             bij = sorted((km(v, g), soort, naam) for soort, naam, g in kaart["warmte"])
             bij = [x for x in bij if x[0] <= (1 if x[1] != "zuivering" else 2)]
             if bij:
@@ -118,6 +131,7 @@ def werken(kaart, plannen):
             d["gwb"] = 1
         if v.intersects(kaart["zone"]):
             d["zone"] = 1
+        d |= bodem_en_landschap(v, kaart)
         if km(v, kaart["h2"]) <= 5:
             d["h2"] = km(v, kaart["h2"])
         for naam, r in routes:
@@ -142,7 +156,18 @@ def net(kaart):
             d["nnn"] = km(c, kaart["nnn"])
         if c.within(kaart["gwb"]):
             d["gwb"] = 1
+        erf = next((n or s for n, s, g in reversed(kaart["erf"]) if g.contains(c)), None)
+        if erf:
+            d["erf"] = erf
         uit.append({"n": p[0], "g": p[2], "c": [p[3], p[4]], **d})
+    return uit
+
+
+def zon(kaart):
+    uit = []
+    for nr, (naam, ha, ringen, *_) in enumerate(lees("data/lagen/osm.json")["zonneparken"]):
+        v = ringvlak(ringen)
+        uit.append({"nr": nr, "n": naam, "ha": ha, "c": [round(x) for x in v.representative_point().coords[0]], **bodem_en_landschap(v, kaart)})
     return uit
 
 
@@ -172,7 +197,7 @@ def main():
     if [x[0] for x in lees("data/lagen/ruimte.json")["woningbouw"]] != [x["n"] for x in plannen]:
         raise SystemExit("De woningbouwplannen staan in effecten.json in een andere volgorde dan op de kaart (lagen/ruimte.json)")
     vorm, huis, buurten = vormen()
-    schrijf("effecten.json", {"ken": KEN | {"huis": huis, "buurten": buurten}, "vorm": vorm, "wonen": plannen, "werken": werken(kaart, plannen), "net": net(kaart),
+    schrijf("effecten.json", {"ken": KEN | {"huis": huis, "buurten": buurten}, "vorm": vorm, "wonen": plannen, "werken": werken(kaart, plannen), "net": net(kaart), "zon": zon(kaart),
                              "los": {g: o["woningen"] for o in lees("bronnen/eigen/opgaven.json")["opgaven"] if "woningen" in o for g in o["gemeenten"]}})
 
 

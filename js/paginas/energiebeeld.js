@@ -76,7 +76,7 @@ export async function maak(el, m, r) {
   });
   // Op papier komt het hele rapport, niet alleen het blad dat openligt.
   const voor = () => {
-    zet(papier, html`<p class="klein">Afgedrukt op ${datum(vandaag())} vanaf de proefsite Energiebeeld Drenthe. De cijfers zijn indicatief en niet gecontroleerd door de netbeheerders.</p>${HOOFDSTUKKEN.map(h => html`<article class="rblad"><h2>${naam(h)}</h2>${h.vragen.map(q => vraag(q, c, true))}${n.d.punt['hs-' + h.id]?.tekst ? html`<p class="opgeschreven">${n.d.punt['hs-' + h.id].tekst}</p>` : ''}</article>`)}`);
+    zet(papier, html`<p class="klein">Afgedrukt op ${datum(vandaag())} vanaf de proefsite Energiebeeld Drenthe. De cijfers zijn indicatief en niet gecontroleerd door de partners.</p>${HOOFDSTUKKEN.map(h => html`<article class="rblad"><h2>${naam(h)}</h2>${h.vragen.map(q => vraag(q, c, true))}${n.d.punt['hs-' + h.id]?.tekst ? html`<p class="opgeschreven">${n.d.punt['hs-' + h.id].tekst}</p>` : ''}</article>`)}`);
     $$('[data-stromen]', papier).forEach(s => { const f = document.createElement('img'); f.alt = ''; f.src = plaatje(c, +s.dataset.stromen).toDataURL('image/png'); s.replaceChildren(f); });
   }, na = () => papier.replaceChildren();
   addEventListener('beforeprint', voor); addEventListener('afterprint', na);
@@ -91,7 +91,7 @@ async function word(c, n) {
   const { Word } = await import('../kern/docx.js'), dag = datum(vandaag()), w = new Word('Energiebeeld Drenthe', `Energiebeeld Drenthe in opbouw, ${dag}`), klein = t => ({ t, klein: true, grijs: true }), site = location.origin + location.pathname;
   const loop = r => typeof r === 'object' && r.naar ? w.link(r.t, /^http/.test(r.naar) ? r.naar : site + r.naar) : r, regel = l => (Array.isArray(l) ? l : [l]).map(loop);
   w.titelblad('Energiebeeld Drenthe', `Concept in opbouw, ${dag}`);
-  w.alinea([klein('Gemaakt met de proefsite Energiebeeld Drenthe van de Drentse Energieaanpak. De indeling volgt de landelijke Handreiking energiebeelden. De partners hebben de tekst nog niet besproken. De cijfers zijn indicatief en niet gecontroleerd door de netbeheerders. Dit document stelt geen prioriteiten en zegt niets toe over aansluitingen of transportcapaciteit.')]);
+  w.alinea([klein('Gemaakt met de proefsite Energiebeeld Drenthe van de Drentse Energieaanpak. De indeling volgt de landelijke Handreiking energiebeelden. De partners hebben de tekst nog niet besproken. De cijfers zijn indicatief en niet gecontroleerd door de partners. Dit document stelt geen prioriteiten en zegt niets toe over aansluitingen of transportcapaciteit.')]);
   w.alinea([{ t: 'Hoe ver is dit concept?', vet: true }]);
   w.tabel(['Hoofdstuk', 'Vragen', ...Object.values(DEEL).map(d => d[0].toUpperCase() + d.slice(1))], [...HOOFDSTUKKEN.map(h => { const t = telling(c, [h]); return [naam(h), t.samen, t.er, t.deels, t.mist].map(String); }), Object.values((({ samen, er, deels, mist }) => ({ a: 'Samen', samen, er, deels, mist }))(telling(c))).map(v => [{ t: String(v), vet: true }])], [5, 1, 1.6, 1.2, 1.2], true);
   for (const h of HOOFDSTUKKEN) {

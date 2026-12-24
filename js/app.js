@@ -6,12 +6,14 @@ import { THEMAS, THEMA } from './inhoud/themas.js';
 
 const PAGINAS = {
   start: () => import('./paginas/start.js'), verkennen: () => import('./paginas/verkennen.js'), vooruit: () => import('./paginas/vooruit.js'), uitwerken: () => import('./paginas/uitwerken.js'),
-  stand: () => import('./paginas/stand.js'), zonnepark: () => import('./paginas/zonnepark.js'), bronnen: () => import('./paginas/bronnen.js'),
+  stand: () => import('./paginas/stand.js'), zonnepark: () => import('./paginas/zonnepark.js'), terrein: () => import('./paginas/terrein.js'), bronnen: () => import('./paginas/bronnen.js'),
 };
 
 /** '#thema/warmte?g=emmen' wordt { pagina, ingang, thema, gebied, vraag }. */
 export function leesAdres(hash = location.hash) {
   const [pad, vraag = ''] = decodeURI(hash).replace(/^#\/?/, '').split('?'), [deel, ...rest] = pad.split('/'), q = Object.fromEntries(new URLSearchParams(vraag));
+  if (deel === 'thema' && q.terrein) return { pagina: 'terrein', id: q.terrein, q };       // oude links naar het profiel van een terrein
+  if (deel === 'terrein') return { pagina: 'terrein', id: rest[0], q };
   if (deel === 'thema') return { pagina: 'verkennen', ingang: 'thema', thema: THEMA[rest[0]] ? rest[0] : THEMAS[0].id, gebied: q.g || 'drenthe', q };
   if (deel === 'gebied') return { pagina: 'verkennen', ingang: 'gebied', gebied: rest.join('/') || 'drenthe', thema: THEMA[q.t] ? q.t : null, q };
   if (deel === 'uitwerken') return { pagina: 'uitwerken', gebied: rest.join('/') || null, q };

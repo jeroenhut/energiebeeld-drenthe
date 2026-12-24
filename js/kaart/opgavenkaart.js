@@ -10,7 +10,7 @@ export const soortVan = o => ({ wonen: 'wonen', werken: 'werken', water: 'water'
 export const OPGAVEKLEUR = { wonen: '#6238d0', werken: '#d6408f', energie: '#c98500', water: '#1f8fd6', natuur: '#2f7a33', land: '#45304f' };
 /** De opgave die in de lijst open staat: die valt op de kaart op, de rest wordt fletser. */
 export const uitgelicht = { id: null };
-const ZONE = 500 / 6.532, HOOG = .012;              // 500 meter in kaarteenheden, en hoe hoog de tekens boven de grond staan
+const HOOG = .012;              // hoe hoog de tekens boven de grond staan
 const iconen = new Map(), icoon = n => iconen.get(n) || iconen.set(n, paden(n)).get(n);
 
 /** Een rond teken met een icoon erin. */
@@ -56,11 +56,10 @@ export class Opgavenkaart {
 
   teken(c, sterk) {
     if (!this.aan) return;
-    const { L, d } = this, p = (x, y) => L.punt(x, y, HOOG), r = this.straal(), [ax, ay] = p(5000, 5000), [bx, by] = p(5000 + ZONE, 5000);
+    const { L, d } = this, p = (x, y) => L.punt(x, y, HOOG), r = this.straal();
     c.save(); c.globalAlpha = sterk * this.aan;
     c.beginPath(); for (const ring of d.natuur) { for (let i = 0; i < ring.length; i += 2) { const q = p(ring[i], ring[i + 1]); i ? c.lineTo(...q) : c.moveTo(...q); } c.closePath(); }
-    c.lineJoin = 'round'; c.lineWidth = 2 * Math.hypot(bx - ax, by - ay); c.strokeStyle = 'rgba(47,122,51,.2)'; c.stroke();
-    c.fillStyle = 'rgba(47,122,51,.42)'; c.fill('evenodd'); c.lineWidth = 1; c.strokeStyle = 'rgba(47,122,51,.8)'; c.stroke();
+    c.fillStyle = 'rgba(47,122,51,.38)'; c.fill('evenodd'); c.lineWidth = 1; c.lineJoin = 'round'; c.strokeStyle = 'rgba(47,122,51,.7)'; c.stroke();
     const groot = this.groot(), k = this.gekozen?.o, flets = o => { c.globalAlpha = sterk * this.aan * (k && o !== k ? .3 : 1); };
     for (const o of d.lijst) if (o.lijn.length) { flets(o); route(c, p, o, OPGAVEKLEUR[soortVan(o)], L.b < 820 ? 2.4 : 3.4, 'rgba(255,255,255,.85)'); }
     for (const v of [...this.plekken].sort((a, b) => groot.has(a) - groot.has(b) || (a.o === k) - (b.o === k))) {

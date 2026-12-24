@@ -10,6 +10,10 @@ eenpitters in staan. Hoe ze gemaakt zijn, staat in bronnen/eigen/sectoren/LEESMI
 Verbruik van een sector op een uur = GWh van het terrein x aandeel van de sector x profiel (kW per GWh). Tel de sectoren op
 voor het hele terrein; laat er een weg om te zien wat die aan de piek bijdraagt.
 """
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
 from gemeen import DATA, getal, indeling, lees, schrijf, tabel
 
 MAP = "eigen/sectoren"
@@ -76,6 +80,20 @@ def buurten():
         "cbs": [heel(cbs[x["code"]][k]) for _, k in CBS], "sectoren": sectoren.get(x["code"], {})} for x in lijst}})
 
 
+def zon():
+    """Gemiddelde dag van een zonnepaneel per seizoen: kW per kWp op elk uur, uit de zonnestraling bij Eelde en Hoogeveen.
+    Een paneel zet straling om met een rendement van 85% van zijn piekvermogen; schaduw en helling tellen niet mee."""
+    som, n = defaultdict(float), defaultdict(int)
+    for r in tabel("knmi/uurgegevens-hoogeveen-eelde-okt2025-sep2026.csv"):
+        if r["globale_straling_J_cm2"] == "":
+            continue
+        t = (datetime.fromisoformat(r["datum"]).replace(tzinfo=timezone.utc) + timedelta(hours=int(r["uur_utc"]) - 1)).astimezone(ZoneInfo("Europe/Amsterdam"))
+        plek = (t.month % 12 // 3, t.hour)
+        som[plek] += float(r["globale_straling_J_cm2"]) / 360 * .85
+        n[plek] += 1
+    return [[round(som[s, u] / n[s, u], 3) for u in range(24)] for s in range(4)]
+
+
 def profielen():
     p = {}
     for r in tabel(f"{MAP}/sectorprofielen.csv"):
@@ -83,7 +101,7 @@ def profielen():
         p.setdefault(r["sector"], [None] * 288)[plek] = int(r["kw_per_gwh"])
     if p.keys() != (SECTOREN.keys() - {"woningen"}) | VOORBEELDEN.keys() or any(None in v for v in p.values()):
         raise SystemExit("sectorprofielen.csv is niet compleet")
-    schrijf("sectoren/profielen.json", {"vorm": "kW per GWh jaarverbruik [winter, lente, zomer, herfst][werkdag, zaterdag, zondag][24 uur]", "voorbeelden": VOORBEELDEN, "p": p})
+    schrijf("sectoren/profielen.json", {"vorm": "kW per GWh jaarverbruik [winter, lente, zomer, herfst][werkdag, zaterdag, zondag][24 uur]", "voorbeelden": VOORBEELDEN, "zon": zon(), "p": p})
 
 
 if __name__ == "__main__":

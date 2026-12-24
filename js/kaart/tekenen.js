@@ -21,4 +21,10 @@ export function streepjes(c, kleur, hoek) {
   if (hoek) { x.moveTo(-2, 6); x.lineTo(6, -2); x.moveTo(2, 10); x.lineTo(10, 2); } else { x.moveTo(-2, 2); x.lineTo(6, 10); x.moveTo(2, -2); x.lineTo(10, 6); }
   x.stroke(); return c.createPattern(d, 'repeat');
 }
+/** Een raster van stippen, voor veen. */
+export function stippels(c, kleur) {
+  const d = document.createElement('canvas'); d.width = d.height = 7;
+  const x = d.getContext('2d'); x.fillStyle = kleur; for (const [a, b] of [[1.7, 1.7], [5.2, 5.2]]) { x.beginPath(); x.arc(a, b, .95, 0, 7); x.fill(); }
+  return c.createPattern(d, 'repeat');
+}
 export { binnen } from '../kern/basis.js';

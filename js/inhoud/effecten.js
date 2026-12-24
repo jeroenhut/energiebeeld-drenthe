@@ -18,7 +18,8 @@ export const EFFECT = {
   wonen: 'Nieuwe woningen krijgen geen aardgas. Met een warmtepomp vraagt een woning op een koude avond gemiddeld ongeveer 1,8 kilowatt van het net. Met een warmtenet is dat een stuk minder.',
   werken: 'Een nieuw bedrijventerrein vraagt naar schatting 30 kilowatt per hectare op het drukste uur, meestal op een winterochtend. Hoeveel het echt wordt, hangt af van de bedrijven die er komen.',
   energie: 'Stations en kabels maken ruimte voor nieuwe woningen en bedrijven. Zonneparken en molens leveren stroom, maar hebben daar zelf ook een plek op het net voor nodig.',
-  water: 'Water vraagt zelf weinig energie, maar bepaalt wat er in de bodem kan. In een grondwaterbeschermingsgebied mag geen bodemenergiesysteem dieper dan 3 meter.',
+  water: 'Water vraagt zelf weinig energie, maar bepaalt wat er in de bodem kan. In een grondwaterbeschermingsgebied mag geen bodemenergiesysteem dieper dan 3 meter. Veen zakt in als het droogvalt.',
+  erfgoed: 'Oud landschap en erfgoed vragen geen stroom, maar bepalen mee hoe hoog, hoe groot en hoe zichtbaar een zonnepark, molen of station mag zijn.',
   natuur: 'Natuur vraagt geen stroom, maar bepaalt wel waar stations, kabels, zonneparken en windmolens kunnen komen, en hoeveel stikstof de bouw mag uitstoten.',
   land: 'Elektrisch rijden op het spoor en de weg vraagt stroom op vaste plekken. Rond het vliegveld en oefenterreinen is minder mogelijk met bouwen en windmolens.',
 };
@@ -37,6 +38,12 @@ const PAREN = {
   'energie-water': ['Zware fundamenten passen slecht in nat land, en voor heien en boren in beschermd grondwatergebied gelden regels.', 'Een zonnepark heeft geen mest nodig. Dat kan het grondwater eronder schoner houden.'],
   'energie-natuur': ['Kabels moeten om natuur heen of eronderdoor, en een station of park mag de natuur niet schaden.', 'Een zonnepark met brede groene randen kan natuurgebieden met elkaar verbinden. Minder gas en diesel betekent ook minder stikstof.'],
   'energie-land': ['Rond vliegveld Eelde kan weinig wind. Spoor, weg en kabels zoeken vaak dezelfde strook.', 'Langs spoor en weg kunnen kabels en zonnepanelen mee, zoals bij de Zonneroute A37.'],
+  'wonen-erfgoed': ['Een nieuwe wijk kan een es, een laan of een vergezicht laten verdwijnen. Panelen en buitenunits vallen bij oude huizen meer op.', 'Een oud gebouw dat een nieuwe functie krijgt, blijft bestaan. Een warmtenet onder de grond laat daken en gevels met rust.'],
+  'werken-erfgoed': ['Grote hallen zijn van ver te zien in een open landschap.', 'Een rand met bomen en houtwallen past een terrein in, en geeft schaduw en minder koelvraag.'],
+  'energie-erfgoed': ['Molens, masten en zonneparken veranderen het uitzicht voor tientallen jaren.', 'De provincie vraagt bij een zonnepark om een plan dat bij het landschap past. Houtwallen en hagen kunnen zo terugkomen.'],
+  'water-erfgoed': ['Meer water in een beekdal kan oude resten in de bodem of een oude verkaveling veranderen.', 'Nat houden beschermt juist wat er in veen en beekdal bewaard is gebleven.'],
+  'natuur-erfgoed': ['Bos planten kan een open es of heide dichtmaken.', 'Heide, houtwallen en beekdalen zijn natuur en erfgoed tegelijk. Eén plan kan beide helpen.'],
+  'land-erfgoed': ['Een nieuwe spoorlijn of weg knipt oude verbindingen door.', 'Een oud spoor of kanaal kan opnieuw gebruikt worden, bijvoorbeeld als strook voor kabels.'],
   'natuur-water': ['Meer grondwater oppompen kan natuur droger maken. Dat maakt de keuze voor plekken kleiner, ook voor energie.', 'Natte beekdalen houden water vast en vullen het grondwater aan. Ze laten ook vroeg zien waar een station of zonnepark niet past.'],
   'land-water': ['Een spoorlijn of weg door een beekdal moet ruimte laten voor water. Dat geldt ook voor kabels die meelopen.', 'Wie spoor, waterberging en een kabelstrook in één keer ontwerpt, hoeft de grond maar één keer open te maken.'],
   'land-natuur': ['Een spoorlijn of oefenterrein geeft geluid en kan natuur doorsnijden. Natuur die daarvoor elders terugkomt, vraagt ook weer grond.', 'Groene bermen langs spoor en weg verbinden natuur. Elektrisch rijden stoot geen stikstof uit.'],
@@ -184,9 +191,10 @@ export function raaktzin(e, m) {
 }
 
 /** Voor één gebied: de grafiek en alle punten. */
-export async function effectblok(m, i) {
+export async function effectblok(m, i, kort = false) {
   const e = await laadEffecten(m), l = raakvlakken(e, m, i), g = m.gebieden[i], grafiek = await dagbij(e, m, i);
   if (!l.length && !grafiek) return '';
+  if (kort) return grafiek;                 // bij het thema Ruimte staan de punten al bovenaan, als situaties
   return html`<h2 class="tussenkop">Plannen en het energiebeeld${i ? ` in ${g.naam}` : ''}</h2><p>Nieuwe woningen, bedrijven, stations, natuur en water vragen ruimte op de kaart, en vaak ook op het net. Hieronder staat wat dat voor energie doet, en waar plannen elkaar raken.</p>
     ${grafiek}${l.length ? puntenlijst(l) : html`<p class="stil">We vonden in dit gebied geen plannen die elkaar raken.</p>`}
     <p class="klein stiller">Afgeleid met vaste regels uit openbare gegevens. Het zijn punten om samen na te lopen, geen conclusies. De volgorde zegt niets over belang.</p>`;

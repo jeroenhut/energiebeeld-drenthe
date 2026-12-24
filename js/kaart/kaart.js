@@ -4,6 +4,7 @@ import { LAAG, teken, opVolgorde } from './lagen.js';
 import { uitgelicht } from './opgavenkaart.js';
 import { claimlegenda, laadClaims, ondergrond, Ruimteclaims, SOORTEN } from './ruimteclaims.js';
 import { html, zet, $, $$, nl, icoon } from '../kern/basis.js';
+import { vlak } from './tekenen.js';
 import { schaal, klassen, uitCss, css, donker, LEEG, NUL } from '../kern/kleur.js';
 
 const STATUS = ['--s0', '--s1', '--s2', '--s3'], OPTIE = ['--k1', '--k2', '--k3', '--k4'];
@@ -20,6 +21,7 @@ export class Kaart {
     zet(el, html`<div class="ls" role="img" aria-label="Kaart van Drenthe"></div><div class="kaartknoppen">
       <button type="button" data-doe="in" aria-label="Inzoomen">+</button><button type="button" data-doe="uit" aria-label="Uitzoomen">−</button>
       <button type="button" data-doe="reliëf" aria-pressed="false" title="Hoogte aan of uit">3D</button><button type="button" data-doe="vol" aria-label="Volledig scherm" aria-pressed="false">${icoon('kaart')}</button></div>
+      <button type="button" class="losknop" data-doe="los" hidden></button>
       ${opDag ? html`<button type="button" class="dagknop" data-doe="dag"></button><div class="dagspel" hidden></div>` : ''}<div class="legenda"></div><div class="kaarttip" hidden></div>`);
     this.soorten = new Set(SOORTEN.map(x => x.id)); this.claims = null;
     this.L = new Landschap($('.ls', el), m.kaart);
@@ -29,10 +31,11 @@ export class Kaart {
     this.L.perBeeld = t => { this.t = t; return this.spel ? this.spel.stap(t) : false; };
     $('.dagknop', el)?.addEventListener('click', () => opDag(this.s.dag ? null : 'zomer'));
     this.L.herpas = () => { if (this.s.gebied != null && Math.hypot(this.L.b - (this.breed || 0), this.L.h - (this.hoog || 0)) > 60) this.kijk(0); };
+    $('.losknop', el).addEventListener('click', () => this.los());
     $('.kaartknoppen', el).addEventListener('click', e => { const d = e.target.closest('[data-doe]')?.dataset.doe; if (d === 'in' || d === 'uit') this.L.zoom(d === 'in' ? 1.5 : 1 / 1.5); else if (d === 'vol') this.vol(); else if (d) { this.eigenRelief = !this.s.relief; this.zet({ relief: this.eigenRelief }); } });
     $('.legenda', el).addEventListener('click', e => {
       const soort = e.target.closest('[data-soort]')?.dataset.soort;
-      if (soort) { this.soorten.has(soort) ? this.soorten.delete(soort) : this.soorten.add(soort); this.legenda(); $(`[data-soort=${soort}]`, el).focus({ preventScroll: true }); this.L.vraag(); return; }
+      if (soort) { this.soorten.has(soort) ? this.soorten.delete(soort) : this.soorten.add(soort); this.legenda(); this.losknop(); $(`[data-soort=${soort}]`, el).focus({ preventScroll: true }); this.L.vraag(); return; }
       const n = e.target.closest('[data-niveau]')?.dataset.niveau; if (n) { this.eigenNiveau = n; this.zet({ niveau: n }); } });
     this.herkleur = () => { this.claims?.vergeet(); this.kleur(0); }; addEventListener('kleurstand', this.herkleur);
     this.toets = e => { if (e.key === 'Escape' && this.el.classList.contains('vol')) this.vol(); }; addEventListener('keydown', this.toets);
@@ -58,6 +61,7 @@ export class Kaart {
     if (eerste || ander || oud.kolom !== s.kolom || oud.niveau !== s.niveau || oud.relief !== s.relief || oud.ramp !== s.ramp || oud.claims !== s.claims) this.kleur(eerste ? 0 : 800);
     if (eerste || ander || oud.relief !== s.relief || oud.claims !== s.claims) this.kijk(eerste ? 0 : 1100);
     if (d.lagen) this.haal(d.lagen);
+    this.losknop();
     if (this.opDag && (eerste || oud.dag !== s.dag || (s.dag && ander))) this.speel(oud.dag);
     this.L.vraag();
   }
@@ -119,12 +123,12 @@ export class Kaart {
     this.L.lijnKleur = donker() ? [1, 1, 1] : [.2, .1, .26]; this.L.lijnSterk = .045;
     this.L.zet(kl, new Float32Array(n).fill(.001), duur, .3);
     $('[data-doe=reliëf]', this.el).hidden = true;
-    $('.ls', this.el).setAttribute('aria-label', `Kaart van ${m.gebieden[s.gebied].naam} met alle ruimteclaims: wonen, werken, energie, water, natuur, spoor, vliegveld en defensie. De lijst naast de kaart noemt ze ook.`);
+    $('.ls', this.el).setAttribute('aria-label', `Kaart van ${m.gebieden[s.gebied].naam} met alle ruimteclaims: wonen, werken, energie, water en bodem, natuur, landschap en erfgoed, spoor, vliegveld en defensie. De lijst naast de kaart noemt ze ook.`);
     this.legenda();
   }
   async haalClaims() {
     if (this.claims) return;
-    try { this.claimdata ??= laadClaims(); const d = await this.claimdata; this.claims ??= new Ruimteclaims(this.L, d, this.soorten); this.L.vraag(); } catch (e) { console.error(e); this.claimdata = null; }
+    try { this.claimdata ??= laadClaims(); const d = await this.claimdata; this.claims ??= new Ruimteclaims(this.L, d, this.soorten); this.claims.zaak = this.nuZaak || null; this.L.vraag(); } catch (e) { console.error(e); this.claimdata = null; }
   }
 
   kijk(duur) {
@@ -139,7 +143,7 @@ export class Kaart {
     }
     const erop = getComputedStyle($('.legenda', this.el)).position === 'absolute';
     this.L.uitsnede = { l: 20, r: smal ? 20 : 64, o: !erop ? 16 : this.s.claims ? $('.legenda', this.el).offsetHeight + 62 : smal ? 190 : 130, b: smal || !erop ? 16 : 40 };
-    this.L.naarVak(this.m.vak(this.s.gebied), duur, this.s.relief ? { kantel: .82, draai: -.16 } : { kantel: 0, draai: 0 });
+    this.L.naarVak(this.s.vak || this.m.vak(this.s.gebied), duur, this.s.relief ? { kantel: .82, draai: -.16 } : { kantel: 0, draai: 0 });
   }
 
   legenda() {
@@ -149,7 +153,7 @@ export class Kaart {
     const kop = html`<b>${k.naam}${k.eenheid && !leg?.namen ? html` <span>${k.eenheid}</span>` : ''}</b>`;
     const lagen = (s.lagen || []).filter(l => LAAG[l]);
     const lagenleg = lagen.length ? html`<ul class="lagenleg">${lagen.map(l => html`<li>${teken(l)}<span>${LAAG[l].naam}${LAAG[l].noot ? html`<small>${LAAG[l].noot}</small>` : ''}</span></li>`)}</ul>` : '';
-    if (s.claims) { zet(g, html`${claimlegenda(this.soorten, lagen.some(l => LAAG[l].bron === 'osm'))}${lagenleg}`); return; }
+    if (s.claims) { zet(g, html`${claimlegenda(this.nuZaak ? null : this.soorten, this.nuZaak, lagen.some(l => LAAG[l].bron === 'osm'))}${lagenleg}`); return; }
     let vulling;
     if (leg.soort === 'klassen') vulling = html`<ul>${leg.namen.map((x, i) => html`<li><i style="background:${css(leg.kleuren[i])}"></i>${x}</li>`)}</ul>`;
     else {
@@ -178,6 +182,7 @@ export class Kaart {
     if (s.gebied) omlijn(s.gebied, s.dag ? '#ffffffb0' : inkt, s.dag ? 1.5 : 2.5);
     const claims = s.claims && !s.dag && this.claims;
     if (claims) { c.save(); claims.teken(c, p); c.restore(); }
+    if (s.licht) for (const [kleur, dik] of [[hal, 7], [inkt, 3.5]]) vlak(c, p, s.licht, null, kleur, dik);       // het vlak waar de pagina over gaat
     for (const l of opVolgorde(s.lagen || [])) { const d = this.data.get(l); if (d) { c.save(); LAAG[l].toon(c, p, d, L); c.restore(); } }
     this.spel?.teken(c, this.t);
     if (this.hang >= 0) omlijn(this.hang, inkt, 2, L.nu[m.gebieden[this.hang].leden[0] * 4 + 3]);
@@ -229,5 +234,18 @@ export class Kaart {
     return m.gebieden[doel].soort === 'cluster' ? pad[k + 2] : doel;
   }
   /** Zet een rand om de gekozen claim; een opgave licht op zoals wanneer hij in de lijst openstaat. */
-  kies(item) { if (this.claims) this.claims.gekozen = item; uitgelicht.id = item?.type === 'opgave' ? item.d.o.id : null; this.L.vraag(); }
+  kies(item) { if (this.claims) this.claims.gekozen = item; uitgelicht.id = item?.type === 'opgave' ? item.d.o.id : null; this.losknop(); this.L.vraag(); }
+
+  /** Toont alleen de plannen en gebieden van één situatie (inhoud/belangen.js), of alles met null. */
+  zaak(z) {
+    this.nuZaak = z; if (this.claims) this.claims.zaak = z || null;
+    if (this.s.claims) this.legenda();
+    this.losknop(); this.L.vraag();
+  }
+  /** Laat alles los wat de kaart nu beperkt: de gekozen claim, de situatie en de soorten die uit staan. */
+  los() { for (const x of SOORTEN) this.soorten.add(x.id); this.kies(null); this.opLos?.(); this.legenda(); this.losknop(); }
+  losknop() {
+    const k = $('.losknop', this.el), aan = !!this.s.claims && !this.s.dag && (this.nuZaak || this.claims?.gekozen || uitgelicht.id || this.soorten.size < SOORTEN.length);
+    k.hidden = !aan; if (aan) zet(k, html`${icoon('sluit')} Toon alles weer`);
+  }
 }

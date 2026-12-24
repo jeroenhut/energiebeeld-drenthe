@@ -1,6 +1,12 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-24', regels: [
+    ['nieuw', 'Elk bedrijventerrein heeft een eigen pagina. Je ziet welke bedrijven er zitten, wanneer elke sector stroom nodig heeft, welke terreinen erop lijken en welke plannen eromheen spelen. Probeer zelf wat een nieuw bedrijf, zonnepanelen of een batterij met de piek doet.'],
+    ['gewijzigd', 'Verkennen begint bij Ruimte, met de vraag wie wat wil op dezelfde grond. Kies een vraag, zoals bodemwarmte of schoon drinkwater, en de kaart laat alleen zien waar die speelt. Er staat minder tekst; meer lees je als je doorklikt.'],
+    ['nieuw', 'Landschap, cultuurhistorie en bodem op de kaart met ruimteclaims: werelderfgoed Koloniën van Weldadigheid, beschermde dorpsgezichten, archeologische rijksmonumenten en veengrond.'],
+    ['verbeterd', 'Met Toon alles weer haal je een keuze op de kaart in één klik weg. De keuze van een gemeente staat bovenaan en is groter, en de linkerkolom is breder.'],
+    ['verbeterd', 'Natuurgebieden houden nu overal op bij de grens van Drenthe. Eerst liepen ze in Groningen door en in de andere provincies niet.'],
+    ['verbeterd', 'Stroom en gas voor bedrijven per wijk zijn aangevuld met 2024 (CBS).'],
     ['nieuw', 'Klik op een ruimteclaim op de kaart en lees wat hij voor energie betekent: hoeveel stroom hij vraagt of levert, of het net er ruimte heeft, en wat eromheen kan botsen of helpen.'],
     ['nieuw', 'Waar plannen elkaar in de weg zitten en waar ze elkaar helpen, per gemeente, wijk en buurt. Bijvoorbeeld woningen in beschermd grondwatergebied, waar een bodemwarmtepomp niet mag, of woningen dicht bij een warmtebron. Met een grafiek van een koude werkdag waarop alle plannen er staan. De punten komen ook terug bij elk thema, in het dossier, in het rapport en op de voorpagina.'],
     ['nieuw', 'Waarom een bedrijventerrein piekt zoals het piekt, bij het thema Werken. Per terrein zie je uur voor uur welke sectoren stroom gebruiken, of ze tegelijk pieken en welk soort bedrijf er nog bij past. Per buurt staat er naar welke sectoren de stroom gaat. Het zijn schattingen, zonder namen of verbruik van een enkel bedrijf.'],

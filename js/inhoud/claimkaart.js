@@ -1,6 +1,6 @@
 /** Uitleg bij een ruimteclaim die iemand op de kaart kiest: wat het is, wat het voor energie betekent, wat kan botsen en wat kan helpen. */
 import { html, nl, opsom, icoon, energie } from '../kern/basis.js';
-import { teken, SOORTEN } from '../kaart/ruimteclaims.js';
+import { teken, SOORTEN, ERF } from '../kaart/ruimteclaims.js';
 import { STATUS_KORT } from './themas.js';
 import { STAND } from './opgaven.js';
 import { EFFECT, WARMTE, kort, planning, laadEffecten, mw, paar, vroeg, werkMw, woonMw } from './effecten.js';
@@ -10,7 +10,7 @@ const NAAM = Object.fromEntries(SOORTEN.map(s => [s.id, s.naam.toLowerCase()])),
 const punt = (soort, naam, tekst) => html`<p class="${soort}">${icoon(soort === 'botst' ? 'botst' : 'koppel')}<span>${naam ? html`<b>${naam}.</b> ` : ''}${tekst}</span></p>`;
 
 /** Hoe het net er bij buurt b voor staat, als zin. */
-function netzin(e, m, b, opwek = false) {
+export function netzin(e, m, b, opwek = false) {
   const j = m.eerste + b, s = m.waarde(opwek ? 'nop' : 'naf', j), v = e.vg[m.waarde('vg', j)];
   if (s == null || !v) return '';
   const jaar = opwek ? v.oin : v.oaf;
@@ -29,14 +29,14 @@ function wonen(e, m, { plannen, n, hard }, b) {
   };
 }
 
-function werken(e, m, [naam, gem, hect, uit, , , , , id], b) {
+function werken(e, m, [naam, , hect, uit, , , , , id], b) {
   const w = e.werken.find(x => x.id === id), t = e.sectoren[id];
   return {
     titel: naam, onder: `Bedrijventerrein, ${ha(hect)}, ${uit ? `waarvan ${ha(uit)} nog uitgeefbaar` : 'niets meer uitgeefbaar'}`,
     energie: [uit ? `Op ${ha(uit)} komt naar schatting ${mw(werkMw(e, uit))} vraag bij op het drukste uur (20 tot 45 kilowatt per hectare). ${netzin(e, m, b)}` : netzin(e, m, b), t && Object.keys(t.sectoren).length ? `${topsectoren(t)} ${oordeelzin(t)}` : 'Welke bedrijven hier zitten, is niet genoeg bekend.'],
     botst: [w?.gwb ? ['Bodem', 'Het terrein ligt in een grondwaterbeschermingsgebied. Bodemenergie dieper dan 3 meter mag daar niet.'] : null, w?.zone ? ['Natuur', 'Het terrein ligt binnen 500 meter van natuur die gevoelig is voor stikstof. Uitstoot maakt een vergunning daar lastig.'] : null],
     helpt: [w?.over >= 500 ? ['Zon', `Binnen 3 kilometer blijft per jaar ${energie(w.over)} zonnestroom over. Dat helpt vooral bedrijven die in de zomer overdag veel gebruiken.`] : null, w?.h2 != null ? ['Waterstof', `De waterstofroute ligt op ${w.h2 ? nl(w.h2, 1) + ' kilometer' : 'minder dan 100 meter'}.`] : null, w?.a37 != null ? ['A37', 'Zonnepanelen langs de weg en een laadplein voor vrachtwagens kunnen hier in één plan met het terrein.'] : null, w?.won ? ['Woningen dichtbij', `Binnen een kilometer staan ${nl(w.won)} woningen gepland. Die pieken in de avond, bedrijven overdag.`] : null],
-    links: [[`#thema/werken?g=${m.vind(m.gebieden.find(q => q.soort === 'gemeente' && q.naam === gem).id).id}&terrein=${id}`, 'Bekijk het stroomprofiel van dit terrein']],
+    links: [[`#terrein/${id}`, 'Verken dit bedrijventerrein']],
   };
 }
 
@@ -54,6 +54,8 @@ const MAAK = {
   },
   zon: (e, m, z, b) => ({ titel: z[0] || 'Zonnepark', onder: `Bestaand zonnepark, ${ha(z[1])}`, energie: [`Een zonnepark levert de meeste stroom op zonnige middagen, en bijna niets op een koude avond. ${netzin(e, m, b, true)}`], botst: [['Ruimte', 'De grond is voor lange tijd bezet, vaak 25 jaar.']], helpt: [['Naast elkaar', 'Bedrijven of een batterij dichtbij kunnen de middagstroom gebruiken, zodat er minder over het net hoeft.']] }),
   gwb: (e, m, x, b) => ({ titel: 'Grondwaterbeschermingsgebied', onder: 'Hier wordt grondwater voor drinkwater beschermd', energie: [EFFECT.water], botst: [['Warmte', 'Woningen en bedrijven kunnen hier geen diepe bodemenergie gebruiken. Een luchtwarmtepomp vraagt op koude dagen meer stroom.']], helpt: [['Zon', 'Een zonnepark heeft geen mest nodig. Dat kan het grondwater schoner houden.']] }),
+  veen: () => ({ titel: 'Veengrond', onder: 'Volgens de Bodemkaart van Nederland', energie: ['In zakkende grond hebben kabels en leidingen meer te lijden. Een zwaar station heeft er palen nodig.'], botst: [['Bouwen', 'Een huis of weg wil droge grond. Droog veen zakt in en stoot CO₂ uit.']], helpt: [['Water vasthouden', 'Nat veen houdt water vast voor droge zomers. Een zonnepark kan daar soms bij, als het peil omhoog gaat.']] }),
+  erfgoed: (e, m, x) => ({ titel: x.naam || ERF[x.sg], onder: ERF[x.sg], energie: [EFFECT.erfgoed], botst: [['Zichtbaarheid', x.sg === 'archeologie' ? 'Graven mag hier niet zomaar. Een kabel moet er dus omheen.' : 'Molens, masten en grote zonneparken vallen hier op. Een plan moet laten zien hoe het bij het landschap past.']], helpt: [['Oude lijnen gebruiken', 'Kabels langs bestaande wegen en kanalen, panelen op schuren, en hagen die terugkomen langs een zonnepark.']] }),
   natuur: (e, m, x) => ({ titel: x.naam, onder: x.regel || 'Hoort bij het Natuurnetwerk Nederland', energie: [EFFECT.natuur], botst: [['Bouwen', 'Stations, kabels en zonneparken moeten eromheen of eronderdoor. Dat maakt een route langer.']], helpt: [['Minder stikstof', 'Woningen en bedrijven die van gas af gaan en elektrisch rijden, stoten minder stikstof uit. Dat helpt de natuur en andere plannen.']] }),
 };
 

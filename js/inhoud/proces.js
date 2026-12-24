@@ -99,6 +99,8 @@ export const LAGEN = [
   ['Net en flexibiliteit', 'Grote batterijen', 'mist', 'Het CBS geeft alleen een landelijk totaal', 'flex'],
   ['Achtergrond', 'Natuur', 'site', 'Natura 2000 en Natuurnetwerk Nederland', 'ruimte'],
   ['Achtergrond', 'Drinkwater en grondwaterbescherming', 'site', 'Grondwaterbeschermingsgebieden; geplande wingebieden ontbreken', 'ruimte'],
+  ['Achtergrond', 'Landschap en cultuurhistorie', 'deels', 'Werelderfgoed, dorpsgezichten en archeologische rijksmonumenten; de aardkundige waarden van de provincie ontbreken', 'ruimte'],
+  ['Achtergrond', 'Bodem', 'site', 'Veengrond uit de Bodemkaart', 'ruimte'],
   ['Cijfers', 'Negen indicatoren uit het ETM, twee scenario’s', 'loe', 'Voor het landelijke scenario staan ze al op deze site; de twee Drentse scenario’s volgen na de basisset', '#vooruit'],
 ];
 

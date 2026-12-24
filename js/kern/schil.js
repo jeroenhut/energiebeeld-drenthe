@@ -1,6 +1,7 @@
 /** Kop, voet, zoeken en de kleurstand. De hoofdsite en de verdieping gebruiken dezelfde schil. */
 import { $, zet, html, icoon, diepte } from './basis.js';
 import { laadModel } from './model.js';
+import { json } from './data.js';
 import { THEMAS } from '../inhoud/themas.js';
 import { VERDIEPING } from '../inhoud/verdieping.js';
 
@@ -10,7 +11,7 @@ const TITEL = { verkennen: 'Verkennen', vooruit: 'Vooruitkijken', uitwerken: 'Ui
 
 export function navigatie(r) {
   const g = r.gebied || 'drenthe', hier = p => r.pagina === p ? html`aria-current="page"` : '';
-  const diep = [['start', '#start', 1, 'Begrijpen'], ['verkennen', r.pagina === 'verkennen' ? location.hash : `#gebied/${g}`, 2, 'Verkennen'], ['vooruit', r.pagina === 'vooruit' ? location.hash : '#vooruit', 2, 'Vooruitkijken'], ['uitwerken', `#uitwerken${r.gebied && r.gebied !== 'drenthe' ? '/' + g : ''}`, 3, 'Uitwerken']];
+  const diep = [['start', '#start', 1, 'Begrijpen'], ['verkennen', r.pagina === 'verkennen' ? location.hash : `#thema/ruimte${g === 'drenthe' ? '' : '?g=' + g}`, 2, 'Verkennen'], ['vooruit', r.pagina === 'vooruit' ? location.hash : '#vooruit', 2, 'Vooruitkijken'], ['uitwerken', `#uitwerken${r.gebied && r.gebied !== 'drenthe' ? '/' + g : ''}`, 3, 'Uitwerken']];
   zet($('#hoofdnav'), html`${diep.map(([p, h, n, t]) => html`<a href="${THUIS + h}" ${hier(p)}>${diepte(n)}${t}</a>`)}<a href="${THUIS}#stand" ${hier('stand')}>Stand van zaken</a><a href="${THUIS}#bronnen" ${hier('bronnen')}>Bronnen</a>`);
   document.title = (r.titel || TITEL[r.pagina] ? `${r.titel || TITEL[r.pagina]} · ` : '') + 'Energiebeeld Drenthe';
 }
@@ -33,8 +34,8 @@ export function schilAan() {
   addEventListener('afterprint', () => { if (scherm) d.kleur = scherm; });
   const links = (kop, l) => html`<div><h4>${kop}</h4><ul>${l.map(([h, t]) => html`<li><a href="${h}">${t}</a></li>`)}</ul></div>`;
   zet($('#voet'), html`<div class="wikkel">
-    <div><h4>Energiebeeld Drenthe</h4><p>Proef van de Drentse Energieaanpak: gemeenten, provincie, waterschappen, netbeheerders en maatschappelijke partners werken er samen aan energie. Netbeheerders hebben deze site niet gecontroleerd.</p><p>Meetdata: Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).</p></div>
-    ${links('Op deze site', [['#start', 'Het verhaal'], ['#thema/wonen', 'Per thema'], ['#gebied/drenthe', 'Per gebied'], ['#vooruit', 'Vooruitkijken naar 2050'], ['#uitwerken/drenthe', 'Energiebeeld in opbouw'], ['#uitwerken', 'Gebiedsuitwerking voorbereiden'], ['#stand', 'Stand van zaken']].map(([h, t]) => [THUIS + h, t]))}
+    <div><h4>Energiebeeld Drenthe</h4><p>Proef van de Drentse Energieaanpak: gemeenten, provincie, waterschappen, netbeheerders en maatschappelijke partners werken er samen aan energie. De partners hebben deze site niet gecontroleerd.</p><p>Meetdata: Gezamenlijke netbeheerders 2026. De gezamenlijke regionale netbeheerders behouden hun intellectuele eigendomsrechten (zoals het databankenrecht).</p></div>
+    ${links('Op deze site', [['#start', 'Het verhaal'], ['#thema/ruimte', 'Ruimte en thema’s'], ['#gebied/drenthe', 'Per gebied'], ['#vooruit', 'Vooruitkijken naar 2050'], ['#uitwerken/drenthe', 'Energiebeeld in opbouw'], ['#uitwerken', 'Gebiedsuitwerking voorbereiden'], ['#stand', 'Stand van zaken']].map(([h, t]) => [THUIS + h, t]))}
     ${links('Achtergrond', [[THUIS + 'verdieping/', 'Verdieping: alle kaarten en tabellen'], [THUIS + '#bronnen', 'Bronnen en licenties'], [THUIS + 'verdieping/#over', 'Rekenwijze en beperkingen'], [THUIS + 'verdieping/#wijzigingen', 'Wijzigingen'], ['https://github.com/jeroenhut/energiebeeld-drenthe', 'Code en data op GitHub']])}</div>`);
   document.addEventListener('click', e => { if (e.target.closest('#z-open,[data-zoek]')) zoekvak(); });
   document.addEventListener('keydown', e => { if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); zoekvak(); } });
@@ -54,8 +55,8 @@ function vindbaar(m) {
 }
 
 async function zoekvak() {
-  const d = $('#zoek'), [m, { DIEPNAMEN }] = await Promise.all([laadModel(), import('../inhoud/dieper.js')]);
-  const lijst = [...vindbaar(m), ...DIEPNAMEN.map(([t, k]) => ({ t, s: 'vooruitkijken', l: `${THUIS}#vooruit/nu?kijk=${k}`, p: plat(t) }))];
+  const d = $('#zoek'), [m, { DIEPNAMEN }, ibis] = await Promise.all([laadModel(), import('../inhoud/dieper.js'), json('ibis')]);
+  const lijst = [...vindbaar(m), ...ibis.t.map(x => ({ t: x.n, s: `bedrijventerrein in ${x.gem}`, l: `${THUIS}#terrein/${x.id}`, p: plat(x.n) })), ...DIEPNAMEN.map(([t, k]) => ({ t, s: 'vooruitkijken', l: `${THUIS}#vooruit/nu?kijk=${k}`, p: plat(t) }))];
   zet(d, html`<div class="zoek"><label class="vh" for="z-in">Zoek een thema, gemeente, wijk of buurt</label><input id="z-in" type="search" autocomplete="off" placeholder="Zoek een gemeente, dorp, buurt of thema" role="combobox" aria-expanded="true" aria-controls="z-uit"><ul id="z-uit" role="listbox" aria-label="Gevonden"></ul></div>`);
   let op = 0, uit = [];
   const teken = () => {

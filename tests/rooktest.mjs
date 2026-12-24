@@ -46,6 +46,9 @@ const diep = VERDIEPING.flatMap(g => g.paginas.map(p => p.id)), tabs = TABS.map(
 const zonderMeting = gebieden[gebied.w.af.lastIndexOf(null)];
 const sleutels = new Set(gebied.gebieden.map(g => g[7])), laatste = encodeURIComponent(gebied.gebieden.at(-1)[7]);
 
+const sectoren = Object.entries((await lees('data/sectoren/terreinen.json')).t), terreinen = new Set(sectoren.map(t => t[0]));
+const TERREINEN = [t => t.een, t => !t.piek, t => !t.een && /zwak/.test(t.zeker), t => t.kw || t.gwh].map(f => `#terrein/${sectoren.find(t => f(t[1]))[0]}`);   // van elke soort één
+
 const HOOFDSTUK = [...'123456789abce'];                              // de hoofdstukken en bijlagen van het rapport
 
 const ADRESSEN = [
@@ -53,7 +56,7 @@ const ADRESSEN = [
   `#gebied/${gebieden.at(-1).split('/').slice(0, 2).join('/')}`, `#gebied/${gebieden.at(-1)}`, `#gebied/${zonderMeting}`,
   '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', ...VROEGER.map(j => `#vooruit/nu?j=${j}`), '#vooruit/nu?j=1900&naar=eeuwen', '#vooruit/nu?kijk=wonen', '#vooruit/nu?g=friesland&j=2040&kijk=zon',
   '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/verschil', '#vooruit/verschil?k=wind-dubbel,isolatie,geen-batterijen', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
-  '#uitwerken', '#uitwerken/drenthe', ...HOOFDSTUK.map(h => `#uitwerken/drenthe?h=${h}`), '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#zonnepark', '#bronnen', '#bronnen?b=osm',
+  '#uitwerken', '#uitwerken/drenthe', ...HOOFDSTUK.map(h => `#uitwerken/drenthe?h=${h}`), '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#zonnepark', ...TERREINEN, '#terrein', '#thema/werken?terrein=120001', '#thema/ruimte?z=water', '#thema/ruimte?z=erfgoed&g=westerveld', '#bronnen', '#bronnen?b=osm',
   'verdieping/', ...diep.map(d => `verdieping/#${d}`), `verdieping/#gebied?g=${laatste}`, 'verdieping/#energiebeeld?g=Emmen', '404.html',
 ];
 const adressen = ADRESSEN.filter(a => !woorden.length || woorden.some(w => a.includes(w)));
@@ -99,6 +102,7 @@ function linkfout(link) {
   if (deel === 'uitwerken' && q.has('h') && !HOOFDSTUK.includes(q.get('h'))) return 'onbekend hoofdstuk';
   if (deel === 'uitwerken') return !doel || gebieden.includes(doel) ? null : 'onbekend gebied';
   if (deel === 'vooruit') return !doel || tabs.includes(doel) ? null : 'onbekend tabblad';
+  if (deel === 'terrein') return !doel || terreinen.has(doel) ? null : 'onbekend terrein';
   return ['', 'start', 'stand', 'bronnen', 'inhoud', 'verkennen', 'zonnepark'].includes(deel) ? null : 'onbekende pagina';
 }
 const idsVerdieping = new Set([...(await readFile(join(ROOT, 'verdieping/index.html'), 'utf8')).matchAll(/id="([\w-]+)"/g)].map(m => m[1]));

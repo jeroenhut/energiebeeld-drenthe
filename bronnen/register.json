@@ -364,7 +364,8 @@
     "data/dagen.json",
     "data/wind.json",
     "data/stromen.json",
-    "data/zonnepark.json"
+    "data/zonnepark.json",
+    "data/sectoren/profielen.json"
    ]
   },
   {
@@ -430,7 +431,7 @@
    "wat": "Stroom en gas voor bedrijven en instellingen, per wijk",
    "licentie": "CC BY 4.0",
    "link": "https://www.cbs.nl/nl-nl/maatwerk/2026/52/energieleveringen-aan-bedrijven-en-instellingen-per-wijk",
-   "peil": "2017 tot en met 2025, om het jaar",
+   "peil": "2017, 2019, 2021 en 2023 tot en met 2025",
    "ruw": [
     "bronnen/cbs/levering-bedrijven-wijken-2017-2025.csv"
    ],
@@ -1009,6 +1010,44 @@
    ]
   },
   {
+   "id": "rce-erfgoed",
+   "naam": "Werelderfgoed, beschermde dorpsgezichten en archeologische rijksmonumenten",
+   "houder": "Rijksdienst voor het Cultureel Erfgoed",
+   "groep": "ruimte",
+   "wat": "Grenzen van de Koloniën van Weldadigheid met de zone eromheen, rijksbeschermde stads- en dorpsgezichten, archeologische rijksmonumenten en beschermde parken",
+   "licentie": "CC BY 4.0",
+   "link": "https://data.overheid.nl/dataset/54117-inspire-geharmoniseerde-beschermde-gebieden---cultuur-historie",
+   "peil": "2026",
+   "ruw": [
+    "bronnen/rce/werelderfgoed.geojson",
+    "bronnen/rce/gezichten.geojson",
+    "bronnen/rce/archeologie.geojson"
+   ],
+   "data": [
+    "data/lagen/erfgoed.json",
+    "data/effecten.json"
+   ],
+   "letop": "Vereenvoudigd en afgesneden op Drenthe. Gebouwen staan er niet op, gebieden kleiner dan 0,3 hectare ook niet. Essen, beekdalen en andere aardkundige waarden ontbreken, omdat de provinciekaart daarvan om een account vraagt."
+  },
+  {
+   "id": "bro-bodemkaart",
+   "naam": "Bodemkaart van Nederland",
+   "houder": "Basisregistratie Ondergrond (TNO en Wageningen Environmental Research)",
+   "groep": "ruimte",
+   "wat": "Veengronden en moerige gronden, schaal 1:50.000",
+   "licentie": "Publiek domein",
+   "link": "https://data.overheid.nl/dataset/2faa8ca3-d030-4824-9426-8b9cb08f3f61",
+   "peil": "2026",
+   "ruw": [
+    "bronnen/bro/veen.geojson"
+   ],
+   "data": [
+    "data/lagen/erfgoed.json",
+    "data/effecten.json"
+   ],
+   "letop": "Op de kaart staan alleen de veengronden, niet de dunnere moerige gronden. De kaart is grof: of er op een plek nog veen ligt, blijkt pas uit een boring."
+  },
+  {
    "id": "provincies-water",
    "naam": "Grondwaterbeschermingsgebieden",
    "houder": "Gezamenlijke provincies",
@@ -1474,10 +1513,6 @@
    "Niet openbaar; in december 2026 uit de site en de geschiedenis gehaald"
   ],
   [
-   "Energielevering aan bedrijven per wijk 2023 en 2024 (CBS)",
-   "Bestand niet gevonden op de aangegeven plek"
-  ],
-  [
    "Grote batterijen (CBS)",
    "Alleen een landelijk totaal"
   ],
@@ -1500,6 +1535,18 @@
   [
    "Kaartviewer van de provincie Drenthe",
    "Vraagt om een account"
+  ],
+  [
+   "Aardkundige waarden en bufferzones (provincie Drenthe)",
+   "De kaartdienst vraagt om een account; de kaart van alle provincies samen noemt geen licentie"
+  ],
+  [
+   "Stroomcapaciteit van verzorgingsplaatsen (CBS)",
+   "Alleen per provincie te publiceren, en de gecontracteerde capaciteit is hoger dan de fysieke; navraag nodig"
+  ],
+  [
+   "Militaire opslagplaatsen en losse rijksmonumenten (Rijksdienst voor het Cultureel Erfgoed)",
+   "Gebouwen vragen op Drentse schaal geen ruimte; alleen gebieden staan op de kaart"
   ]
  ]
 }

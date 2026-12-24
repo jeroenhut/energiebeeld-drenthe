@@ -121,7 +121,7 @@ export async function signalen(m, i) {
   if (gem != null && !m.waarde('wbn', gem)) voeg('blind', 'mist', 'wonen', 'Woningbouwplannen ontbreken in de landelijke bron', `${m.gebieden[gem].naam} staat niet in de Nationale Woningbouwkaart. De gemeente heeft zelf een lijst met 34 projecten en 929 woningen, zonder namen of plekken. Die staat bij de opgaven en telt mee in de grafiek met alle plannen, niet in de andere cijfers.`, 'ruimtelijke-opgaven');
   voeg('blind', 'mist', 'werken', 'Plannen en restwarmte van bedrijven', 'Welke bedrijven willen elektrificeren en waar restwarmte vrijkomt, staat niet in openbare bronnen.', null);
   voeg('blind', 'mist', 'net', 'Belasting per station en kabel', 'De netbeheerder weet dit wel. Voor de gebiedsuitwerking is een concrete vraag nodig.', null);
-  voeg('blind', 'mist', 'ruimte', 'Omgevingsplannen en landschap', 'Van gemeentelijke en provinciale plannen staan alleen de grootste opgaven erin. Cultuurhistorie en bodem ontbreken nog.', null);
+  voeg('blind', 'mist', 'ruimte', 'Omgevingsplannen en landschap', 'Van gemeentelijke en provinciale plannen staan alleen de grootste opgaven erin. Van landschap en erfgoed staan alleen de gebieden met een openbare grens op de kaart.', null);
   return uit;
 }
 

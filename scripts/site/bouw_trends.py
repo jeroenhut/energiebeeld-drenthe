@@ -54,7 +54,7 @@ def klimaatmonitor(*indicatoren, eenheid):
 def bedrijven():
     """Levering aan bedrijven per wijk sinds 2017, grote energiegebruikers per gemeente en stroomaansluitingen van bedrijven met een wagenpark."""
     code = {x["code"]: x["id"] for x in indeling() if x["soort"] == "wijk"}
-    jaren = [2017, 2019, 2021, 2023, 2025]
+    jaren = [2017, 2019, 2021, 2023, 2024, 2025]
     wijk = {i: [[None] * len(jaren), [None] * len(jaren)] for i in code.values()}
     for r in tabel("cbs/levering-bedrijven-wijken-2017-2025.csv"):      # wijken die later zijn ingedeeld, hebben geen cijfer over eerdere jaren
         if r["wijkcode"] in code:

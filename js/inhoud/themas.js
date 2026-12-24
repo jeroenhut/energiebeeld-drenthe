@@ -56,7 +56,7 @@ export function voedingsgebieden(m, i) {
 /** Wat bedrijven per wijk geleverd kregen: een reeks voor een wijk of buurt, de grootste wijken voor een groter gebied. */
 function perWijk(m, i, { jaren, wijk }) {
   const g = m.gebieden[i], eigen = g.soort === 'wijk' ? g : g.soort === 'buurt' ? m.gebieden[g.ouder] : null;
-  const bron = html`<p class="klein stiller">CBS, energieleveringen aan bedrijven en instellingen per wijk, om het jaar van 2017 tot en met 2025. Waar een bedrijf te herkennen zou zijn, geeft het CBS geen cijfer.</p>`;
+  const bron = html`<p class="klein stiller">CBS, energieleveringen aan bedrijven en instellingen per wijk, over 2017, 2019, 2021 en 2023 tot en met 2025. Waar een bedrijf te herkennen zou zijn, geeft het CBS geen cijfer.</p>`;
   if (eigen) {
     const [stroom] = wijk[eigen.id], punten = jaren.map((j, k) => [j, stroom[k]]).filter(p => p[1] != null);
     if (punten.length < 2) return '';
@@ -92,6 +92,24 @@ function ladenOpEigenTerrein(m, i, park) {
 
 export const THEMAS = [
   {
+    id: 'ruimte', naam: 'Ruimte', icoon: 'ruimte', ramp: 'ruimte', kleur: 'var(--ruimte)', hoofd: ['wbn'],
+    vraag: 'Wie wil wat op dezelfde grond?',
+    kolommen: ['nnn', 'n2k', 'gwb', 'wbn', 'uitg'], lagen: ['opgaven', 'natuur', 'grondwater', 'projecten'], aan: ['opgaven'], claims: true, claimlagen: ['hoogspanning', 'molens'], extra: opgavenblok,
+    kort: '<p>Huizen, bedrijven, stroom, water, natuur en oud landschap delen in Drenthe hetzelfde land. Kies een vraag, en de kaart laat zien waar hij speelt.</p>',
+    antwoord(m, i) {
+      const g = m.gebieden[i];
+      return html`<p>${pct(w(m, 'nnn', i))} van ${g.naam} hoort bij het Natuurnetwerk en ${pct(w(m, 'n2k', i))} is Natura 2000-gebied. Op ${pct(w(m, 'gwb', i))} wordt het grondwater beschermd voor drinkwater; daar gelden regels voor boren en bodemenergie.</p>
+      <p>${w(m, 'wbn', i) || w(m, 'uitg', i) ? html`Er komt ook ruimtevraag bij: ${opsom([w(m, 'wbn', i) ? nl(w(m, 'wbn', i)) + ' woningen in plannen' : '', w(m, 'uitg', i) ? nl(w(m, 'uitg', i)) + ' hectare uitgeefbaar bedrijventerrein' : ''].filter(Boolean))}.` : 'Grote woningbouw- of terreinplannen staan hier niet in de openbare gegevens.'}</p>`;
+    },
+    async grafiek(m, i) {
+      const l = m.gelijken(i).map(j => ({ naam: m.gebieden[j].naam, v: w(m, 'nnn', j), nu: j === i })).filter(r => r.v != null).sort((a, b) => b.v - a.v).slice(0, 14);
+      return { titel: 'Aandeel Natuurnetwerk Nederland', bron: 'provincies-natuur', beeld: balken(l, { eenheid: '%', dec: 0, kleur: 'var(--ruimte)' }), uitleg: 'Een deel van de gebieden overlapt: Natura 2000 ligt vaak ook in het Natuurnetwerk.' };
+    },
+    uitwerking: ['Waar botsen energieplannen met natuur, drinkwater of landschap?', 'Welke functies kunnen op één plek samen, zoals zon boven parkeren of een station bij een bedrijventerrein?', 'Is er ruimte gereserveerd voor stations, kabels en opslag?'],
+    onbekend: ['Van de plannen van Rijk, provincie en gemeenten staan alleen de grootste opgaven erin.', 'De kaart laat zien waar stations en kabels ongeveer komen, niet het precieze terrein. Voor batterijen is nog geen plek bekend.'],
+    verdiep: [['energiebeeld', 'Alle lagen over elkaar'], ['woningbouw', 'Woningbouw'], ['bedrijven', 'Bedrijventerreinen']],
+  },
+  {
     id: 'wonen', naam: 'Wonen', icoon: 'wonen', ramp: 'vraag', kleur: 'var(--vraag)', hoofd: ['gasw'],
     vraag: 'Hoeveel energie vragen woningen, nu en straks?',
     kolommen: ['gasw', 'elw', 'lab', 'arm', 'oud', 'wbn'], lagen: ['woningbouw'],
@@ -121,7 +139,7 @@ export const THEMAS = [
     },
     leef: sectorenLeef,
     async extra(m, i, terrein) {
-      const [sectoren, u, bedrijf] = await Promise.all([sectorenblok(m, i, terrein), json('lagen/uitstoot'), json('bedrijven')]), van = m.gemeenteVan(i) ?? i, namen = new Set(m.gemeenten.filter(g => m.inGebied(g, van)).map(g => m.gebieden[g].naam));
+      const [sectoren, u, bedrijf] = await Promise.all([sectorenblok(m, i), json('lagen/uitstoot'), json('bedrijven')]), van = m.gemeenteVan(i) ?? i, namen = new Set(m.gemeenten.filter(g => m.inGebied(g, van)).map(g => m.gebieden[g].naam));
       const l = u.installaties.filter(x => x[3].at(-1) && namen.has(x[2]));
       return html`${sectoren}${perWijk(m, i, bedrijf)}${groteGebruikers(m, i, bedrijf)}${l.length ? html`<h3>Grootste uitstoters</h3><ul class="lijst">${l.slice(0, 6).map(x => html`<li><span>${x[0]}<br><span class="klein stiller">${x[1]}</span></span><b>${nl(x[3].at(-1) / 1000, 1)} kton</b></li>`)}</ul><p class="klein stiller">Industriële uitstoot onder de CO₂-heffing in 2025 (NEa). De plaats per installatie is door ons toegevoegd.</p>` : ''}`;
     },
@@ -233,24 +251,6 @@ export const THEMAS = [
     uitwerking: ['Welke bedrijven kunnen hun gebruik verschuiven, en wat hebben ze daarvoor nodig?', 'Waar helpt een batterij het net, en waar maakt die het juist drukker?', 'Kunnen buren met een overschot en buren met een tekort afspraken maken?'],
     onbekend: ['De berekening kijkt naar aansluitingen, niet naar de kabels ertussen.', 'Grote batterijen zijn alleen als landelijk totaal bekend.', 'Contracten met flexibele tarieven of tijden zijn niet openbaar.'],
     verdiep: [['#zonnepark', 'Voorbeeld: van zonnepark naar bedrijventerrein, van middag tot nacht'], ['oplossingen', 'Oplossingen per gebied'], ['kansen', 'Rekenhulp: wat bespaart het op de piek?'], ['energiebeeld', 'Koppelkansen op de kaart']],
-  },
-  {
-    id: 'ruimte', naam: 'Ruimte', icoon: 'ruimte', ramp: 'ruimte', kleur: 'var(--ruimte)', hoofd: ['wbn'],
-    vraag: 'Wat ligt er al, en wat moet er nog een plek krijgen?',
-    kolommen: ['nnn', 'n2k', 'gwb', 'wbn', 'uitg'], lagen: ['opgaven', 'natuur', 'grondwater', 'projecten'], aan: ['opgaven'], claims: true, claimlagen: ['hoogspanning', 'molens'], extra: opgavenblok,
-    kort: '<p>Wonen, werken, energie, water, natuur, spoor en Defensie willen allemaal ruimte, vaak op dezelfde plek. Op de kaart staan ze over elkaar. Kies iets op de kaart en lees wat het voor het energiebeeld betekent, wat het in de weg kan zitten en waar het kan helpen.</p>',
-    antwoord(m, i) {
-      const g = m.gebieden[i];
-      return html`<p>${pct(w(m, 'nnn', i))} van ${g.naam} hoort bij het Natuurnetwerk en ${pct(w(m, 'n2k', i))} is Natura 2000-gebied. Op ${pct(w(m, 'gwb', i))} wordt het grondwater beschermd voor drinkwater; daar gelden regels voor boren en bodemenergie.</p>
-      <p>${w(m, 'wbn', i) || w(m, 'uitg', i) ? html`Er komt ook ruimtevraag bij: ${opsom([w(m, 'wbn', i) ? nl(w(m, 'wbn', i)) + ' woningen in plannen' : '', w(m, 'uitg', i) ? nl(w(m, 'uitg', i)) + ' hectare uitgeefbaar bedrijventerrein' : ''].filter(Boolean))}.` : 'Grote woningbouw- of terreinplannen staan hier niet in de openbare gegevens.'}</p>`;
-    },
-    async grafiek(m, i) {
-      const l = m.gelijken(i).map(j => ({ naam: m.gebieden[j].naam, v: w(m, 'nnn', j), nu: j === i })).filter(r => r.v != null).sort((a, b) => b.v - a.v).slice(0, 14);
-      return { titel: 'Aandeel Natuurnetwerk Nederland', bron: 'provincies-natuur', beeld: balken(l, { eenheid: '%', dec: 0, kleur: 'var(--ruimte)' }), uitleg: 'Een deel van de gebieden overlapt: Natura 2000 ligt vaak ook in het Natuurnetwerk.' };
-    },
-    uitwerking: ['Waar botsen energieplannen met natuur, drinkwater of landschap?', 'Welke functies kunnen op één plek samen, zoals zon boven parkeren of een station bij een bedrijventerrein?', 'Is er ruimte gereserveerd voor stations, kabels en opslag?'],
-    onbekend: ['Van de plannen van Rijk, provincie en gemeenten staan alleen de grootste opgaven erin.', 'Landschap, cultuurhistorie en bodem ontbreken.', 'De kaart laat zien waar stations en kabels ongeveer komen, niet het precieze terrein. Voor batterijen is nog geen plek bekend.'],
-    verdiep: [['energiebeeld', 'Alle lagen over elkaar'], ['woningbouw', 'Woningbouw'], ['bedrijven', 'Bedrijventerreinen']],
   },
 ];
 export const THEMA = Object.fromEntries(THEMAS.map(t => [t.id, t]));

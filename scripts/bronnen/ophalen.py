@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 
 from hulp import (BBOX_RD, BBOX_WGS, GEM, UIT, atom_bestanden, behoud, cbs_buurten, cbs_dims, cbs_kolommen,
                   cbs_opslaan, cbs_regio, cbs_rijen, getal, haal, in_drenthe, js, kop_en_rijen, q,
-                  schrijf_csv, schrijf_geojson, toon, vereenvoudig, wfs, xlsx)
+                  schrijf_csv, schrijf_geojson, toon, vereenvoudig, wfs, wfs_lagen, xlsx)
 
 REG = UIT / "register.json"
 MAX_SECONDEN = 480          # per bron; daarna door met de volgende
@@ -581,6 +581,80 @@ def _():
             f = [{**x, "properties": {"naam": next((v for k, v in x["properties"].items() if re.search("naam|text|name", k, re.I)), None)}} for x in f]
             n += schrijf_geojson(f"provincies/{naam}.geojson", vereenvoudig(f, 30, 2))
     return n
+
+
+# ---------------------------------------------------------------- landschap, cultuurhistorie en bodem
+# De kaarten van de provincie zelf (aardkundige waarden, bufferzones) vragen om een account; daarom hier alleen de Rijksdienst en de bodemkaart.
+RCE = "https://services.rce.geovoorziening.nl/rce/wfs"
+
+
+def naar_wgs(feats):
+    """Van Rijksdriehoek naar lengte en breedte."""
+    import shapely
+    from pyproj import Transformer
+    from shapely.geometry import mapping, shape
+    t = Transformer.from_crs(28992, 4326, always_xy=True).transform
+    return [{**f, "geometry": mapping(shapely.transform(shapely.force_2d(shape(f["geometry"])), t, interleaved=False))} for f in feats if f.get("geometry")]
+
+
+@bron("erfgoed-gezichten")
+def _():
+    """Rijksbeschermde stads- en dorpsgezichten, met alle kolommen; bouw_lagen.py kiest wat is aangewezen."""
+    f = in_drenthe(naar_wgs(wfs(RCE, "rce:Townscapes", bbox=None, srs="EPSG:28992")))
+    toon(f, 40)
+    return schrijf_geojson("rce/gezichten.geojson", vereenvoudig(f, 5))
+
+
+@bron("erfgoed-werelderfgoed")
+def _():
+    f = in_drenthe(naar_wgs(wfs(RCE, "rce:WorldHeritage", bbox=None, srs="EPSG:28992")))
+    toon(f, 6)
+    return schrijf_geojson("rce/werelderfgoed.geojson", vereenvoudig(f, 8))
+
+
+@bron("erfgoed-archeologie")
+def _():
+    """Archeologische rijksmonumenten, zoals hunebedden, grafheuvels en raatakkers."""
+    f = in_drenthe(naar_wgs(wfs(RCE, "rce:NationalListedMonumentPolygons", bbox=BBOX_RD, srs="EPSG:28992")))
+    toon(f, 4)
+    for k in list(f[0]["properties"]):
+        w = defaultdict(int)
+        for x in f:
+            w[str(x["properties"].get(k))[:60]] += 1
+        if len(w) < 40:
+            print("     ", k, dict(sorted(w.items(), key=lambda x: -x[1])[:12]))
+    return schrijf_geojson("rce/archeologie.geojson", vereenvoudig(f, 5))
+
+
+@bron("bodemkaart")
+def _():
+    """Veengronden en moerige gronden uit de Bodemkaart van Nederland (BRO)."""
+    import tempfile
+    import shapely
+    from pyogrio.raw import read
+    from shapely.geometry import mapping
+    url = atom_bestanden("https://service.pdok.nl/tno/bro-bodemkaart/atom/index.xml")[0]
+    with tempfile.TemporaryDirectory() as map_:
+        pad = f"{map_}/bodem.gpkg"
+        with open(pad, "wb") as f:
+            f.write(haal(url, t=400))
+
+        def tabel(laag, **k):
+            meta, _, geo, velden = read(pad, layer=laag, **k)
+            return geo, dict(zip(meta["fields"], velden))
+        _, eenheid = tabel("soil_units", read_geometry=False)
+        soort = {c: h for c, h in zip(eenheid["code"], eenheid["mainsoilclassification"])}
+        print("   hoofdgroepen", sorted({str(x) for x in soort.values()}))
+        _, koppel = tabel("soilarea_soilunit", read_geometry=False)
+        code = {a: c for a, c, n in zip(koppel["maparea_id"], koppel["soilunit_code"], koppel["soilunit_sequencenumber"]) if str(n) in ("0", "1") and a}
+        geo, vlak = tabel("soilarea", bbox=BBOX_RD)
+        f = []
+        for g, a in zip(shapely.from_wkb(geo), vlak["maparea_id"]):
+            h = str(soort.get(code.get(a)))
+            if re.search("veen|moerig", h, re.I):
+                f.append({"type": "Feature", "geometry": mapping(g), "properties": {"code": code[a], "soort": h}})
+    print("   vlakken", len(f))
+    return schrijf_geojson("bro/veen.geojson", vereenvoudig(in_drenthe(naar_wgs(f)), 25, 3), 4)
 
 
 # ---------------------------------------------------------------- ETM: Koersvaste Middenweg Drenthe
