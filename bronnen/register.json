@@ -57,7 +57,8 @@
     "data/koppel.json",
     "data/kansen.json",
     "data/stromen.json",
-    "data/zonnepark.json"
+    "data/zonnepark.json",
+    "data/sectoren/"
    ],
    "letop": "Zonder schriftelijke toestemming mag er geen link staan naar het portaal of naar netbeheerders. Kleine buurten zijn afgeschermd. Aansluitingen direct op het net van TenneT en een deel van de grote parken ontbreken."
   },
@@ -153,7 +154,7 @@
    "naam": "OpenStreetMap",
    "houder": "OpenStreetMap-bijdragers",
    "groep": "energie",
-   "wat": "Hoogspanningslijnen en stations in en rond Drenthe met hun spanning, en de contouren van zonneparken",
+   "wat": "Hoogspanningslijnen en stations in en rond Drenthe met hun spanning, de contouren van zonneparken, en bedrijven (alleen geteld per gebied)",
    "licentie": "ODbL 1.0",
    "link": "https://www.openstreetmap.org/copyright",
    "peil": "dec 2026",
@@ -163,7 +164,8 @@
    ],
    "data": [
     "data/lagen/osm.json",
-    "data/lagen/osm-wegen.json"
+    "data/lagen/osm-wegen.json",
+    "data/sectoren/"
    ],
    "letop": "Een bewerking van deze gegevens valt onder dezelfde licentie. Ze staan daarom in een eigen bestand. Vrijwilligers houden de kaart bij; hij kan onvolledig zijn."
   },
@@ -377,7 +379,8 @@
     "bronnen/cbs/kerncijfers-buurten-2025.csv"
    ],
    "data": [
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/sectoren/buurten.json"
    ]
   },
   {
@@ -413,7 +416,8 @@
    "data": [
     "data/trends.json",
     "data/gebied.json",
-    "data/etm/start.json"
+    "data/etm/start.json",
+    "data/sectoren/"
    ],
    "letop": "Het CBS houdt een branche geheim als er een enkel bedrijf in te herkennen is."
   },
@@ -451,6 +455,38 @@
     "data/gebied.json",
     "data/bedrijven.json"
    ]
+  },
+  {
+   "id": "overture",
+   "naam": "Overture Maps, bedrijven en panden",
+   "houder": "Overture Maps Foundation",
+   "groep": "vraag",
+   "wat": "Bedrijven met hun soort en adres, en de omtrek van panden",
+   "licentie": "CDLA Permissive 2.0, Apache 2.0 en CC0 1.0 (bedrijven, per herkomst), ODbL 1.0 (panden)",
+   "link": "https://docs.overturemaps.org/attribution/",
+   "peil": "16 dec 2026",
+   "ruw": [],
+   "data": [
+    "data/sectoren/"
+   ],
+   "letop": "Samengevoegd met OpenStreetMap tot ruim 36.800 bedrijven, 60% van wat het CBS telt. De lijst zelf staat hier niet, omdat er namen van eenpitters in staan."
+  },
+  {
+   "id": "liander-sectorprofielen",
+   "naam": "Verbruiksprofielen per bedrijfstak",
+   "houder": "Liander",
+   "groep": "vraag",
+   "wat": "Gemiddeld stroomverbruik per kwartier van grote aansluitingen, per bedrijfstak",
+   "licentie": "Hergebruik mag met bronvermelding: Liander 2024",
+   "link": null,
+   "peil": "2023",
+   "ruw": [
+    "bronnen/eigen/sectoren/sectorprofielen.csv"
+   ],
+   "data": [
+    "data/sectoren/profielen.json"
+   ],
+   "letop": "Gemeten in het gebied van Liander, dus buiten Drenthe. Zonder schriftelijke toestemming mag er geen link staan naar de site van Liander."
   },
   {
    "id": "cbs-provincies-woningen",
@@ -925,7 +961,8 @@
    "data": [
     "data/ibis.json",
     "data/lagen/ruimte.json",
-    "data/gebied.json"
+    "data/gebied.json",
+    "data/sectoren/terreinen.json"
    ]
   },
   {
@@ -1348,6 +1385,23 @@
     "data/gebied.json"
    ],
    "letop": "Verkennend. Signalen om samen na te lopen, geen advies."
+  },
+  {
+   "id": "eigen-sectoren",
+   "naam": "Bedrijven en stroom per sector",
+   "houder": "Drentse Energieaanpak, eigen berekening",
+   "groep": "beleid",
+   "wat": "Aandeel van sectoren in het stroomverbruik en de piek, per bedrijventerrein en per buurt",
+   "licentie": "ODbL 1.0, © OpenStreetMap-bijdragers en Overture Maps Foundation",
+   "link": "https://github.com/jeroenhut/energiebeeld-drenthe/blob/main/bronnen/eigen/sectoren/LEESMIJ.md",
+   "peil": "dec 2026",
+   "ruw": [
+    "bronnen/eigen/sectoren/"
+   ],
+   "data": [
+    "data/sectoren/"
+   ],
+   "letop": "Een schatting op basis van sectorgemiddelden, geen meting van bedrijven."
   }
  ],
  "niet": [

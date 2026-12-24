@@ -29,6 +29,7 @@ STAPPEN = [
     ["site/bouw_etm.py"],                # nu, 2040 en 2050 volgens het Energietransitiemodel
     ["site/bouw_buren.py"],              # vergelijking met andere provincies, en de controle van de startcijfers
     ["site/bouw_vroeger.py"],            # energiestromen van 1500 tot 2020
+    ["site/bouw_sectoren.py"],           # bedrijven en stroomprofiel per sector, per bedrijventerrein en buurt
     ["bronnenlijst.py"],                 # de bronnentabel in README.md
     ["versie.py"],                       # kenmerken achter de bestandsnamen, altijd als laatste
 ]
