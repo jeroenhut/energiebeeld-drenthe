@@ -17,7 +17,7 @@ function langsteTekort(s) {
 export async function maak(el, etm, s) {
   const saldo = await saldi();
   zet(el, html`<section class="kaartje jaarvak"><h2>Wanneer er stroom over is en wanneer niet</h2><p class="stil middel" data-v="uitleg"></p>
-      <div class="jaarkaart"><ol class="uuras" aria-hidden="true"><li>0 uur</li><li>6</li><li>12</li><li>18</li></ol><div class="uurraster"><canvas width="${DAGEN}" height="24" role="img"></canvas><i class="dagwijzer"></i></div><ol class="maandas" aria-hidden="true">${MND.map((m, i) => html`<li style="left:${(maandbegin[i] / DAGEN * 100).toFixed(2)}%">${m}</li>`)}</ol></div>
+      <div class="jaarkaart"><ol class="uuras" aria-hidden="true"><li>0 uur</li><li>6</li><li>12</li><li>18</li></ol><div class="uurraster"><canvas width="${DAGEN}" height="24" role="img"></canvas><i class="dagwijzer"><b></b></i></div><ol class="maandas" aria-hidden="true">${MND.map((m, i) => html`<li style="left:${(maandbegin[i] / DAGEN * 100).toFixed(2)}%">${m}</li>`)}</ol></div>
       <div class="saldoleg"><span data-v="min"></span><i></i><span data-v="max"></span></div><dl class="feiten vier" data-v="feiten"></dl></section>
     <section class="kaartje dagvak" id="dag"><div class="stroomkop"><div><h2 data-v="datum" aria-live="polite"></h2><p class="stil middel" data-v="moment"></p></div><div class="keus" role="group" aria-label="Hoeveel je ziet"><button type="button" data-n="1" aria-pressed="true">Dag</button><button type="button" data-n="7" aria-pressed="false">Week</button></div></div>
       <div class="keus sprong" role="group" aria-label="Spring naar"><button type="button" data-naar="tekort">Hoogste tekort</button><button type="button" data-naar="over">Grootste overschot</button><button type="button" data-naar="lang">Begin van het langste tekort</button></div>
@@ -39,7 +39,7 @@ export async function maak(el, etm, s) {
     if (!werkBij.keer) { dag = Math.floor(a / 24); werkBij.keer = 1; }
     const w = Array.from(sal), winter = w.reduce((t, x, i) => t + (x < 0 && (i < 90 * 24 || i >= 273 * 24) ? -x : 0), 0) / (w.reduce((t, x) => t + (x < 0 ? -x : 0), 0) || 1);
     const [over, tekort] = etm.balans[st.g][st.j === 2023 ? 'nu' : 'km' + (st.j - 2000)];
-    zet(V('uitleg'), html`${st.naam} in ${st.j}. Van links naar rechts het jaar, van boven naar beneden de uren van de dag. Is een uur goud, dan wordt er meer stroom opgewekt dan gebruikt. Is het paars, dan moet er stroom van buiten komen.`);
+    zet(V('uitleg'), html`${st.naam} in ${st.j}. Van links naar rechts het jaar, van boven naar beneden de uren van de dag. Is een uur goud, dan wordt er meer stroom opgewekt dan gebruikt. Is het paars, dan moet er stroom van buiten komen. Het kader met een datum erbij is de dag die je hieronder ziet.`);
     kaart.setAttribute('aria-label', `Stroom over en tekort per uur in ${st.naam} in ${st.j}: ${nl(over)} uur over en ${nl(tekort)} uur te kort.`);
     zet(V('min'), html`${mw(sal[a])} te kort`); zet(V('max'), html`${mw(sal[b])} over`);
     zet(V('feiten'), html`${[['Uren met stroom te kort', nl(tekort), `${nl(tekort / 87.6)}% van het jaar`], ['Uren met stroom over', nl(over), `${nl(over / 87.6)}% van het jaar`], ['Langste tekort', html`${nl(lang / 24, lang < 240 ? 1 : 0)} <small>dagen</small>`, `vanaf ${dagnaam(Math.floor(van / 24))}`], ['Tekort dat in oktober tot en met maart valt', nl(winter * 100) + '%', 'van alle stroom die ontbreekt']].map(([t, v, o]) => html`<div><dt>${t}</dt><dd class="getal">${v}</dd><dd class="stil">${o}</dd></div>`)}`);
@@ -80,7 +80,7 @@ export async function maak(el, etm, s) {
     beeld.innerHTML = `<svg class="graf" viewBox="0 0 ${b} ${h}" aria-hidden="true"><defs><pattern id="e-streep" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" style="fill:var(--e-v-weg)"/></pattern></defs>${as}${vlak(AANBOD, 1)}${vlak(VRAAG, -1)}<line x1="${L}" x2="${b}" y1="${mid}" y2="${mid}" style="stroke:var(--inkt);stroke-width:1.5"/><text class="sterk" x="${L + 6}" y="12">opwek en aanvoer, MW</text><text class="sterk" x="${L + 6}" y="${h - 24}">gebruik, MW</text>${tijd}<rect class="uurwijzer" y="0" width="${Math.max(2, bw).toFixed(1)}" height="${h - 16}" hidden/></svg>`;
     beeld.maat = { L, bw, uren };
     schuif.value = dag; schuif.setAttribute('aria-valuetext', dagnaam(dag)); schuif.max = DAGEN - n;
-    const w = $('.dagwijzer', el); w.style.left = dag / DAGEN * 100 + '%'; w.style.width = n / DAGEN * 100 + '%';
+    const w = $('.dagwijzer', el); w.style.left = dag / DAGEN * 100 + '%'; w.style.width = n / DAGEN * 100 + '%'; w.firstChild.textContent = n === 1 ? dagnaam(dag) : 'week hieronder'; w.classList.toggle('links', dag > DAGEN * .6);
     zet(V('datum'), html`${n === 1 ? dagnaam(dag) : `${dagnaam(dag)} tot en met ${dagnaam(dag + 6)}`}`);
     toonUur();
   }

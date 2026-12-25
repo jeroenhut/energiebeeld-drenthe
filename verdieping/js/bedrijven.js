@@ -9,11 +9,40 @@ let IB = null,
   bShow = { kaart: false, opl: false };
 const SPOOR = { A: 'geen spoor', B: 'spoor, geen aftakking', C: 'spooraftakking, niet in gebruik', D: 'spooraftakking, particulier', E: 'spooraftakking, publiek' },
   WATER = { A: 'kade (overheid)', B: 'kade (particulier)', C: 'kade, niet meer in gebruik', D: 'aan vaarwater, geen kade', E: 'geen vaarwater' };
+/** Namen van de sectoren. Cijfers: data/sectoren/terreinen.json; hoe die gemaakt zijn, staat in bronnen/eigen/sectoren/LEESMIJ.md. */
+let SECTOR = {};
+const GRIJS = ['onbekend', 'rest'];
+/** Sectoren met hun aandeel in het stroomverbruik, grootste eerst; onbekend en rest altijd onderaan. */
+const perSector = q => Object.entries(q?.sectoren || {}).filter(([, v]) => v[1]).map(([k, v]) => [k, v[1], v[0]]).sort((a, b) => GRIJS.includes(a[0]) - GRIJS.includes(b[0]) || b[1] - a[1]);
+const grootste = q => perSector(q).find(([k]) => !GRIJS.includes(k));
+/** Stroom per jaar, alleen als het cijfer niet naar één bedrijf te herleiden is. */
+const jaarGwh = q => (q?.gwh && !q.een ? q.gwh : null);
+const secBalken = l => {
+  const top = Math.max(...l.map(x => x[1]));
+  return l
+    .map(([k, v]) => `<div class="secrij"><span>${esc(SECTOR[k])}</span><span class="ost"><i style="width:${(v / top) * 100}%;background:var(${GRIJS.includes(k) ? '--mute' : '--af'})"></i></span><b>${nf(v)}%</b></div>`)
+    .join('');
+};
+/** Wie er op een terrein zit en hoe het stroom gebruikt. */
+function ibSector(t) {
+  const q = t.sec,
+    l = perSector(q);
+  if (!q) return '';
+  const kop = `<h4 style="margin-top:14px">Wie zit hier en wie gebruikt de stroom?</h4><p class="sm">${nf(q.bedrijven)} bedrijven gevonden${q.ha ? `, samen ${nf(q.ha, 1)} ha aan gebouwen` : ''}.</p>`;
+  const naar = `<p style="margin-top:8px"><a href="../#terrein/${esc(t.id)}">Alles over dit terrein: profiel per uur en wat past erbij</a></p>`;
+  if (!l.length) return `${kop}<p class="sm mute">Er is te weinig bekend om het verbruik over sectoren te verdelen.</p>${naar}`;
+  const g = jaarGwh(q);
+  return `${kop}<p class="sm mute">Aandeel in het stroomverbruik, geschat</p>${secBalken(l)}
+   <p class="sm" style="margin-top:8px">${g ? `Samen naar schatting <b>${nf(g, g < 10 ? 1 : 0)} GWh</b> per jaar. ` : q.een ? 'Eén bedrijf gebruikt hier naar schatting meer dan de helft. Daarom staan er alleen aandelen. ' : ''}${q.piek ? `De meeste stroom is nodig op een ${q.piek[1]} in de ${q.piek[0]} rond ${q.piek[2]} uur. ` : ''}Zekerheid: ${esc(q.zeker || 'onbekend')}.</p>${naar}`;
+}
 async function loadIbis() {
   if (IB) return IB;
-  IB = await haalJson('ibis');
+  const [ibis, sec] = await Promise.all([haalJson('ibis'), haalJson('sectoren/terreinen')]);
+  IB = ibis;
+  SECTOR = sec.sectoren;
   IB.t.forEach(t => {
     t.s = ibScore(t);
+    t.sec = sec.t[t.id];
     const n = t.p.replace(/[MLZ]/g, ' ').trim().split(/\s+/).map(Number);
     let x0 = 1e9,
       y0 = 1e9,
@@ -113,6 +142,7 @@ function ibInfo(it) {
   return `<h3>${esc(t.n)}</h3><p class="mute sm">${t.kern && t.kern.toLowerCase() !== t.gem.toLowerCase() ? esc(t.kern) + ', ' : ''}${esc(t.gem)}${t.start ? ' · sinds ' + esc(t.start) : ''}</p>
    <p style="margin-top:8px"><b>Energiehubkans: ${S.s}</b> <span style="color:${lc};font-weight:600">${lv}</span></p>
    <div class="obar2" style="margin-top:6px">${S.p.map((v, i) => `<span style="flex:${IBW[i][1]}" title="${esc(IBW[i][0])}: ${Math.round(v * IBW[i][1])} van ${IBW[i][1]}"><i style="width:${Math.round(v * 100)}%;background:var(--goed)"></i></span>`).join('')}</div>
+   ${ibSector(t)}
    <table style="margin-top:10px"><tbody>
    ${row('Bruto / netto', `${nf(t.bruto, 1)} / ${nf(t.netto, 1)} ha`)}${row('Nog uitgeefbaar', `${nf(t.nog, 1)} ha${t.uit ? ` (${nf(t.uit, 1)} ha direct)` : ''}`)}
    ${row('Max. milieucategorie', t.mc && t.mc !== 'X' ? esc(t.mc) : 'onbekend')}${row('Parkmanagement', esc((t.pm || 'onbekend').toLowerCase()))}${row('Spoor / water', `${esc(SPOOR[t.spoor] || 'onbekend')} / ${esc(WATER[t.water] || 'onbekend')}`)}
@@ -132,6 +162,8 @@ function renderIbTable() {
     hub: t.s.s,
     naam: t.n,
     gem: t.gem,
+    sec: SECTOR[grootste(t.sec)?.[0]] || '',
+    gwh: jaarGwh(t.sec) ?? -1,
     bruto: t.bruto || 0,
     nog: t.nog || 0,
     af: t.s.x.af,
@@ -147,6 +179,8 @@ function renderIbTable() {
   const C = [
     ['naam', 'Terrein'],
     ['gem', 'Gemeente'],
+    ['sec', 'Grootste sector (stroom)'],
+    ['gwh', 'Stroom GWh per jaar'],
     ['hub', 'Hubkans'],
     ['bruto', 'Bruto ha'],
     ['nog', 'Nog uitgeefbaar ha'],
@@ -156,11 +190,11 @@ function renderIbTable() {
     ['paf', 'Piek afname MW']
   ];
   $('ib-tab').innerHTML =
-    `<thead><tr>${C.map(c => `<th data-k="${c[0]}" class="${c[0] === 'naam' || c[0] === 'gem' ? 'l' : ''}" ${c[0] === bSort.k ? `aria-sort="${bSort.d < 0 ? 'descending' : 'ascending'}"` : ''}>${c[1]}${c[0] === bSort.k ? (bSort.d < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>` +
+    `<thead><tr>${C.map(c => `<th data-k="${c[0]}" class="${['naam', 'gem', 'sec'].includes(c[0]) ? 'l' : ''}" ${c[0] === bSort.k ? `aria-sort="${bSort.d < 0 ? 'descending' : 'ascending'}"` : ''}>${c[1]}${c[0] === bSort.k ? (bSort.d < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>` +
     rows
       .map(
         r =>
-          `<tr class="click" data-id="${esc(r.t.id)}"><td class="l">${esc(r.naam)}</td><td class="l">${esc(r.gem)}</td><td><span class="ost" style="display:inline-block;width:60px;height:8px;vertical-align:middle;margin-right:6px"><i style="width:${r.hub}%;background:var(--goed)"></i></span>${r.hub}</td><td>${nf(r.bruto, 1)}</td><td>${nf(r.nog, 1)}</td><td>${r.af >= 0 ? capChip(r.af) : '–'}</td><td>${r.op >= 0 ? capChip(r.op) : '–'}</td><td>${nf(r.opw, 1)}</td><td>${nf(r.paf, 1)}</td></tr>`
+          `<tr class="click" data-id="${esc(r.t.id)}"><td class="l">${esc(r.naam)}</td><td class="l">${esc(r.gem)}</td><td class="l">${r.sec ? `${esc(r.sec)} (${nf(grootste(r.t.sec)[1])}%)` : '–'}</td><td>${r.gwh < 0 ? '–' : nf(r.gwh, 1)}</td><td><span class="ost" style="display:inline-block;width:60px;height:8px;vertical-align:middle;margin-right:6px"><i style="width:${r.hub}%;background:var(--goed)"></i></span>${r.hub}</td><td>${nf(r.bruto, 1)}</td><td>${nf(r.nog, 1)}</td><td>${r.af >= 0 ? capChip(r.af) : '–'}</td><td>${r.op >= 0 ? capChip(r.op) : '–'}</td><td>${nf(r.opw, 1)}</td><td>${nf(r.paf, 1)}</td></tr>`
       )
       .join('') +
     '</tbody>';
@@ -178,6 +212,14 @@ function renderIbSum() {
     K(nf(nog) + ' ha', 'nog uitgeefbaar') +
     K(nf(both), 'met een wachtrij voor afname én teruglevering') +
     K(nf(st), 'met een sterke hubkans (60+)');
+  // de sectoren van alle terreinen samen, gewogen naar stroomverbruik
+  const met = T.filter(t => jaarGwh(t.sec) && perSector(t.sec).length),
+    tot = met.reduce((a, t) => a + t.sec.gwh, 0),
+    sm = {};
+  for (const t of met) for (const [k, v] of perSector(t.sec)) sm[k] = (sm[k] || 0) + (v * t.sec.gwh) / tot;
+  $('ib-sec').innerHTML = met.length > 1
+    ? `<p class="sm mute">Aandeel in het geschatte stroomverbruik van ${nf(met.length)} van de ${nf(T.length)} terreinen, samen ${nf(tot)} GWh per jaar. De andere hebben te weinig gegevens, of er zit één grote gebruiker.</p>${secBalken(perSector({ sectoren: Object.fromEntries(Object.entries(sm).filter(([, v]) => v >= 0.5).map(([k, v]) => [k, [0, v]])) }))}`
+    : '<p class="sm mute">Voor deze keuze zijn er te weinig terreinen met een bekend verbruik. Klik op een terrein voor de sectoren daar.</p>';
   $('ib-exp').innerHTML = IBW.map(
     ([l, w, u]) =>
       `<div class="oex"><div><b>${esc(l.charAt(0).toUpperCase() + l.slice(1))}</b><span class="sm mute"> · max ${w} punten</span><p class="sm mute">${esc(u)}</p></div><div class="oexb"><span style="flex:1;min-width:0"><span class="ost" style="width:${(w / 30) * 100}%"><i style="width:100%;background:var(--goed);opacity:.35"></i></span></span><b>${w}</b></div></div>`
@@ -227,7 +269,7 @@ async function renderBedrijven() {
       const th = e.target.closest('th');
       if (th) {
         const k = th.dataset.k;
-        bSort.d = k === bSort.k ? -bSort.d : k === 'naam' || k === 'gem' ? 1 : -1;
+        bSort.d = k === bSort.k ? -bSort.d : ['naam', 'gem', 'sec'].includes(k) ? 1 : -1;
         bSort.k = k;
         renderIbTable();
         return;

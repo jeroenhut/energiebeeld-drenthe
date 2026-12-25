@@ -5,8 +5,8 @@ import { GOUD } from '../kaart/nacht.js';
 export const DAGEN = 365;
 export const MND = 'jan feb mrt apr mei jun jul aug sep okt nov dec'.split(' ');
 
-/** Kleuren voor een beeld op een donker vlak, los van de licht- of donkerstand van de site. */
-export const NACHTKLEUR = { nul: [.185, .115, .23], goud: GOUD, paars: [.655, .54, .97] };
+/** Kleuren voor een beeld op een donker vlak, los van de licht- of donkerstand van de site. Een uur zonder tekort of overschot heeft de kleur van het vlak zelf. */
+export const NACHTKLEUR = { nul: [.114, .071, .141], goud: GOUD, paars: [.655, .54, .97] };
 
 /** De waarde waarbij de kleur vol is. Een paar uitschieters mogen eroverheen, anders wordt de rest te licht. */
 export function volKleur(saldo) {

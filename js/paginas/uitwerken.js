@@ -14,6 +14,7 @@ import { soortnaam, samenvatting, kernfeiten, cijfers } from '../inhoud/gebied.j
 import { startcijfers, startblok, startWord } from '../inhoud/startcijfers.js';
 import { CHECK } from '../inhoud/proces.js';
 import { gids } from '../inhoud/gids.js';
+import { visieblok, visieWord } from '../inhoud/beleid.js';
 import { eigenGemeente } from '../inhoud/vondsten.js';
 import { bronregel, haal } from './bronnen.js';
 import { maak as energiebeeld } from './energiebeeld.js';
@@ -75,7 +76,7 @@ const gidsIn = (el, m, gebied) => gids(m, { gebied }).then(h => { const v = $('[
 function dossier(el, m, g, opnieuw) {
   const gem = !['provincie', 'cluster'].includes(g.soort), n = new Notities(g.id), c = { m, g, n, opnieuw, lijst: [], filter: 'alles' };
   document.title = `Uitwerken: ${g.naam} · Energiebeeld Drenthe`;
-  const loop = samenloop(m, g.i), inEtm = ['gemeente', 'cluster'].includes(g.soort), delen = [['gebied', 'Het gebied'], ...(loop.length > 1 ? [['samen', 'Waar het samenkomt']] : []), ['punten', 'Wat er speelt'], ['vragen', 'Vragen per thema'], ...(inEtm ? [['etm', 'Startcijfers in het ETM']] : []), ['check', 'Klaar voor de volgende stap'], ['vrij', 'Eigen notities'], ['cijfers', 'Alle cijfers']];
+  const loop = samenloop(m, g.i), inEtm = ['gemeente', 'cluster'].includes(g.soort), delen = [['gebied', 'Het gebied'], ...(loop.length > 1 ? [['samen', 'Waar het samenkomt']] : []), ['punten', 'Wat er speelt'], ['vragen', 'Vragen per thema'], ['beleid', 'Beleid en regels'], ...(inEtm ? [['etm', 'Startcijfers in het ETM']] : []), ['check', 'Klaar voor de volgende stap'], ['vrij', 'Eigen notities'], ['cijfers', 'Alle cijfers']];
   zet(el, html`<div class="wikkel dossier"><header class="dossierkop"><div><p class="stil"><a href="#uitwerken">Uitwerken</a> <i aria-hidden="true">/</i> ${soortnaam(m, g.i)}</p><h1>${g.naam}</h1></div>
       <div class="knoppen geenprint"><button type="button" class="knop" data-doe="word">${icoon('laad')} Word-bestand</button><button type="button" class="knop stil2" data-doe="print">${icoon('print')} Afdrukken</button></div><p class="middel stil geenprint">${n.kan ? 'Keuzes en notities blijven in deze browser en gaan mee in het Word-bestand.' : 'Je browser bewaart hier niets. Maak het Word-bestand voordat je de pagina sluit.'}</p><p class="alleenprint klein">Afgedrukt op ${datum(new Date().toLocaleDateString('sv-SE'))} vanaf de proefsite Energiebeeld Drenthe. De cijfers zijn indicatief en niet gecontroleerd door de partners.</p></header>
     <div class="dossierrooster"><nav class="delen geenprint" aria-label="Onderdelen van dit dossier"><ol>${delen.map(([id, naam]) => html`<li><button type="button" data-naar="${id}">${naam}<span data-tel="${id}"></span></button></li>`)}</ol><button type="button" class="wis" data-doe="wis">Wis alles van dit dossier</button></nav>
@@ -85,6 +86,7 @@ function dossier(el, m, g, opnieuw) {
         ${loop.length > 1 ? html`<section id="d-samen"><h2>Waar het samenkomt</h2><p>Buurten waar meer thema's tegelijk spelen. Daar is het zinvol om niet per thema te kijken, maar naar de hele plek.</p>${samentabel(m, loop)}</section>` : ''}
         <section id="d-punten"><h2>Wat er speelt</h2><p>Afgeleid uit de cijfers met vaste regels. Kies per punt wat jullie ermee doen.</p><div data-laat="punten"><p class="stil">Even geduld</p></div></section>
         <section id="d-vragen"><h2>Vragen per thema</h2><p>Deze vragen kan de site niet beantwoorden. Schrijf op wat jullie weten of wie het moet uitzoeken.</p>${THEMAS.map(t => html`<details class="uitklap themavragen"><summary><span>${icoon(t.icoon)}${t.naam}</span></summary><div><ul class="vragen">${t.uitwerking.map(v => html`<li>${v}</li>`)}</ul>${veld(`thema:${t.id}`, `Notitie bij ${t.naam.toLowerCase()}`, n.d.thema[t.id])}</div></details>`)}</section>
+        <section id="d-beleid"><h2>Beleid en regels</h2><p class="stil">Even geduld</p></section>
         ${inEtm ? html`<section id="d-etm"><h2>Startcijfers in het ETM</h2><p>Willen jullie dit gebied laten doorrekenen? Dan begint het Energietransitiemodel (ETM) met deze cijfers. Een deel is geschat. Loop ze eerst na.</p><div data-laat="etm"><p class="stil">Even geduld</p></div></section>` : ''}
         <section id="d-check"><h2>Klaar voor de volgende stap</h2><p>Controlevragen uit het concept-plan van aanpak, voor dit gebied.</p><ul class="checks">${CHECK.map(([id, v]) => html`<li><span id="c-${id}">${v}</span>${knoppen('check', id, STAND, n.d.check[id], `c-${id}`)}</li>`)}</ul></section>
         <section id="d-vrij"><h2>Eigen notities</h2>${veld('vrij', 'Wat moet verder mee: lokale plannen, namen van dossiers, afspraken', n.d.vrij, 6)}</section>
@@ -111,6 +113,7 @@ function dossier(el, m, g, opnieuw) {
   addEventListener('beforeprint', voor); addEventListener('afterprint', na);
   const kijk = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) $$('.delen [data-naar]', el).forEach(b => b.toggleAttribute('aria-current', 'd-' + b.dataset.naar === e.target.id)); }, { rootMargin: '-20% 0px -70% 0px' });
   $$('.dossierblad>section', el).forEach(s => kijk.observe(s));
+  visieblok(m, g.i).then(h => { const v = $('#d-beleid', el); if (v) zet(v, html`<h2>Beleid en regels</h2>${h}`); }).catch(() => { const v = $('#d-beleid', el); if (v) zet(v, html`<h2>Beleid en regels</h2><p>Dit deel is niet geladen. Ververs de pagina om het opnieuw te proberen.</p>`); });
   return () => { kaart.weg(); kijk.disconnect(); removeEventListener('beforeprint', voor); removeEventListener('afterprint', na); };
 }
 
@@ -201,6 +204,7 @@ async function word({ m, g, n, lijst, kaart }) {
   const start = await startcijfers(m, g.i);
   if (start) { bronnen.add('etm'); for (const r of start.rijen) bronnen.add(r.bron); w.kop(1, 'Startcijfers in het ETM'); startWord(w, start, g.naam); }
 
+  await visieWord(w, m, g.i); bronnen.add('visies').add('regels');
   w.kop(1, 'Klaar voor de volgende stap');
   w.tabel(['Controlevraag', 'Stand'], CHECK.map(([id, v]) => [v, STAND[n.d.check[id]] || '']), [6, 1]);
   w.kop(1, 'Notities');

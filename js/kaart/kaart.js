@@ -4,7 +4,7 @@ import { LAAG, teken, opVolgorde } from './lagen.js';
 import { uitgelicht } from './opgavenkaart.js';
 import { claimlegenda, laadClaims, ondergrond, Ruimteclaims, SOORTEN } from './ruimteclaims.js';
 import { html, zet, $, $$, nl, icoon } from '../kern/basis.js';
-import { vlak } from './tekenen.js';
+import { kl, vlak } from './tekenen.js';
 import { schaal, klassen, uitCss, css, donker, LEEG, NUL } from '../kern/kleur.js';
 
 const STATUS = ['--s0', '--s1', '--s2', '--s3'], OPTIE = ['--k1', '--k2', '--k3', '--k4'];
@@ -183,6 +183,11 @@ export class Kaart {
     const claims = s.claims && !s.dag && this.claims;
     if (claims) { c.save(); claims.teken(c, p); c.restore(); }
     if (s.licht) for (const [kleur, dik] of [[hal, 7], [inkt, 3.5]]) vlak(c, p, s.licht, null, kleur, dik);       // het vlak waar de pagina over gaat
+    if (s.plekken) {                                                                                                  // de plekken bij een punt uit 'Wat valt op'
+      const dicht = s.plekken.map(i => [i, p(m.gebieden[i].x, m.gebieden[i].y)]);
+      for (const [i] of dicht) for (const b of m.gebieden[i].leden) vlak(c, p, m.kaart.ringen[b], kl('--accent', .34), null);
+      for (const [i] of dicht) { omlijn(i, hal, 6); omlijn(i, kl('--accent'), 3); }
+    }
     for (const l of opVolgorde(s.lagen || [])) { const d = this.data.get(l); if (d) { c.save(); LAAG[l].toon(c, p, d, L); c.restore(); } }
     this.spel?.teken(c, this.t);
     if (this.hang >= 0) omlijn(this.hang, inkt, 2, L.nu[m.gebieden[this.hang].leden[0] * 4 + 3]);
@@ -191,7 +196,7 @@ export class Kaart {
     const geweest = (s.lagen || []).flatMap(l => this.data.get(l) && LAAG[l].vakken?.(this.data.get(l), p, L) || []).concat(claims ? claims.vakken : []);       // tekens waar geen naam overheen mag
     const schuif = soort === 'provincie' || soort === 'cluster' || geweest.length ? [0, 9, -9, 17, -17, 25, -25] : [0, 7, -7];
     c.font = `600 ${L.b < 480 ? 12 : 13}px Archivo, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-    for (const i of [...kind].sort((a, b) => (b === s.gebied) - (a === s.gebied) || (m.waarde('inw', b) || 0) - (m.waarde('inw', a) || 0)).slice(0, s.dag && soort !== 'provincie' ? 9 : 99)) {   // bij het afspelen minder namen, zodat de bogen vrij blijven
+    for (const i of [...(s.plekken || []).slice(0, 14), ...kind.filter(i => !s.plekken?.includes(i))].sort((a, b) => (s.plekken?.includes(b) || 0) - (s.plekken?.includes(a) || 0) || (b === s.gebied) - (a === s.gebied) || (m.waarde('inw', b) || 0) - (m.waarde('inw', a) || 0)).slice(0, s.dag && soort !== 'provincie' ? 9 : 99)) {   // bij het afspelen minder namen, zodat de bogen vrij blijven
       const g = m.gebieden[i], [x, y0] = p(g.x, g.y, s.relief || s.dag ? L.nu[(g.leden[0]) * 4 + 3] * (g.leden.length > 1 ? 0 : 1) : 0), b = c.measureText(g.naam).width / 2 + 4;
       if (x < b || x > L.b - b) continue;
       const y = schuif.map(d => y0 + d).find(y => y > 12 && y < L.h - 12 && !geweest.some(q => x - b < q[2] && x + b > q[0] && y - 9 < q[3] && y + 9 > q[1]));

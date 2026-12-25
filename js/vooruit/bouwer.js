@@ -18,20 +18,38 @@ const CIJFERS = KOLOM.flatMap(k => k.w.map(m => m[1]));
 /** Een schuifje van een keuze dat de lezer zelf mag invullen: [schuifje, waarde]. */
 const waarden = knop => knop.schuif.map(([schuifje, , , wordt]) => [schuifje, wordt]);
 
+/** De schuifjes die samen bepalen hoeveel er wordt opgewekt; een deel van de parken staat in het ETM achter een batterij. */
+const OPWEK = {
+  wind: ['capacity_of_energy_power_wind_turbine_inland', 'capacity_of_energy_battery_wind_turbine_inland'],
+  land: ['capacity_of_energy_power_solar_pv_solar_radiation', 'capacity_of_energy_battery_solar_pv_solar_radiation'],
+  dak: ['capacity_of_households_solar_pv_solar_radiation', 'capacity_of_buildings_solar_pv_solar_radiation'],
+  smr: ['capacity_of_energy_power_nuclear_small_modular_reactor_uranium_oxide'],
+};
+const PLEKKEN = ['dicht', 'ver', 'visies'];
+
 const SLEUTEL = 'bouwer:berekend';
 /** Het ETM ruimt een kopie na ongeveer twee weken op. */
 const HOUDBAAR = 13 * 864e5;
 
 class Bouwer {
   constructor(d, etm) {
-    Object.assign(this, { d, etm, aan: [], bezig: false, melding: '', hoort: new Set(), berekend: {} });
+    Object.assign(this, { d, etm, aan: [], plek: 'dicht', bezig: false, melding: '', hoort: new Set(), berekend: {} });
     try { this.berekend = Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(SLEUTEL)) || {}).filter(([, u]) => Date.now() - u.op < HOUDBAAR)); } catch { /* niets bewaard */ }
   }
   /** De combinatie van keuzes als tekst; de datum hoort erbij, want na een nieuwe versie van het model klopt een oude uitkomst niet meer. */
   get merk() { return [this.d.opgehaald, ...[...this.aan].sort()].join(); }
   /** Wat het ETM zelf voor precies deze keuzes uitrekende, als dat al is gebeurd. */
   get precies() { return this.berekend[this.merk]; }
-  get adres() { return '#vooruit/verschil' + (this.aan.length ? '?k=' + this.aan.join(',') : ''); }
+  get adres() { const q = [this.aan.length && 'k=' + this.aan.join(','), this.plek !== 'dicht' && 'plek=' + this.plek].filter(Boolean); return '#vooruit/verschil' + (q.length ? '?' + q.join('&') : ''); }
+  /** Vermogen in MW van wind, zonneparken, daken en een SMR bij deze keuzes. */
+  opwekVan(ids) {
+    const was = {}, nu = {}; for (const k of this.d.knoppen) for (const [s, , v] of k.schuif) was[s] ??= v;
+    for (const id of ids) for (const [s, , , w] of this.d.knop(id).schuif) nu[s] = w;
+    return Object.fromEntries(Object.entries(OPWEK).map(([k, l]) => [k, l.reduce((t, s) => t + (nu[s] ?? was[s] ?? 0), 0)]));
+  }
+  get opwek() { return this.opwekVan(this.aan); }
+  /** Waar extra opwek komt. Dat verandert de kaart, niet de cijfers van het ETM: dat rekent met één net voor heel Drenthe. */
+  zetPlek(p) { if (PLEKKEN.includes(p) && p !== this.plek) { this.plek = p; this.meld(); } }
   /** Openbaar adres van het scenario in het ETM: de eigen kopie, of zonder keuzes het landelijke scenario. */
   get etmAdres() { return this.precies ? `${this.etm.modellen.maandelijks}/scenarios/${this.precies.id}` : this.aan.length ? null : this.etm.adres('PV22', 2050); }
 

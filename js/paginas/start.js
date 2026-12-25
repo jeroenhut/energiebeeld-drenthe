@@ -188,7 +188,7 @@ function invullen(el, { m, d, koppel, net, etm, wind, stroom, weg, samen, strome
 async function aanbod(el, m) {
   const [c, laden, { bronnen }] = await Promise.all([laadPlekken(m), json('lagen/laden'), haal()]), vak = $('#vondsten', el);
   if (!vak) return;
-  const teken = () => { zet(vak, html`<header><h2>Nu jij: vijf vragen, vijf vondsten</h2><p>Raad eerst, kijk dan op de kaart of je gelijk hebt. Elke vraag gaat over een echte plek en duurt ongeveer 2 minuten.</p></header>${gemeenteveld(m)}${kaartjes(m, c)}`); $('[data-eigen]', vak).onchange = e => { kiesGemeente(e.target.value); teken(); $('[data-eigen]', vak).focus({ preventScroll: true }); }; };
+  const teken = () => { zet(vak, html`<header><h2>Nu jij: ontdek het zelf</h2><p>Raad eerst, kijk dan op de kaart of je gelijk hebt. Elke vraag gaat over een echte plek en duurt ongeveer 2 minuten.</p></header>${gemeenteveld(m)}${kaartjes(m, c)}`); $('[data-eigen]', vak).onchange = e => { kiesGemeente(e.target.value); teken(); $('[data-eigen]', vak).focus({ preventScroll: true }); }; };
   teken();
   const { e } = c, punten = laden.punten.reduce((t, x) => t + x[2], 0);
   const lijst = [

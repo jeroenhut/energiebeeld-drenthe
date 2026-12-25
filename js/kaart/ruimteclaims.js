@@ -6,6 +6,7 @@
 import { json } from '../kern/data.js';
 import { nl, html, icoon } from '../kern/basis.js';
 import { opVoorrang, route, soortVan, speld, uitgelicht } from './opgavenkaart.js';
+import { RICHTLIJN } from './richtlijn.js';
 import { binnen, blok, dichtbij, groei, kl, maat, stip, stippels, streepjes, vlak } from './tekenen.js';
 
 export const SOORTEN = [
@@ -157,7 +158,7 @@ export class Ruimteclaims {
     if (this.ziet('erf', 'erfgoed')) for (const [naam, sg, r] of d.erf.gebieden) if (binnen(r, kx, ky)) bij('erfgoed', 'erfgoed', naam || ERF[sg], { naam, sg }, ERF[sg]);
     if (this.ziet('veen', 'water') && binnen(d.erf.veen, kx, ky)) bij('water', 'veen', 'Veengrond', null, 'Zakt in als hij droogvalt');
     if (this.ziet('gwb', 'water') && binnen(d.natuur.gwb, kx, ky)) bij('water', 'gwb', 'Grondwaterbeschermingsgebied', null, 'Regels voor boren en bodemenergie');
-    if (this.ziet('nnn', 'natuur') || this.ziet('zone', 'natuur')) { const x = d.natuur.n2k.find(q => binnen(q[1], kx, ky)); if (x) bij('natuur', 'natuur', x[0], { naam: x[0], regel: 'Natura 2000-gebied' }, 'Natura 2000-gebied'); else if (binnen(d.natuur.nnn, kx, ky)) bij('natuur', 'natuur', 'Natuurnetwerk Nederland', { naam: 'Natuurnetwerk Nederland', regel: 'Beschermde natuur, met verbindingen ertussen' }, ''); }
+    if (this.ziet('nnn', 'natuur') || this.ziet('zone', 'natuur')) { const x = d.natuur.n2k.find(q => binnen(q[1], kx, ky)); if (x) bij('natuur', 'natuur', x[0], { naam: x[0], regel: 'Natura 2000-gebied, ' + RICHTLIJN[x[2]] }, 'Natura 2000-gebied, ' + RICHTLIJN[x[2]]); else if (binnen(d.natuur.nnn, kx, ky)) bij('natuur', 'natuur', 'Natuurnetwerk Nederland', { naam: 'Natuurnetwerk Nederland', regel: 'Beschermde natuur, met verbindingen ertussen' }, ''); }
     return uit;
   }
   /** Hetzelfde als korte tekst bij aanwijzen. */

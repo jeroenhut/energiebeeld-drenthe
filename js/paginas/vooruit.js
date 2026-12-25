@@ -18,7 +18,7 @@ export const adres = (tab, g = 'drenthe', j = 2050, kijk = null) => { if (VROEGE
 function stand(r) {
   const tab = MAAK[r.tab] ? r.tab : 'nu', g = GEBIEDEN.find(x => x[0] === r.q.g) || GEBIEDEN[0], kijk = r.q.kijk, jaar = +r.q.j, j = JAREN.includes(jaar) || (VROEGER.includes(jaar) && kanTerug(tab, g[0]) && !kijk) ? jaar : 2050;
   if (kanTerug(tab, g[0]) && !KERNJAREN.includes(j)) alleJaren = true;
-  return { tab, id: g[0], g: g[1], naam: g[2], j, alle: alleJaren, naar: r.q.naar, k: r.q.k, kijk };
+  return { tab, id: g[0], g: g[1], naam: g[2], j, alle: alleJaren, naar: r.q.naar, k: r.q.k, plek: r.q.plek, kijk };
 }
 
 export async function toon(el, r) {

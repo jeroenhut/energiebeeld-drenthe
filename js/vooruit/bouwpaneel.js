@@ -1,5 +1,5 @@
 /** Bouw je scenario: het paneel met elk uur van 2050, en de korte versie voor de hoofdpagina. De lange lijst met keuzes staat in verschil.js. */
-import { html, zet, $, $$, nl, icoon, opsom, bijna } from '../kern/basis.js';
+import { html, zet, $, $$, nl, icoon, opsom, bijna, hoofdletter } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { UREN, knopsaldi } from '../kern/etm.js';
 import { THEMA } from '../inhoud/themas.js';
@@ -23,6 +23,24 @@ export const staat = b => b.bezig ? 'Het ETM rekent' : !b.aan.length ? 'Nog geli
 export const schakelaar = (b, id) => html`<button type="button" role="switch" class="schakel" data-zet="${id}" aria-checked="${b.heeft(id)}" aria-label="${b.d.knop(id).naam}"></button>`;
 export const keuzeicoon = k => icoon(k.id.startsWith('wind') ? 'wind' : THEMA[k.thema].icoon);
 
+/** Alle metingen met een naam die in een zin past. */
+const ZIN = [['stroom van buiten', meting('invoer', 0)], ['stroom die blijft liggen', meting('rest', 0)], ['gas', meting('gas', 0)], ['hoogste afname in de straat', meting('lv', 0)], ['hoogste teruglevering in de straat', meting('lv', 1)], ['hoogste teruglevering op hoogspanning', meting('hv', 1)]];
+/** 'stroom van buiten 12% minder', of bij een piek '12% lager'. */
+const verandert = (naam, v) => html`${naam} <b>${nl(Math.abs(Math.round(v)))}% ${naam.startsWith('hoogste') ? v > 0 ? 'hoger' : 'lager' : v > 0 ? 'meer' : 'minder'}</b>`;
+/** De twee grootste veranderingen, als zin. Geen oordeel over goed of slecht. */
+export function oordeel(b) {
+  if (!b.aan.length) return html`Dit is het landelijke scenario voor Drenthe. <b>Kies wat er anders gaat</b> en zie hier wat dat doet.`;
+  const l = ZIN.filter(([, m]) => !b.klein(m[1])).map(([naam, m]) => [naam, b.pct(m[1])]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 2);
+  return l.length ? html`Dit verandert het meest: ${l.map(([n, v], i) => html`${i ? ' en ' : ''}${verandert(n, v)}`)}.` : 'Deze keuzes veranderen voor de stroom en het net bijna niets.';
+}
+/** Het grootste effect van één keuze, voor onder de naam. */
+export function gevolg(b, id) {
+  const l = ZIN.filter(([, m]) => !b.d.klein(id, m[1])).map(([naam, m]) => [naam, b.d.pct(id, m[1])]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0];
+  return l ? hoofdletter(String(verandert(...l)).replace(/<\/?b>/g, '')) : 'Bijna geen verschil voor stroom en net';
+}
+/** De vier cijfers als smalle balk die op een telefoon in beeld blijft. */
+export const mini = b => html`${METERS.map(([, [soort, c]], i) => html`<span class="${soort}"><span>${KORTNAAM[i]}</span><b>${teken(b.pct(c))}</b></span>`)}`;
+
 /** In drie stappen van kiezen naar het ETM. */
 export const stappen = () => html`<ol class="bstappen">
   <li><b>Kies wat er anders gaat</b><span>Van zonneparken en warmtenetten tot waar we auto’s opladen.</span></li>
@@ -31,10 +49,11 @@ export const stappen = () => html`<ol class="bstappen">
 
 /**
  * Het donkere paneel met het jaarbeeld. Tekent zichzelf opnieuw als er een keuze verandert.
- * @param {HTMLElement} el  @param {Awaited<ReturnType<typeof bouwer>>} b  @param {{meters?:boolean, verder?:boolean}} wat meters: vier cijfers erbij; verder: link naar alle keuzes
+ * @param {HTMLElement} el  @param {Awaited<ReturnType<typeof bouwer>>} b  @param {{meters?:boolean, verder?:boolean}} wat meters: vier cijfers erbij; verder: link naar alle keuzes; zin: het scenario in één zin
  */
-export function paneel(el, b, { meters = false, verder = false } = {}) {
+export function paneel(el, b, { meters = false, verder = false, zin = false } = {}) {
   zet(el, html`<div class="jpkop"><h3>Jouw scenario voor 2050</h3><p class="jpstaat" data-p="staat"></p></div>
+    ${zin ? html`<p class="jpzin" data-p="zin" aria-live="polite"></p>` : ''}
     <figure><canvas width="${DAGEN}" height="24" role="img"></canvas><ol class="maandas" aria-hidden="true">${MND.map((m, i) => html`<li style="left:${(i / 12 * 100).toFixed(1)}%">${m}</li>`)}</ol>
       <figcaption><span data-p="kort"></span><i></i><span data-p="over"></span></figcaption></figure>
     ${meters ? html`<dl class="jpmeters" data-p="meters"></dl>` : ''}
@@ -84,7 +103,7 @@ export function paneel(el, b, { meters = false, verder = false } = {}) {
       : b.precies ? `Dit zijn de cijfers uit het ETM zelf${n > 1 ? '; alleen het jaarbeeld is nog een schatting' : ''}. Je scenario staat ongeveer twee weken in het ETM.`
       : `${b.schatting ? 'Vanaf drie keuzes telt de site losse berekeningen op. Vooral de pieken op het net zijn dan een schatting; het ETM rekent ze precies uit. ' : ''}Doorrekenen duurt hooguit een halve minuut. Je keuzes gaan naar Quintel, de maker van het ETM, en komen daar in een openbare kopie van het scenario. Er gaat verder niets mee.`));
   }
-  function alles() { zet(P('staat'), staat(b)); if (meters) zet(P('meters'), html`${METERS.map(meter)}`); acties(); melding(); jaarbeeld(); }
+  function alles() { zet(P('staat'), staat(b)); if (zin) zet(P('zin'), oordeel(b)); if (meters) zet(P('meters'), html`${METERS.map(meter)}`); acties(); melding(); jaarbeeld(); }
 
   async function neem() {
     const soort = Object.fromEntries((await json('etm/schuifjes')).map(x => [x.id, x.soort])), a = new Aannames(), over = [], niet = [];
@@ -119,7 +138,7 @@ export function bouwkort(el) {
     lijst.addEventListener('click', e => { const li = e.target.closest('li'); if (li) b.wissel($('[data-zet]', li).dataset.zet); });
     const zetten = () => {
       $$('[data-zet]', lijst).forEach(x => x.setAttribute('aria-checked', b.heeft(x.dataset.zet)));
-      zet($('.bmini', el), html`${METERS.map(([, [soort, c]], i) => html`<span class="${soort}"><span>${KORTNAAM[i]}</span><b>${teken(b.pct(c))}</b></span>`)}`);
+      zet($('.bmini', el), mini(b));
     };
     zetten();
     const stop = b.volg(zetten), klaar = paneel($('.jaarpaneel', el), b, { meters: true, verder: true });

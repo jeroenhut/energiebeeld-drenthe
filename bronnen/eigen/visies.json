@@ -1,0 +1,545 @@
+{
+ "toelichting": "Samengevat uit openbare stukken, stand december 2026. houding: ja, mits (onder voorwaarden), nee of open (geen uitspraak). bron: nummers van de stukken. zonha: hoogste aantal hectare zonneakkers per gemeente volgens het ontwerp van de provinciale verordening uit februari 2021; de geldende bijlage 12 kon niet worden nagekeken. Zonder link: het stuk staat op de site van de gemeente.",
+ "peil": "2026-12-25",
+ "provincie": {
+  "naam": "Provincie Drenthe",
+  "stukken": [
+   {
+    "naam": "Omgevingsverordening Drenthe",
+    "stand": "geldt",
+    "datum": "2026-12-03",
+    "link": "https://lokaleregelgeving.overheid.nl/CVDR705506"
+   },
+   {
+    "naam": "Energievisie 2050, bouwsteen voor de omgevingsvisie",
+    "stand": "bouwsteen",
+    "datum": "2025",
+    "link": "https://www.provincie.drenthe.nl/publish/pages/143437/energievisie_2050_een_bouwsteen_voor_de_omgevingsvisie.pdf"
+   },
+   {
+    "naam": "Omgevingsvisie Horizon van Drenthe",
+    "stand": "ontwerp, besluit uitgesteld",
+    "datum": "2026-04-08",
+    "link": "https://www.provincie.drenthe.nl/publish/pages/147128/w2602_063-dr-ontwerp-omgevingsvisie-v7-web.pdf"
+   },
+   {
+    "naam": "Programma Toekomstgericht Landelijk Gebied Drenthe",
+    "stand": "vastgesteld",
+    "datum": "2026-07-01",
+    "link": "https://www.provincie.drenthe.nl/publish/pages/135213/programma_tlgd_vastgesteld_1_juli_2026.pdf"
+   }
+  ],
+  "wind": {
+   "houding": "nee",
+   "kort": "Na de RES niets groots erbij",
+   "tekst": "Na de afspraken uit de Regionale Energiestrategie (RES) wil de provincie geen nieuwe grootschalige windparken. Een molen boven 15 meter mag alleen in een groep die bij het landschap past, en moet na gebruik weg.",
+   "bron": [
+    1,
+    0
+   ]
+  },
+  "zon": {
+   "houding": "nee",
+   "kort": "Na de RES vooral daken",
+   "tekst": "Na de RES geen nieuwe grootschalige zonneparken, wel veel meer zon op daken. Tot die tijd geldt per gemeente een hoogste aantal hectares, en mag een park hoogstens 25 jaar blijven.",
+   "bron": [
+    1,
+    0
+   ]
+  },
+  "warmte": {
+   "houding": "mits",
+   "kort": "Groen gas en restwarmte",
+   "tekst": "Groen gas zou in 2050 ongeveer twee derde van de warmtevraag kunnen dekken. De ontwerpvisie noemt een leiding tussen Emmen en Ommen voor groen gas, en restwarmte van de afvalverwerking bij Wijster.",
+   "bron": [
+    1,
+    2
+   ]
+  },
+  "kern": {
+   "houding": "open",
+   "kort": "Vooraf niet uitgesloten",
+   "tekst": "De Energievisie sluit een kleine kerncentrale (SMR) vooraf niet uit, maar noemt te weinig bekend om een goede keuze voor een plek te maken. Er is in Drenthe geen plek gekozen.",
+   "bron": [
+    1
+   ]
+  },
+  "vraag": 8.8,
+  "opgave": 2.41
+ },
+ "gemeenten": {
+  "Aa en Hunze": {
+   "stukken": [
+    {
+     "naam": "Duurzaamheidsvisie Aa en Hunze",
+     "stand": "vastgesteld",
+     "datum": "2024-12-17",
+     "link": "https://zoek.officielebekendmakingen.nl/gmb-2024-528650.html"
+    }
+   ],
+   "wind": {
+    "houding": "mits",
+    "kort": "Afspraken uit de RES",
+    "tekst": "De gemeente houdt vast aan haar deel van de RES: 0,213 TWh wind. Een omgevingsvisie hebben we niet gevonden.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Afspraken uit de RES",
+    "tekst": "Het deel in de RES is 0,064 TWh op land en 0,058 TWh op grote daken.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "ja",
+    "kort": "Zonder fossiel in 2040",
+    "tekst": "Alle gebouwen moeten in 2040 zonder fossiele brandstof kunnen, en in 2030 moet het gasgebruik minstens 20% lager zijn.",
+    "bron": [
+     0
+    ]
+   },
+   "zonha": 24
+  },
+  "Assen": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Assen",
+     "stand": "geldt",
+     "datum": "2026-02-26",
+     "link": "https://lokaleregelgeving.overheid.nl/CVDR757835/1"
+    }
+   ],
+   "wind": {
+    "houding": "open",
+    "kort": "Niet genoemd",
+    "tekst": "De omgevingsvisie doet geen uitspraak over windmolens.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Eerst grote daken",
+    "tekst": "De nadruk ligt op grote daken. Bij Werklandschap Assen-Zuid mag een zonnepark komen, voor 20 jaar.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "ja",
+    "kort": "Warmtenet door de stad",
+    "tekst": "Assen wil een warmtenet voor de hele stad met een eigen warmtebedrijf. De stad moet in 2050 aardgasvrij zijn. Het onderzoek begint met Lariks en Havenkwartier.",
+    "bron": [
+     0
+    ]
+   },
+   "let": "Voor bedrijventerrein Messchenveld II wordt de energievoorziening meteen meegenomen in het onderzoek.",
+   "zonha": 99
+  },
+  "Borger-Odoorn": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Borger-Odoorn",
+     "stand": "geldt",
+     "datum": "2023-11-06",
+     "link": "https://lokaleregelgeving.overheid.nl/CVDR765194"
+    }
+   ],
+   "wind": {
+    "houding": "nee",
+    "kort": "Tot 2030 geen nieuwe parken",
+    "tekst": "Tot 2030 komen er geen nieuwe grote windparken bij. Een groot deel van windpark De Drentse Monden en Oostermoer staat al in deze gemeente.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "nee",
+    "kort": "Tot 2030 geen nieuwe parken",
+    "tekst": "Tot 2030 ook geen nieuwe grote zonneparken. De aandacht gaat naar isolatie, daken en het net.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "mits",
+    "kort": "Eerst isoleren",
+    "tekst": "Bijna alle woningen gebruiken nog aardgas en veel huizen zijn slecht geïsoleerd. Daar begint de gemeente.",
+    "bron": [
+     0
+    ]
+   },
+   "zonha": 242
+  },
+  "Coevorden": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Coevorden",
+     "stand": "vastgesteld",
+     "datum": "2023-10-17",
+     "link": "https://www.ruimtelijkeplannen.nl/documents/NL.IMRO.0109.400OV00001-0003/"
+    }
+   ],
+   "wind": {
+    "houding": "mits",
+    "kort": "Alleen op lokaal initiatief",
+    "tekst": "De gemeente wijst vooraf geen nieuwe ruimte aan voor grote parken. Een initiatief uit de omgeving kan wel.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Zonneroute A37, verder lokaal",
+    "tekst": "Langs de A37 is ongeveer 200 hectare in voorbereiding. In de boermarken en het gebied met lange lijnen zijn grote parken uitgesloten.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "mits",
+    "kort": "Proef in Dalen",
+    "tekst": "Dalen was de proefplek om van het aardgas af te gaan.",
+    "bron": [
+     0
+    ]
+   },
+   "zonha": 176
+  },
+  "De Wolden": {
+   "stukken": [
+    {
+     "naam": "Actieplan Duurzaamheid 2025-2027",
+     "stand": "vastgesteld",
+     "datum": "2024",
+     "link": null
+    }
+   ],
+   "wind": {
+    "houding": "mits",
+    "kort": "Verkenning bij Ruinerwold",
+    "tekst": "Met Westerveld, Meppel en Steenwijkerland wordt een plek bij Ruinerwold verkend. Minstens 70% moet van de omgeving zijn.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Energiehub in De Wijk",
+    "tekst": "Op een oude gaslocatie in De Wijk is een energiehub in beeld. Van de 0,1 TWh uit de RES was in 2024 0,018 TWh klaar.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "ja",
+    "kort": "Groen gas en eigen oplossing per huis",
+    "tekst": "In 2030 wil de gemeente evenveel groen gas maken als er gas wordt gebruikt. Per huis een oplossing past hier beter dan een groot net. Ansen is proefplek.",
+    "bron": [
+     0
+    ]
+   },
+   "zonha": 60
+  },
+  "Emmen": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Emmen 2040",
+     "stand": "ontwerp",
+     "datum": "2025-10-01",
+     "link": "https://zoek.officielebekendmakingen.nl/gmb-2025-429709.html"
+    }
+   ],
+   "wind": {
+    "houding": "ja",
+    "kort": "Langs de N34",
+    "tekst": "De ontwerpvisie ziet plek voor windmolens langs de N34. Emmen wil in 2030 bijna 0,7 TWh stroom uit wind en zon.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "ja",
+    "kort": "Zonneroute A37",
+    "tekst": "Zonnepanelen langs de A37 horen bij de plannen, naast bestaande parken en daken.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "mits",
+    "kort": "Industrie en kassen eerst",
+    "tekst": "Industrie en glastuinbouw gebruiken ongeveer 70% van alle energie in Emmen. De gemeente wil in 2050 energieneutraal zijn.",
+    "bron": [
+     0
+    ]
+   },
+   "let": "Bij de A37 staat een nieuw hoogspanningsstation gepland. De Commissie voor de milieueffectrapportage vroeg in juni 2026 om meer onderzoek, onder andere naar water voor de kassen en het Bargerveen.",
+   "zonha": 163
+  },
+  "Hoogeveen": {
+   "stukken": [
+    {
+     "naam": "Programmaplan Energietransitie 2024-2028",
+     "stand": "vastgesteld door het college",
+     "datum": "2024-11-26",
+     "link": null
+    },
+    {
+     "naam": "Warmteprogramma",
+     "stand": "in voorbereiding, onderzoek naar milieueffecten",
+     "datum": "2026-08-25",
+     "link": null
+    }
+   ],
+   "wind": {
+    "houding": "open",
+    "kort": "Geen uitspraak gevonden",
+    "tekst": "In het programmaplan ligt de nadruk op zon op daken. Een omgevingsvisie van de gemeente hebben we niet gevonden.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Vooral daken",
+    "tekst": "Hoogeveen wil in 2030 0,337 TWh uit zon en wind en zet vooral in op daken.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "mits",
+    "kort": "Warmtenet in onderzoek",
+    "tekst": "De gemeente weegt af waar een warmtenet past. Samen met Midden-Drenthe en Assen onderzoekt ze de restwarmte uit Wijster.",
+    "bron": [
+     0,
+     1
+    ]
+   },
+   "zonha": 260
+  },
+  "Meppel": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Meppel",
+     "stand": "geldt",
+     "datum": "2025-05-23",
+     "link": "https://lokaleregelgeving.overheid.nl/CVDR739725/"
+    },
+    {
+     "naam": "Programma Warmteplan Nijeveen",
+     "stand": "geldt",
+     "datum": "2025",
+     "link": "https://lokaleregelgeving.overheid.nl/CVDR743368"
+    }
+   ],
+   "wind": {
+    "houding": "mits",
+    "kort": "Kansrijk gebied, nog geen plan",
+    "tekst": "Er zijn kansrijke gebieden aangewezen, te beginnen bij Noord IV. Toestemming is er nog niet. Het doel is 0,102 TWh wind in 2030.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Eerst daken, dan veld",
+    "tekst": "De gemeente gebruikt een zonneladder: eerst daken en verharde grond, dan pas landbouwgrond. Het doel is 0,065 TWh zon in 2030.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "ja",
+    "kort": "Nieuwveense Landen en Nijeveen",
+    "tekst": "Nieuwveense Landen wordt aardgasvrij gebouwd. Voor Nijeveen ligt er al een warmteplan.",
+    "bron": [
+     0,
+     1
+    ]
+   },
+   "let": "Bij Noord III is plek gereserveerd voor een nieuw hoogspanningsstation.",
+   "zonha": 5
+  },
+  "Midden-Drenthe": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Midden-Drenthe",
+     "stand": "vastgesteld",
+     "datum": "2022-06-02",
+     "link": "https://www.ruimtelijkeplannen.nl/documents/NL.IMRO.1731.OmgevingsvisieMD22-OVV1/"
+    },
+    {
+     "naam": "Programma Duurzaamheid",
+     "stand": "vastgesteld",
+     "datum": "2025",
+     "link": null
+    }
+   ],
+   "wind": {
+    "houding": "nee",
+    "kort": "Geen grote windmolens",
+    "tekst": "De visie is hier duidelijk over: voor grote windmolens is in Midden-Drenthe geen plaats.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "140 hectare, via een selectie",
+    "tekst": "Er is ruimte voor 140 hectare zonnepark, waarvoor de gemeente plannen liet indienen en kiest. Kleine parken tot 2,5 hectare moeten helemaal van de omgeving zijn.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "mits",
+    "kort": "Restwarmte uit Wijster",
+    "tekst": "Onderzocht wordt of de warmte van de afvalverwerking naar Beilen, Hoogeveen en Assen kan. Voor Beilen-West is een warmtenet in beeld.",
+    "bron": [
+     1
+    ]
+   },
+   "let": "Bij Wijster wil de gemeente een energiepark, waar opwek, opslag en bedrijven bij elkaar komen.",
+   "zonha": 145
+  },
+  "Noordenveld": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Noordenveld",
+     "stand": "vastgesteld",
+     "datum": "2017-02-08",
+     "link": null
+    },
+    {
+     "naam": "Beleidskader energieprojecten",
+     "stand": "vastgesteld",
+     "datum": "2020-05-27",
+     "link": null
+    }
+   ],
+   "wind": {
+    "houding": "nee",
+    "kort": "Geen grote windparken",
+    "tekst": "De visie sluit grote windparken uit.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Ja, behalve in de natuur",
+    "tekst": "De gemeente staat open voor zonneakkers buiten natuurgebieden, volgens een vaste volgorde en met de helft in handen van de omgeving.",
+    "bron": [
+     0,
+     1
+    ]
+   },
+   "warmte": {
+    "houding": "open",
+    "kort": "Klimaatneutraal in 2040",
+    "tekst": "De visie noemt het doel, maar nog niet per dorp hoe het gaat.",
+    "bron": [
+     0
+    ]
+   },
+   "let": "Veenhuizen is werelderfgoed. Panelen en leidingen moeten daar bij de monumenten passen.",
+   "zonha": 74
+  },
+  "Tynaarlo": {
+   "stukken": [
+    {
+     "naam": "Omgevingsvisie Tynaarlo",
+     "stand": "vastgesteld",
+     "datum": "2023-11-14",
+     "link": null
+    },
+    {
+     "naam": "Warmteplan De Fledders",
+     "stand": "vastgesteld",
+     "datum": "2025-12",
+     "link": null
+    }
+   ],
+   "wind": {
+    "houding": "mits",
+    "kort": "Voorlopig niet",
+    "tekst": "Voorlopig geen grote windmolens, vanwege het landschap en de vliegroutes van Groningen Airport Eelde. Een onderzoek ziet ruimte voor 6 tot 18 molens.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "ja",
+    "kort": "Ongeveer 100 hectare in 2030",
+    "tekst": "Er ligt ongeveer 36 hectare, onder andere bij het vliegveld en op een zandwinplas. Het doel voor 2030 is ongeveer 100 hectare.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "mits",
+    "kort": "Per wijk, geen groot net",
+    "tekst": "Een groot warmtenet is hier niet haalbaar. Voor De Fledders is een eigen warmteplan gemaakt.",
+    "bron": [
+     0,
+     1
+    ]
+   },
+   "zonha": 98
+  },
+  "Westerveld": {
+   "stukken": [
+    {
+     "naam": "Beleidskader zon op land en water",
+     "stand": "vastgesteld",
+     "datum": "2023-12-20",
+     "link": null
+    },
+    {
+     "naam": "Visie recreatie en toerisme",
+     "stand": "vastgesteld",
+     "datum": "2024",
+     "link": null
+    }
+   ],
+   "wind": {
+    "houding": "mits",
+    "kort": "Nog niet",
+    "tekst": "Wind is nog niet aan de orde. In het noorden moet bovendien de radiotelescoop vrij van storing blijven.",
+    "bron": [
+     0
+    ]
+   },
+   "zon": {
+    "houding": "mits",
+    "kort": "Hoogstens 28 hectare per park",
+    "tekst": "Er is ongeveer 30 hectare nodig voor de RES. Een zandwinplas heeft de voorkeur, de rand wordt groen en de omgeving doet voor de helft mee.",
+    "bron": [
+     0
+    ]
+   },
+   "warmte": {
+    "houding": "open",
+    "kort": "Vakantieparken nog op gas",
+    "tekst": "De gemeente wil verblijfsrecreatie verduurzamen. Veel vakantiewoningen gebruiken nog aardgas.",
+    "bron": [
+     1
+    ]
+   },
+   "zonha": 43
+  }
+ },
+ "res": {
+  "doel": 3.45,
+  "wind": 1.123,
+  "land": 1.249,
+  "dak": 0.893,
+  "klaar": 58,
+  "peil": "juli 2024"
+ }
+}

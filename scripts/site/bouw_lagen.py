@@ -112,10 +112,16 @@ def drenthe():
     return drenthe.g
 
 
+def natuur_vlakken():
+    """Natura 2000 en het Natuurnetwerk als twee vlakken op de kaart."""
+    return tuple(shapely.union_all([op_kaart(g) for _, g in feats(pad)]) for pad in ("rvo/natura2000.geojson", "provincies/natuurnetwerk.geojson"))
+
+
 def natuur():
+    """Van Natura 2000 ook onder welke richtlijn een gebied valt: VR (vogels), HR (leefgebieden) of VR+HR."""
     def laag(pad, minimaal):
         return vlakken(shapely.union_all([op_kaart(g) for _, g in feats(pad)]).intersection(drenthe()), minimaal=minimaal)
-    bewaar("natuur", {"n2k": [[p["naam"], vlakken(op_kaart(g).intersection(drenthe()), minimaal=2)] for p, g in feats("rvo/natura2000.geojson")],
+    bewaar("natuur", {"n2k": [[p["naam"], vlakken(op_kaart(g).intersection(drenthe()), minimaal=2), p["richtlijn"]] for p, g in feats("rvo/natura2000.geojson")],
                       "nnn": laag("provincies/natuurnetwerk.geojson", 5), "gwb": laag("provincies/grondwaterbescherming.geojson", 2)})
 
 

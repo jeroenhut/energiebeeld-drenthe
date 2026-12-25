@@ -1,6 +1,17 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-25', regels: [
+    ['nieuw', 'Bouw je scenario is opnieuw ingericht. Je kiest hoeveel zon en wind er komt, waar die komt, en of er een kleine kerncentrale (SMR) bij hoort. De uitkomst blijft in beeld terwijl je kiest.'],
+    ['nieuw', 'Jouw scenario staat ook op de 3D-kaart, met voorbeeldplekken voor nieuwe windmolens en zonneparken en vier soorten dagen. Je kunt de opwek dicht bij de vraag zetten, juist ver weg, of volgens de visies van gemeenten.'],
+    ['nieuw', 'Bij elk scenario hoort een lijst van wat er eerst moet veranderen: beleid, wetten en vergunningen, geld en het net.'],
+    ['nieuw', 'De visies van de provincie en de gemeenten op wind, zon en warmte staan bij de thema’s, de gebieden en in het dossier. Ook de Europese en landelijke regels, zoals de Vogelrichtlijn en de Habitatrichtlijn, en de stand van de stikstofplannen.'],
+    ['nieuw', 'Elke gemeente heeft bij Ontdekken een eigen vraag, zoals toerisme in Westerveld en groen gas in De Wolden.'],
+    ['verbeterd', 'De vragen zeggen nu precies om welke stroom het gaat. Bij bedrijventerreinen zie je hoe hoog de piek is, hoeveel zonnepanelen dat zijn en welk deel van de daken je ervoor nodig hebt.'],
+    ['nieuw', 'Kies bij Verkennen direct een bedrijventerrein, of laat de kaart zien waar één soort bedrijf zit, zoals horeca of chemie.'],
+    ['verbeterd', 'Klik op een punt bij Wat valt op en de kaart laat zien om welke plekken het gaat.'],
+    ['verbeterd', 'De tabel met wijken of buurten naast elkaar heeft nu koppen met uitleg en eenheden.'],
+    ['verbeterd', 'De verdiepingspagina over bedrijventerreinen laat zien welke sectoren er zitten en hoeveel stroom ze gebruiken.'],
+    ['verbeterd', 'De energiestromen van 2023 tonen nu stroom van buiten en stroom naar buiten, net als 2050. Eerst stond alleen het verschil erin.'],
     ['gewijzigd', 'De voorpagina opent nu met Op weg naar het energiebeeld van Drenthe. Het energiebeeld zelf is er nog niet; deze site verzamelt de bouwstenen.'],
     ['nieuw', 'Elk bedrijventerrein begint met een beschrijving: hoe groot het is, wat voor bedrijven er zitten en wat er vaker voorkomt dan gemiddeld. Daaronder zie je of het stroomverbruik en het drukste uur hoog of laag zijn, vergeleken met andere terreinen en het Drentse gemiddelde.'],
     ['nieuw', 'Stroomprofielen van bedrijventerreinen zijn nu een vloeiende lijn met een band voor de marge. De band komt uit een vergelijking met de meting van de netbeheerders in 21 buurten met vooral bedrijventerrein. Waar het kan, staat de meting van de buurt ernaast.'],

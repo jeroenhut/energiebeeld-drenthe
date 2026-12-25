@@ -30,6 +30,8 @@ class Model {
   /** Het kleinste gebied boven (of op) i waarvoor deze kolom een cijfer heeft. */
   metWaarde(k, i) { while (i >= 0 && this.waarde(k, i) == null) i = this.gebieden[i].ouder; return i; }
   isSom(k) { return SOM.has(k); }
+  /** Meldt dat een later toegevoegde kolom bij elkaar opgeteld mag worden. */
+  telMee(k) { SOM.add(k); }
   /** Hoeveelheden en pieken zijn logisch als hoogte op de kaart; aandelen en gemiddelden niet. */
   alsHoogte(k) { return SOM.has(k) || PIEK.has(k); }
   /** Waarde met eenheid, leesbaar afgerond. */

@@ -53,10 +53,10 @@ const VONDSTEN = [...(await readFile(join(ROOT, 'js/inhoud/vondsten.js'), 'utf8'
 const HOOFDSTUK = [...'123456789abce'];                              // de hoofdstukken en bijlagen van het rapport
 
 const ADRESSEN = [
-  '#start', '#start?naar=tijd', '#ontdek', ...VONDSTEN.flatMap(v => [`#ontdek/${v}`, `#ontdek/${v}?s=vondst`]), '#ontdek/buur?p=486&s=vondst', '#ontdek/onbekend', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#thema/wonen?dag=koud', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte', '#gebied/emmen?dag=zomer',
+  '#start', '#start?naar=tijd', '#ontdek', ...VONDSTEN.flatMap(v => [`#ontdek/${v}`, `#ontdek/${v}?s=vondst`]), '#ontdek/buur?p=486&s=vondst', ...gebied.gebieden.filter(g => gebied.soorten[g[2]] === 'gemeente').map(g => `#ontdek/eigen?p=${g[0]}&s=vondst`), '#ontdek/onbekend', ...themas.map(t => `#thema/${t}`), '#thema/net?g=emmen', '#thema/wonen?dag=koud', '#gebied/drenthe', '#gebied/cluster-b', '#gebied/emmen', '#gebied/emmen?t=warmte', '#gebied/emmen?dag=zomer',
   `#gebied/${gebieden.at(-1).split('/').slice(0, 2).join('/')}`, `#gebied/${gebieden.at(-1)}`, `#gebied/${zonderMeting}`,
   '#vooruit', '#vooruit/nu?g=nederland&j=2040', '#vooruit/nu?j=2023', ...VROEGER.map(j => `#vooruit/nu?j=${j}`), '#vooruit/nu?j=1900&naar=eeuwen', '#vooruit/nu?kijk=wonen', '#vooruit/nu?g=friesland&j=2040&kijk=zon',
-  '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/verschil', '#vooruit/verschil?k=wind-dubbel,isolatie,geen-batterijen', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
+  '#vooruit/uren', '#vooruit/uren?g=groningen&j=2040', '#vooruit/buren', '#vooruit/verschil', '#vooruit/verschil?k=wind-dubbel,isolatie,geen-batterijen', '#vooruit/verschil?k=res-daken,smr&plek=visies', '#vooruit/verschil?naar=r-hybride', '#vooruit/uitgangspunten', '#vooruit/uitgangspunten?naar=basis',
   '#uitwerken', '#uitwerken/drenthe', ...HOOFDSTUK.map(h => `#uitwerken/drenthe?h=${h}`), '#uitwerken/cluster-a', '#uitwerken/hoogeveen', `#uitwerken/${gebieden.at(-1)}`, '#stand', '#zonnepark', ...TERREINEN, '#terrein', '#thema/werken?terrein=120001', '#thema/ruimte?z=water', '#thema/ruimte?z=erfgoed&g=westerveld', '#bronnen', '#bronnen?b=osm',
   'verdieping/', ...diep.map(d => `verdieping/#${d}`), `verdieping/#gebied?g=${laatste}`, 'verdieping/#energiebeeld?g=Emmen', '404.html',
 ];

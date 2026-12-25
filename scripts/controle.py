@@ -89,13 +89,14 @@ def register_compleet():
 def bronnen_bestaan():
     """Elke bron die een pagina of een cijfer noemt, staat in het register."""
     ids = {b["id"] for b in REGISTER["bronnen"]}
+    knoppen = {k["id"] for k in laad("data/etm/knoppen.json")["knoppen"]}   # keuzes in het scenario, zoals res-daken, zijn geen bron
     voorvoegsels = "|".join(sorted({i.split("-")[0] for i in ids if "-" in i}))
     for p in CODE:
         t = lees(p)
         genoemd = set(re.findall(rf"['\"=]((?:{voorvoegsels})-[a-z0-9-]+)['\"]", t)) | set(re.findall(r"\bbron: '([a-z0-9-]+)'", t))
         for rij in re.findall(r"\bbronnen: \[([^\]]*)\]", t):
             genoemd |= set(re.findall(r"'([a-z0-9-]+)'", rij))
-        for i in sorted(genoemd - ids):
+        for i in sorted(genoemd - ids - knoppen):
             yield f"{p}: onbekende bron {i}"
     for naam, k in laad("data/gebied.json")["kolommen"].items():
         for i in {k["bron"], k.get("ook", k["bron"])} - ids:

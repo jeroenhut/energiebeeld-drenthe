@@ -1497,6 +1497,58 @@
     "data/effecten.json"
    ],
    "letop": "Een schatting met vaste regels en afstanden. Punten om samen na te lopen, geen conclusies."
+  },
+  {
+   "id": "visies",
+   "naam": "Visies van provincie en gemeenten op energie",
+   "houder": "Provincie Drenthe en de twaalf Drentse gemeenten",
+   "groep": "beleid",
+   "wat": "Wat omgevingsvisies, de omgevingsverordening, warmtevisies en programma's zeggen over wind, zon en warmte, door ons samengevat",
+   "licentie": "Openbare documenten, eigen samenvatting",
+   "link": "https://lokaleregelgeving.overheid.nl/CVDR705506",
+   "peil": "25 december 2026",
+   "ruw": [
+    "bronnen/eigen/visies.json"
+   ],
+   "data": [
+    "data/beleid.json"
+   ],
+   "letop": "Bij elke gemeente staan links naar de stukken zelf. Van Hoogeveen en Aa en Hunze vonden we geen omgevingsvisie. De hectares voor zon komen uit een concept van 2021. Omgevingsplannen per perceel zijn niet verwerkt."
+  },
+  {
+   "id": "regels",
+   "naam": "Regels van Europa, het Rijk en de provincie",
+   "houder": "Europese Unie, Rijksoverheid en provincie Drenthe",
+   "groep": "beleid",
+   "wat": "Achttien regels waar overheden aan gebonden zijn, zoals de Vogel- en Habitatrichtlijn, en de stand van de stikstofplannen",
+   "licentie": "Openbare documenten, eigen samenvatting",
+   "link": "https://www.natura2000.nl/",
+   "peil": "25 december 2026",
+   "ruw": [
+    "bronnen/eigen/regels.json"
+   ],
+   "data": [
+    "data/beleid.json"
+   ],
+   "letop": "In gewone taal samengevat, geen juridisch advies. Bij elke regel staat de link naar de bron."
+  },
+  {
+   "id": "scenario-plekken",
+   "naam": "Voorbeeldplekken voor extra opwek in jouw scenario",
+   "houder": "Drentse Energieaanpak, eigen berekening",
+   "groep": "toekomst",
+   "wat": "Plekken om extra windmolens en zonneparken op de kaart te tekenen, buiten natuur en met afstand tot huizen",
+   "licentie": "ODbL 1.0, © OpenStreetMap-bijdragers",
+   "link": "https://www.openstreetmap.org/copyright",
+   "peil": "december 2026",
+   "ruw": [
+    "bronnen/osm/",
+    "bronnen/provincies/natuurnetwerk.geojson"
+   ],
+   "data": [
+    "data/lagen/plekken.json"
+   ],
+   "letop": "Dit zijn geen plannen en geen voorstellen voor locaties. De plekken laten alleen zien hoeveel ruimte een keuze ongeveer vraagt."
   }
  ],
  "niet": [

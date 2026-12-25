@@ -1,0 +1,297 @@
+{
+ "toelichting": "Regels waar overheden aan gebonden zijn en wat ze voor energie betekenen. Samengevat uit openbare stukken; de duiding is van ons. Geen juridisch advies.",
+ "peil": "2026-12-25",
+ "regels": [
+  {
+   "id": "vogel",
+   "niveau": "Europa",
+   "naam": "Vogelrichtlijn",
+   "stand": "geldt",
+   "wat": "Alle wilde vogels zijn beschermd, en voor bijzondere soorten zijn aparte gebieden aangewezen.",
+   "energie": "Een windmolen mag geen gevaar zijn voor een vogelsoort. Vaak is onderzoek van een heel jaar nodig, en soms moet een molen stil in de trektijd.",
+   "link": "https://iplo.nl/thema/toepassing-regels-praktijk/windturbines/ruimtelijke-inpassing/ruimtelijke-inpassing-windturbines-natuur/",
+   "icoon": "natuur",
+   "thema": [
+    "opwek",
+    "ruimte"
+   ],
+   "kaart": "n2k-vogel"
+  },
+  {
+   "id": "habitat",
+   "niveau": "Europa",
+   "naam": "Habitatrichtlijn",
+   "stand": "geldt",
+   "wat": "Beschermt leefgebieden zoals heide en hoogveen, en soorten zoals vleermuizen en de das.",
+   "energie": "Elk plan dat zo’n gebied kan schaden, ook van buitenaf, moet eerst laten zien dat de natuur niet slechter wordt. Dat geldt ook voor een station of leiding.",
+   "link": "https://iplo.nl/regelgeving/regels-voor-activiteiten/activiteiten-natuur/natura-2000-activiteit/omgevingsvergunning-natura-2000-activiteit/vergunningplicht/",
+   "icoon": "natuur",
+   "thema": [
+    "opwek",
+    "net",
+    "ruimte",
+    "wonen",
+    "werken"
+   ],
+   "kaart": "n2k-habitat"
+  },
+  {
+   "id": "herstel",
+   "niveau": "Europa",
+   "naam": "Natuurherstelverordening",
+   "stand": "geldt sinds 18 augustus 2024",
+   "wat": "Landen moeten beschadigde natuur herstellen: op 30% van de slechte plekken in 2030, 60% in 2040 en 90% in 2050.",
+   "energie": "Het vraagt ruimte en water. Een definitief Nederlands plan moet er op 1 september 2027 zijn, dus welke plekken het worden is nog niet zeker.",
+   "link": "https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/natuur-en-biodiversiteit/nederlandse-natuur-sneller-herstellen-natuurherstelverordening",
+   "icoon": "natuur",
+   "thema": [
+    "ruimte"
+   ]
+  },
+  {
+   "id": "water",
+   "niveau": "Europa",
+   "naam": "Kaderrichtlijn Water",
+   "stand": "doel 2027",
+   "wat": "Beken, plassen en grondwater moeten in 2027 schoon en gezond zijn. Drenthe haalt dat niet overal.",
+   "energie": "Bodemwarmte, warmte uit water en koelwater mogen het water niet slechter maken.",
+   "link": "https://iplo.nl/thema/water/oppervlaktewater/kaderrichtlijn-water/tussenevaluatie-krw/krw-voorbij-2027/",
+   "icoon": "ondergrond",
+   "thema": [
+    "warmte",
+    "ruimte"
+   ],
+   "kaart": "gwb"
+  },
+  {
+   "id": "red",
+   "niveau": "Europa",
+   "naam": "Richtlijn hernieuwbare energie (RED III)",
+   "stand": "wordt ingevoerd",
+   "wat": "Landen wijzen gebieden aan waar wind en zon sneller door kunnen. Daar moet een vergunning binnen een jaar klaar zijn.",
+   "energie": "Kan een plan versnellen. Welke gebieden Nederland aanwijst, is nog niet bekend.",
+   "link": "https://www.rvo.nl/onderwerpen/red-iii",
+   "icoon": "wind",
+   "thema": [
+    "opwek"
+   ]
+  },
+  {
+   "id": "epbd",
+   "niveau": "Europa",
+   "naam": "Richtlijn energie van gebouwen (EPBD IV)",
+   "stand": "sinds 29 mei 2026 in stappen",
+   "wat": "Nieuwe en grotere bestaande gebouwen moeten zuiniger worden en krijgen vaker zonnepanelen.",
+   "energie": "Op grotere bestaande gebouwen worden panelen stap voor stap verplicht: boven 2.000 m² vanaf 2028, boven 750 m² vanaf 2029 en boven 250 m² vanaf 2031. Bij een deel geldt dat pas bij een verbouwing.",
+   "link": "https://www.volkshuisvestingnederland.nl/onderwerpen/verduurzamen-en-verbeteren/europese-richtlijn-energieprestatie-gebouwen/onderwerpen-epbd-iv/zonne-energie-bij-gebouwen",
+   "icoon": "opwek",
+   "thema": [
+    "werken",
+    "opwek"
+   ]
+  },
+  {
+   "id": "eed",
+   "niveau": "Europa",
+   "naam": "Richtlijn energiebesparing (EED)",
+   "stand": "nieuwe eisen verwacht",
+   "wat": "Wie een grote fabriek, centrale of een groot datacenter bouwt of vernieuwt, moet uitzoeken of de restwarmte te gebruiken is.",
+   "energie": "Maakt restwarmte vroeg bespreekbaar. De nieuwe grenzen worden lager, voor een datacenter 1 MW.",
+   "link": "https://www.rvo.nl/onderwerpen/kosten-batenanalyse-eed",
+   "icoon": "warmte",
+   "thema": [
+    "warmte",
+    "werken"
+   ]
+  },
+  {
+   "id": "wcw",
+   "niveau": "Rijk",
+   "naam": "Wet collectieve warmte",
+   "stand": "geldt vanaf 1 januari 2027",
+   "wat": "Een warmtebedrijf moet voor meer dan de helft in handen van de overheid komen. Voor kleine netten gelden uitzonderingen.",
+   "energie": "Gemeenten kiezen waar een warmtenet komt en wie het aanlegt. Zonder publiek warmtebedrijf kan een groot net niet beginnen.",
+   "link": "https://vng.nl/wetsvoorstellen/wet-collectieve-warmte",
+   "icoon": "warmte",
+   "thema": [
+    "warmte",
+    "wonen"
+   ]
+  },
+  {
+   "id": "wgiw",
+   "niveau": "Rijk",
+   "naam": "Wet gemeentelijke instrumenten warmtetransitie",
+   "stand": "geldt vanaf 1 januari 2027",
+   "wat": "Elke gemeente maakt uiterlijk eind 2027 een warmteprogramma. Ze mag ook wijken aanwijzen waar het aardgas stopt.",
+   "energie": "Hierdoor wordt per wijk duidelijk of er een warmtenet of warmtepompen komen, en dus hoeveel stroom er nodig is.",
+   "link": "https://www.volkshuisvestingnederland.nl/actueel/nieuws/2026/12/21/wet-gemeentelijke-instrumenten-warmtetransitie-vanaf-1-januari-2027-van-kracht",
+   "icoon": "warmte",
+   "thema": [
+    "warmte",
+    "wonen",
+    "net"
+   ]
+  },
+  {
+   "id": "energiewet",
+   "niveau": "Rijk",
+   "naam": "Energiewet",
+   "stand": "geldt sinds 1 januari 2026",
+   "wat": "Regelt wie stroom mag leveren, delen en opslaan, en wat een netbeheerder moet doen.",
+   "energie": "Buren en bedrijven mogen stroom met elkaar delen, ook zonder eigen energiebedrijf. In de praktijk moeten ze nu nog dezelfde leverancier hebben.",
+   "link": "https://www.rvo.nl/onderwerpen/samenwerken-energiegemeenschappen",
+   "icoon": "net",
+   "thema": [
+    "flex",
+    "net",
+    "opwek"
+   ]
+  },
+  {
+   "id": "windnorm",
+   "niveau": "Rijk",
+   "naam": "Regels voor windmolens",
+   "stand": "nog niet klaar",
+   "wat": "Er komen nieuwe landelijke regels voor geluid, schaduw en afstand. Aangekondigd is een afstand van twee keer de hoogte van de molen.",
+   "energie": "Zolang de regels er niet zijn, moet een gemeente eigen normen onderbouwen. Met de nieuwe afstand vallen plekken dicht bij huizen af.",
+   "link": "https://solarmagazine.nl/nieuws-zonne-energie/i44638/einde-aan-jarenlange-onzekerheid-kabinet-besluit-eindelijk-over-afstandsnorm-voor-windmolens-op-land",
+   "icoon": "wind",
+   "thema": [
+    "opwek"
+   ]
+  },
+  {
+   "id": "stikstof",
+   "niveau": "Rijk",
+   "naam": "Stikstofregels",
+   "stand": "geldt",
+   "wat": "Een plan mag geen extra stikstof laten neerkomen op natuur die er al te veel van krijgt.",
+   "energie": "Bouwen van huizen, stations en leidingen kan vertragen. Eerst moeten bedrijven die ooit een melding deden een vergunning krijgen.",
+   "link": "https://www.provincie.drenthe.nl/publish/pages/135213/programma_tlgd_vastgesteld_1_juli_2026.pdf",
+   "icoon": "natuur",
+   "thema": [
+    "ruimte",
+    "wonen",
+    "werken",
+    "net"
+   ],
+   "kaart": "n2k-habitat"
+  },
+  {
+   "id": "kern",
+   "niveau": "Rijk",
+   "naam": "Kernenergiewet",
+   "stand": "geldt",
+   "wat": "Alleen het Rijk geeft een vergunning voor een kerncentrale, ook voor een kleine.",
+   "energie": "Voor kleine centrales kijkt het kabinet nu naar de Eemshaven en Gelderland. Na 2028 volgt een definitieve keuze, en stroom zou er rond 2040 zijn.",
+   "link": "https://www.rtvdrenthe.nl/nieuws/18343590",
+   "icoon": "opwek",
+   "thema": [
+    "opwek"
+   ]
+  },
+  {
+   "id": "zonregel",
+   "niveau": "Provincie",
+   "naam": "Regels voor zonneakkers",
+   "stand": "geldt",
+   "wat": "Per gemeente geldt een hoogste aantal hectares. Een park mag er 25 jaar staan en moet met andere functies samengaan.",
+   "energie": "Meer zonneparken dan dit aantal kan alleen als Provinciale Staten de verordening aanpassen.",
+   "link": "https://lokaleregelgeving.overheid.nl/CVDR705506",
+   "icoon": "opwek",
+   "thema": [
+    "opwek",
+    "ruimte"
+   ]
+  },
+  {
+   "id": "windregel",
+   "niveau": "Provincie",
+   "naam": "Regels voor windmolens in het landschap",
+   "stand": "geldt",
+   "wat": "Grote molens alleen in een herkenbare groep, en buiten kwetsbare landschappen.",
+   "energie": "Losse grote molens kunnen niet. In het noorden en oosten mag een molen de radiotelescoop niet storen.",
+   "link": "https://lokaleregelgeving.overheid.nl/CVDR705506",
+   "icoon": "wind",
+   "thema": [
+    "opwek",
+    "ruimte"
+   ]
+  },
+  {
+   "id": "opslag",
+   "niveau": "Provincie",
+   "naam": "Regels voor grote batterijen",
+   "stand": "geldt",
+   "wat": "Een grote batterij in het buitengebied mag alleen bij een station, een bedrijf of een energiepark, en mag het net niet zwaarder belasten.",
+   "energie": "Stuurt batterijen naar plekken waar ze het net helpen.",
+   "link": "https://lokaleregelgeving.overheid.nl/CVDR705506",
+   "icoon": "flex",
+   "thema": [
+    "flex",
+    "net"
+   ]
+  },
+  {
+   "id": "diep",
+   "niveau": "Provincie",
+   "naam": "Bescherming van grondwater en ondergrond",
+   "stand": "geldt",
+   "wat": "In gebieden waar drinkwater wordt gewonnen mag je niet zomaar diep boren.",
+   "energie": "Een bodemwarmtepomp of warmteopslag kan daar niet. Een luchtwarmtepomp of warmtenet wel.",
+   "link": "https://lokaleregelgeving.overheid.nl/CVDR705506",
+   "icoon": "ondergrond",
+   "thema": [
+    "warmte",
+    "wonen",
+    "ruimte"
+   ],
+   "kaart": "gwb"
+  },
+  {
+   "id": "unesco",
+   "niveau": "Europa en wereld",
+   "naam": "Werelderfgoed",
+   "stand": "geldt",
+   "wat": "De Koloniën van Weldadigheid, met Veenhuizen, Frederiksoord en Wilhelminaoord, staan op de lijst van Unesco.",
+   "energie": "Grote parken, masten en stations mogen het beeld van lanen en akkers niet aantasten.",
+   "link": "https://lokaleregelgeving.overheid.nl/CVDR705506",
+   "icoon": "erfgoed",
+   "thema": [
+    "ruimte",
+    "opwek"
+   ],
+   "kaart": "erf"
+  }
+ ],
+ "stikstof": {
+  "stand": "2026-12-25",
+  "kop": "Hoe staat het met de stikstofplannen?",
+  "punten": [
+   [
+    "Vastgesteld",
+    "Op 1 juli 2026 is het Programma Toekomstgericht Landelijk Gebied Drenthe vastgesteld. Doel: in 2035 43% minder ammoniak dan in 2019."
+   ],
+   [
+    "Wat er verandert",
+    "Voor melkveebedrijven komt er een doel van 30% minder uitstoot. In een zone van 1 kilometer rond stikstofgevoelige natuur komt een aanpak per gebied."
+   ],
+   [
+    "Wat er nog mist",
+    "De maatregelen die nu lopen leveren tot 2030 ongeveer 14% op, en extra maatregelen nog ongeveer 7%. Van de 2,37 miljard euro die nodig is, heeft het Rijk 270 miljoen toegezegd."
+   ],
+   [
+    "Wat er nu volgt",
+    "De provincie wil de norm van 30% in februari 2027 in de omgevingsverordening zetten. Nieuwe ruimte voor vergunningen wordt op zijn vroegst halverwege 2027 verwacht. Die gaat eerst naar bedrijven die ooit een melding deden."
+   ]
+  ],
+  "energie": "Tot er ruimte is, kunnen ook energieprojecten vertragen: een station, een leiding of een nieuwe wijk stoot tijdens de bouw stikstof uit. Elektrisch bouwen helpt.",
+  "bronnen": [
+   [
+    "Programma landelijk gebied, 1 juli 2026",
+    "https://www.provincie.drenthe.nl/publish/pages/135213/programma_tlgd_vastgesteld_1_juli_2026.pdf"
+   ]
+  ]
+ }
+}

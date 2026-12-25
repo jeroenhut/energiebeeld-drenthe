@@ -40,7 +40,7 @@ export async function maak(el, etm, s) {
     jaartal.textContent = j;
     V('schaal').hidden = !klein;
     if (klein) zet(V('schaal'), html`<p><b>${pjKlein(eeuwen.tot(j))} PJ</b>, ${nl(eeuwen.tot(j) / eeuwen.tot(2023) * 100, 1)}% van het gebruik in 2023</p><span class="schaalbalk" aria-hidden="true"><i style="width:${eeuwen.tot(j) / eeuwen.tot(2023) * 100}%"></i></span><button type="button" class="knop stil2 klein2" data-waar aria-pressed="${waar}">${waar ? 'Vul het beeld' : 'Op de schaal van nu'}</button>`);
-    if (st.id === 'drenthe') { zet(V('kop'), html`<b>${KOP[j]}.</b> Links de bronnen, rechts waar het voor nodig is, in petajoule per jaar. ${VROEGER.includes(j) ? zeker(eeuwen.vroeger[j].marge) + '.' : 'Klik op een naam voor meer.'}`); wijsEeuw(j, jaren(st)); }
+    if (st.id === 'drenthe') { zet(V('kop'), html`<b>${KOP[j]}.</b> Links de bronnen, rechts waar het voor nodig is, in petajoule per jaar. ${VROEGER.includes(j) ? zeker(eeuwen.vroeger[j].marge) + '.' : 'Klik op een naam voor meer.'}${JAREN.includes(j) ? ' Stroom van buiten en naar buiten zijn per uur geteld: ’s nachts en in de winter komt er stroom binnen, op zonnige uren gaat er stroom weg.' : ''}`); wijsEeuw(j, jaren(st)); }
     beeld.zet(l, top, `Energiestromen in ${st.naam} in ${j}. De tabel hieronder noemt alle waarden.`, duur, { open: !VROEGER.includes(j), ...(eigen ? { plaatsen: 5 } : {}) });
   }
   function werkBij(st) {

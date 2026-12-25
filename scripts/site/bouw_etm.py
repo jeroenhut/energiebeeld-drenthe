@@ -192,11 +192,20 @@ def stromen(config):
     for r in tabel("etm/energiestromen.csv"):
         per[r["gebied"], r["scenario"]].append((r["groep"], r["drager"], r["categorie"], r["soort"], float(r["petajoule"] or 0)))
     beperkt = next(r for r in tabel("etm/kerncijfers.csv") if (r["groep"], r["cijfer"]) == ("stroomvraag", "curtailment"))
+    r = gz_tabel("etm/uren/saldo.csv.gz")
     uit = {}
     for g in MET_UREN[:4]:                                         # Nederland niet: raffinaderijen en chemie maken dat beeld onleesbaar
         uit[g] = {}
         for s in SOORTEN[:3]:
             f = stroom(per[g, s], getal(beperkt[f"{g}-{s}"]) or 0)
+            if s == "nu":
+                # Voor het startjaar geeft het ETM alleen het verschil over het hele jaar. In werkelijkheid komt er op het ene uur
+                # stroom binnen en gaat er op het andere uur stroom weg, net als in 2040 en 2050. Dat staat wel in de uurcijfers.
+                kol = r[0].index(f"{g}-{s}")
+                tekort = sum(max(0, -int(rij[kol])) for rij in r[1:]) * 3.6 / 1e6
+                erbij = max(0, tekort - f.get(("invoer", "stroom"), 0))
+                for a in (("invoer", "stroom"), ("stroom", "uitvoer")):
+                    f[a] = f.get(a, 0) + erbij
             uit[g][s] = [[a, b, rond(v)] for (a, b), v in sorted(f.items())]
             erin = sum(v for (a, _), v in f.items() if a not in ("stroom", "net", "h2"))
             eruit = sum(v for (_, b), v in f.items() if b not in ("stroom", "net", "h2"))

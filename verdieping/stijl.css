@@ -277,3 +277,5 @@ body.noscroll{overflow:hidden}
   .veeg>*{flex:0 0 86%;scroll-snap-align:center}
 }
 @media print{.zij,.ctl,.seg,.view button{display:none!important}.diep{display:block}}
+
+.secrij{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:12px;align-items:center;padding:4px 0;font-size:.875rem;line-height:1.35}.secrij b{text-align:right}

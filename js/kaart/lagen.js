@@ -2,6 +2,7 @@
  * Extra lagen op de kaart: punten, lijnen en vlakken die over de gekleurde buurten heen komen.
  * Elke laag haalt zijn eigen bestand op en tekent op het tweede canvas. `p` zet een kaartpunt om naar pixels.
  */
+import { RICHTLIJN } from './richtlijn.js';
 import { json } from '../kern/data.js';
 import { nl, html } from '../kern/basis.js';
 import { uitCss, css } from '../kern/kleur.js';
@@ -53,7 +54,7 @@ export const LAAG = {
     toon(c, p, d, L) { const van = uitCss('--opwek-vlak'), naar = uitCss('--vraag'), mx = d[0][2]; for (const [, , mwh, km, a, b] of d) { const w = Math.sqrt(mwh / mx), h = .012 + km * .006, q = t => p(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, h * 4 * t * (1 - t)); for (let s = 0; s < 14; s++) { const t = s / 14; c.strokeStyle = css(van.map((v, i) => v + (naar[i] - v) * t)); c.lineWidth = 1 + 4 * w; c.lineCap = 'round'; c.beginPath(); c.moveTo(...q(t)); c.lineTo(...q((s + 1) / 14)); c.stroke(); } } } },
   natuur: { naam: 'Natuur', bron: 'provincies-natuur', vorm: 'schuin', kleur: '--ruimte', haal: () => json('lagen/natuur'),
     toon(c, p, d) { arcering ??= {}; arcering.n ??= streepjes(c, kl('--ruimte', .75), 1); vlak(c, p, d.nnn, arcering.n, null); vlak(c, p, d.n2k.flatMap(x => x[1]), kl('--ruimte', .3), kl('--ruimte'), 1.6); },
-    raak: (d, p, m, k) => { for (const x of d.n2k) if (binnen(x[1], ...k)) return html`<b>${x[0]}</b><br>Natura 2000`; if (binnen(d.nnn, ...k)) return html`<b>Natuurnetwerk Nederland</b>`; } },
+    raak: (d, p, m, k) => { for (const x of d.n2k) if (binnen(x[1], ...k)) return html`<b>${x[0]}</b><br>Natura 2000, ${RICHTLIJN[x[2]]}`; if (binnen(d.nnn, ...k)) return html`<b>Natuurnetwerk Nederland</b>`; } },
   grondwater: { naam: 'Grondwaterbescherming', bron: 'provincies-water', vorm: 'schuin', kleur: '--net', haal: async () => (await json('lagen/natuur')).gwb,
     toon(c, p, d) { arcering ??= {}; arcering.g ??= streepjes(c, kl('--net', .8), 0); vlak(c, p, d, arcering.g, kl('--net'), 1.6); },
     raak: (d, p, m, k) => binnen(d, ...k) ? html`<b>Grondwaterbeschermingsgebied</b>` : null },
