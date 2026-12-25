@@ -303,7 +303,7 @@ body.kaartvol{overflow:hidden}
 .keuzes button{min-height:36px;padding:4px 12px;border-radius:var(--r1);background:var(--op2);color:var(--inkt2);font-size:.875rem;font-weight:520}.keuzes button:hover{background:var(--op3);color:var(--inkt)}.keuzes button[aria-pressed=true]{background:var(--accent);color:var(--accent-op)}
 .orkest{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:14px 0 8px}.orkest li{display:grid;min-width:0;grid-template-columns:minmax(96px,34%) minmax(0,1fr) 42px;gap:12px;align-items:end;font-size:.8125rem;line-height:1.25}
 .orkest .baan{position:relative;height:26px;border-bottom:1px solid var(--rand2)}.orkest .samen .baan{height:58px}.orkest .samen{font-weight:620;margin-bottom:6px}
-.orkest svg{display:block;width:100%;height:100%}.orkest path{fill:var(--vraag)}.orkest .samen path{fill:var(--inkt2)}.orkest .grijs path{fill:var(--rust)}.orkest .grijs span:first-child{color:var(--inkt2)}
+.orkest svg{display:block;width:100%;height:100%}.orkest svg{overflow:visible}.orkest .grijs span:first-child{color:var(--inkt2)}
 .orkest li:not(.uren) .baan::after{content:"";position:absolute;left:var(--piek);top:0;bottom:-4px;width:1.5px;margin-left:-.75px;background:var(--goud,var(--opwek))}
 .orkest b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.orkest .uren .baan{height:16px;border:0}.orkest .uren i{position:absolute;font-style:normal;font-size:.75rem;color:var(--inkt3);transform:translateX(-50%);white-space:nowrap}.orkest .uren i:first-child{transform:none}.orkest .uren i:last-child{transform:translateX(-100%)}
 .lagenkeuze{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--rand);font-size:.875rem}
@@ -417,8 +417,8 @@ body.kaartvol{overflow:hidden}
 .duo .b.n{background:var(--rust)}.duo .b.e{background:var(--vraag)}.duo .grijs{color:var(--inkt3)}.duo .grijs .b.e{background:color-mix(in srgb,var(--vraag) 40%,var(--vlak))}
 .dagraster{display:grid;grid-template-columns:76px repeat(4,minmax(0,1fr));gap:8px;align-items:center;margin-bottom:26px}.dagraster b{font-size:.875rem;font-weight:560;color:var(--inkt2)}
 .dagraster button{height:62px;padding:8px 8px 0;border-radius:var(--r1);background:var(--op);border:1px solid var(--rand);overflow:hidden}.dagraster button:hover{border-color:var(--accent)}.dagraster button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent);background:var(--accent-zacht)}
-.dagraster svg{display:block;width:100%;height:100%}.dagraster path{fill:var(--vraag)}
-.terreinpagina .orkest li{grid-template-columns:minmax(96px,200px) minmax(0,1fr) 42px;font-size:.9375rem}.terreinpagina .orkest .baan{height:34px}.terreinpagina .orkest .samen .baan{height:92px}.terreinpagina .orkest .uren .baan{height:18px}
+.dagraster svg{display:block;width:100%;height:100%}
+.terreinpagina .orkest li{grid-template-columns:minmax(96px,200px) minmax(0,1fr) 42px;font-size:.9375rem}.terreinpagina .orkest .baan{height:34px}.terreinpagina .orkest .samen .baan{height:240px}.terreinpagina .orkest .uren .baan{height:18px}.orkest .smal{display:none}
 .labvak{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:20px 44px;margin-top:20px;padding:26px;border-radius:var(--r2);background:var(--op);border:1px solid var(--rand)}
 .labknoppen{display:grid;gap:20px;align-content:start}.labknoppen .terreinkeuze{margin:0}.schuif-in{display:grid;gap:8px;font-size:.9375rem}.schuif-in span{display:grid;color:var(--inkt2)}.schuif-in b{color:var(--inkt);font-weight:620}.schuif-in input{width:100%;height:28px;accent-color:var(--accent)}
 .uitkomst{display:grid;margin:0 0 12px;max-width:none}.uitkomst b{font-size:1.375rem;line-height:1.25}.uitkomst span{color:var(--inkt2)}
@@ -437,6 +437,32 @@ body.kaartvol{overflow:hidden}
   .labvak{grid-template-columns:minmax(0,1fr);padding:18px 16px}.labvak>[data-v]{grid-row:1}.dagraster{grid-template-columns:58px repeat(4,minmax(0,1fr));gap:5px}.dagraster b{font-size:.75rem}.dagraster button{height:50px;padding:6px 5px 0}
   .duo tbody th{width:36%;font-size:.875rem}.duo td{width:32%;padding-right:6px}.duo td .b{width:calc((100% - 36px)*var(--v))}.duo td>span:last-child{margin-left:6px;font-size:.8125rem;white-space:normal}
   .terreinpagina .orkest li{grid-template-columns:minmax(84px,30%) minmax(0,1fr) 38px;font-size:.8125rem}
+}
+
+/* Een dag als vloeiende lijn. De lijnen houden hun dikte, hoe breed de grafiek ook is. */
+.daglijntje{display:block;width:100%;height:100%;overflow:visible}.daglijntje .v{fill:color-mix(in srgb,var(--vraag) 20%,transparent)}.daglijntje .l{fill:none;stroke:var(--vraag);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.grijs .daglijntje .v{fill:color-mix(in srgb,var(--rust) 45%,transparent)}.grijs .daglijntje .l{stroke:var(--inkt3)}
+.samen .band{fill:color-mix(in srgb,var(--vraag) 19%,transparent)}.samen .l{fill:none;stroke:var(--vraag);stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}.samen .echt{fill:none;stroke:var(--inkt);stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.samen line{stroke:var(--rand);stroke-width:1;vector-effect:non-scaling-stroke}.samen .maat{position:absolute;left:0;transform:translateY(-100%);padding-bottom:2px;font-style:normal;font-weight:400;font-size:.75rem;color:var(--inkt3);white-space:nowrap}
+.samen .punt{position:absolute;z-index:1;left:var(--piek);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;corner-shape:round;background:var(--vraag);border:2.5px solid var(--vlak)}
+.samen input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.samen .baan:focus-within{outline:2px solid var(--accent);outline-offset:4px}
+.orkest .orkestleg{font-weight:400;margin:2px 0 10px}.orkest .orkestleg ul li{display:flex;align-items:center;gap:8px;font-size:.8125rem}.orkestleg .stapelleg{margin:0}.stapelleg .ln{height:3.5px;width:18px;background:var(--vraag)}.stapelleg .bd{background:color-mix(in srgb,var(--vraag) 22%,var(--vlak))}.stapelleg .ec{width:18px;height:0;border-radius:0;background:none;border-top:2px dashed var(--inkt)}
+.uurzin{font-size:1.1875rem;line-height:1.4;max-width:none;min-height:2.8em}
+.marge{margin-top:34px;padding:22px 26px 24px;border-radius:var(--r2);background:var(--op);border:1px solid var(--rand)}.marge dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;margin:12px 0 0}.marge dt{font-weight:600}.marge dd{margin:5px 0 0;font-size:.9375rem;line-height:1.5;color:var(--inkt2)}
+
+/* Dit terrein tussen de andere. */
+.zwermen{display:grid;margin-top:8px}.zwermen li{display:grid;grid-template-columns:minmax(200px,3fr) 124px minmax(0,6fr) 128px;gap:0 28px;align-items:center;padding:16px 0;border-top:1px solid var(--rand)}.zwermen li:first-child{border-top:0}
+.zwermen li>div:first-child{display:grid;gap:2px}.zwermen .getal{font-size:1.25rem;margin:0}.zwermen .plaats{color:var(--inkt2)}
+.zwerm .as{position:relative;display:block;height:46px;margin-inline:8px;border-radius:8px}.zwerm .as::before{content:"";position:absolute;inset:50% -8px auto;height:1px;background:var(--rand2)}
+.zwerm a{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;corner-shape:round;background:color-mix(in srgb,var(--vraag) 34%,var(--vlak))}.zwerm a:hover{background:var(--inkt)}
+.zwerm em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--inkt)}.zwerm strong{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;corner-shape:round;background:var(--vraag);border:3px solid var(--vlak);box-shadow:0 0 0 1.5px var(--vraag)}
+.zwerm .bij{position:relative;display:block;height:18px;margin:2px 8px 0;color:var(--inkt2);font-size:.8125rem}.zwerm .bij span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.terkop .intro{max-width:54ch}
+@media (max-width:860px){
+  .terreinpagina .orkest .samen{grid-template-columns:minmax(0,1fr)}.terreinpagina .orkest .samen>span:first-child,.terreinpagina .orkest .samen>span:last-child{display:none}.terreinpagina .orkest .samen .baan{height:200px}.terreinpagina .orkest .smal{display:grid;grid-template-columns:minmax(0,1fr)}.terreinpagina .orkest .smal>span:not(.baan){display:none}
+  .terreinpagina .orkest .orkestleg{grid-template-columns:minmax(0,1fr)}.orkestleg>span{display:none}
+  .marge{padding:18px 16px}.marge dl{grid-template-columns:minmax(0,1fr)}
+  .zwermen li{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.zwerm,.zwermen .plaats{grid-column:1/-1}.zwermen .plaats{margin-top:-4px}
 }
 
 /* ---------- 4. Uitwerken ---------- */
@@ -692,18 +718,19 @@ h3.kiestitel{font-size:1.375rem;margin-top:44px}
 .tocht .paneel{padding-top:22px}.tocht .kruimel{display:flex;justify-content:space-between;align-items:center;font-size:.9375rem}.tocht .kruimel a{display:inline-flex;align-items:center;min-height:44px}
 .voortgang{display:flex;gap:5px}.voortgang i{width:26px;height:6px;border-radius:3px;background:var(--op3)}.voortgang .was{background:var(--inkt3)}.voortgang .nu{background:var(--accent)}
 .tocht .paneel>.schaal{margin:18px 0 12px}
-.tocht h1{outline:0}.vraagkop{font-size:clamp(1.5rem,1.2rem + 1vw,2.125rem);line-height:1.16;font-stretch:108%}.vraagkop+p{margin-top:12px}.vooraf{font-size:1.0625rem;color:var(--inkt2);margin-bottom:12px}
+.tocht h1{outline:0}.vraagkop{font-size:clamp(1.5rem,1.2rem + 1vw,2.125rem);line-height:1.16;font-stretch:108%}.vraagkop+p{margin-top:12px}.vooraf{font-size:clamp(1.1875rem,1.1rem + .35vw,1.375rem);line-height:1.42;color:var(--inkt);margin-bottom:16px;max-width:46ch}
+.weet{margin-top:22px;padding:18px 20px 20px;border-radius:var(--r2);background:var(--op2)}.weet h2,.gokkop{font-size:1rem;font-stretch:104%;letter-spacing:0;font-weight:620}.weet>ul{display:grid;gap:11px;margin-top:12px}.weet>ul>li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;font-size:1.0625rem;line-height:1.45}.weet>ul .icoon{width:22px;height:22px;margin-top:1px;color:var(--accent)}.weet .dagfiguur{margin-top:18px}
+.gokkop{margin-top:26px}.gokkop+.gokken{margin-top:10px}
+.denk{margin-top:18px;padding:14px 18px;border-radius:var(--r2);background:var(--op2);font-size:1.0625rem;line-height:1.5}
+.dagfiguur{margin:0}.dagfiguur svg{display:block;width:100%;height:100%;overflow:visible}.dagfiguur .daglijn{stroke-width:2.75;vector-effect:non-scaling-stroke}.dagfiguur>div{border-bottom:1px solid var(--rand2)}.dagfiguur>p{display:flex;justify-content:space-between;margin-top:5px;max-width:none;font-size:.8125rem;color:var(--inkt2)}.dagfiguur .stapelleg{margin-top:8px}
 .gokken{display:grid;gap:10px;margin:26px 0 10px}
 .gokken button{min-height:60px;padding:10px 20px;border-radius:var(--r2);background:var(--op);border:1.5px solid var(--rand2);font-size:1.1875rem;font-weight:600;text-align:left;transition:border-color .15s,background-color .15s,transform .1s}
 .gokken button:hover{border-color:var(--accent);background:var(--accent-zacht)}.gokken button:active{transform:scale(.99)}
 .oordeel{display:flex;gap:8px;align-items:center;font-weight:560;color:var(--inkt2)}.oordeel.goed{color:var(--goed)}.oordeel .icoon{width:20px;height:20px}
-.uitkomstkop{font-size:clamp(2.5rem,1.9rem + 2.4vw,4rem);margin:4px 0 10px}.waarover{max-width:58ch}
+.uitkomstkop{font-size:clamp(2.5rem,1.9rem + 2.4vw,4rem);margin:4px 0 10px}.waarover{max-width:46ch;font-size:1.1875rem;line-height:1.4;color:var(--inkt2)}
 .reveal{margin-top:22px;animation:op .5s var(--veer) both}.reveal>*+*{margin-top:16px}.reveal .uitkomst b{display:block}
 @keyframes op{from{opacity:0;transform:translateY(10px)}}
 .tochtknoppen{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:26px}
-.uurbeeld{margin:0}.uurbeeld>div{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:150px}.uurbeeld span{min-width:0}.uurbeeld>div span{display:flex;align-items:end;gap:1px}
-.uurbeeld i{flex:1;border-radius:2px 2px 0 0;min-height:1px}.uurbeeld .o{background:var(--opwek-vlak)}.uurbeeld .n{background:var(--vraag)}
-.uurbeeld>p{display:flex;justify-content:space-between;font-size:.75rem;color:var(--inkt2);margin-top:5px;max-width:none}.uurbeeld .stapelleg i{flex:none}
 .urenrij{display:grid;grid-template-columns:64px 1fr 58px;gap:12px;align-items:center;font-size:.9375rem}.urenrij b:last-child{text-align:right}
 .urenrij span{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}.urenrij i{height:30px;border-radius:3px;background:var(--op3)}.urenrij .ja{background:var(--opwek-vlak)}
 .vondst{padding:24px 24px 26px;border-radius:var(--r3);background:color-mix(in srgb,var(--opwek-vlak) 20%,var(--op));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--opwek-vlak) 65%,transparent);margin-bottom:28px;animation:op .5s var(--veer) both}
@@ -726,6 +753,6 @@ h3.kiestitel{font-size:1.375rem;margin-top:44px}
 .gids a:hover span{text-decoration:underline;text-underline-offset:.18em}.gids .icoon{width:18px;height:18px}
 
 @media (max-width:1000px){.aanbod{grid-template-columns:repeat(2,minmax(0,1fr))}.tochten li,.tochten li:nth-child(-n+2){grid-column:span 3}.tochten li:last-child{grid-column:1/-1}}
-@media (max-width:860px){.tocht .paneel{padding-top:4px}.tocht .paneel>.schaal{margin:4px 0 8px}.tocht .kaartvak:not(.vol) .ls{height:min(34svh,300px)}.tocht .kaartvak:not(.vol) .legenda{padding:9px 16px 10px}.gokken{margin-top:18px;gap:8px}.uurbeeld>div{height:120px;gap:2px}.vondst{padding:20px 18px 22px;border-radius:var(--r2)}}
+@media (max-width:860px){.tocht .paneel{padding-top:4px}.tocht .paneel>.schaal{margin:4px 0 8px}.tocht .kaartvak:not(.vol) .ls{height:min(34svh,300px)}.tocht .kaartvak:not(.vol) .legenda{padding:9px 16px 10px}.gokken{margin-top:18px;gap:8px}.vooraf{margin-bottom:10px}.weet{padding:15px 16px 16px;margin-top:16px}.weet>ul>li,.denk{font-size:1rem}.vondst{padding:20px 18px 22px;border-radius:var(--r2)}}
 @media (max-width:640px){.aanbod{grid-template-columns:1fr}.aanbod a{padding:14px 0}.aanbod .getal{font-size:1.5rem}.ontdekblad{padding-top:32px}.tochten{gap:10px}.tochten li,.tochten li:nth-child(-n+2){grid-column:1/-1}.tochten a{min-height:0;padding:16px 18px 14px;gap:9px}.tochten li:nth-child(-n+2) b,.tochten b{font-size:1.1875rem}.gokken button{min-height:54px}}
 @media (prefers-reduced-motion:reduce){.reveal,.vondst{animation:none}}

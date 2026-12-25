@@ -4,9 +4,9 @@
  * Het zijn schattingen uit openbare gegevens (bronnen/eigen/sectoren/LEESMIJ.md). Twee grenzen gelden overal:
  * gebruikt één bedrijf meer dan de helft van een terrein, dan staan er alleen percentages, en voor buurten ook altijd.
  */
-import { html, ruw, nl, opsom } from '../kern/basis.js';
+import { html, ruw, zet, nl, opsom } from '../kern/basis.js';
 import { json } from '../kern/data.js';
-import { balken } from '../kern/grafiek.js';
+import { balken, dagband, daglijn } from '../kern/grafiek.js';
 import { bronregel } from '../paginas/bronnen.js';
 
 export const KORT = { landbouw: 'Landbouw', voeding: 'Voedingsindustrie', proces: 'Chemie en materialen', maak: 'Maakindustrie', nuts: 'Energie, water en afval', bouw: 'Bouw', auto: 'Autobedrijven', groothandel: 'Groothandel', winkel: 'Winkels', logistiek: 'Vervoer en opslag',
@@ -33,27 +33,60 @@ export function oordeelzin(t) {
 export function reken(t, p) {
   const sec = Object.entries(t.sectoren).filter(([s, v]) => v[1] > 0 && p[s]).map(([s, v]) => ({ s, w: p[s].map(x => x * v[1] / 100 * (t.gwh || 1)) }));
   const samen = Array.from({ length: 288 }, (_, u) => sec.reduce((a, x) => a + x.w[u], 0));
-  return { sec, samen, piek: Math.max(...samen), kw: !!t.gwh && !t.een };
+  return { sec, samen, piek: Math.max(...samen), gwh: t.gwh || 1, kw: !!t.gwh && !t.een };
 }
 /** Welk deel van de piek van een nieuw bedrijf boven op de piek van het terrein komt, per sector en voor drie voorbeelden. */
 export function past(r, p) {
   return Object.keys(p).filter(s => !GRIJS.has(s)).map(s => { const top = Math.max(...p[s]), x = r.piek * .1 / top; return { s, v: (Math.max(...r.samen.map((v, u) => v + x * p[s][u])) - r.piek) / (x * top) * 100 }; }).sort((a, b) => a.v - b.v);
 }
 
-const vorm = (w, top) => `M0 1${w.map((v, u) => `L${u} ${(1 - v / top).toFixed(3)}L${u + 1} ${(1 - v / top).toFixed(3)}`).join('')}L24 1Z`;
-/** Elke sector op een eigen regel, met dezelfde uren onder elkaar. Samen vormen ze de bovenste regel. */
-export function regels(r, seizoen, dag) {
-  const van = (seizoen * 3 + dag) * 24, stuk = w => w.slice(van, van + 24), totaal = stuk(r.samen), u = totaal.indexOf(Math.max(...totaal)), alles = r.sec.map(x => ({ ...x, d: stuk(x.w) }));
+/* ---------- een dag als lijn ---------- */
+const X = u => u, lijntje = (w, top, k = '') => { const l = daglijn(w, X, v => 1 - v / top, { dec: 3 }); return ruw(`<svg viewBox="0 0 24 1" preserveAspectRatio="none" aria-hidden="true" class="daglijntje ${k}"><path class="v" d="${l.vlak}"/><path class="l" d="${l.lijn}"/></svg>`); };
+export { lijntje };
+const daguren = (seizoen, dag) => { const van = (seizoen * 3 + dag) * 24; return w => w.slice(van, van + 24); };
+
+/** Alles wat nodig is om één soort dag te tekenen: het totaal met de band, de meting in de buurt, en de sectoren op volgorde van het drukste uur. */
+export function dagbeeld(r, seizoen, dag, marge, meting) {
+  const stuk = daguren(seizoen, dag), totaal = stuk(r.samen), u = totaal.indexOf(Math.max(...totaal)), alles = r.sec.map(x => ({ ...x, d: stuk(x.w) }));
   const klein = alles.filter(x => !GRIJS.has(x.s) && x.d[u] / totaal[u] < .03), groot = alles.filter(x => !klein.includes(x) && !GRIJS.has(x.s)).sort((a, b) => b.d[u] - a.d[u]);
   const rij = [...groot.map(x => [KORT[x.s], x.d]), ...klein.length ? [[klein.length > 1 ? `${klein.length} kleinere sectoren` : KORT[klein[0].s], totaal.map((_, k) => klein.reduce((a, x) => a + x.d[k], 0))]] : [], ...alles.filter(x => GRIJS.has(x.s)).map(x => [KORT[x.s], x.d, 'grijs'])];
-  const top = Math.max(...rij.flatMap(x => x[1])), jaar = r.piek, naam = `op een ${DAG[dag]} in de ${SEIZOEN[seizoen]}`;
-  const zin = r.kw ? html`${naam[0].toUpperCase() + naam.slice(1)} is het rond ${u} uur het drukst: ongeveer <b>${vermogen(totaal[u])}</b>${totaal[u] < jaar * .98 ? `, ${nl(totaal[u] / jaar * 100)}% van de hoogste piek van het jaar` : ', de hoogste piek van het jaar'}.` : html`${naam[0].toUpperCase() + naam.slice(1)} is het rond ${u} uur het drukst: <b>${nl(totaal[u] / jaar * 100)}%</b> van de hoogste piek van het jaar.`;
-  const beeld = (w, t) => ruw(`<svg viewBox="0 0 24 1" preserveAspectRatio="none" aria-hidden="true"><path d="${vorm(w, t)}"/></svg>`);
-  return html`<p>${zin}</p><ol class="orkest" style="--piek:${((u + .5) / 24 * 100).toFixed(1)}%">
-    <li class="samen"><span>Samen</span><span class="baan">${beeld(totaal, Math.max(jaar, ...totaal))}</span><span></span></li>
-    ${rij.map(([n, w, k]) => html`<li class="${k || ''}"><span>${n}</span><span class="baan">${beeld(w, top)}</span><b>${nl(w[u] / totaal[u] * 100)}%</b></li>`)}
-    <li class="uren" aria-hidden="true"><span></span><span class="baan"><i style="left:0">0</i><i style="left:25%">6</i><i style="left:50%">12</i><i style="left:75%">18</i><i style="left:100%">24 uur</i></span><span></span></li></ol>
-    <p class="klein stiller">Rechts staat het aandeel op het drukste uur, waar de streep staat. De regels onder ‘Samen’ hebben allemaal dezelfde schaal.</p>`;
+  // de meting heeft dezelfde hoeveelheid stroom per jaar, zodat alleen het verloop verschilt
+  const echt = meting && meting.map(v => v * r.gwh);
+  return { r, seizoen, dag, u, totaal, rij, laag: totaal.map((v, k) => v * stuk(marge.laag)[k] / 100), hoog: totaal.map((v, k) => v * stuk(marge.hoog)[k] / 100), echt: echt && stuk(echt), top: Math.max(...r.samen.map((v, k) => v * marge.hoog[k] / 100), ...(echt || [0])) };
+}
+const hoeveel = (d, v) => d.r.kw ? vermogen(v) : `${nl(v / d.r.piek * 100)}% van de hoogste piek`;
+/** Van laag tot hoog, met de eenheid één keer als die gelijk is. */
+export const tussen = (a, b) => { const [x, e] = vermogen(a).split(' '), y = vermogen(b); return y.endsWith(e) ? `${x} tot ${y}` : `${x} ${e} tot ${y}`; };
+/** Wat er op één uur gebeurt, in een zin. */
+export function uurzin(d, u) {
+  const v = d.totaal[u], wanneer = `op een ${DAG[d.dag]} in de ${SEIZOEN[d.seizoen]}`, band = d.r.kw ? tussen(d.laag[u], d.hoog[u]) : `${nl(d.laag[u] / d.r.piek * 100)} tot ${nl(d.hoog[u] / d.r.piek * 100)}%`;
+  return html`${u === d.u ? `${wanneer[0].toUpperCase() + wanneer.slice(1)} is het rond ${u} uur het drukst: ongeveer ` : `Rond ${u} uur ${wanneer}: ongeveer `}<b>${hoeveel(d, v)}</b>. <span class="stil">De band loopt van ${band}.</span>`;
+}
+const uren = k => html`<li class="${k}" aria-hidden="true"><span></span><span class="baan"><i style="left:0">0</i><i style="left:25%">6</i><i style="left:50%">12</i><i style="left:75%">18</i><i style="left:100%">24 uur</i></span><span></span></li>`;
+/** De dag als geheel met de band eromheen, en elke sector op een eigen regel met dezelfde uren onder elkaar. De streep staat op het gekozen uur. */
+export function regels(d) {
+  const { r, u, totaal, rij, top } = d, Y = v => 1 - v / top, hoogst = Math.max(...rij.flatMap(x => x[1])), l = daglijn(totaal, X, Y, { dec: 3 }), max = r.kw ? top : top / r.piek * 100, macht = 10 ** Math.floor(Math.log10(max / 3)), stap = [1, 2, 5, 10].map(f => f * macht).find(f => max / f <= 4.2), lijnen = Array.from({ length: Math.floor(max / stap) }, (_, k) => (k + 1) * stap);
+  return html`<p class="uurzin" data-v="uurzin">${uurzin(d, u)}</p><ol class="orkest" style="--piek:${((u + .5) / 24 * 100).toFixed(2)}%">
+    <li class="samen"><span>Samen</span><span class="baan">${ruw(`<svg viewBox="0 0 24 1" preserveAspectRatio="none" aria-hidden="true">${lijnen.map(v => `<line x1="0" x2="24" y1="${1 - v / max}" y2="${1 - v / max}"/>`).join('')}<path class="band" d="${dagband(d.laag, d.hoog, X, Y, 3)}"/>${d.echt ? `<path class="echt" d="${daglijn(d.echt, X, Y, { dec: 3 }).lijn}"/>` : ''}<path class="l" d="${l.lijn}"/></svg>`)}${lijnen.map(v => html`<i class="maat" style="top:${((1 - v / max) * 100).toFixed(1)}%">${r.kw ? vermogen(v) : nl(v) + '%'}</i>`)}<em class="punt" style="top:${(Y(totaal[u]) * 100).toFixed(1)}%"></em>
+      <input type="range" min="0" max="23" step="1" value="${u}" data-uur aria-label="Uur van de dag" aria-valuetext="${u} uur"></span><span></span></li>
+    ${uren('uren smal')}
+    <li class="orkestleg" aria-hidden="true"><span></span><ul class="stapelleg"><li><i class="ln"></i>onze schatting</li><li><i class="bd"></i>marge</li>${d.echt ? html`<li><i class="ec"></i>gemeten in de buurt</li>` : ''}</ul></li>
+    ${rij.map(([n, w, k]) => html`<li class="${k || ''}"><span>${n}</span><span class="baan">${lijntje(w, hoogst)}</span><b data-deel>${nl(w[u] / totaal[u] * 100)}%</b></li>`)}
+    ${uren('uren')}</ol>
+    <p class="klein stiller">Beweeg over de lijn om een ander uur te kiezen. Rechts staat het aandeel van elke sector op dat uur. De sectoren hebben onderling dezelfde schaal.${d.echt ? ' De gemeten lijn telt ook woningen en andere bedrijven in de buurt mee, en is op hetzelfde jaarverbruik gezet.' : ''}</p>`;
+}
+/** Zet de streep, de zin en de aandelen op een ander uur, zonder alles opnieuw te tekenen. */
+export function zetUur(el, d, u) {
+  const o = el.querySelector('.orkest'), k = o.querySelector('[data-uur]'); if (+k.value !== u) k.value = u;
+  k.setAttribute('aria-valuetext', `${u} uur, ${hoeveel(d, d.totaal[u])}`); o.style.setProperty('--piek', `${((u + .5) / 24 * 100).toFixed(2)}%`); o.querySelector('.punt').style.top = `${((1 - d.totaal[u] / d.top) * 100).toFixed(1)}%`;
+  zet(el.querySelector('[data-v=uurzin]'), uurzin(d, u)); o.querySelectorAll('[data-deel]').forEach((b, i) => { b.textContent = `${nl(d.rij[i][1][u] / d.totaal[u] * 100)}%`; });
+}
+/** Welke marge er in het profiel zit, in gewone taal. De cijfers komen uit scripts/site/bouw_sectoren.py; de 82% staat in bronnen/eigen/sectoren/LEESMIJ.md. */
+export function margeblok(t, marge) {
+  const dag = l => l.slice(9, 17).reduce((a, b) => a + b, 0) / 8, pct = v => `${nl(v * 100)}%`;
+  return html`<div class="marge"><h3>Hoe groot is de marge?</h3><dl><div><dt>Het verloop over de dag</dt><dd>In ${marge.n} buurten met vooral bedrijven legden we onze berekening naast de meting. Bij acht van de tien lag de meting binnen de band. Op een werkdag in de winter is dat overdag ${nl(100 - dag(marge.laag))}% eronder tot ${nl(dag(marge.hoog) - 100)}% erboven. ’s Avonds ligt de meting meestal hoger dan de lijn.</dd></div>
+      <div><dt>De hoogte van de lijn</dt><dd>${t.gemeten ? 'De schatting is hier bijgesteld met de meting van de buurt. De hoogte is daardoor beter bekend dan op de meeste terreinen.' : 'Van dit terrein is geen eigen meting. Het verbruik kan ook de helft of het dubbele zijn: in 82% van de Drentse wijken zat de berekening daarbinnen.'}${t.weekend && !t.een ? ` In het weekend is de vraag ${pct(t.weekend[0])} van een werkdag volgens de meting, en ${pct(t.weekend[1])} volgens onze schatting. ’s Nachts is dat ${pct(t.nacht[0])} en ${pct(t.nacht[1])} van overdag.` : ''}</dd></div>
+      <div><dt>De drukste dag van het jaar</dt><dd>De lijn laat een gewone dag zien. Op de drukste dag was de piek in die buurten ${nl(marge.jaarpiek[0] - 100)} tot ${nl(marge.jaarpiek[2] - 100)}% hoger. Een aansluiting moet ook die dag aankunnen.</dd></div></dl></div>`;
 }
 
 export const RECHT = html`<p class="klein stiller">© OpenStreetMap-bijdragers, Overture Maps Foundation. Profielen: bron Liander 2024.</p>`;

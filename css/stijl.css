@@ -196,6 +196,7 @@ i.vorm.molen{width:15px;height:15px;border-radius:0;clip-path:polygon(44% 0,56% 
 .graf{width:100%;height:auto;overflow:visible;font-size:12px}
 .graf text{fill:var(--inkt3)}.graf .sterk{fill:var(--inkt);font-weight:600}
 .graf .as{stroke:var(--rand);stroke-width:1}.graf .nul{stroke:var(--rand2)}
+.daglijn{fill:none;stroke:var(--k);stroke-width:2.25;stroke-linejoin:round}.dagvlak{fill:color-mix(in srgb,var(--k) 24%,transparent)}
 .graf .lijn{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
 .strookje{display:grid;gap:6px}
 .strookje .baan{position:relative;height:18px}

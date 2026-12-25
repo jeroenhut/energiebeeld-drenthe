@@ -7,6 +7,32 @@ const kolom = () => Math.max(330, Math.min(860, document.querySelector('[data-ko
 const pad = p => p.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
 
 /**
+ * Vloeiende lijn door punten met oplopende x. Tussen twee punten komt de lijn nooit hoger of lager dan die punten zelf (Fritsch en Carlson),
+ * dus een piek blijft even hoog als in de cijfers. Geeft de opdrachten na het eerste punt, om er een vlak of band mee te kunnen maken.
+ */
+export function kromme(p, dec = 2) {
+  const n = p.length, d = [], h = [], m = [];
+  for (let i = 0; i < n - 1; i++) { h[i] = p[i + 1][0] - p[i][0]; d[i] = (p[i + 1][1] - p[i][1]) / h[i]; }
+  for (let i = 0; i < n; i++) m[i] = !i ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i]);
+  const f = v => +v.toFixed(dec); let s = '';
+  for (let i = 0; i < n - 1; i++) s += `C${f(p[i][0] + h[i] / 3)} ${f(p[i][1] + m[i] * h[i] / 3)} ${f(p[i + 1][0] - h[i] / 3)} ${f(p[i + 1][1] - m[i + 1] * h[i] / 3)} ${f(p[i + 1][0])} ${f(p[i + 1][1])}`;
+  return s;
+}
+/** Punten voor 24 uurwaarden: elke waarde staat in het midden van haar uur. Bij een gewone dag loopt middernacht door naar het begin van de dag. */
+export const uurpunten = (w, X, Y, rond = true) => { const a = rond ? (w[0] + w[23]) / 2 : w[0], b = rond ? a : w[23]; return [[0, a], ...w.map((v, u) => [u + .5, v]), [24, b]].map(([u, v]) => [X(u), Y(v)]); };
+/** Een dag als lijn, en als vlak tot de nullijn. */
+export function daglijn(w, X, Y, { rond = true, dec = 2 } = {}) { const p = uurpunten(w, X, Y, rond), lijn = `M${+p[0][0].toFixed(dec)} ${+p[0][1].toFixed(dec)}${kromme(p, dec)}`, y0 = +Y(0).toFixed(dec); return { lijn, vlak: `${lijn}L${+X(24).toFixed(dec)} ${y0}L${+X(0).toFixed(dec)} ${y0}Z` }; }
+/** Het vlak tussen een ondergrens en een bovengrens per uur. */
+export function dagband(laag, hoog, X, Y, dec = 2) { const o = uurpunten(hoog, X, Y), l = uurpunten(laag, X, Y).reverse(), t = l.map(([x, y]) => [-x, y]), f = v => +v.toFixed(dec); return `M${f(o[0][0])} ${f(o[0][1])}${kromme(o, dec)}L${f(l[0][0])} ${f(l[0][1])}${kromme(t, dec).replace(/C(\S+) (\S+) (\S+) (\S+) (\S+) (\S+?)(?=C|$)/g, (_, a, b, c, d, e, g) => `C${-a} ${b} ${-c} ${d} ${-e} ${g}`)}Z`; }
+
+/** Kleine figuur met een of meer dagen als lijn, in dezelfde schaal. reeksen: [{ naam, w: [24], kleur }]; rond = false voor een gemeten dag. */
+export function dagfiguur(reeksen, { titel, rond = true, hoogte = 120 } = {}) {
+  const top = Math.max(...reeksen.flatMap(r => r.w), 1e-9) * 1.04, l = reeksen.map(r => ({ ...r, ...daglijn(r.w, u => u, v => 1 - v / top, { rond, dec: 3 }) }));
+  return html`<figure class="dagfiguur"><div style="height:${hoogte}px">${ruw(`<svg viewBox="0 0 24 1" preserveAspectRatio="none" role="img" aria-label="${esc(titel)}">${l.map(r => `<path class="dagvlak" d="${r.vlak}" style="--k:${r.kleur}"/>`).join('')}${l.map(r => `<path class="daglijn" d="${r.lijn}" style="--k:${r.kleur}"/>`).join('')}</svg>`)}</div><p aria-hidden="true"><span>0 uur</span><span>6</span><span>12</span><span>18</span><span>24</span></p>
+    <ul class="stapelleg">${reeksen.map(r => html`<li><i style="background:${r.kleur}"></i>${r.naam}</li>`)}</ul></figure>`;
+}
+
+/**
  * Lijngrafiek. reeksen: [{naam, kleur, punten:[[x,y|null]], dik?}]; de eerste reeks is de hoofdreeks.
  * De namen staan rechts naast de lijn, zodat een aparte legenda niet nodig is.
  */
@@ -59,8 +85,8 @@ export function dagprofiel(p, seizoenen = ['Winter', 'Zomer'], b = kolom(), h = 
   let s = '';
   seizoenen.forEach((naam, k) => {
     const x0 = k * (br + g), X = i => x0 + i / 24 * br, r = p[naam]; if (!r) return;
-    const vlak = (j, teken) => `M${X(0)} ${Y0}` + r.map((u, i) => `L${X(i).toFixed(1)} ${(Y0 - teken * u[j] * sch).toFixed(1)}L${X(i + 1).toFixed(1)} ${(Y0 - teken * u[j] * sch).toFixed(1)}`).join('') + `L${X(24)} ${Y0}Z`;
-    s += `<path d="${vlak(0, 1)}" fill="var(--vraag)"/><path d="${vlak(1, -1)}" fill="var(--opwek-vlak)"/><line class="as nul" x1="${x0}" x2="${x0 + br}" y1="${Y0}" y2="${Y0}"/><text class="sterk" x="${x0}" y="14">${naam}</text>`;
+    const lijn = (j, teken) => daglijn(r.map(u => u[j]), X, v => Y0 - teken * v * sch, { dec: 1 }), af = lijn(0, 1), op = lijn(1, -1);
+    s += `<path class="dagvlak" d="${af.vlak}" style="--k:var(--vraag)"/><path class="dagvlak" d="${op.vlak}" style="--k:var(--opwek-vlak)"/><path class="daglijn" d="${af.lijn}" style="--k:var(--vraag)"/><path class="daglijn" d="${op.lijn}" style="--k:var(--opwek-vlak)"/><line class="as nul" x1="${x0}" x2="${x0 + br}" y1="${Y0}" y2="${Y0}"/><text class="sterk" x="${x0}" y="14">${naam}</text>`;
     for (const u of [0, 6, 12, 18]) s += `<text x="${X(u)}" y="${h - 6}">${u}u</text>`;
   });
   const top = s2 => { const r = p[s2]; if (!r) return ''; const a = r.reduce((m, u, i) => u[0] > r[m][0] ? i : m, 0), i = r.reduce((m, u, j) => u[1] > r[m][1] ? j : m, 0); return `${s2}: hoogste afname rond ${a} uur (${nlv(r[a][0])} MW), hoogste teruglevering rond ${i} uur (${nlv(r[i][1])} MW)`; };

@@ -6,14 +6,15 @@
  */
 import { binnen, html, zet, $, $$, nl, nlv, energie, hoofdletter, icoon, opsom, ruw } from '../kern/basis.js';
 import { laadModel } from '../kern/model.js';
-import { balken } from '../kern/grafiek.js';
+import { balken, daglijn } from '../kern/grafiek.js';
 import { Kaart } from '../kaart/kaart.js';
 import { uitlegAan } from '../kaart/uitleg.js';
 import { ERF, laadClaims, teken } from '../kaart/ruimteclaims.js';
 import { soortVan } from '../kaart/opgavenkaart.js';
 import { netzin } from '../inhoud/claimkaart.js';
 import { kort, laadEffecten, mw, planning, werkMw } from '../inhoud/effecten.js';
-import { DAG, GRIJS, KORT, kop, lees, past, RECHT, regels, reken, SEIZOEN, spoor, vermogen, zwak } from '../inhoud/sectoren.js';
+import { DAG, dagbeeld, GRIJS, KORT, kop, lees, lijntje, margeblok, past, RECHT, regels, reken, SEIZOEN, spoor, vermogen, zetUur, zwak } from '../inhoud/sectoren.js';
+import { beschrijving, vergelijking } from '../inhoud/terreinverhaal.js';
 import { json } from '../kern/data.js';
 import { bronregel } from './bronnen.js';
 
@@ -40,9 +41,9 @@ const top = w => { const v = Math.max(...w), u = w.indexOf(v); return { v, wanne
 
 export async function toon(el, r) {
   zet(el, html`<div class="wikkel terreinpagina"><p class="stil">Even geduld</p></div>`);
-  const [m, [{ t: sectoren }, { p, zon }], claims, ibis, koppel] = await Promise.all([laadModel(), lees(), laadClaims(), json('ibis'), json('koppel')]), e = await laadEffecten(m);
+  const [m, [{ t: sectoren }, { p, zon, marge }], claims, ibis, koppel, { t: metingen }] = await Promise.all([laadModel(), lees(), laadClaims(), json('ibis'), json('koppel'), json('sectoren/meting')]), e = await laadEffecten(m);
   if (!el.isConnected) return () => {};
-  const vak = $('.terreinpagina', el); let kaart = null, st, nu;
+  const vak = $('.terreinpagina', el); let kaart = null, st, nu, beeld;
   const weg = () => kaart?.weg();
 
   function werkBij(r) {
@@ -51,8 +52,8 @@ export async function toon(el, r) {
     weg(); kaart = null; scrollTo(0, 0);
     if (!x) { zet(vak, html`<h1 class="los">Bedrijventerreinen in Drenthe</h1><p>Kies een terrein om te zien wie er zit en wanneer er stroom nodig is.</p>${kiezer(ibis.t, null)}`); return; }
     const t = sectoren[x.id], bt = koppel.bt.find(q => q.id === x.id), rij = claims.terreinen.find(q => q[8] === x.id), buurt = m.gebieden.find(g => g.sleutel === bt?.k) || null, gem = m.gebieden.find(g => g.soort === 'gemeente' && g.naam === x.gem);
-    nu = { x, t, bt, rij, gem, b: buurt ? buurt.i - m.eerste : -1, r: t?.piek ? { ...reken(t, p), moment: `op een ${t.piek[1]} in de ${t.piek[0]} rond ${t.piek[2]} uur` } : null }; st = { ...BEGIN };
-    zet(vak, pagina({ m, e, p, zon, claims, ibis, sectoren, koppel, ...nu }, st));
+    nu = { x, t, bt, rij, gem, b: buurt ? buurt.i - m.eerste : -1, r: t?.piek ? { ...reken(t, p), moment: `op een ${t.piek[1]} in de ${t.piek[0]} rond ${t.piek[2]} uur` } : null }; st = { ...BEGIN }; beeld = nu.r && dagbeeld(nu.r, 0, 0, marge, metingen[x.id]);
+    zet(vak, pagina({ m, e, p, zon, claims, ibis, sectoren, koppel, marge, beeld, ...nu }, st));
     import('../inhoud/gids.js').then(g => g.gids(m, { terrein: x.id })).then(h => { const v = $('[data-laat=gids]', vak); if (v && nu.x === x) h ? zet(v, h) : v.remove(); }).catch(console.error);
     const plek = $('.kaartvak', vak), [cx, cy] = x.c, rand = Math.max(1.1 * KM, ...rij[7].flatMap(l => l.map((v, k) => Math.abs(v - (k % 2 ? cy : cx)) * 1.6)));
     kaart = new Kaart(plek, m, i => { location.hash = '#gebied/' + m.gebieden[i].id; });
@@ -60,10 +61,11 @@ export async function toon(el, r) {
     kaart.zet({ kolom: 'paf', claims: true, gebied: gem.i, lagen: [], dag: null, vak: [cx - rand, cy - rand, cx + rand, cy + rand], licht: rij[7] });
   }
   vak.addEventListener('change', ev => { if (ev.target.matches('[data-terrein]') && ev.target.value) location.hash = '#terrein/' + ev.target.value; if (ev.target.matches('[data-erbij]')) { st.erbij = ev.target.value; proef(); } });
-  vak.addEventListener('input', ev => { const k = ev.target.dataset.schuif; if (k) { st[k] = +ev.target.value; proef(); } });
+  vak.addEventListener('input', ev => { const k = ev.target.dataset.schuif; if (k) { st[k] = +ev.target.value; proef(); } if (ev.target.matches('[data-uur]')) zetUur(vak, beeld, +ev.target.value); });
+  vak.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse' || ev.buttons || !ev.target.closest('.orkest')) return; const b = $('.samen .baan', vak).getBoundingClientRect(), u = Math.floor((ev.clientX - b.left) / b.width * 24); if (u >= 0 && u < 24 && u !== +$('[data-uur]', vak).value) zetUur(vak, beeld, u); });
   vak.addEventListener('click', ev => {
     const d = ev.target.closest('[data-dagvak]'), z = ev.target.closest('[data-proef]'), meer = ev.target.closest('[data-meer]');
-    if (d) { [st.seizoen, st.dag] = d.dataset.dagvak.split(',').map(Number); $$('[data-dagvak]', vak).forEach(b => b.setAttribute('aria-pressed', String(b === d))); zet($('[data-v=regels]', vak), regels(nu.r, st.seizoen, st.dag)); proef(); }
+    if (d) { [st.seizoen, st.dag] = d.dataset.dagvak.split(',').map(Number); $$('[data-dagvak]', vak).forEach(b => b.setAttribute('aria-pressed', String(b === d))); beeld = dagbeeld(nu.r, st.seizoen, st.dag, marge, metingen[nu.x.id]); zet($('[data-v=regels]', vak), regels(beeld)); proef(); }
     if (z) { Object.assign(st, BEGIN, { seizoen: st.seizoen, dag: st.dag }, JSON.parse(z.dataset.proef)); for (const k of ['groot', 'zon', 'accu']) $(`[data-schuif=${k}]`, vak).value = st[k]; $('[data-erbij]', vak).value = st.erbij; proef(); }
     if (meer) { meer.previousElementSibling.classList.remove('kort'); meer.remove(); }
   });
@@ -78,11 +80,11 @@ const kiezer = (l, nu) => html`<label class="terreinkeuze"><span>${nu ? 'Ander t
 function pagina(c, st) {
   const { m, x, t, r, ibis, gem } = c, feit = (a, b, k = '') => html`<div><dt>${a}</dt><dd class="getal">${b}</dd>${k ? html`<dd class="klein stiller">${k}</dd>` : ''}</div>`;
   return html`<header class="terkop"><div><p class="kruimel"><a href="#thema/werken?g=${gem.id}">Bedrijventerreinen in ${x.gem}</a></p><h1>${x.n}</h1>
-      <p class="intro">${r ? html`<b>${zwak(t) ? 'Nog te onzeker voor een oordeel' : OORDEEL[t.oordeel]}.</b> ${zwak(t) ? 'De meeste stroom is naar schatting nodig' : 'Het drukst is het'} op een ${t.piek[1]} in de ${t.piek[0]}, rond ${t.piek[2]} uur.` : `Over de bedrijven op dit terrein is te weinig bekend om een stroomprofiel te maken. ${t.bedrijven ? 'Welke bedrijven we vonden en wat' : 'Wat'} eromheen speelt, zie je wel.`}</p>
-      <dl class="feiten">${feit('Oppervlakte', ha(x.netto), x.uit ? `${ha(x.uit)} nog uitgeefbaar` : 'niets meer uitgeefbaar')}${feit('Bedrijven gevonden', nl(t.bedrijven || 0))}${r?.kw ? feit('Stroom per jaar', `${nlv(t.gwh)} GWh`, 'geschat') : ''}${r?.kw ? feit('Hoogste piek', vermogen(r.piek), 'geschat') : ''}${r ? feit('Zekerheid', hoofdletter(t.zeker), t.gemeten ? 'vergeleken met metingen' : 'niet met metingen te vergelijken') : ''}</dl>
+      <p class="intro">${beschrijving(x, t, ibis, c.sectoren)}${r ? '' : ' Er is te weinig bekend om te laten zien wanneer hier stroom nodig is.'}</p>
+      <dl class="feiten">${feit('Oppervlakte', ha(x.netto), x.uit ? `${ha(x.uit)} nog uitgeefbaar` : 'niets meer uitgeefbaar')}${feit('Bedrijven gevonden', nl(t.bedrijven || 0))}${r?.kw ? feit('Stroom per jaar', `${nlv(t.gwh)} GWh`, 'geschat') : ''}${r?.kw ? feit('Drukste uur', vermogen(r.piek), 'geschat, op een gewone dag') : ''}${r ? feit('Zekerheid', hoofdletter(t.zeker), t.gemeten ? 'vergeleken met metingen' : 'niet met metingen te vergelijken') : ''}</dl>
       ${kiezer(ibis.t, x.id)}</div><div class="kaartvak"></div></header>
     ${r && zwak(t) ? html`<p class="let">De gegevens over dit terrein zijn zwak. Gebruik deze pagina om vragen te stellen, niet om conclusies te trekken.</p>` : ''}
-    ${r ? html`<div data-laat="gids"></div>${wie(c)}${wanneer(c, st)}${lab(c, st)}${waarom(c)}` : t.bedrijven ? wie(c) : ''}${omheen(c)}${plek(c)}
+    ${r ? html`${vergelijking(c)}<div data-laat="gids"></div>${wie(c)}${wanneer(c, st)}${lab(c, st)}${waarom(c)}` : t.bedrijven ? wie(c) : ''}${omheen(c)}${plek(c)}
     <footer class="terbron"><p class="klein stiller">Schatting uit openbare bronnen: bekende bedrijven, hun panden en het gemiddelde verloop per sector. In buurten met vooral bedrijventerrein vinden we ongeveer 10% meer bedrijven dan het CBS telt. Handel, horeca, sport en cultuur tellen waarschijnlijk te vaak mee. De cijfers gaan over nu, niet over 2040 of 2050.</p>
       ${bronregel(['eigen-sectoren', 'liander-sectorprofielen', 'overture', 'ibis', 'knmi', 'eigen-effecten'])}${RECHT}</footer>`;
 }
@@ -96,13 +98,12 @@ function wie({ t, r }) {
     ${t.een ? html`<p class="klein stil">Eén bedrijf gebruikt hier meer dan de helft van de stroom. Daarom staan er op deze pagina alleen percentages.</p>` : ''}</section>`;
 }
 
-const spoorlijn = (w, hoog, k = '') => ruw(`<svg viewBox="0 0 24 1" preserveAspectRatio="none" aria-hidden="true" class="${k}"><path d="M0 1${w.map((v, u) => `L${u} ${(1 - v / hoog).toFixed(3)}L${u + 1} ${(1 - v / hoog).toFixed(3)}`).join('')}L24 1Z"/></svg>`);
 /** Twaalf soorten dagen naast elkaar; een klik kiest de dag voor de regels eronder en voor de proef. */
-function wanneer({ r }, st) {
+function wanneer({ r, t, beeld, marge }, st) {
   const dagtop = (s, d) => Math.max(...r.samen.slice((s * 3 + d) * 24, (s * 3 + d) * 24 + 24)) / r.piek * 100;
-  return html`<section><h2>Wanneer is de stroom nodig?</h2><p>Kies een dag. Zo zie je welke sector het drukste uur bepaalt.</p>
-    <div class="dagraster" role="group" aria-label="Soort dag"><span></span>${SEIZOEN.map(s => html`<b>${hoofdletter(s)}</b>`)}${DAG.map((d, dk) => html`<b>${hoofdletter(d)}</b>${SEIZOEN.map((s, sk) => html`<button type="button" data-dagvak="${sk},${dk}" aria-pressed="${String(sk === st.seizoen && dk === st.dag)}" aria-label="${hoofdletter(d)} in de ${s}, tot ${nl(dagtop(sk, dk))}% van de jaarpiek">${spoorlijn(r.samen.slice((sk * 3 + dk) * 24, (sk * 3 + dk) * 24 + 24), r.piek)}</button>`)}`)}</div>
-    <div data-v="regels">${regels(r, st.seizoen, st.dag)}</div></section>`;
+  return html`<section><h2>Wanneer is de stroom nodig?</h2><p>${html`<b>${zwak(t) ? 'Nog te onzeker voor een oordeel' : OORDEEL[t.oordeel]}.</b>`} Het drukst is het op een ${t.piek[1]} in de ${t.piek[0]}, rond ${t.piek[2]} uur. Kies een dag en zie welke sector het drukste uur bepaalt.</p>
+    <div class="dagraster" role="group" aria-label="Soort dag"><span></span>${SEIZOEN.map(s => html`<b>${hoofdletter(s)}</b>`)}${DAG.map((d, dk) => html`<b>${hoofdletter(d)}</b>${SEIZOEN.map((s, sk) => html`<button type="button" data-dagvak="${sk},${dk}" aria-pressed="${String(sk === st.seizoen && dk === st.dag)}" aria-label="${hoofdletter(d)} in de ${s}, tot ${nl(dagtop(sk, dk))}% van de hoogste piek">${lijntje(r.samen.slice((sk * 3 + dk) * 24, (sk * 3 + dk) * 24 + 24), r.piek)}</button>`)}`)}</div>
+    <div data-v="regels">${regels(beeld)}</div>${margeblok(t, marge)}</section>`;
 }
 
 const MAAT = {
@@ -113,28 +114,26 @@ const MAAT = {
 function lab({ r, p, zon }, st) {
   const schuif = (k, naam, tot, stap) => html`<label class="schuif-in"><span>${naam}<b data-maat="${k}">${MAAT[k](r, st[k])}</b></span><input type="range" data-schuif="${k}" min="${k === 'groot' ? 5 : 0}" max="${tot}" step="${stap}" value="${st[k]}"></label>`, knop = (naam, d) => html`<button type="button" data-proef="${JSON.stringify(d)}">${naam}</button>`;
   const soorten = Object.keys(p).filter(s => !GRIJS.has(s));
-  return html`<section class="lab"><h2>Probeer het zelf</h2><p>Wat gebeurt er met de piek als hier iets bij komt? De piek van het hele jaar bepaalt hoe zwaar het net moet zijn.</p>
+  return html`<section class="lab"><h2>Probeer het zelf</h2><p>Wat gebeurt er met de piek als hier iets bij komt? De hoogste piek bepaalt hoe zwaar het net moet zijn. De marge van hierboven geldt voor beide lijnen, dus let vooral op het verschil.</p>
     <div class="keuzes" role="group" aria-label="Voorbeelden">${knop('Zoals nu', {})}${knop('Laadplein, ’s nachts laden', { erbij: 'laden-nacht', groot: 30 })}${knop('Laadplein, overdag laden', { erbij: 'laden-dag', groot: 30 })}${knop('Zon op de daken', { zon: 100 })}${knop('Batterij', { accu: 3 })}${knop('Zon, batterij en laadplein', { zon: 100, accu: 3, erbij: 'laden-dag', groot: 30 })}</div>
     <div class="labvak"><div class="labknoppen"><label class="terreinkeuze"><span>Nieuw bedrijf</span><select data-erbij><option value="">Geen</option>${soorten.map(s => html`<option value="${s}">${KORT[s]}</option>`)}</select></label>
       ${schuif('groot', 'Eigen piek van dat bedrijf', 60, 5)}${schuif('zon', 'Zonnepanelen', 200, 10)}${schuif('accu', 'Batterij', 10, .5)}</div><div data-v="proef" aria-live="polite">${uitslag(r, p, zon, st)}</div></div></section>`;
 }
 export function uitslag(r, p, zon, s) {
   const w = anders(r, p, zon, s), a = top(r.samen), b = top(w), van = (s.seizoen * 3 + s.dag) * 24, oud = r.samen.slice(van, van + 24), nieuw = w.slice(van, van + 24), hoog = Math.max(a.v, b.v), laag = Math.min(0, ...w), d = (b.v / a.v - 1) * 100, iets = s.erbij || s.zon || s.accu;
-  const B = innerWidth < 860 ? innerWidth - 64 : 640, H = 230, Y = v => 8 + (hoog - v) / (hoog - laag) * (H - 34), pad = l => l.map((v, u) => `${u ? 'L' : 'M'}${(u / 24 * B).toFixed(1)} ${Y(v).toFixed(1)}L${((u + 1) / 24 * B).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
-  const eind = Math.abs(d) < .5 ? 'De piek van het jaar blijft gelijk' : `De piek van het jaar wordt ${nl(Math.abs(d))}% ${d > 0 ? 'hoger' : 'lager'}`;
+  const B = innerWidth < 860 ? innerWidth - 64 : 640, H = 230, Y = v => 8 + (hoog - v) / (hoog - laag) * (H - 34), pad = l => daglijn(l, u => u / 24 * B, Y, { dec: 1 });
+  const eind = Math.abs(d) < .5 ? 'De hoogste piek blijft gelijk' : `De hoogste piek wordt ${nl(Math.abs(d))}% ${d > 0 ? 'hoger' : 'lager'}`;
   const uitleg = !iets ? 'Kies een voorbeeld of schuif zelf.' : [s.erbij ? `Van de eigen piek van het nieuwe bedrijf komt ${nl(Math.max(0, (top(anders(r, p, zon, { ...s, zon: 0, accu: 0 })).v - a.v) / (r.piek * s.groot / 100) * 100))}% boven op de piek van het terrein.` : '', s.zon ? 'Zonnepanelen leveren in de winter weinig. Op een donkere dag helpen ze nog minder dan deze gemiddelde dag laat zien.' : '', s.accu ? 'De batterij laadt in rustige uren en levert op het drukste uur. Een lange, brede piek is moeilijker weg te halen dan een korte.' : '', laag < -r.piek * .01 ? `Op zonnige uren gaat er stroom terug het net op, tot ${r.kw ? vermogen(-laag) : nl(-laag / r.piek * 100) + '% van de piek'}.` : ''].filter(Boolean).join(' ');
   return html`<p class="uitkomst"><b>${iets ? eind : 'Zoals het nu is'}</b><span>${r.kw ? `${iets ? `Van ${vermogen(a.v)} naar ${vermogen(b.v)}` : vermogen(a.v)}, ` : ''}${iets ? b.wanneer : r.moment}.</span></p>
-    ${ruw(`<svg class="graf proef-graf" viewBox="0 0 ${B} ${H}" role="img" aria-label="Stroomvraag op een ${DAG[s.dag]} in de ${SEIZOEN[s.seizoen]}. ${eind}."><path class="vol" d="${pad(nieuw)}L${B} ${Y(0).toFixed(1)}L0 ${Y(0).toFixed(1)}Z"/><line class="as nul" x1="0" x2="${B}" y1="${Y(0)}" y2="${Y(0)}"/><line class="nupiek" x1="0" x2="${B}" y1="${Y(a.v)}" y2="${Y(a.v)}"/><path class="was" d="${pad(oud)}"/><path class="wordt" d="${pad(nieuw)}"/>${[0, 6, 12, 18].map(u => `<text x="${u / 24 * B + 2}" y="${H - 4}">${u} uur</text>`).join('')}</svg>`)}
-    <ul class="stapelleg"><li><i style="background:var(--vraag)"></i>met jouw keuzes</li><li><i class="streep"></i>zoals nu</li><li><i class="grens"></i>piek van het jaar nu</li></ul><p class="klein stil">Getekend: ${DAG[s.dag]} in de ${SEIZOEN[s.seizoen]}. ${uitleg}</p>`;
+    ${ruw(`<svg class="graf proef-graf" viewBox="0 0 ${B} ${H}" role="img" aria-label="Stroomvraag op een ${DAG[s.dag]} in de ${SEIZOEN[s.seizoen]}. ${eind}."><path class="vol" d="${pad(nieuw).vlak}"/><line class="as nul" x1="0" x2="${B}" y1="${Y(0)}" y2="${Y(0)}"/><line class="nupiek" x1="0" x2="${B}" y1="${Y(a.v)}" y2="${Y(a.v)}"/><path class="was" d="${pad(oud).lijn}"/><path class="wordt" d="${pad(nieuw).lijn}"/>${[0, 6, 12, 18].map(u => `<text x="${u / 24 * B + 2}" y="${H - 4}">${u} uur</text>`).join('')}</svg>`)}
+    <ul class="stapelleg"><li><i style="background:var(--vraag)"></i>met jouw keuzes</li><li><i class="streep"></i>zoals nu</li><li><i class="grens"></i>hoogste piek nu</li></ul><p class="klein stil">Getekend: ${DAG[s.dag]} in de ${SEIZOEN[s.seizoen]}. ${uitleg}</p>`;
 }
 
 function waarom({ t, r, p, sectoren, ibis }) {
   const l = past(r, p), goed = l.filter(x => x.s !== 'continu').slice(0, 5), mis = l.slice(-3).reverse(), tweeling = (t.lijkt || []).map(id => [ibis.t.find(q => q.id === id), sectoren[id]]).filter(q => q[0] && q[1]?.piek);
-  const pct = v => `${nl(v * 100)}%`;
   return html`<section><h2>Waarom ziet het er zo uit?</h2><p>${t.uitleg}${zwak(t) ? ' De gegevens zijn zwak, dus trek hier geen conclusie uit.' : ''}</p>
     <div class="twee"><div><h3>Wie past hier nog bij?</h3><p>Hoeveel van de eigen piek van een nieuw bedrijf boven op de piek van het terrein komt. Hoe lager, hoe beter het past.</p>${balken([...goed, ...mis].map(x => ({ naam: KORT[x.s], v: x.v, tekst: `${nl(x.v)}%` })), { max: 100, kleur: 'var(--vraag)' })}<p class="klein stiller">De ${goed.length} die het best passen, en de ${mis.length} die het minst passen. Gerekend met gemiddelden per sector. Of bedrijven een aansluiting kunnen delen, blijkt pas uit hun eigen kwartiergegevens.</p></div>
-      <div>${tweeling.length ? html`<h3>Lijkt op</h3><p>Terreinen met een vergelijkbare mix. Wat daar werkt, is hier een gesprek waard.</p><ul class="terreinen">${tweeling.map(([q, s]) => html`<li><a href="#terrein/${q.id}"><b>${q.n}</b><span>${q.gem}, ${s.oordeel}</span></a>${spoor(s)}</li>`)}</ul>` : ''}
-        ${t.weekend && !t.een ? html`<h3>Klopt de schatting?</h3><p>In het weekend is de vraag ${pct(t.weekend[0])} van een werkdag volgens de meting in de buurt, en ${pct(t.weekend[1])} volgens onze schatting. ’s Nachts is dat ${pct(t.nacht[0])} en ${pct(t.nacht[1])} van overdag.</p>` : ''}</div></div></section>`;
+      <div>${tweeling.length ? html`<h3>Lijkt op</h3><p>Terreinen met een vergelijkbare mix. Wat daar werkt, is hier een gesprek waard.</p><ul class="terreinen">${tweeling.map(([q, s]) => html`<li><a href="#terrein/${q.id}"><b>${q.n}</b><span>${q.gem}, ${s.oordeel}</span></a>${spoor(s)}</li>`)}</ul>` : ''}</div></div></section>`;
 }
 
 /* ---------- omgeving ---------- */

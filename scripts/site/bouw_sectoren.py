@@ -2,7 +2,8 @@
 
   data/sectoren/terreinen.json   per bedrijventerrein uit data/ibis.json: aantal bedrijven, aandeel per sector in het verbruik en in de piek, oordeel en uitleg
   data/sectoren/buurten.json     hetzelfde per buurt, met de woningen erbij en de aantallen van het CBS
-  data/sectoren/profielen.json   het verloop van het stroomverbruik per sector, op twaalf gewone dagen
+  data/sectoren/profielen.json   het verloop van het stroomverbruik per sector, op twaalf gewone dagen, met de marge
+  data/sectoren/meting.json      hetzelfde verloop zoals gemeten, voor terreinen die vrijwel een hele buurt vullen
 
 De tabellen in bronnen/eigen/sectoren/ komen uit een bedrijvenlijst die niet in deze repository staat, omdat er namen van
 eenpitters in staan. Hoe ze gemaakt zijn, staat in bronnen/eigen/sectoren/LEESMIJ.md.
@@ -94,6 +95,63 @@ def zon():
     return [[round(som[s, u] / n[s, u], 3) for u in range(24)] for s in range(4)]
 
 
+def marge():
+    """Hoe ver het berekende verloop naast de meting zit, uur voor uur.
+
+    In buurten die voor minstens de helft uit bedrijventerrein bestaan, staat het berekende verloop naast de meting van de netbeheerders, allebei
+    met hetzelfde jaarverbruik. `laag` en `hoog` zijn de grenzen (in procenten van de berekening) waar acht van de tien buurten tussen liggen.
+    ’s Avonds ligt de meting bijna overal boven de berekening; daar begint de band op 100, zodat de berekening er altijd in ligt.
+    De marge gaat dus over het verloop, niet over het jaarverbruik. Winkels, horeca, sport en woningen hebben een profiel dat zelf uit gemeten
+    buurten komt; geheel onafhankelijk is deze toets daarom niet.
+    """
+    import numpy as np
+    from gemeen import kwartierdata
+    kw, tijd = kwartierdata()
+    lijst = [x for x in indeling() if x["soort"] == "buurt"]
+    nr = {x["sleutel"]: i for i, x in enumerate(lijst)}
+    cel = np.array([((t.month % 12) // 3) * 72 + (2 if t.weekday() == 6 else 1 if t.weekday() == 5 else 0) * 24 + t.hour for t in tijd])
+    n = np.bincount(cel, minlength=288)
+
+    def dagen(i):
+        return np.bincount(cel, np.nan_to_num(kw[i, 0]).astype(float), 288) / n
+
+    def norm(v):                       # kW per GWh jaarverbruik
+        return v / ((v * n).sum() / 4) * 1e6
+
+    def smeer(v):                      # elk uur telt mee met de twee uren ervoor en erna, binnen dezelfde dag
+        d = v.reshape(12, 24)
+        return sum(g * np.roll(d, k, 1) for k, g in zip((-2, -1, 0, 1, 2), (.1, .2, .4, .2, .1))).ravel()
+
+    gemeten = {i for i in range(len(lijst)) if np.isfinite(kw[i, 0]).mean() > .98 and np.nansum(kw[i, 0]) / 4e6 > .3}
+    aandeel, profiel = per_sector("buurten-sectoren.csv", "buurt"), defaultdict(lambda: np.zeros(288))
+    for r in tabel(f"{MAP}/sectorprofielen.csv"):
+        profiel[r["sector"]][(SEIZOENEN.index(r["seizoen"]) * 3 + DAGEN.index(r["dag"])) * 24 + int(r["uur"])] = float(r["kw_per_gwh"])
+    wonen = [i for i in gemeten if (aandeel.get(lijst[i]["code"], {}).get("woningen") or [0, 0])[1] >= 92]
+    profiel["woningen"] = norm(np.median([norm(dagen(i)) for i in wonen], 0))
+
+    ibis, vol = lees("data/ibis.json")["t"], defaultdict(float)
+    for t in ibis:
+        for b, _, deel in t["b"]:
+            vol[b] += deel
+    toets = sorted(nr[b] for b, deel in vol.items() if deel >= .5 and nr.get(b) in gemeten and aandeel.get(lijst[nr[b]]["code"]))
+    echt = np.array([norm(dagen(i)) for i in toets])
+    schat = np.array([norm(sum((v[1] or 0) * profiel[s] for s, v in aandeel[lijst[i]["code"]].items())) for i in toets])
+    q = [smeer(x) for x in np.quantile(echt / schat, [.1, .9], axis=0)]
+    top = np.quantile([np.nanmax(kw[i, 0]) / dagen(i).max() for i in toets], [.1, .5, .9])
+    piek = np.quantile(echt.max(1) / schat.max(1), [.1, .9])
+    print(f"marge: {len(toets)} buurten, piek {piek.round(2)}, jaarpiek {top.round(2)}, werkdag winter {q[0][:24:4].round(2)} tot {q[1][:24:4].round(2)}")
+
+    # de meting zelf, voor terreinen met een oordeel; niet als één bedrijf er het meeste gebruikt
+    meting = {}
+    for r in tabel(f"{MAP}/terreinen.csv"):
+        if r["vollasturen_bron"] == "gemeten" and r["een_bedrijf"] == "0":
+            l = [nr[b] for b, _, deel in next(t for t in ibis if t["id"] == r["terrein"])["b"] if deel >= .5 and nr.get(b) in gemeten]
+            if l:
+                meting[r["terrein"]] = [round(float(x)) for x in norm(sum(dagen(i) for i in l))]
+    schrijf("sectoren/meting.json", {"vorm": "kW per GWh jaarverbruik, zelfde volgorde als profielen.json", "t": meting})
+    return {"n": len(toets), "laag": [min(100, round(float(x) * 100)) for x in q[0]], "hoog": [max(100, round(float(x) * 100)) for x in q[1]], "piek": [round(float(x) * 100) for x in piek], "jaarpiek": [round(float(x) * 100) for x in top]}
+
+
 def profielen():
     p = {}
     for r in tabel(f"{MAP}/sectorprofielen.csv"):
@@ -101,7 +159,7 @@ def profielen():
         p.setdefault(r["sector"], [None] * 288)[plek] = int(r["kw_per_gwh"])
     if p.keys() != (SECTOREN.keys() - {"woningen"}) | VOORBEELDEN.keys() or any(None in v for v in p.values()):
         raise SystemExit("sectorprofielen.csv is niet compleet")
-    schrijf("sectoren/profielen.json", {"vorm": "kW per GWh jaarverbruik [winter, lente, zomer, herfst][werkdag, zaterdag, zondag][24 uur]", "voorbeelden": VOORBEELDEN, "zon": zon(), "p": p})
+    schrijf("sectoren/profielen.json", {"vorm": "kW per GWh jaarverbruik [winter, lente, zomer, herfst][werkdag, zaterdag, zondag][24 uur]", "voorbeelden": VOORBEELDEN, "zon": zon(), "marge": marge(), "p": p})
 
 
 if __name__ == "__main__":

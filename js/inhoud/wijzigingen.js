@@ -1,7 +1,13 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
-  { datum: '2026-12-24', regels: [
+  { datum: '2026-12-25', regels: [
+    ['nieuw', 'Elk bedrijventerrein begint met een beschrijving: hoe groot het is, wat voor bedrijven er zitten en wat er vaker voorkomt dan gemiddeld. Daaronder zie je of het stroomverbruik en het drukste uur hoog of laag zijn, vergeleken met andere terreinen en het Drentse gemiddelde.'],
+    ['nieuw', 'Stroomprofielen van bedrijventerreinen zijn nu een vloeiende lijn met een band voor de marge. De band komt uit een vergelijking met de meting van de netbeheerders in 21 buurten met vooral bedrijventerrein. Waar het kan, staat de meting van de buurt ernaast.'],
+    ['verbeterd', 'Bij elke vraag van Ontdekken staan nu feiten waarmee je het antwoord kunt beredeneren, met grotere tekst en vaak een grafiek. Na je antwoord lees je hoe je erop komt.'],
+    ['gewijzigd', 'De piek van een bedrijventerrein heet nu het drukste uur op een gewone dag. Zo was hij al berekend, maar de site noemde hem de piek van het jaar. Op de drukste dag van het jaar ligt het verbruik hoger.'],
     ['verbeterd', 'Hoeveel bedrijven van welke sector er op een bedrijventerrein zitten, staat nu op de pagina van elk terrein waar we bedrijven vonden. Eerst zag je dat alleen als er genoeg gegevens waren voor een stroomprofiel. Van ruim 270 bedrijven is de sector verbeterd. Daardoor krijgen zeven terreinen een ander oordeel over de piek.'],
+  ] },
+  { datum: '2026-12-24', regels: [
     ['nieuw', 'Ontdekken: vijf vragen over energie in Drenthe, van de hele provincie tot één bedrijventerrein. Je raadt eerst, dan laat de kaart het antwoord zien, en je eindigt met een vondst over een echte plek. Daarna kun je dezelfde vraag stellen in je eigen gemeente. Je kunt een vondst in het dossier van dat gebied zetten.'],
     ['nieuw', 'Op de pagina’s van thema’s, gebieden, bedrijventerreinen en dossiers staat een vraag die je daar zelf kunt uitzoeken.'],
     ['nieuw', 'De voorpagina laat na het verhaal zien wat er allemaal op de site staat, met per onderdeel hoeveel gegevens het zijn en waar je ze vindt.'],

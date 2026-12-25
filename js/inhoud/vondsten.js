@@ -1,14 +1,15 @@
 /**
  * Vijf speurtochten door de cijfers, van heel Drenthe tot één bedrijventerrein. De bezoeker raadt eerst, daarna laat de kaart het zien.
  * Elke speurtocht werkt op elke plek waar de gegevens er zijn: `plekken` noemt ze, `stappen` maakt de vragen met de cijfers van die plek.
+ * Bij elke vraag hoort `weet`: feiten van die plek waarmee je het antwoord kunt beredeneren. `denk` doet die redenering daarna voor.
  * De tekst komt dus nooit los van de data te staan. Pagina: js/paginas/ontdek.js; verwijzingen elders: js/inhoud/gids.js.
  */
 import { html, nl, opsom, energie, hoofdletter } from '../kern/basis.js';
 import { json } from '../kern/data.js';
 import { Samen, DAGEN } from '../kern/samen.js';
-import { balken } from '../kern/grafiek.js';
+import { balken, dagfiguur } from '../kern/grafiek.js';
 import { laadEffecten, mw, piek, WARMTE, woonMw, werkMw } from './effecten.js';
-import { KORT, kop, lees, past, reken, zwak } from './sectoren.js';
+import { KORT, lees, past, reken, SEIZOEN, vermogen, zwak } from './sectoren.js';
 import { ZONDER_PARKEN } from './signalen.js';
 import { laadClaims } from '../kaart/ruimteclaims.js';
 import { anders, uitslag } from '../paginas/terrein.js';
@@ -36,18 +37,15 @@ const vast = (keuzes, goed) => ({ keuzes, goed: keuzes.indexOf(goed) });
 
 /* ---------- beelden ---------- */
 /** Per uur wat er over is en wat er nodig is, in dezelfde schaal. */
-function uurbeeld(over, nodig, titel) {
-  const top = Math.max(...over, ...nodig), b = v => `${(v / top * 100).toFixed(1)}%`;
-  return html`<figure class="uurbeeld"><div role="img" aria-label="${titel}">${over.map((v, u) => html`<span><i class="o" style="height:${b(v)}"></i><i class="n" style="height:${b(nodig[u])}"></i></span>`)}</div><p aria-hidden="true"><span>0 uur</span><span>6</span><span>12</span><span>18</span><span>24</span></p>
-    <ul class="stapelleg"><li><i style="background:var(--opwek-vlak)"></i>stroom over</li><li><i style="background:var(--vraag)"></i>stroom nodig</li></ul></figure>`;
-}
+const uurbeeld = (over, nodig, titel, rond) => dagfiguur([{ naam: 'stroom over', w: over, kleur: 'var(--opwek-vlak)' }, { naam: 'stroom nodig', w: nodig, kleur: 'var(--vraag)' }], { titel, rond, hoogte: 150 });
 /** 24 vakjes: op welke uren er genoeg stroom over is. */
 const strook = (naam, l) => html`<div class="urenrij"><b>${naam}</b><span role="img" aria-label="${som(l)} van de 24 uur genoeg stroom over">${l.map((v, u) => html`<i class="${v ? 'ja' : ''}" title="${u} uur"></i>`)}</span><b>${som(l)} uur</b></div>`;
 
 /* ---------- 1. heel Drenthe of een gemeente: genoeg stroom, verkeerd uur ---------- */
 function zelfCijfers(c, i) {
   const leden = new Set(c.m.gebieden[i].leden), per = Array.from({ length: 24 }, (_, u) => c.samen.som('lente', u, leden)), over = som(per, x => x.over), nodig = som(per, x => x.nodig), weg = som(per, x => x.onderling + x.eruit);
-  return { per, over, nodig, deel: over / nodig * 100, benut: weg / over * 100 };
+  const top = Math.max(...per.map(x => x.over)), zonnig = per.map((x, u) => u).filter(u => per[u].over >= top * .1), uur = per.findIndex(x => x.over === top);
+  return { per, zonnig, uur, gemOver: som(zonnig, u => per[u].over) / zonnig.length, gemNodig: nodig / 24, mee: [...leden].filter(i => c.samen.uur('lente', uur)[i] < 0).length, alle: leden.size, over, nodig, deel: over / nodig * 100, benut: weg / over * 100 };
 }
 const zelf = {
   id: 'zelf', icoon: 'flex', schaal: 'Heel Drenthe', kleur: 'opwek', thema: 'flex', naam: 'Genoeg stroom, verkeerd uur', lok: g => `Kan ${g} op een zonnige dag op eigen stroom draaien?`,
@@ -57,10 +55,12 @@ const zelf = {
   stappen(c, p) {
     const z = zelfCijfers(c, p.gebied), kaart = { kolom: 'paf', gebied: p.gebied, claims: false };
     return [
-      { vooraf: 'Het is 21 april, een zonnige lentedag. Sommige buurten hebben stroom over, andere hebben stroom nodig.', vraag: `Hoeveel is er in ${p.naam} over, vergeleken met wat er nodig is?`, hulp: 'Tel de hele dag bij elkaar op, dag en nacht.', ...getallen(z.deel, pct, 'a' + p.id), voor: { ...kaart, kolom: 'tl', ramp: 'opwek' }, na: { ...kaart, dag: 'lente' },
+      { vooraf: 'Het is 21 april, een zonnige lentedag. Sommige buurten hebben stroom over, andere hebben stroom nodig.', vraag: `Hoeveel is er in ${p.naam} over, vergeleken met wat er nodig is?`, weet: [['opwek', `Van ${z.zonnig[0]} tot ${z.zonnig.at(-1) + 1} uur is er stroom over: gemiddeld ${mw(z.gemOver)}.`], ['klok', `Andere buurten hebben ook ’s nachts stroom nodig: gemiddeld ${mw(z.gemNodig)}, 24 uur lang.`]],
+        denk: `${z.zonnig.length} uur keer ${mw(z.gemOver)} is ongeveer ${energie(z.zonnig.length * z.gemOver)}. En 24 uur keer ${mw(z.gemNodig)} is ongeveer ${energie(z.gemNodig * 24)}. Deel het eerste door het tweede.`, ...getallen(z.deel, pct, 'a' + p.id), voor: { ...kaart, kolom: 'tl', ramp: 'opwek' }, na: { ...kaart, dag: 'lente' },
         getal: pct(z.deel), uitleg: html`<p>${z.deel >= 100 ? `Over de hele dag was er meer over dan er nodig was: ${energie(z.over)} tegen ${energie(z.nodig)}.` : z.deel >= 80 ? `Dat is bijna genoeg: ${energie(z.over)} over, ${energie(z.nodig)} nodig.` : `Er was ${energie(z.over)} over en ${energie(z.nodig)} nodig. Ook op deze dag blijft er dus stroom van buiten nodig.`} De kaart speelt die dag af: goud heeft over, paars heeft nodig.</p>` },
-      { vraag: 'Hoeveel van die stroom kan op hetzelfde uur naar een buurt die hem nodig heeft?', hulp: 'Het gaat om buurten die op hetzelfde deel van het stroomnet zitten.', ...getallen(z.benut, pct, 'b' + p.id, 97), voor: { ...kaart, dag: 'lente' }, na: { ...kaart, dag: 'lente' },
-        getal: pct(z.benut), uitleg: html`${uurbeeld(z.per.map(x => x.over), z.per.map(x => x.nodig), `Stroom over en stroom nodig per uur op 21 april in ${p.naam}`)}<p>Rond het middaguur heeft bijna elke buurt tegelijk over. ’s Avonds en ’s nachts heeft bijna elke buurt nodig.</p>` },
+      { vraag: 'Hoeveel van die stroom kan op hetzelfde uur naar een buurt die hem nodig heeft?', weet: [['opwek', `Op het zonnigste uur, rond ${z.uur} uur, hebben ${z.mee} van de ${z.alle} buurten zelf stroom over.`], ['werken', `Samen hebben die dan ${mw(z.per[z.uur].over)} over. De andere buurten hebben op dat uur ${mw(z.per[z.uur].nodig)} nodig.`], ['net', 'Ruilen kan alleen met buurten achter hetzelfde station.']],
+        denk: `Op het zonnigste uur vraagt de rest maar ${pct(Math.min(100, z.per[z.uur].nodig / z.per[z.uur].over * 100))} van wat er over is. Alleen vroeg en laat op de dag past het beter, maar dan is er weinig over.`, ...getallen(z.benut, pct, 'b' + p.id, 97), voor: { ...kaart, dag: 'lente' }, na: { ...kaart, dag: 'lente' },
+        getal: pct(z.benut), uitleg: html`${uurbeeld(z.per.map(x => x.over), z.per.map(x => x.nodig), `Stroom over en stroom nodig per uur op 21 april in ${p.naam}`, false)}<p>Rond het middaguur heeft bijna elke buurt tegelijk over. ’s Avonds en ’s nachts heeft bijna elke buurt nodig.</p>` },
     ];
   },
   vondst(c, p) {
@@ -91,12 +91,15 @@ const station = {
   kop: 'Andere stations met een wachtrij, en wat er in de plannen staat',
   stappen(c, p) {
     const { s } = p, l = stations(c), drie = l.slice(0, 3), keer = s.waf / s.mw, alles = leeg(), op = { ...s.op }; for (const x of l) for (const k of ['wonen', 'werken']) for (const n of x.op[k]) alles[k].add(n);
-    const basis = { kolom: 'paf', gebied: 0, claims: true, lagen: ['stations'], zaak: { vraag: 'Plannen waar een wachtrij is voor stroom', vorm: [], op: alles } }, dicht = { ...basis, vak: vakVan(c.m, s.b), zaak: { vraag: `Plannen achter station ${s.naam}`, vorm: [], op } }, won = s.won >= 20;
-    const eerste = !p.nr ? { vooraf: 'De kaart toont alle bouwplannen in gebieden waar nu een wachtrij is voor extra stroom.', vraag: 'Achter welk station liggen de meeste nieuwe woningen en bedrijven?', hulp: '', ...vast(drie.map(x => x.naam).sort((a, b) => a.localeCompare(b, 'nl')), s.naam), getal: s.naam }
-      : { vraag: won ? `Hoeveel nieuwe woningen staan er gepland achter station ${s.naam}?` : `Hoeveel hectare bedrijventerrein is er nog uit te geven achter station ${s.naam}?`, hulp: 'Voor extra stroom is daar nu een wachtrij.', ...getallen(won ? s.won : s.ha, won ? v => nl(v) : hectare, 's' + s.id), getal: won ? nl(s.won) : hectare(s.ha) };
+    const basis = { kolom: 'paf', gebied: 0, claims: true, lagen: ['stations'], zaak: { vraag: 'Plannen waar een wachtrij is voor stroom', vorm: [], op: alles } }, dicht = { ...basis, vak: vakVan(c.m, s.b), zaak: { vraag: `Plannen achter station ${s.naam}`, vorm: [], op } }, won = s.won >= 20, wacht = Object.values(c.e.vg).filter(v => v.waf > 0 && v.af >= 2), gemRij = som(wacht, v => v.waf) / wacht.length, ruim = c.e.werken.filter(x => x.uit), n = won ? s.op.wonen.size : s.op.werken.size, gem = won ? som(c.e.wonen, x => x.a) / c.e.wonen.length : som(ruim, x => x.uit) / ruim.length, hier = won ? s.won : s.ha, eenheid = v => won ? `${nl(v)} woningen` : hectare(v);
+    const eerste = !p.nr ? { vooraf: 'De kaart toont alle bouwplannen in gebieden waar nu een wachtrij is voor extra stroom.', vraag: 'Achter welk station liggen de meeste nieuwe woningen en bedrijven?', weet: [['wonen', `Een nieuwe woning vraagt op het drukste uur ongeveer ${nl(c.e.ken.woning, 1)} kilowatt.`], ['werken', `Een hectare bedrijventerrein vraagt ongeveer ${c.e.ken.ha} kilowatt, evenveel als ${nl(c.e.ken.ha / c.e.ken.woning)} woningen. Kijk dus ook naar de roze vlakken.`]],
+        denk: 'Tel het vermogen van woningen en hectares bij elkaar op. Dan staat dit station bovenaan.', ...vast(drie.map(x => x.naam).sort((a, b) => a.localeCompare(b, 'nl')), s.naam), getal: s.naam }
+      : { vraag: won ? `Hoeveel nieuwe woningen staan er gepland achter station ${s.naam}?` : `Hoeveel hectare bedrijventerrein is er nog uit te geven achter station ${s.naam}?`, weet: [[won ? 'wonen' : 'werken', `De kaart toont hier ${n === 1 ? 'één plan' : `${n} plannen`}${won ? '' : ' met vrije grond'}.`], ['gebied', `Gemiddeld ${won ? 'telt een woningbouwplan' : 'heeft een terrein met ruimte'} in Drenthe ${eenheid(gem)}${won ? '' : ' vrij'}.`]],
+        denk: `${n} keer ${eenheid(gem)} zou ${eenheid(n * gem)} zijn. Het echte getal ligt ${hier > n * gem * 1.1 ? 'hoger: hier liggen grote plannen' : hier < n * gem * .9 ? 'lager: de plannen zijn hier klein, of liggen maar voor een deel achter dit station' : 'daar dichtbij'}.`, ...getallen(won ? s.won : s.ha, won ? v => nl(v) : hectare, 's' + s.id), getal: won ? nl(s.won) : hectare(s.ha) };
     return [
-      { ...eerste, voor: p.nr ? { ...dicht, zaak: basis.zaak } : basis, na: dicht, uitleg: html`<p>Station ${s.naam} voedt een gebied met plannen voor ${watStation(s)}. Op het drukste uur vragen die samen ongeveer ${mw(s.mw)}.</p>` },
-      { vooraf: `In de wachtrij bij ${s.naam} staan al aanvragen. Openbaar is alleen het totaal.`, vraag: 'Hoeveel keer zoveel vermogen is dat als deze plannen samen?', hulp: '', ...getallen(keer, v => `${nl(v, v < 10 ? 1 : 0)} keer`, 'w' + s.id), voor: dicht, na: dicht, getal: `${nl(keer, keer < 10 ? 1 : 0)} keer`,
+      { ...eerste, voor: p.nr ? { ...dicht, zaak: basis.zaak } : basis, na: dicht, uitleg: html`${!p.nr ? balken(drie.map(x => ({ naam: x.naam, v: x.mw, tekst: mw(x.mw) })), { kleur: 'var(--c-energie)' }) : ''}<p>Station ${s.naam} voedt een gebied met plannen voor ${watStation(s)}. Op het drukste uur vragen die samen ongeveer ${mw(s.mw)}.</p>` },
+      { vooraf: `In de wachtrij bij ${s.naam} staan al aanvragen. Openbaar is alleen het totaal.`, vraag: 'Hoeveel keer zoveel vermogen is dat als deze plannen samen?', weet: [['ruimte', `De plannen vragen samen ongeveer ${mw(s.mw)}.`], ['net', `In Drenthe hebben ${wacht.length} stations een wachtrij. Gemiddeld staat er ${mw(gemRij)} per station in.`]],
+        denk: `Bij een gemiddelde wachtrij zou het ${nl(gemRij / s.mw, gemRij / s.mw < 10 ? 1 : 0)} keer zijn. Hier staat ${mw(s.waf)} in de rij: ${s.waf > gemRij * 1.1 ? 'meer dan' : s.waf < gemRij * .9 ? 'minder dan' : 'ongeveer evenveel als'} gemiddeld.`, ...getallen(keer, v => `${nl(v, v < 10 ? 1 : 0)} keer`, 'w' + s.id), voor: dicht, na: dicht, getal: `${nl(keer, keer < 10 ? 1 : 0)} keer`,
         uitleg: html`${balken([{ naam: 'Plannen op de kaart', v: s.mw, tekst: mw(s.mw) }, { naam: 'In de wachtrij', v: s.waf, tekst: mw(s.waf) }], { kleur: 'var(--c-energie)' })}<p>Wie er in de rij staat, is niet openbaar. Niet elke aanvraag wordt een project, en of deze plannen er al bij zitten weten we niet.</p>` },
     ];
   },
@@ -121,14 +124,16 @@ const warmte = {
   maat: (c, p) => [p.z.nGwb, v => `${nl(v)} woningen`],
   kop: 'Gemeenten met nieuwbouw waar een bodemwarmtepomp niet mag',
   stappen(c, p) {
-    const { z } = p, op = l => ({ ...leeg(), wonen: new Set(l.map(q => q.nr)) }), basis = { kolom: 'paf', gebied: p.gebied, claims: true }, extra = z.nGwb * (c.e.ken.lucht - c.e.ken.bodem) / 1000, veel = z.nBeide >= 20;
+    const { z } = p, op = l => ({ ...leeg(), wonen: new Set(l.map(q => q.nr)) }), basis = { kolom: 'paf', gebied: p.gebied, claims: true }, extra = z.nGwb * (c.e.ken.lucht - c.e.ken.bodem) / 1000, veel = z.nBeide >= 20, grootste = z.l.slice().sort((a, b) => b.n - a.n)[0], bron = { ...basis, lagen: ['warmtenetten', 'warmtebronnen'] };
     const na = { ...basis, zaak: { vraag: 'Bodemwarmtepomp mag niet', vorm: ['gwb'], op: op(z.gwb) } };
     return [
-      { vooraf: 'Een bodemwarmtepomp is zuinig met stroom, maar waar het grondwater beschermd is, mag je niet diep boren.', vraag: `Voor hoeveel van de ${nl(z.n)} geplande woningen in ${p.naam} geldt dat?`, hulp: '', ...getallen(z.nGwb, v => nl(v), 'g' + p.id, z.n), voor: { ...basis, zaak: { vraag: 'Geplande woningen', vorm: [], op: op(z.l) } }, na,
+      { vooraf: 'Een bodemwarmtepomp is zuinig met stroom, maar waar het grondwater beschermd is, mag je niet diep boren.', vraag: `Voor hoeveel van de ${nl(z.n)} geplande woningen in ${p.naam} geldt dat?`, weet: [['water', 'In het blauw gestreepte gebied is het grondwater beschermd.'], ['gebied', `Elke stip is een plan, en een grotere stip betekent meer woningen. Het grootste is ${grootste.x.n}, met ${nl(grootste.n)} woningen.`]],
+        denk: `In het gestreepte gebied ${z.gwb.length === 1 ? 'ligt' : 'liggen'} ${z.gwb.length} van de ${z.l.length} plannen. Samen is dat ${pct(z.nGwb / z.n * 100)} van de woningen.`, ...getallen(z.nGwb, v => nl(v), 'g' + p.id, z.n), voor: { ...basis, zaak: { vraag: 'Geplande woningen', vorm: ['gwb'], op: op(z.l) } }, na,
         getal: `${nl(z.nGwb)} woningen`, uitleg: html`<p>Het blauw gestreepte gebied beschermt het grondwater. Dieper dan 3 meter boren voor bodemenergie mag daar niet. Met luchtwarmtepompen vragen deze huizen op een koude dag samen ongeveer ${mw(extra)} meer stroom.</p>` },
-      veel ? { vooraf: 'Dan maar meer stroom? Misschien niet. Een warmtenet of rioolwaterzuivering kan ook warmte leveren.', vraag: 'Voor hoeveel van die woningen ligt zo’n bron dichtbij?', hulp: '', ...getallen(z.nBeide, v => nl(v), 'h' + p.id, z.nGwb * 1.001), voor: na, na: { ...basis, lagen: ['warmtenetten', 'warmtebronnen'], zaak: { vraag: 'Bodemwarmtepomp mag niet, andere warmte dichtbij', vorm: ['gwb'], op: op(z.beide) } },
+      veel ? { vooraf: 'Dan maar meer stroom? Misschien niet. Een warmtenet of rioolwaterzuivering kan ook warmte leveren.', vraag: 'Voor hoeveel van die woningen ligt zo’n bron dichtbij?', weet: [['warmte', 'Een warmtenet telt mee binnen 1 kilometer, een rioolwaterzuivering binnen 2 kilometer.'], ['gebied', 'De bronnen staan nu op de kaart. Kijk welke stippen er dichtbij liggen.']],
+        denk: `Het ${z.beide.length === 1 ? 'is één' : `zijn ${z.beide.length}`} van de ${z.gwb.length} plannen. Dichtbij is nog niet aangesloten: dat moet iemand regelen voordat de straat opengaat.`, ...getallen(z.nBeide, v => nl(v), 'h' + p.id, z.nGwb * 1.001), voor: { ...bron, zaak: na.zaak }, na: { ...bron, zaak: { vraag: 'Bodemwarmtepomp mag niet, andere warmte dichtbij', vorm: ['gwb'], op: op(z.beide) } },
         getal: `${nl(z.nBeide)} woningen`, uitleg: html`<p>Ze liggen vlak bij ${opsom(z.bron.slice(0, 2).map(([n, v]) => `${n} (${nl(v)} woningen)`))}. Een woning op een warmtenet vraagt op koude dagen veel minder stroom.</p>` }
-        : { vooraf: 'Dan maar meer stroom? Misschien niet. Een warmtenet of rioolwaterzuivering kan ook warmte leveren.', vraag: 'Ligt zo’n bron dicht bij deze woningen?', hulp: '', ...vast(['Ja, voor de meeste', z.nBeide ? 'Voor een paar' : 'Nee, die staat niet in de gegevens'], z.nBeide ? 'Voor een paar' : 'Nee, die staat niet in de gegevens'), voor: na, na: { ...na, lagen: ['warmtenetten', 'warmtebronnen'] }, getal: z.nBeide ? `${nl(z.nBeide)} woningen` : 'Geen bekende bron',
+        : { vooraf: 'Dan maar meer stroom? Misschien niet. Een warmtenet of rioolwaterzuivering kan ook warmte leveren.', vraag: 'Ligt zo’n bron dicht bij deze woningen?', weet: [['warmte', 'Een warmtenet telt mee binnen 1 kilometer, een rioolwaterzuivering binnen 2 kilometer.'], ['gebied', 'De bronnen staan nu op de kaart. Kijk welke stippen er dichtbij liggen.']], ...vast(['Ja, voor de meeste', z.nBeide ? 'Voor een paar' : 'Nee, die staat niet in de gegevens'], z.nBeide ? 'Voor een paar' : 'Nee, die staat niet in de gegevens'), voor: { ...bron, zaak: na.zaak }, na: { ...bron, zaak: na.zaak }, getal: z.nBeide ? `${nl(z.nBeide)} woningen` : 'Geen bekende bron',
           uitleg: html`<p>We vonden ${z.nBeide ? 'bijna ' : ''}geen warmtenet of zuivering vlak bij deze plannen.${z.nWarm >= 20 ? ` Voor ${nl(z.nWarm)} andere nieuwe woningen in ${p.naam} is die er wel.` : ''} Restwarmte van bedrijven staat niet in openbare bronnen. Misschien weet jij er een.</p>` },
     ];
   },
@@ -155,10 +160,15 @@ const buur = {
   stappen(c, p) {
     const r = profiel(c, p.id), t = c.sec[p.id], v = zonwinst(c, p.id), l = past(r, c.p), mis = l.filter(x => x.s !== 'continu' && !x.s.startsWith('laden')).at(-1), midden = l.find(x => x.s !== NACHT && x.v > 30 && x.v < 97 && x.s !== mis.s) || l[1], kaart = terreinkaart(c, p.x, { zaak: { vraag: `Bedrijventerrein ${p.naam}`, vorm: [], op: { ...leeg(), werken: new Set([p.id]) } } });
     const drie = [NACHT, midden.s, mis.s].sort((a, b) => zaad(a + p.id) - zaad(b + p.id)), top = l.filter(x => x.s !== 'continu');
+    const sz = SEIZOEN.indexOf(t.piek[0]), uur = t.piek[2], zonDan = c.zon[sz][uur] * 100, met = anders(r, c.p, c.zon, { ...BASIS, zon: 100 }), k = met.indexOf(Math.max(...met)), nu = Math.floor(k / 72), dag = r.samen.slice(0, 24), hoog = Math.max(...dag), dal = dag.indexOf(Math.min(...dag));
     return [
-      { vooraf: `${p.naam} vraagt de meeste stroom ${r.moment}. Leg er zonnepanelen neer met evenveel vermogen als die piek.`, vraag: 'Hoeveel lager wordt de piek van het jaar?', hulp: r.kw ? '' : 'Eén bedrijf gebruikt hier het meeste. Daarom zie je alleen percentages.', ...vast([pct(v), '25%', '60%'], pct(v)), voor: kaart, na: kaart, getal: pct(v),
+      { vooraf: `${p.naam} vraagt de meeste stroom ${r.moment}. Stel, je legt er zonnepanelen neer met evenveel vermogen als die piek.`, vraag: 'Hoeveel lager wordt die piek?', weet: [['opwek', `Rond ${uur} uur levert een paneel in de ${t.piek[0]} gemiddeld ${pct(zonDan)} van zijn vermogen${sz === 2 ? '' : `. In de zomer is dat ${pct(c.zon[2][uur] * 100)}`}.`], ['klok', 'De hoogste piek telt. Als het ene uur zakt, kan een ander uur het drukst worden.']],
+        beeld: dagfiguur([{ naam: 'een zonnepaneel in de zomer', w: c.zon[2], kleur: 'var(--opwek-vlak)' }, { naam: 'in de winter', w: c.zon[0], kleur: 'var(--c-water)' }], { titel: `Opbrengst van een zonnepaneel per uur: rond ${uur} uur ${pct(c.zon[2][uur] * 100)} in de zomer en ${pct(c.zon[0][uur] * 100)} in de winter`, hoogte: 100 }),
+        denk: nu === sz && k % 24 === uur ? `Rond ${uur} uur levert de zon ${pct(zonDan)} van het vermogen van de panelen. Zoveel gaat er dus van de piek af.` : `Rond ${uur} uur haalt de zon ${pct(zonDan)} van de piek af. Maar dan wordt het ${nu === sz ? '' : `in de ${SEIZOEN[nu]} `}rond ${k % 24} uur het drukst, en dan helpt de zon minder.`, ...vast([pct(v), '25%', '60%'], pct(v)), voor: kaart, na: kaart, getal: pct(v),
         uitleg: html`${uitslag(r, c.p, c.zon, { ...BASIS, zon: 100 })}<p>${t.piek[0] === 'winter' ? 'De piek valt in de winter, en dan levert zon weinig.' : 'De piek valt op uren waarop de zon niet genoeg helpt.'} Panelen leveren wel stroom op, maar maken de aansluiting nauwelijks kleiner.</p>` },
-      { vooraf: 'Er komt een bedrijf bij. De piek daarvan is een vijfde van die van het hele terrein.', vraag: 'Van welk bedrijf merkt het net niets?', hulp: 'Denk aan het uur, niet aan de hoeveelheid.', ...vast(drie.map(s => KORT[s]), KORT[NACHT]), voor: kaart, na: kaart, getal: KORT[NACHT],
+      { vooraf: 'Er komt een bedrijf bij. De piek daarvan is een vijfde van die van het hele terrein.', vraag: 'Van welk bedrijf merkt het net niets?', weet: [['klok', `Op een werkdag in de winter is het hier rond ${dal} uur het rustigst. Dan is er ${pct(dag[dal] / hoog * 100)} nodig van wat er op het drukste uur nodig is.`], ['net', 'Het net merkt pas iets als de hoogste piek hoger wordt.']],
+        beeld: dagfiguur([{ naam: `stroom nodig op ${p.naam}, werkdag in de winter`, w: dag, kleur: 'var(--vraag)' }], { titel: `Stroomvraag op ${p.naam} op een werkdag in de winter, met de laagste vraag rond ${dal} uur`, hoogte: 110 }),
+        denk: 'Zoek het bedrijf dat stroom vraagt als de lijn laag is. Bij de andere twee valt het drukste uur samen met drukke uren op het terrein.', ...vast(drie.map(s => KORT[s]), KORT[NACHT]), voor: kaart, na: kaart, getal: KORT[NACHT],
         uitleg: html`${balken([...top.slice(0, 4), ...top.slice(-2)].map(x => ({ naam: KORT[x.s], v: x.v, tekst: `${nl(x.v)}%` })), { max: 100, kleur: 'var(--vraag)' })}<p>De balk laat zien hoeveel van de eigen piek van een nieuw bedrijf boven op de piek van ${p.naam} komt. Wie ’s nachts laadt, zit in het dal.</p>` },
     ];
   },
@@ -177,7 +187,7 @@ const burenUren = new Map();
 function burenCijfers(c, x) {
   if (burenUren.has(x.id)) return burenUren.get(x.id);
   const r = profiel(c, x.id), bij = c.samen.plek.map((q, i) => [i, afstand(q, x.c)]).filter(q => q[1] <= 3).map(q => q[0]), over = (d, u) => som(bij, i => Math.max(0, -c.samen.uur(d, u)[i])) * 1000;
-  const dag = (d, s) => Array.from({ length: 24 }, (_, u) => over(d, u) >= r.samen[s * 72 + u] ? 1 : 0), avond = c.samen.uur('winter', 18), grootst = bij.slice().sort((a, b) => avond[a] - avond[b])[0], uit = { zomer: dag('zomer', 2), winter: dag('winter', 0), bron: grootst == null ? null : c.m.buurt(grootst).naam };
+  const dag = (d, s) => Array.from({ length: 24 }, (_, u) => over(d, u) >= r.samen[s * 72 + u] ? 1 : 0), avond = c.samen.uur('winter', 18), grootst = bij.slice().sort((a, b) => avond[a] - avond[b])[0], per = d => Array.from({ length: 24 }, (_, u) => over(d, u)), uit = { over: { zomer: per('zomer'), winter: per('winter') }, nodig: { zomer: r.samen.slice(144, 168), winter: r.samen.slice(0, 24) }, zomer: dag('zomer', 2), winter: dag('winter', 0), bron: grootst == null ? null : c.m.buurt(grootst).naam };
   burenUren.set(x.id, uit); return uit;
 }
 const buren = {
@@ -186,11 +196,13 @@ const buren = {
   maat: (c, p) => [som(burenCijfers(c, p.x).zomer), v => `${v} uur per zomerdag`],
   kop: 'Andere terreinen met buurten die stroom over hebben',
   stappen(c, p) {
-    const z = burenCijfers(c, p.x), a = som(z.zomer), b = som(z.winter), parken = c.e.zon.filter(q => afstand(q.c, p.x.c) <= 3.5);
+    const z = burenCijfers(c, p.x), a = som(z.zomer), b = som(z.winter), parken = c.e.zon.filter(q => afstand(q.c, p.x.c) <= 3.5), top = d => Math.max(...z.over[d]), nodig = d => [Math.max(...z.nodig[d]), Math.min(...z.nodig[d])], licht = c.zon[2].map((v, u) => v > .02 ? u : -1).filter(u => u >= 0), samen = d => uurbeeld(z.over[d], z.nodig[d], `Stroom over in de buurt en stroom nodig op ${p.naam}, op een dag in de ${d}`);
     const kaart = terreinkaart(c, p.x, { ruim: 3.4, kolom: 'tl', ramp: 'opwek', claims: false, relief: false, lagen: b >= 12 ? ['zonneparken', 'warmtebronnen'] : ['zonneparken'] }), uren = (n, k) => { const l = [...new Set([n, ...(n < 3 ? [n + 4, n + 9] : n > 20 ? [n - 7, n - 13] : zaad(k) % 2 ? [n - Math.min(n, 5), n + 4] : [n + 3, Math.min(24, n + 8)])])].filter(v => v >= 0 && v <= 24).sort((x, y) => x - y); return vast(l.map(v => `${v} uur`), `${n} uur`); };
     return [
-      { vooraf: 'Het is een gemiddelde zomerdag. Buurten binnen 3 kilometer hebben soms stroom over.', vraag: `Hoeveel uur per dag is dat genoeg voor heel ${p.naam}?`, hulp: parken.length ? `Het omlijnde vlak is het terrein. In de omgeving ${parken.length === 1 ? 'ligt één zonnepark' : `liggen ${parken.length} zonneparken`}.` : 'Het omlijnde vlak is het terrein.', ...uren(a, 'z' + p.id), voor: kaart, na: kaart, getal: `${a} uur`, uitleg: html`${strook('Zomer', z.zomer)}<p>Elk vakje is een uur, van middernacht tot middernacht. Goud betekent dat er genoeg over is.</p>` },
-      { vraag: 'Hoeveel uur is het genoeg op een gemiddelde winterdag?', hulp: '', ...uren(b, 'w' + p.id), voor: kaart, na: kaart, getal: `${b} uur`, uitleg: html`${strook('Zomer', z.zomer)}${strook('Winter', z.winter)}<p>${b >= 12 ? `Ook ’s winters en ’s nachts is er stroom over. Dat kan geen zon zijn. In de avond komt het meeste uit ${z.bron}.${/tuinbouw/i.test(z.bron) ? ' Dat past bij kassen die met een gasmotor zelf warmte en stroom maken.' : ' Welke bron dat is, staat niet in de open gegevens.'}` : b ? 'Alleen midden op de dag is er dan genoeg.' : 'Dan is er op geen enkel uur genoeg. Juist in de winter vraagt een bedrijventerrein meestal het meeste.'}</p>` },
+      { vooraf: 'Het is een gemiddelde zomerdag. Buurten binnen 3 kilometer hebben soms stroom over.', vraag: `Hoeveel uur per dag is dat genoeg voor heel ${p.naam}?`, weet: [['opwek', `Rond ${z.over.zomer.indexOf(top('zomer'))} uur hebben de buurten ${vermogen(top('zomer'))} over.${parken.length ? ` In de omgeving ${parken.length === 1 ? 'ligt één zonnepark' : `liggen ${parken.length} zonneparken`}.` : ''}`], ['werken', `${p.naam}, het omlijnde vlak, heeft overdag hoogstens ${vermogen(nodig('zomer')[0])} nodig en ’s nachts ${vermogen(nodig('zomer')[1])}.`], ['klok', `Zonnepanelen leveren in de zomer van ongeveer ${licht[0]} tot ${licht.at(-1) + 1} uur.`]],
+        denk: a >= 22 ? 'Ook ’s nachts is er genoeg over. Dat kan geen zon zijn.' : a ? 'Kijk waar goud boven paars ligt. Vroeg en laat is er al wel zon, maar nog niet genoeg.' : 'Het goud komt op geen enkel uur boven het paars uit. Het helpt wel, maar is nooit genoeg voor het hele terrein.', ...uren(a, 'z' + p.id), voor: kaart, na: kaart, getal: `${a} uur`, uitleg: html`${samen('zomer')}${strook('Zomer', z.zomer)}<p>Elk vakje is een uur, van middernacht tot middernacht. Goud betekent dat er genoeg over is.</p>` },
+      { vooraf: 'Nu dezelfde vraag, een half jaar later.', vraag: 'Hoeveel uur is het genoeg op een gemiddelde winterdag?', weet: [['opwek', `Een zonnepaneel levert rond 12 uur in de winter ${pct(c.zon[0][12] * 100)} van zijn vermogen. In de zomer is dat ${pct(c.zon[2][12] * 100)}.`], ['werken', `${p.naam} heeft dan overdag hoogstens ${vermogen(nodig('winter')[0])} nodig en ’s nachts ${vermogen(nodig('winter')[1])}.`], ['warmte', 'Niet alle stroom die over is, hoeft van de zon te komen.']],
+        denk: `In de winter hebben de buurten op hun beste uur ${vermogen(top('winter'))} over, tegen ${vermogen(top('zomer'))} in de zomer.`, ...uren(b, 'w' + p.id), voor: kaart, na: kaart, getal: `${b} uur`, uitleg: html`${samen('winter')}${strook('Zomer', z.zomer)}${strook('Winter', z.winter)}<p>${b >= 12 ? `Ook ’s winters en ’s nachts is er stroom over. Dat kan geen zon zijn. In de avond komt het meeste uit ${z.bron}.${/tuinbouw/i.test(z.bron) ? ' Dat past bij kassen die met een gasmotor zelf warmte en stroom maken.' : ' Welke bron dat is, staat niet in de open gegevens.'}` : b ? 'Alleen midden op de dag is er dan genoeg.' : 'Dan is er op geen enkel uur genoeg. Juist in de winter vraagt een bedrijventerrein meestal het meeste.'}</p>` },
     ];
   },
   vondst(c, p) {

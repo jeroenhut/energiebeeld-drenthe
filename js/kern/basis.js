@@ -64,7 +64,7 @@ const PAD = {
   flex: '<rect x="2.5" y="6" width="13" height="8" rx="1.5"/><path d="M17.5 8.5v3M9.5 7.5 7 10.3h4l-2.5 2.8"/>',
   ruimte: '<path d="m3 5 4.7-2 4.6 2L17 3v12l-4.7 2-4.6-2L3 17z"/><path d="M7.7 3v12M12.3 5v12"/>',
   zoek: '<circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/>', menu: '<path d="M3 6h14M3 10h14M3 14h14"/>', sluit: '<path d="m5 5 10 10M15 5 5 15"/>',
-  licht: '<path d="M10 3a7 7 0 1 0 7 7 5.2 5.2 0 0 1-7-7z"/>', pijl: '<path d="M4 10h12M11 5l5 5-5 5"/>', neer: '<path d="M10 4v12M5 11l5 5 5-5"/>', uit: '<path d="M6 14 14.5 5.5M7.5 5h7.5v7.5"/>',
+  klok: '<circle cx="10" cy="10" r="7"/><path d="M10 5.8V10l2.8 1.8"/>', licht: '<path d="M10 3a7 7 0 1 0 7 7 5.2 5.2 0 0 1-7-7z"/>', pijl: '<path d="M4 10h12M11 5l5 5-5 5"/>', neer: '<path d="M10 4v12M5 11l5 5 5-5"/>', uit: '<path d="M6 14 14.5 5.5M7.5 5h7.5v7.5"/>',
   gebied: '<path d="M10 17.5s5.5-4.8 5.5-9a5.5 5.5 0 0 0-11 0c0 4.2 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/>', thema: '<path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/>',
   speel: '<path d="M6.5 4v12l9-6z"/>', pauze: '<path d="M7 4.5v11M13 4.5v11"/>', print: '<path d="M6 7V3h8v4M6 14H3V7h14v7h-3"/><path d="M6 12h8v5H6z"/>', laad: '<path d="M10 3v10M6 9.5l4 4 4-4M4 17h12"/>',
   vink: '<path d="m4.5 10.5 3.8 3.8 7.2-8.3"/>', kaart: '<path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/>', wind: '<circle cx="10" cy="7.5" r="1.2"/><path d="M10 6.3V1.8M9 8.2 5.2 10.6M11 8.2l3.8 2.4M10 8.7v9"/>',

@@ -90,14 +90,15 @@ class Tocht {
     const kop = $('h1', this.paneel); kop.tabIndex = -1; if (this.gestart) { kop.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'smooth' }); } this.gestart = true;
   }
   vraag(s) {
-    return html`${s.vooraf ? html`<p class="vooraf">${s.vooraf}</p>` : ''}<h1 class="vraagkop">${s.vraag}</h1>${s.hulp ? html`<p class="stil">${s.hulp}</p>` : ''}
-      <div class="gokken" role="group" aria-label="Wat denk je?">${s.keuzes.map((k, i) => html`<button type="button" data-gok="${i}">${k}</button>`)}</div>
+    return html`${s.vooraf ? html`<p class="vooraf">${s.vooraf}</p>` : ''}<h1 class="vraagkop">${s.vraag}</h1>
+      <section class="weet"><h2>Hiermee kun je het beredeneren</h2><ul>${s.weet.map(([i, t]) => html`<li>${icoon(i)}<span>${t}</span></li>`)}</ul>${s.beeld || ''}</section>
+      <h2 class="gokkop">Wat denk je?</h2><div class="gokken" role="group" aria-label="Wat denk je?">${s.keuzes.map((k, i) => html`<button type="button" data-gok="${i}">${k}</button>`)}</div>
       ${this.n ? html`<button type="button" class="linkknop" data-doe="terug">Vorige vraag</button>` : ''}`;
   }
   antwoord(s) {
     const goed = this.gegokt[this.n] === s.goed;
-    return html`<p class="oordeel ${goed ? 'goed' : ''}">${goed ? html`${icoon('vink')}Goed gezien` : `Jij dacht: ${s.keuzes[this.gegokt[this.n]]}`}</p><h1 class="uitkomstkop">${s.getal}</h1><p class="klein stil waarover">${s.vraag}</p>
-      <div class="reveal">${s.uitleg}</div>
+    return html`<p class="oordeel ${goed ? 'goed' : ''}">${goed ? html`${icoon('vink')}Goed gezien` : `Jij dacht: ${s.keuzes[this.gegokt[this.n]]}`}</p><h1 class="uitkomstkop">${s.getal}</h1><p class="waarover">${s.vraag}</p>
+      ${s.denk ? html`<p class="denk"><b>Zo kom je erop.</b> ${s.denk}</p>` : ''}<div class="reveal">${s.uitleg}</div>
       <p class="tochtknoppen"><button type="button" class="knop" data-doe="verder">${this.n + 1 < this.stappen.length ? 'Maar er is meer' : 'Bekijk je vondst'}${icoon('pijl')}</button></p>`;
   }
   vondst() {
