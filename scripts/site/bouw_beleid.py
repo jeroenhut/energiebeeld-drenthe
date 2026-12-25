@@ -47,12 +47,16 @@ def vrij_land(buurten, hh):
 
 
 def uitdunnen(kandidaten, aantal, afstand):
-    """Steeds het punt dat het verst van de vorige ligt, zodat de punten over heel Drenthe verdeeld zijn."""
-    p, uit = np.array([k[:2] for k in kandidaten], float), []
-    ver, nu = np.full(len(p), np.inf), int(np.argmin(p.sum(axis=1)))
-    while len(uit) < aantal and ver[nu] * METER >= afstand:
+    """Steeds het punt dat het verst van de vorige ligt, zodat de punten over heel Drenthe verdeeld zijn.
+
+    Een kandidaat begint met zijn plaats in halve rasterstappen. Met hele getallen wint bij gelijke afstand overal hetzelfde punt;
+    met kommagetallen hangt dat af van de processor.
+    """
+    p, uit = np.array([k[:2] for k in kandidaten], np.int64), []
+    ver, nu = np.full(len(p), np.iinfo(np.int64).max), int(np.argmin(p.sum(axis=1)))
+    while len(uit) < aantal and ver[nu] >= (afstand / 250) ** 2:
         uit.append(kandidaten[nu])
-        ver = np.minimum(ver, np.hypot(*(p - p[nu]).T))
+        ver = np.minimum(ver, ((p - p[nu]) ** 2).sum(axis=1))
         nu = int(np.argmax(ver))
     return uit
 
@@ -65,7 +69,7 @@ def plekken():
     midden = np.array([[b["g"].representative_point().x, b["g"].representative_point().y] for b in buurten])
     mag, boom = drenthe().buffer(-300 / METER).difference(vrij_land(buurten, hh)), shapely.STRtree([b["g"] for b in buurten])
     shapely.prepare(mag)
-    x0, y0, x1, y1 = mag.bounds
+    x0, y0, x1, y1 = (round(v) for v in mag.bounds)
     raster = {(i, j) for i in range(math.ceil((x1 - x0) / STAP)) for j in range(math.ceil((y1 - y0) / STAP)) if mag.contains(shapely.Point(x0 + i * STAP, y0 + j * STAP))}
 
     def plek(i, j):
@@ -78,11 +82,11 @@ def plekken():
         for a, b in ((1, 0), (0, 1), (1, 1)):
             rij = [(i + a * n, j + b * n) for n in range(GROEP)]
             if raster.issuperset(rij):
-                rijen.append((x0 + (i + a * 1.5) * STAP, y0 + (j + b * 1.5) * STAP, rij))
+                rijen.append((2 * i + 3 * a, 2 * j + 3 * b, rij))
                 break
     groepen = uitdunnen(rijen, *WIND)
     bezet = {(i + a, j + b) for *_, rij in groepen for i, j in rij for a in (-1, 0, 1) for b in (-1, 0, 1)}
-    velden = uitdunnen([(x0 + i * STAP, y0 + j * STAP, (i, j)) for i, j in sorted(raster - bezet)], *ZON)
+    velden = uitdunnen([(2 * i, 2 * j, (i, j)) for i, j in sorted(raster - bezet)], *ZON)
     bewaar("plekken", {"wind": [[plek(*c) for c in rij] for *_, rij in groepen], "zon": [plek(*c) for *_, c in velden]})
     print(f"{len(groepen)} groepen van {GROEP} windmolens en {len(velden)} zonnevelden")
 
