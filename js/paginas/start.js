@@ -48,8 +48,8 @@ const pagina = () => html`
   </div>
   <div class="hoofdstukken">
     <article class="hs hero" data-stap="0"><div>
-      <h1>Het energiebeeld van Drenthe</h1>
-      <p class="intro">Waar energie wordt gebruikt en opgewekt, waar het net vol zit en wat eraan komt. Van de hele provincie tot je eigen buurt.</p>
+      <h1>Op weg naar het energiebeeld van Drenthe</h1>
+      <p class="intro">Het energiebeeld zelf is er nog niet. Deze site verzamelt de bouwstenen: waar energie wordt gebruikt en opgewekt, waar het net vol zit en wat eraan komt. Van de hele provincie tot je eigen buurt.</p>
       <div class="knoppen"><a class="knop" href="#start?naar=verhaal">Bekijk het verhaal ${icoon('neer')}</a><a class="knop stil2" href="#ontdek">Ontdek het zelf</a></div>
       <p class="naarbouw"><a href="#start?naar=scenario">Of bouw een scenario voor 2050 en open het in het ETM ${icoon('pijl')}</a></p>
       <p class="hint klein">Een etmaal in april. De stromen zijn berekend, niet gemeten: hoe het net geschakeld staat is niet openbaar, en een deel van de grote zonneparken ontbreekt in de cijfers. Sleep de kaart opzij om te draaien, tik op een blok voor het cijfer.</p>
