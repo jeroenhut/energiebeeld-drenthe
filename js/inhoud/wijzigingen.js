@@ -1,6 +1,7 @@
 /** Wat er per datum aan de site is veranderd, nieuwste eerst. Een regel is [soort, tekst]; soort is nieuw, gewijzigd of verbeterd. */
 export const WIJZIGINGEN = [
   { datum: '2026-12-24', regels: [
+    ['verbeterd', 'Hoeveel bedrijven van welke sector er op een bedrijventerrein zitten, staat nu op de pagina van elk terrein waar we bedrijven vonden. Eerst zag je dat alleen als er genoeg gegevens waren voor een stroomprofiel. Van ruim 270 bedrijven is de sector verbeterd. Daardoor krijgen zeven terreinen een ander oordeel over de piek.'],
     ['nieuw', 'Ontdekken: vijf vragen over energie in Drenthe, van de hele provincie tot één bedrijventerrein. Je raadt eerst, dan laat de kaart het antwoord zien, en je eindigt met een vondst over een echte plek. Daarna kun je dezelfde vraag stellen in je eigen gemeente. Je kunt een vondst in het dossier van dat gebied zetten.'],
     ['nieuw', 'Op de pagina’s van thema’s, gebieden, bedrijventerreinen en dossiers staat een vraag die je daar zelf kunt uitzoeken.'],
     ['nieuw', 'De voorpagina laat na het verhaal zien wat er allemaal op de site staat, met per onderdeel hoeveel gegevens het zijn en waar je ze vindt.'],
